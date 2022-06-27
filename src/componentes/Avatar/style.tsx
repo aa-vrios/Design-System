@@ -1,0 +1,18 @@
+import { Badge, styled } from '@mui/material';
+
+export const StyledBadge = styled(Badge)(() => ({
+  '& .MuiBadge-badge': {
+    position: 'absolute',
+    bottom: '0.31rem',
+    right: '0.31rem',
+    backgroundColor: 'hsla(123, 46%, 34%, 1)',
+    boxShadow: `0 0 0 .13rem white`,
+  },
+}));
+
+export const styles = {
+  small: {
+    width: '2rem',
+    height: '2rem',
+  },
+};
