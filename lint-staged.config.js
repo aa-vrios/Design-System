@@ -6,7 +6,6 @@ module.exports = {
   '**/*.(ts|tsx|js)': (filenames) => [
     `eslint --fix`,
     `prettier --write ${filenames.join(' ')}`,
-    `git add`,
     `npm test`,
   ],
 
