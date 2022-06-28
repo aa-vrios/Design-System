@@ -1,0 +1,14 @@
+image: node:latest
+
+stages:
+  - build
+
+build:
+  stage: build
+  when: manual
+  script:
+    - npm install
+    - npm publish
+    - echo "-- build completed succesfully"
+  only:
+    - main

@@ -10,8 +10,12 @@
   "scripts": {
     "lint": "eslint 'src/**/*.{js,ts,jsx,tsx}' --quiet --fix",
     "test": "jest",
+    "clean": "rimraf dist",
+    "tscBuild": "tsc --build",
+    "build": "npm run test && npm run clean && npm run tscBuild",
     "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "prepare": "npm run build"
   },
   "publishConfig": {
     "@alquiler-argentina:registry": "https://gitlab.com/api/v4/projects/37125859/packages/npm/"
@@ -34,8 +38,8 @@
     "@mui/material": "^5.8.4",
     "react": "18.1.0",
     "react-dom": "18.1.0",
-    "styled-components": "^5.3.5",
-    "react-input-verification-code": "^1.0.1"
+    "react-input-verification-code": "^1.0.1",
+    "styled-components": "^5.3.5"
   },
   "devDependencies": {
     "@babel/core": "^7.18.5",
@@ -67,6 +71,7 @@
     "jest-transformer-svg": "^2.0.0",
     "lint-staged": "^13.0.2",
     "prettier": "^2.7.1",
+    "rimraf": "^3.0.2",
     "ts-jest": "^28.0.5",
     "typescript": "^4.7.4"
   }
