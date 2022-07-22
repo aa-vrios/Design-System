@@ -5,7 +5,6 @@ stages:
 
 build:
   stage: build
-  when: manual
   script:
     - npm install
     - npm test

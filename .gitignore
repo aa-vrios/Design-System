@@ -8,3 +8,5 @@ npm-debug.log*
 #production
 /dist
 /storybook-static
+#packs
+alquiler-argentina-demiurgo-*.tgz

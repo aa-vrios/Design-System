@@ -1,6 +1,6 @@
 {
   "name": "@alquiler-argentina/demiurgo",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Colección de componentes de React siguiendo la guía de estilos de Alquiler Argentina",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -78,6 +78,7 @@
     "prettier": "^2.7.1",
     "rimraf": "^3.0.2",
     "rollup": "^2.77.0",
+    "rollup-plugin-dts": "^4.2.2",
     "rollup-plugin-svg": "^2.0.0",
     "ts-jest": "^28.0.5",
     "typescript": "^4.7.4"
