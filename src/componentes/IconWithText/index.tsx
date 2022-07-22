@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import Link from '../Link/Index';
+import Link from '../Link';
 import { Box, styled } from '@mui/material';
 import styles from './style';
 import type { LinkProps } from '@mui/material';

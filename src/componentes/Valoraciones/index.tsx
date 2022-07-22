@@ -1,6 +1,6 @@
 import React from 'react';
 import StarIcon from '@mui/icons-material/Star';
-import Link from '../Link/Index';
+import Link from '../Link';
 import styles from './style';
 import { styled } from '@mui/material';
 

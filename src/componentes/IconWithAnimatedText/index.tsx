@@ -9,8 +9,12 @@ export interface IconWithAnimatedTextProps {
   onClick: () => void;
 }
 
-const IconWithAnimatedText: React.FC<IconWithAnimatedTextProps> = (props) => {
-  const { icon, children, anchor, onClick } = props;
+function IconWithAnimatedText({
+  icon,
+  children,
+  anchor,
+  onClick,
+}: IconWithAnimatedTextProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showText, setShowText] = useState(false);
 
@@ -44,6 +48,6 @@ const IconWithAnimatedText: React.FC<IconWithAnimatedTextProps> = (props) => {
       </Grid>
     </Grid>
   );
-};
+}
 
 export default IconWithAnimatedText;

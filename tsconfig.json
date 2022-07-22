@@ -2,8 +2,9 @@
   "compilerOptions": {
     "esModuleInterop": true,
     "jsx": "react",
-    "target": "esnext",
-    "module": "commonjs",
+    "target": "es5",
+    "module": "esnext",
+    "moduleResolution": "node",
     "declaration": true, // add and output type defs file in the dist folder
     "sourceMap": true,
     "outDir": "./dist",
@@ -11,5 +12,5 @@
     "rootDir": "./src"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "typings.d.ts"],
-  "exclude": ["node_modules", "**/*.test.ts"]
+  "exclude": ["node_modules", "**/*.stories.ts", "**/*.test.ts"]
 }

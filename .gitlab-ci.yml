@@ -8,6 +8,7 @@ build:
   when: manual
   script:
     - npm install
+    - npm test
     - npm publish
     - echo "-- build completed succesfully"
   only:
