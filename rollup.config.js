@@ -5,6 +5,7 @@ import svg from 'rollup-plugin-svg';
 export default {
   input: './src/index.ts',
   output: {
+    sourcemap: true,
     dir: './dist',
     format: 'cjs',
   },
@@ -19,6 +20,7 @@ export default {
     'react-dom',
     'react-input-verification-code',
     'styled-components',
+    'prop-types',
   ],
   plugins: [svg(), typescript({ tsconfig: './tsconfig.json' })],
 };
