@@ -3,10 +3,19 @@ image: node:latest
 stages:
   - build
   - test
+  - pages
   - publish
 
 build:
   stage: build
+  cache:
+    paths:
+      - node_modules/
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - node_modules/
   script:
     - npm install
     - npm run build
@@ -14,9 +23,37 @@ build:
 
 test:
   stage: test
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  dependencies:
+    - build
+  cache:
+    paths:
+      - coverage/
+  artifacts:
+    paths:
+      - coverage/
+    when: always
+    reports:
+      junit:
+        - junit.xml
+      cobertura: coverage/cobertura-coverage.xml
   script:
-    - npm test
+    - npm test:ci
     - echo "-- test completed succesfully"
+
+  pages:
+   stage: pages
+   dependencies:
+     - test
+   script:
+     - mkdir .public
+     - cp -r coverage/* .public
+     - mv .public public
+   artifacts:
+     paths:
+       - public
+   only:
+     - main
 
 publish:
   stage: publish
