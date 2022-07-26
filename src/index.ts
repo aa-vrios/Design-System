@@ -15,3 +15,4 @@ export { default as Avatar } from './componentes/Avatar';
 export { default as Dialog } from './componentes/Dialog';
 export { default as IconWithText } from './componentes/IconWithText';
 export { default as IconWithAnimatedText } from './componentes/IconWithAnimatedText';
+export { default as Valoraciones } from './componentes/Valoraciones';
