@@ -2,13 +2,26 @@ image: node:latest
 
 stages:
   - build
+  - test
+  - publish
 
 build:
   stage: build
   script:
     - npm install
-    - npm test
-    - npm publish
+    - npm run build
     - echo "-- build completed succesfully"
+
+test:
+  stage: test
+  script:
+    - npm test
+    - echo "-- test completed succesfully"
+
+publish:
+  stage: publish
+  script:
+    - npm publish
+    - echo "-- publish completed succesfully"
   only:
     - main
