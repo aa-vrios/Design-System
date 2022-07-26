@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from './Index';
+import Link from './index';
 
 export default {
   title: 'Link',
@@ -8,43 +8,43 @@ export default {
 
 const Template = (args) => <Link {...args} />;
 
-export const variantPrimaryUnderlineAlways = Template.bind({});
-variantPrimaryUnderlineAlways.args = {
+export const VariantPrimaryUnderlineAlways = Template.bind({});
+VariantPrimaryUnderlineAlways.args = {
   children: 'Link',
   color: 'primary',
   underline: 'always',
 };
 
-export const variantPrimaryUnderlineHover = Template.bind({});
-variantPrimaryUnderlineHover.args = {
+export const VariantPrimaryUnderlineHover = Template.bind({});
+VariantPrimaryUnderlineHover.args = {
   children: 'Link',
   color: 'primary',
   underline: 'hover',
 };
 
-export const variantPrimaryUnderlineNone = Template.bind({});
-variantPrimaryUnderlineNone.args = {
+export const VariantPrimaryUnderlineNone = Template.bind({});
+VariantPrimaryUnderlineNone.args = {
   children: 'Link',
   color: 'primary',
   underline: 'none',
 };
 
-export const variantInheritUnderlineAlways = Template.bind({});
-variantInheritUnderlineAlways.args = {
+export const VariantInheritUnderlineAlways = Template.bind({});
+VariantInheritUnderlineAlways.args = {
   children: 'Link',
   color: 'inherit',
   underline: 'always',
 };
 
-export const variantInheritUnderlineHover = Template.bind({});
-variantInheritUnderlineHover.args = {
+export const VariantInheritUnderlineHover = Template.bind({});
+VariantInheritUnderlineHover.args = {
   children: 'Link',
   color: 'inherit',
   underline: 'hover',
 };
 
-export const variantInheritUnderlineNone = Template.bind({});
-variantInheritUnderlineNone.args = {
+export const VariantInheritUnderlineNone = Template.bind({});
+VariantInheritUnderlineNone.args = {
   children: 'Link',
   color: 'inherit',
   underline: 'none',

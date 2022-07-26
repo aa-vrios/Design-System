@@ -9,6 +9,9 @@ const config = {
     '^.+\\.(ts|tsx)$': 'ts-jest',
     '^.+\\.svg$': 'jest-transformer-svg',
   },
+  collectCoverageFrom: ['src/**/*.ts', '!**/node_modules/**'],
+  coverageReporters: ['html', 'text', 'text-summary', 'cobertura'],
+  testMatch: ['**/*.test.tsx'],
 };
 
 module.exports = config;
