@@ -36,8 +36,11 @@ test:
     reports:
       junit:
         - junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
   script:
-    - npm test:ci
+    - npm run test:ci
     - echo "-- test completed succesfully"
 
 coverage:
