@@ -36,12 +36,11 @@ test:
     reports:
       junit:
         - junit.xml
-      cobertura: coverage/cobertura-coverage.xml
   script:
     - npm test:ci
     - echo "-- test completed succesfully"
 
-  pages:
+coverage:
    stage: pages
    dependencies:
      - test
