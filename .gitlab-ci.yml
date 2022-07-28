@@ -3,7 +3,6 @@ image: node:latest
 stages:
   - build
   - test
-  - pages
   - publish
 
 build:
@@ -42,20 +41,6 @@ test:
   script:
     - npm run test:ci
     - echo "-- test completed succesfully"
-
-coverage:
-   stage: pages
-   dependencies:
-     - test
-   script:
-     - mkdir .public
-     - cp -r coverage/* .public
-     - mv .public public
-   artifacts:
-     paths:
-       - public
-   only:
-     - main
 
 publish:
   before_script:
