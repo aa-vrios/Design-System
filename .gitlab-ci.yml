@@ -3,7 +3,6 @@ image: node:latest
 stages:
   - build
   - test
-  - pages
   - publish
 
 build:
@@ -43,24 +42,18 @@ test:
     - npm run test:ci
     - echo "-- test completed succesfully"
 
-coverage:
-   stage: pages
-   dependencies:
-     - test
-   script:
-     - mkdir .public
-     - cp -r coverage/* .public
-     - mv .public public
-   artifacts:
-     paths:
-       - public
-   only:
-     - main
-
 publish:
+  before_script:
+    - |
+      {
+        echo "@${CI_PROJECT_ROOT_NAMESPACE}:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
+        echo "${CI_API_V4_URL#https?}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=\${CI_JOB_TOKEN}"
+      } | tee -a .npmrc
   stage: publish
+  variables:
+    NPM_TOKEN: ${CI_JOB_TOKEN}
   script:
-    - npm publish
+    - npm run semantic-release
     - echo "-- publish completed succesfully"
   only:
     - main
