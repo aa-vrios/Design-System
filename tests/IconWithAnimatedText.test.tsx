@@ -1,5 +1,5 @@
 import React from 'react';
-import IconWithAnimatedText from '../src/componentes/IconWithAnimatedText';
+import { IconWithAnimatedText } from '../src';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
@@ -16,7 +16,9 @@ describe('testeo de componente IconWithAnimatedText', () => {
         icon={props.icon}
         children={props.children}
         anchor="left"
-        onClick={() => {}}
+        onClick={() => {
+          console.log('click!');
+        }}
       />,
     );
     const component = screen.getByRole('button');
@@ -28,7 +30,9 @@ describe('testeo de componente IconWithAnimatedText', () => {
         icon={props.icon}
         children={props.children}
         anchor="left"
-        onClick={() => {}}
+        onClick={() => {
+          console.log('click!');
+        }}
       />,
     );
     const button = screen.getByRole('button');

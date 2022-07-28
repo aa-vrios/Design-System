@@ -1,6 +1,6 @@
 import React from 'react';
-import InputCodigoVerificacion from '../src/componentes/InputCodigoVerificacion';
-import { prettyDOM, render, screen } from '@testing-library/react';
+import { InputCodigoVerificacion } from '../src';
+import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 describe('Input de Codigo de Verificacion', () => {

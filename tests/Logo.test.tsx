@@ -1,5 +1,5 @@
 import React from 'react';
-import Logo from '../src/componentes/Logo';
+import { Logo } from '../src';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
