@@ -3,10 +3,6 @@
 En el principio había una masa caótica, desordenada, indeterminada, etc., y también estaba el Demiurgo, el cual miró esta esta masa y pensó: «¿qué puedo hacer con ella? No sé lo que voy a hacer, pero haga lo que haga lo voy a hacer bien».
 Así como el Demiurgo tomo pedasos de materia y armo lo que imaginaba nosotros vamos a seguir su camino.
 
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
-
-![coverage](https://gitlab.com/aa-dev/demiurgo/badges/main/coverage.svg)
-
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
