@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Collapse, CircularProgress, Grid } from '@mui/material';
-import IconLabelButtons from '../iconButton';
+import IconLabelButtons from '../IconButton';
 
 export interface IconWithAnimatedTextProps {
   icon: React.ReactNode;

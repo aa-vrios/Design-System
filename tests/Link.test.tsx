@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from '../src/componentes/Link';
+import { Link } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

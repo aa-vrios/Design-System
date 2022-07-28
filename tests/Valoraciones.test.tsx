@@ -1,5 +1,5 @@
 import React from 'react';
-import Valoraciones from '../src/componentes/Valoraciones';
+import { Valoraciones } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

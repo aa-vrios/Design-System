@@ -1,33 +1,33 @@
 import React from 'react';
-import Chips from '../src/componentes/Chip/index';
+import { Chip } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import FaceIcon from '@mui/icons-material/Face';
 
 describe('ChipTest', () => {
   test('Primary Color', () => {
-    render(<Chips data-testid="chip-btn" color="primary"></Chips>);
+    render(<Chip data-testid="chip-btn" color="primary"></Chip>);
     const chip = screen.getByTestId('chip-btn');
     expect(chip.className.includes('color')).toBe(true);
   });
   test('Outlined variante', () => {
-    render(<Chips data-testid="chip-btn" variant="outlined"></Chips>);
+    render(<Chip data-testid="chip-btn" variant="outlined"></Chip>);
     const chip = screen.getByTestId('chip-btn');
     expect(chip.className.includes('outlined')).toBe(true);
   });
   test('Icon variante', () => {
     const { container } = render(
-      <Chips
+      <Chip
         data-testid="chip-btn"
         variant="outlined"
         icon={<FaceIcon />}
-      ></Chips>,
+      ></Chip>,
     );
     const svg = container.querySelector('.MuiChip-icon');
     expect(svg?.classList.contains('MuiChip-icon')).toBe(true);
   });
   test('Clickeable variante', () => {
-    render(<Chips data-testid="chip-btn" variant="outlined" clickable></Chips>);
+    render(<Chip data-testid="chip-btn" variant="outlined" clickable></Chip>);
     const chip = screen.getByTestId('chip-btn');
     expect(chip.className.includes('clickable')).toBe(true);
   });
@@ -36,11 +36,11 @@ describe('ChipTest', () => {
       alert('Click');
     };
     render(
-      <Chips
+      <Chip
         data-testid="chip-btn"
         variant="outlined"
         onDelete={handleClick}
-      ></Chips>,
+      ></Chip>,
     );
     const chip = screen.getByTestId('chip-btn');
     expect(chip.className.includes('MuiChip-deletable')).toBe(true);
