@@ -1,5 +1,5 @@
 import React from 'react';
-import InputPassword from '../src/componentes/InputPassword';
+import { InputPassword } from '../src';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
@@ -7,7 +7,9 @@ describe('testeo de componente InputPassword', () => {
   const props = {
     label: 'Contraseña',
     value: 'password',
-    onChange: () => {},
+    onChange: () => {
+      console.log('click!');
+    },
   };
 
   test('debería renderizar el componente InputPassword en el documento', () => {
@@ -21,7 +23,7 @@ describe('testeo de componente InputPassword', () => {
     );
 
     const component = container.querySelector('input');
-    expect(component).toBeInTheDocument;
+    expect(component).toBeInTheDocument();
   });
 
   test('el componente InputPassword debería dar error', () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import Input from '../src/componentes/Input/index';
+import { Input } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

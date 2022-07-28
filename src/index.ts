@@ -3,7 +3,7 @@ export { default as Alert } from './componentes/Alert';
 export { default as Breadcrums } from './componentes/Breadcrums';
 export { default as Button } from './componentes/Button';
 export { default as Chip } from './componentes/Chip';
-export { default as IconButton } from './componentes/iconButton';
+export { default as IconButton } from './componentes/IconButton';
 export { default as Input } from './componentes/Input';
 export { default as InputCodigoVerificacion } from './componentes/InputCodigoVerificacion';
 export { default as InputPassword } from './componentes/InputPassword';
