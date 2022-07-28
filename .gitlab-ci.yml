@@ -41,6 +41,9 @@ test:
   script:
     - npm run test:ci
     - echo "-- test completed succesfully"
+  except:
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /ci\(|chore\(|docs\(/
 
 publish:
   before_script:
