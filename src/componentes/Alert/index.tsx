@@ -6,5 +6,5 @@ export default function Alert(props: AlertProps) {
   const propsDefault: AlertProps = {
     ...props,
   };
-  return <AlertMUI {...propsDefault} />;
+  return <AlertMUI {...propsDefault}></AlertMUI>;
 }
