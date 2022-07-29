@@ -9,24 +9,24 @@ export default {
 
 const Template = (args) => <IconLabelButtons {...args} />;
 
-export const variantContained = Template.bind({});
-variantContained.args = {
+export const VariantContained = Template.bind({});
+VariantContained.args = {
   color: 'primary',
   children: 'Ingresar',
   variant: 'contained',
   startIcon: <FacebookIcon />,
 };
 
-export const variantOutlined = Template.bind({});
-variantOutlined.args = {
+export const VariantOutlined = Template.bind({});
+VariantOutlined.args = {
   color: 'primary',
   children: 'Ingresar',
   variant: 'outlined',
   startIcon: <FacebookIcon />,
 };
 
-export const variantOutlinedDisabled = Template.bind({});
-variantOutlinedDisabled.args = {
+export const VariantOutlinedDisabled = Template.bind({});
+VariantOutlinedDisabled.args = {
   color: 'primary',
   children: 'Ingresar',
   variant: 'outlined',
@@ -34,8 +34,8 @@ variantOutlinedDisabled.args = {
   startIcon: <FacebookIcon />,
 };
 
-export const variantContainedDisabled = Template.bind({});
-variantContainedDisabled.args = {
+export const VariantContainedDisabled = Template.bind({});
+VariantContainedDisabled.args = {
   color: 'primary',
   children: 'Ingresar',
   variant: 'contained',
