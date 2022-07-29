@@ -1,5 +1,5 @@
 import React from 'react';
-import StarIcon from '@mui/icons-material/Star';
+import { Star as StarIcon } from '@mui/icons-material';
 import Link from '../Link';
 import styles from './style';
 import { styled } from '@mui/material';
@@ -17,10 +17,6 @@ const StyledStarIcon = styled(StarIcon)(() => styles.starColor);
 export default function Valoraciones(props: IValoraciones) {
   const { anchor, average, href, children } = props; //Creo una prop que es el valor promedio ya que en todos los casos hay que mostrar el puntaje, y para el resto de lo que se quiere mostrar usar props.children
   //tambien creo una prop href para que en el caso de valoracionLink pasar la url.
-
-  const propsDefault: IValoraciones = {
-    ...props,
-  };
 
   const pluralOSingular = () => {
     if (children == 0) {
@@ -55,7 +51,7 @@ export default function Valoraciones(props: IValoraciones) {
   }
 
   return (
-    <StyledDiv {...propsDefault}>
+    <StyledDiv {...props}>
       <StyledStarIcon />
       {selectedAnchorRender}
     </StyledDiv>

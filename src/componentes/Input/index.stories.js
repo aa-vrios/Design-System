@@ -20,8 +20,8 @@ Default.args = {
   disabled: false,
 };
 
-export const conError = Template.bind({});
-conError.args = {
+export const ConError = Template.bind({});
+ConError.args = {
   variant: 'outlined',
   label: 'Label',
   error: true,
@@ -46,8 +46,8 @@ Disabled.args = {
   disabled: true,
 };
 
-export const conValue = Template.bind({});
-conValue.args = {
+export const ConValue = Template.bind({});
+ConValue.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,
@@ -58,8 +58,8 @@ conValue.args = {
   helperText: null,
 };
 
-export const conHelperTextSinError = Template.bind({});
-conHelperTextSinError.args = {
+export const ConHelperTextSinError = Template.bind({});
+ConHelperTextSinError.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,

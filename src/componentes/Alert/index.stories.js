@@ -8,27 +8,27 @@ export default {
 
 const Template = (args) => <Alert {...args} />;
 
-export const severityError = Template.bind({});
-severityError.args = {
+export const SeverityError = Template.bind({});
+SeverityError.args = {
   children: 'Este es el alerta',
   severity: 'error',
 };
 
-export const severitySuccess = Template.bind({});
-severitySuccess.args = {
+export const SeveritySuccess = Template.bind({});
+SeveritySuccess.args = {
   children: 'Este es el alerta',
   severity: 'success',
 };
 
-export const variantOutlined = Template.bind({});
-variantOutlined.args = {
+export const VariantOutlined = Template.bind({});
+VariantOutlined.args = {
   children: 'Este es el alerta',
   variant: 'outlined',
   severity: 'success',
 };
 
-export const variantFilled = Template.bind({});
-variantFilled.args = {
+export const VariantFilled = Template.bind({});
+VariantFilled.args = {
   children: 'Este es el alerta',
   variant: 'filled',
   severity: 'success',

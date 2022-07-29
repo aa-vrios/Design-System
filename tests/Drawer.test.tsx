@@ -1,5 +1,5 @@
 import React from 'react';
-import Drawer from '../src/componentes/Drawer';
+import { Drawer } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { Button } from '@mui/material';
