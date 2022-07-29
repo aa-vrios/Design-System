@@ -9,31 +9,31 @@ export default {
 
 const Template = (args) => <Chips {...args} />;
 
-export const variantPrimaryOutlined = Template.bind({});
-variantPrimaryOutlined.args = {
+export const VariantPrimaryOutlined = Template.bind({});
+VariantPrimaryOutlined.args = {
   variant: 'outlined',
   color: 'primary',
   label: 'Chip',
 };
 
-export const iconVariant = Template.bind({});
-iconVariant.args = {
+export const IconVariant = Template.bind({});
+IconVariant.args = {
   variant: 'outlined',
   color: 'default',
   label: 'Chip',
   icon: <FaceIcon />,
 };
 
-export const clickVariant = Template.bind({});
-clickVariant.args = {
+export const ClickVariant = Template.bind({});
+ClickVariant.args = {
   variant: 'outlined',
   color: 'default',
   label: 'Chip',
   clickable: true,
 };
 
-export const deleteableVariant = Template.bind({});
-deleteableVariant.args = {
+export const DeleteableVariant = Template.bind({});
+DeleteableVariant.args = {
   variant: 'outlined',
   color: 'default',
   label: 'Chip',

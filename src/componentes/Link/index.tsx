@@ -1,10 +1,6 @@
 import React from 'react';
-import { Link as LinkMUI } from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
-import type { LinkProps } from '@mui/material';
+import { Link as LinkMUI, LinkProps } from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
 
 export default function Link(props: LinkProps) {
-  const propsDefault: LinkProps = {
-    ...props,
-  };
-  return <LinkMUI data-testid="link" {...propsDefault} />;
+  return <LinkMUI data-testid="link" {...props} />;
 }

@@ -9,30 +9,30 @@ export default {
 
 const Template = (args) => <Lists {...args} />;
 
-export const variantPrimary = Template.bind({});
-variantPrimary.args = {
+export const VariantPrimary = Template.bind({});
+VariantPrimary.args = {
   listItemText: { primary: 'primary' },
 };
 
-export const variantPrimaryAndSecondary = Template.bind({});
-variantPrimaryAndSecondary.args = {
+export const VariantPrimaryAndSecondary = Template.bind({});
+VariantPrimaryAndSecondary.args = {
   listItemText: { primary: 'primary', secondary: 'dsfds' },
 };
 
-export const variantAvatar = Template.bind({});
-variantAvatar.args = {
+export const VariantAvatar = Template.bind({});
+VariantAvatar.args = {
   iconAvatar: { children: 'MO' },
   listItemText: { primary: 'primary', secondary: 'dsfds' },
 };
 
-export const variantSecondaryAction = Template.bind({});
-variantSecondaryAction.args = {
+export const VariantSecondaryAction = Template.bind({});
+VariantSecondaryAction.args = {
   listItemText: { primary: 'primary', secondary: 'dsfds' },
   secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
 };
 
-export const variantAvatarAndSecondaryAction = Template.bind({});
-variantAvatarAndSecondaryAction.args = {
+export const VariantAvatarAndSecondaryAction = Template.bind({});
+VariantAvatarAndSecondaryAction.args = {
   iconAvatar: { children: 'MO' },
   listItemText: { primary: 'primary', secondary: 'dsfds' },
   secondaryIcon: { children: <DeleteIcon />, edge: 'end' },

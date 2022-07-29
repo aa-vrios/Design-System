@@ -12,7 +12,7 @@ export const Default = Template.bind({});
 Default.args = {
   children: 'This is a text',
   align: 'center',
-  variant: 'body1'
+  variant: 'body1',
 };
 
 export const VariantH1 = Template.bind({});
@@ -25,5 +25,5 @@ export const AlignLeft = Template.bind({});
 AlignLeft.args = {
   children: 'This is a text',
   align: 'left',
-  variant: 'body1'
+  variant: 'body1',
 };

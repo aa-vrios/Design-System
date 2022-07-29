@@ -8,22 +8,22 @@ export default {
 
 const Template = (args) => <Valoraciones {...args} />;
 
-export const valoracionPromedio = Template.bind({});
-valoracionPromedio.args = {
+export const ValoracionPromedio = Template.bind({});
+ValoracionPromedio.args = {
   average: '4.9',
   children: '',
   anchor: 'valoracionPromedio',
 };
 
-export const valoracionTotal = Template.bind({});
-valoracionTotal.args = {
+export const ValoracionTotal = Template.bind({});
+ValoracionTotal.args = {
   average: '4.9',
   children: '12',
   anchor: 'valoracionTotal',
 };
 
-export const valoracionLink = Template.bind({});
-valoracionLink.args = {
+export const ValoracionLink = Template.bind({});
+ValoracionLink.args = {
   average: '4.9',
   children: '1',
   anchor: 'valoracionLink',
