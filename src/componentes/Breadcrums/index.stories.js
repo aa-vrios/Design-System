@@ -32,26 +32,26 @@ const DUMMY_LINKS = [
 
 const Template = (args) => <Breadcrums {...args} />;
 
-export const conSeparador = Template.bind({});
-conSeparador.args = {
+export const ConSeparador = Template.bind({});
+ConSeparador.args = {
   separator: '-',
   linkAttribute: DUMMY_LINKS,
 };
 
-export const linkColorInherit = Template.bind({});
-linkColorInherit.args = {
+export const LinkColorInherit = Template.bind({});
+LinkColorInherit.args = {
   separator: '-',
   linkAttribute: DUMMY_LINKS.map((v) => ({ ...v, color: 'inherit' })),
 };
 
-export const linkTargetBlank = Template.bind({});
-linkTargetBlank.args = {
+export const LinkTargetBlank = Template.bind({});
+LinkTargetBlank.args = {
   separator: '-',
   linkAttribute: DUMMY_LINKS.map((v) => ({ ...v, target: '_blank' })),
 };
 
-export const linkUnderlineNone = Template.bind({});
-linkUnderlineNone.args = {
+export const LinkUnderlineNone = Template.bind({});
+LinkUnderlineNone.args = {
   separator: '-',
   linkAttribute: DUMMY_LINKS.map((v) => ({ ...v, underline: 'none' })),
 };

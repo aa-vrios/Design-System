@@ -16,8 +16,8 @@ const props = {
   open: true,
 };
 
-export const extraSmall = Template.bind({});
-extraSmall.args = {
+export const ExtraSmall = Template.bind({});
+ExtraSmall.args = {
   ...props,
   size: 'xs',
 };

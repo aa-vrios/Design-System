@@ -8,30 +8,30 @@ export default {
 
 const Template = (args) => <Buttons {...args} />;
 
-export const variantContained = Template.bind({});
-variantContained.args = {
+export const VariantContained = Template.bind({});
+VariantContained.args = {
   variant: 'contained',
   color: 'primary',
   children: 'Button',
 };
 
-export const variantOutlined = Template.bind({});
-variantOutlined.args = {
+export const VariantOutlined = Template.bind({});
+VariantOutlined.args = {
   variant: 'outlined',
   color: 'primary',
   children: 'Button',
 };
 
-export const variantDisabledOutlined = Template.bind({});
-variantDisabledOutlined.args = {
+export const VariantDisabledOutlined = Template.bind({});
+VariantDisabledOutlined.args = {
   variant: 'outlined',
   color: 'primary',
   children: 'button',
   disabled: true,
 };
 
-export const variantDisabledContained = Template.bind({});
-variantDisabledContained.args = {
+export const VariantDisabledContained = Template.bind({});
+VariantDisabledContained.args = {
   variant: 'contained',
   color: 'primary',
   children: 'button',

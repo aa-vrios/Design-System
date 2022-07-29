@@ -20,23 +20,19 @@ const Avatar: React.FC<AvatarProps> = (props) => {
     ...props,
   };
 
-  return (
-    <>
-      {badge ? (
-        <StyledBadge
-          overlap="circular"
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'right',
-          }}
-          variant="dot"
-        >
-          <MUIAvatar {...defaultProps} />
-        </StyledBadge>
-      ) : (
-        <MUIAvatar {...defaultProps} />
-      )}
-    </>
+  return badge ? (
+    <StyledBadge
+      overlap="circular"
+      anchorOrigin={{
+        vertical: 'bottom',
+        horizontal: 'right',
+      }}
+      variant="dot"
+    >
+      <MUIAvatar {...defaultProps} />
+    </StyledBadge>
+  ) : (
+    <MUIAvatar {...defaultProps} />
   );
 };
 

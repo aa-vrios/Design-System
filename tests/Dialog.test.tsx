@@ -1,13 +1,12 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import Dialog from '../src/componentes/Dialog/index';
-import Buttons from '../src/componentes/Button/index';
+import { Dialog, Button } from '../src';
 
 const defaultProps = {
   header: 'Dialog title',
   body: 'content',
-  actions: [<Buttons children="Ok" />, <Buttons children="Cancel" />],
+  actions: [<Button children="Ok" />, <Button children="Cancel" />],
   open: true,
 };
 

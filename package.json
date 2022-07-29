@@ -1,6 +1,6 @@
 {
   "name": "@alquiler-argentina/demiurgo",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "description": "Colección de componentes de React siguiendo la guía de estilos de Alquiler Argentina",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,14 +10,17 @@
   "scripts": {
     "lint": "eslint 'src/**/*.{js,ts,jsx,tsx}' --quiet --fix",
     "test": "jest",
+    "test:ci": "jest --config ./jest.config.js --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --watchAll=false",
     "clean": "rimraf dist",
     "tscBuild": "tsc",
     "rollup": "rollup -c rollup.config.js",
     "build": "npm run clean && npm run tscBuild && npm run rollup",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
-    "prepare": "npm run build",
-    "prepare-husky": "husky install"
+    "prepack": "npm run build",
+    "prepare-husky": "husky install",
+    "semantic-release": "semantic-release",
+    "chromatic": "npx chromatic"
   },
   "publishConfig": {
     "@alquiler-argentina:registry": "https://gitlab.com/api/v4/projects/37125859/packages/npm/"
@@ -26,7 +29,9 @@
     "type": "git",
     "url": "git+https://gitlab.com/aa-dev/demiurgo.git"
   },
-  "author": "Matias Barrionuevo",
+  "author": {
+    "name": "Matias Barrionuevo"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://gitlab.com/aa-dev/demiurgo/issues"
@@ -45,8 +50,14 @@
   },
   "devDependencies": {
     "@babel/core": "^7.18.5",
+    "@commitlint/cli": "^17.0.3",
+    "@commitlint/config-conventional": "^17.0.3",
     "@open-wc/building-rollup": "^2.0.1",
     "@rollup/plugin-typescript": "^8.3.3",
+    "@semantic-release/changelog": "^6.0.1",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/gitlab": "^9.4.1",
+    "@semantic-release/npm": "^9.0.1",
     "@storybook/addon-actions": "^6.5.9",
     "@storybook/addon-essentials": "^6.5.9",
     "@storybook/addon-interactions": "^6.5.9",
@@ -63,7 +74,10 @@
     "@typescript-eslint/eslint-plugin": "^5.28.0",
     "@typescript-eslint/parser": "^5.28.0",
     "babel-loader": "^8.2.5",
+    "chromatic": "^6.7.2",
+    "commitizen": "^4.2.5",
     "csstype": "^3.1.0",
+    "cz-conventional-changelog": "^3.3.0",
     "deepmerge": "^4.2.2",
     "eslint": "^8.18.0",
     "eslint-config-prettier": "^8.5.0",
@@ -73,6 +87,7 @@
     "husky": "^8.0.1",
     "jest": "^28.1.1",
     "jest-environment-jsdom": "^28.1.1",
+    "jest-junit": "^14.0.0",
     "jest-transformer-svg": "^2.0.0",
     "lint-staged": "^13.0.2",
     "prettier": "^2.7.1",
@@ -80,7 +95,10 @@
     "rollup": "^2.77.0",
     "rollup-plugin-dts": "^4.2.2",
     "rollup-plugin-svg": "^2.0.0",
+    "semantic-release": "^19.0.3",
     "ts-jest": "^28.0.5",
     "typescript": "^4.7.4"
-  }
+  },
+  "readme": "ERROR: No README data found!",
+  "_id": "@alquiler-argentina/demiurgo@1.0.0"
 }

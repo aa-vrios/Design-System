@@ -3,8 +3,5 @@ import { Alert as AlertMUI } from '@mui/material'; //cambio el nombre para que n
 import type { AlertProps } from '@mui/lab';
 
 export default function Alert(props: AlertProps) {
-  const propsDefault: AlertProps = {
-    ...props,
-  };
-  return <AlertMUI {...propsDefault} />;
+  return <AlertMUI {...props}></AlertMUI>;
 }

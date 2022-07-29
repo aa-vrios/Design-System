@@ -1,5 +1,5 @@
 import React from 'react';
-import IconWithText from '../src/componentes/IconWithText';
+import { IconWithText } from '../src';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';

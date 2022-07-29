@@ -1,12 +1,12 @@
 import React from 'react';
-import Logo from '../src/componentes/Logo';
+import { Logo } from '../src';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 describe('testeo de componente Logo', () => {
   test('debería renderizar el componente logo en el documento', () => {
     const { getByRole } = render(<Logo anchor="none" />);
-    expect(getByRole('img')).toBeInTheDocument;
+    expect(getByRole('img')).toBeInTheDocument();
   });
 
   test('debería renderizar el logo sin texto', () => {

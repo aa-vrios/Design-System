@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-undef
 module.exports = {
   // Type check TypeScript files
   '**/*.(ts|tsx)': () => 'npx tsc',
@@ -6,7 +7,6 @@ module.exports = {
   '**/*.(ts|tsx|js)': (filenames) => [
     `eslint --fix`,
     `prettier --write ${filenames.join(' ')}`,
-    `npm test`,
   ],
 
   // Format MarkDown and JSON

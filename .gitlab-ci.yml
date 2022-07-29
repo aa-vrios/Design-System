@@ -2,13 +2,58 @@ image: node:latest
 
 stages:
   - build
+  - test
+  - publish
 
 build:
   stage: build
+  cache:
+    paths:
+      - node_modules/
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - node_modules/
   script:
     - npm install
-    - npm test
-    - npm publish
+    - npm run build
     - echo "-- build completed succesfully"
+
+test:
+  stage: test
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  dependencies:
+    - build
+  cache:
+    paths:
+      - coverage/
+  artifacts:
+    paths:
+      - coverage/
+    when: always
+    reports:
+      junit:
+        - junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+  script:
+    - npm run test:ci
+    - echo "-- test completed succesfully"
+
+publish:
+  before_script:
+    - |
+      {
+        echo "@alquiler-argentina:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
+        echo "${CI_API_V4_URL#https?}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=\${CI_JOB_TOKEN}"
+      } | tee -a .npmrc
+  stage: publish
+  variables:
+    NPM_TOKEN: ${CI_JOB_TOKEN}
+  script:
+    - npm run semantic-release
+    - echo "-- publish completed succesfully"
   only:
     - main
