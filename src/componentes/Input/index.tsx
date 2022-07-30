@@ -4,10 +4,7 @@ import { TextField } from '@mui/material';
 import type { TextFieldProps } from '@mui/material';
 
 export default function Input(props: TextFieldProps) {
-  const propsDefault: TextFieldProps = {
-    ...props,
-  };
-  return <TextField {...propsDefault} />;
+  return <TextField {...props} />;
 }
 
 //Defino las props que son obligatorias
