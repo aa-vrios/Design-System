@@ -1,4 +1,4 @@
-import { Badge, styled } from '@mui/material';
+import { Avatar, Badge, styled } from '@mui/material';
 
 export const StyledBadge = styled(Badge)(() => ({
   '& .MuiBadge-badge': {
@@ -10,9 +10,14 @@ export const StyledBadge = styled(Badge)(() => ({
   },
 }));
 
-export const styles = {
-  small: {
-    width: '2rem',
-    height: '2rem',
-  },
-};
+export interface IStyledAvatarProps {
+  small?: boolean;
+}
+export const StyledAvatar = styled(Avatar)<IStyledAvatarProps>(({ small }) =>
+  small
+    ? {
+        width: '2rem',
+        height: '2rem',
+      }
+    : {},
+);
