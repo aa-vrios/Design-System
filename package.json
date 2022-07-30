@@ -9,8 +9,8 @@
   ],
   "scripts": {
     "lint": "eslint 'src/**/*.{js,ts,jsx,tsx}' --quiet --fix",
-    "test": "jest",
-    "test:ci": "jest --config ./jest.config.js --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --watchAll=false",
+    "test": "jest --coverage",
+    "test:ci": "jest --config ./jest.config.ts --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --watchAll=false",
     "clean": "rimraf dist",
     "tscBuild": "tsc",
     "rollup": "rollup -c rollup.config.js",
@@ -20,7 +20,7 @@
     "prepack": "npm run build",
     "prepare-husky": "husky install",
     "semantic-release": "semantic-release",
-    "chromatic": "npx chromatic"
+    "chromatic": "chromatic --exit-zero-on-changes"
   },
   "publishConfig": {
     "@alquiler-argentina:registry": "https://gitlab.com/api/v4/projects/37125859/packages/npm/"

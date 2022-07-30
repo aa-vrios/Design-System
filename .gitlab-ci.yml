@@ -1,4 +1,4 @@
-image: node:latest
+image: node:16.16.0
 
 stages:
   - build
@@ -18,7 +18,6 @@ build:
   script:
     - npm install
     - npm run build
-    - echo "-- build completed succesfully"
 
 test:
   stage: test
@@ -40,7 +39,17 @@ test:
         path: coverage/cobertura-coverage.xml
   script:
     - npm run test:ci
-    - echo "-- test completed succesfully"
+
+chromatic_publish:
+  stage: test
+  dependencies:
+    - build
+  script:
+    - npm run chromatic --project-token=$CHROMATIC_PROJECT_TOKEN
+  only:
+    - dev
+    - staging
+    - main
 
 publish:
   before_script:
@@ -54,6 +63,5 @@ publish:
     NPM_TOKEN: ${CI_JOB_TOKEN}
   script:
     - npm run semantic-release
-    - echo "-- publish completed succesfully"
   only:
     - main
