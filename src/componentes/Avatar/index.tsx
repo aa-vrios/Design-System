@@ -1,21 +1,15 @@
 import React from 'react';
-import {
-  Avatar as MUIAvatar,
-  AvatarProps as MUIAvatarProps,
-} from '@mui/material';
-import { StyledBadge, styles } from './style';
+import { AvatarProps as MUIAvatarProps } from '@mui/material';
+import { StyledBadge, StyledAvatar, IStyledAvatarProps } from './style';
 
-export interface AvatarProps extends MUIAvatarProps {
-  badge?: boolean | number;
-  small?: boolean | number;
+export interface AvatarProps extends IStyledAvatarProps, MUIAvatarProps {
+  badge?: boolean;
   testid?: string;
 }
 
-const Avatar: React.FC<AvatarProps> = (props) => {
-  const { badge, small, testid } = props;
-
+function Avatar({ badge, small, testid, ...props }: AvatarProps) {
   const defaultProps = {
-    css: small ? styles.small : null,
+    small,
     'data-testid': testid,
     ...props,
   };
@@ -29,11 +23,11 @@ const Avatar: React.FC<AvatarProps> = (props) => {
       }}
       variant="dot"
     >
-      <MUIAvatar {...defaultProps} />
+      <StyledAvatar {...defaultProps} />
     </StyledBadge>
   ) : (
-    <MUIAvatar {...defaultProps} />
+    <StyledAvatar {...defaultProps} />
   );
-};
+}
 
 export default Avatar;
