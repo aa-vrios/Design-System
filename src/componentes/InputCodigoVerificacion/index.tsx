@@ -1,17 +1,20 @@
 import { styled } from '@mui/material';
 import React from 'react';
-import ReactInputVerificationCode from 'react-input-verification-code';
+import ReactInputVerificationCode, {
+  ReactInputVerificationCodeProps,
+} from 'react-input-verification-code';
 import {
   customStylesDisabled,
   customStylesOnError,
   defaultStyles,
 } from './style';
 
-interface IInputCodigoVerificacion {
+interface IInputCodigoVerificacion extends ReactInputVerificationCodeProps {
   disabled?: boolean;
   error?: boolean;
   value?: string;
   length?: number;
+  id?: string;
 }
 
 const StyledDiv = styled(`div`)(
@@ -28,10 +31,11 @@ const StyledDiv = styled(`div`)(
 function InputCodigoVerificacion({
   disabled,
   error,
+  id,
   ...propsDefault
 }: IInputCodigoVerificacion) {
   return (
-    <StyledDiv id="test" error={error ? 1 : 0} disabled={disabled}>
+    <StyledDiv id={id} error={error ? 1 : 0} disabled={disabled}>
       <ReactInputVerificationCode {...propsDefault} />
     </StyledDiv>
   );
