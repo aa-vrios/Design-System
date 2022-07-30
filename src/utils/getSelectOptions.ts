@@ -1,5 +1,5 @@
 export default [];
-export const selectBano = [
+export const selectBano: { label: string; value: number }[] = [
   { label: 'Sin baño', value: 0 },
   { label: '1 Baño', value: 1 },
   { label: '2 Baños', value: 2 },

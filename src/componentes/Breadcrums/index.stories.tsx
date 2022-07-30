@@ -1,10 +1,11 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Breadcrums from '.';
 
 export default {
   title: 'Breadcrums',
   component: Breadcrums,
-};
+} as ComponentMeta<typeof Breadcrums>;
 
 const DUMMY_LINKS = [
   {
@@ -30,7 +31,9 @@ const DUMMY_LINKS = [
   },
 ];
 
-const Template = (args) => <Breadcrums {...args} />;
+const Template: ComponentStory<typeof Breadcrums> = (args) => (
+  <Breadcrums {...args} />
+);
 
 export const ConSeparador = Template.bind({});
 ConSeparador.args = {

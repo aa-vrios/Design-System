@@ -1,4 +1,5 @@
 /* eslint-disable no-undef */
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
 import Modal from './index';
@@ -6,15 +7,14 @@ import Modal from './index';
 export default {
   title: 'Modal',
   component: Modal,
-};
+} as ComponentMeta<typeof Modal>;
 
-const Template = (args) => <Modal {...args} />;
+const Template: ComponentStory<typeof Modal> = (args) => <Modal {...args} />;
 
 export const Alert = Template.bind({});
 Alert.args = {
   open: true,
   texto: 'Ejemplo de modal de alerta',
-  tipo: 'alert',
   onAceptar: () => {
     alert('aceptar!');
   },
@@ -27,7 +27,6 @@ export const Confirm = Template.bind({});
 Confirm.args = {
   open: true,
   texto: 'Ejemplo de modal confirm',
-  tipo: 'confirm',
   botonAceptarTexto: 'Texto Custom Aceptar',
   botonCancelarTexto: 'Texto Custom Cancelar',
   invertirDestacado: true,

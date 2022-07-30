@@ -1,20 +1,22 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Input from '.';
 
 export default {
   title: 'Input',
   component: Input,
-};
+} as ComponentMeta<typeof Input>;
 
-const Template = (args) => <Input {...args} />;
+const Template: ComponentStory<typeof Input> = (args) => <Input {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,
-  onChange: null,
-  validation: '',
+  onChange: () => {
+    console.log('Change!');
+  },
   inputProps: {},
   value: '',
   disabled: false,
@@ -25,8 +27,9 @@ ConError.args = {
   variant: 'outlined',
   label: 'Label',
   error: true,
-  onChange: null,
-  validation: '',
+  onChange: () => {
+    console.log('Change!');
+  },
   inputProps: {},
   value: '',
   helperText: 'Requerido',
@@ -38,8 +41,9 @@ Disabled.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,
-  onChange: null,
-  validation: '',
+  onChange: () => {
+    console.log('Change!');
+  },
   inputProps: {},
   value: '',
   helperText: null,
@@ -51,8 +55,9 @@ ConValue.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,
-  onChange: null,
-  validation: '',
+  onChange: () => {
+    console.log('Change!');
+  },
   inputProps: {},
   value: 'Value',
   helperText: null,
@@ -63,8 +68,9 @@ ConHelperTextSinError.args = {
   variant: 'outlined',
   label: 'Label',
   error: false,
-  onChange: null,
-  validation: '',
+  onChange: () => {
+    console.log('Change!');
+  },
   inputProps: {},
   value: 'Value',
   helperText: 'Helper Text',

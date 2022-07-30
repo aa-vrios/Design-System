@@ -1,13 +1,16 @@
 import React from 'react';
 import IconLabelButtons from './index';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'IconButton',
   component: IconLabelButtons,
-};
+} as ComponentMeta<typeof IconLabelButtons>;
 
-const Template = (args) => <IconLabelButtons {...args} />;
+const Template: ComponentStory<typeof IconLabelButtons> = (args) => (
+  <IconLabelButtons {...args} />
+);
 
 export const VariantContained = Template.bind({});
 VariantContained.args = {

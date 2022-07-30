@@ -1,12 +1,13 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Link from './index';
 
 export default {
   title: 'Link',
   component: Link,
-};
+} as ComponentMeta<typeof Link>;
 
-const Template = (args) => <Link {...args} />;
+const Template: ComponentStory<typeof Link> = (args) => <Link {...args} />;
 
 export const VariantPrimaryUnderlineAlways = Template.bind({});
 VariantPrimaryUnderlineAlways.args = {

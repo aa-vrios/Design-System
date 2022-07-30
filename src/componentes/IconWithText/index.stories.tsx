@@ -2,13 +2,16 @@ import React from 'react';
 import IconWithText from './index';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import SearchIcon from '@mui/icons-material/Search';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'IconWithText',
   component: IconWithText,
-};
+} as ComponentMeta<typeof IconWithText>;
 
-const Template = (args) => <IconWithText {...args} />;
+const Template: ComponentStory<typeof IconWithText> = (args) => (
+  <IconWithText {...args} />
+);
 
 const props = {
   color: 'hsla(0, 0%, 0%, 0.87)',

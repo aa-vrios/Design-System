@@ -1,13 +1,14 @@
 import React from 'react';
 import Lists from './index';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'List',
   component: Lists,
-};
+} as ComponentMeta<typeof Lists>;
 
-const Template = (args) => <Lists {...args} />;
+const Template: ComponentStory<typeof Lists> = (args) => <Lists {...args} />;
 
 export const VariantPrimary = Template.bind({});
 VariantPrimary.args = {

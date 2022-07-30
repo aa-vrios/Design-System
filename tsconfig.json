@@ -13,6 +13,6 @@
     "strict": true,
     "rootDir": "./src"
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "typings.d.ts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules", "**/*.stories.ts", "**/*.test.ts"]
 }

@@ -29,13 +29,14 @@ import {
   Button,
 } from '@mui/material';
 import Avatar from '../Avatar';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'Drawer',
   component: Drawer,
-};
+} as ComponentMeta<typeof Drawer>;
 
-const Template = (args) => <Drawer {...args} />;
+const Template: ComponentStory<typeof Drawer> = (args) => <Drawer {...args} />;
 
 const styles = {
   container: {

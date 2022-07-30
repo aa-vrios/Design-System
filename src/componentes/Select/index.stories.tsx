@@ -2,13 +2,14 @@ import React from 'react';
 
 import Select from './index';
 import { selectTipo } from '../../utils/getSelectOptions';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'Select',
   component: Select,
-};
+} as ComponentMeta<typeof Select>;
 
-const Template = (args) => <Select {...args} />;
+const Template: ComponentStory<typeof Select> = (args) => <Select {...args} />;
 
 export const Standard = Template.bind({});
 Standard.args = {
@@ -16,7 +17,7 @@ Standard.args = {
   variant: 'standard',
   value: '',
   placeholder: 'Tipo de alojamiento',
-  onChange: null,
+  onChange: console.log,
   nameOfTheKeyWithTheValue: 'label',
   nameOfTheKeyWithTheLabel: 'label',
   data: selectTipo,
@@ -28,7 +29,7 @@ FilledConError.args = {
   variant: 'filled',
   value: '',
   placeholder: 'Tipo de alojamiento',
-  onChange: null,
+  onChange: console.log,
   nameOfTheKeyWithTheValue: 'label',
   nameOfTheKeyWithTheLabel: 'label',
   data: selectTipo,
@@ -41,7 +42,7 @@ OutlinedConHelperText.args = {
   variant: 'outlined',
   value: '',
   placeholder: 'Tipo de alojamiento',
-  onChange: null,
+  onChange: console.log,
   nameOfTheKeyWithTheValue: 'label',
   nameOfTheKeyWithTheLabel: 'label',
   data: selectTipo,

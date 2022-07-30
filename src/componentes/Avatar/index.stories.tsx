@@ -1,45 +1,26 @@
 import React from 'react';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import Avatar from './index';
-import SVG from '../../images/avatar.svg';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const SVG: string = require('../../images/avatar.svg').default;
 
 export default {
   title: 'Avatar',
   component: Avatar,
-};
+} as ComponentMeta<typeof Avatar>;
 
 // Convierto los booleans true y false a números con el operador "+" para poder pasarlos como props.
 const props = {
-  variant: {
-    circular: 'circular',
-    square: 'square',
-    rounded: 'rounded',
-  },
   initials: 'OP',
   src: SVG,
   alt: 'avatar',
-  badge: {
-    true: +true,
-    false: +false,
-  },
 };
 
-const Template = (args) => (
+const Template: ComponentStory<typeof Avatar> = (args) => (
   <div style={{ display: 'flex', gap: '1rem' }}>
-    <Avatar
-      variant={props.variant.circular}
-      badge={props.badge.false}
-      {...args}
-    />
-    <Avatar
-      variant={props.variant.square}
-      badge={props.badge.false}
-      {...args}
-    />
-    <Avatar
-      variant={props.variant.rounded}
-      badge={props.badge.false}
-      {...args}
-    />
+    <Avatar variant="circular" badge={false} {...args} />
+    <Avatar variant="square" badge={false} {...args} />
+    <Avatar variant="rounded" badge={false} {...args} />
   </div>
 );
 
@@ -60,13 +41,13 @@ export const NormalWithBadge = Template.bind({});
 NormalWithBadge.args = {
   src: props.src,
   alt: props.alt,
-  badge: props.badge.true,
+  badge: true,
 };
 
 export const Small = Template.bind({});
 Small.args = {
   src: props.src,
   alt: props.alt,
-  badge: props.badge.true,
-  small: +true,
+  badge: true,
+  small: true,
 };

@@ -1,12 +1,15 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import InputCodigoVerificacion from '.';
 
 export default {
   title: 'InputCodigoVerificacion',
   component: InputCodigoVerificacion,
-};
+} as ComponentMeta<typeof InputCodigoVerificacion>;
 
-const Template = (args) => <InputCodigoVerificacion {...args} />;
+const Template: ComponentStory<typeof InputCodigoVerificacion> = (args) => (
+  <InputCodigoVerificacion {...args} />
+);
 
 const dummyOnChange = () => {
   return 'change!';

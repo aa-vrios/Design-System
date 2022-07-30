@@ -1,12 +1,13 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Alert from '.';
 
 export default {
   title: 'Alert',
   component: Alert,
-};
+} as ComponentMeta<typeof Alert>;
 
-const Template = (args) => <Alert {...args} />;
+const Template: ComponentStory<typeof Alert> = (args) => <Alert {...args} />;
 
 export const SeverityError = Template.bind({});
 SeverityError.args = {

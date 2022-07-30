@@ -1,13 +1,14 @@
 import React from 'react';
 import Dialog from './index';
 import Buttons from '../Button';
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
   title: 'Dialog',
   component: Dialog,
-};
+} as ComponentMeta<typeof Dialog>;
 
-const Template = (args) => <Dialog {...args} />;
+const Template: ComponentStory<typeof Dialog> = (args) => <Dialog {...args} />;
 
 const props = {
   header: 'Dialog title',

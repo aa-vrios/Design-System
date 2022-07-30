@@ -1,12 +1,15 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import InputPassword from './index';
 
 export default {
   title: 'InputPassword',
   component: InputPassword,
-};
+} as ComponentMeta<typeof InputPassword>;
 
-const Template = (args) => <InputPassword {...args} />;
+const Template: ComponentStory<typeof InputPassword> = (args) => (
+  <InputPassword {...args} />
+);
 
 const props = {
   label: 'Label',
@@ -16,7 +19,7 @@ const props = {
     text: 'Helper Text',
     disabled: 'Currently not available',
   },
-  onChange: null,
+  onChange: console.log,
 };
 
 export const Standard = Template.bind({});
