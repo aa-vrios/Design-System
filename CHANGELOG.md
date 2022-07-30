@@ -1,3 +1,16 @@
+## [1.0.2](https://gitlab.com/aa-dev/demiurgo/compare/v1.0.1...v1.0.2) (2022-07-30)
+
+
+### Bug Fixes
+
+* **avatar:** fix small props functionality ([cb7df47](https://gitlab.com/aa-dev/demiurgo/commit/cb7df47e57cda3f414067ce2cdf3d1e4f5a6dbf5))
+* **chromatic:** add chromatic ([1d304ac](https://gitlab.com/aa-dev/demiurgo/commit/1d304acfd1451735eb52e19b6cf3f086f5996ffe))
+* **coverage:** test to fix coverage ([c5cb1db](https://gitlab.com/aa-dev/demiurgo/commit/c5cb1db48f17b5dbfbbd777d5a6c6fb6f05af909))
+* **IconButton:** rename folder and some test ([ad8c27f](https://gitlab.com/aa-dev/demiurgo/commit/ad8c27fb1a5cb30bbc2d3a7b3df38e30ac66a05b))
+* **inputcodigoverificacion:** fix id ([12a04e1](https://gitlab.com/aa-dev/demiurgo/commit/12a04e1d4b9081db62f2ef9817a102afed424411))
+* **main to dev:** main to dev ([1d2b7ed](https://gitlab.com/aa-dev/demiurgo/commit/1d2b7eddaa18d8041042efcba8c54bd463256be8))
+* **test:** re add test to pipelines due to fails into regex and commit management ([27f763a](https://gitlab.com/aa-dev/demiurgo/commit/27f763adee0a2a0e69157a75fa4398dee18b5487))
+
 ## [1.0.1](https://gitlab.com/aa-dev/demiurgo/compare/v1.0.0...v1.0.1) (2022-07-28)
 
 
