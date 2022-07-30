@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "lint": "eslint 'src/**/*.{js,ts,jsx,tsx}' --quiet --fix",
-    "test": "jest",
+    "test": "jest --coverage",
     "test:ci": "jest --config ./jest.config.js --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --watchAll=false",
     "clean": "rimraf dist",
     "tscBuild": "tsc",

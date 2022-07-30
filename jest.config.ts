@@ -3,7 +3,10 @@
  * https://jestjs.io/docs/configuration
  */
 
-const config = {
+import type { Config } from '@jest/types';
+
+const config: Config.InitialOptions = {
+  verbose: true,
   testEnvironment: 'jsdom',
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',
@@ -14,4 +17,4 @@ const config = {
   testMatch: ['**/*.test.tsx'],
 };
 
-module.exports = config;
+export default config;

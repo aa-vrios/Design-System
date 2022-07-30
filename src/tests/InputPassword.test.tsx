@@ -1,5 +1,5 @@
 import React from 'react';
-import { InputPassword } from '../src';
+import { InputPassword } from '..';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
