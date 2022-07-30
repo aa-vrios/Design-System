@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconButton } from '../src';
+import { IconButton } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

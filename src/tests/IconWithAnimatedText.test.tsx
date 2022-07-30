@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconWithAnimatedText } from '../src';
+import { IconWithAnimatedText } from '..';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';

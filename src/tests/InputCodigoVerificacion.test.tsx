@@ -1,5 +1,5 @@
 import React from 'react';
-import { InputCodigoVerificacion } from '../src';
+import { InputCodigoVerificacion } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

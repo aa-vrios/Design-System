@@ -1,6 +1,6 @@
 import React from 'react';
-import { Select } from '../src';
-import { ISelect } from '../src/componentes/Select/index';
+import { Select } from '..';
+import { ISelect } from '../componentes/Select/index';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

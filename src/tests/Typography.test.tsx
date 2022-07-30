@@ -1,5 +1,5 @@
 import React from 'react';
-import Typography from '../src/componentes/Typography';
+import Typography from '../componentes/Typography';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

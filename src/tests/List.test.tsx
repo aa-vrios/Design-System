@@ -1,5 +1,5 @@
 import React from 'react';
-import { List } from '../src';
+import { List } from '..';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
