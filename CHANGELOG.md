@@ -1,3 +1,10 @@
+## [1.0.3](https://gitlab.com/aa-dev/demiurgo/compare/v1.0.2...v1.0.3) (2022-08-02)
+
+
+### Bug Fixes
+
+* **logo:** fix .svg import in Logo component ([c42d5d1](https://gitlab.com/aa-dev/demiurgo/commit/c42d5d15b5efb8d712ea0d938bc4b7e03582615f))
+
 ## [1.0.2](https://gitlab.com/aa-dev/demiurgo/compare/v1.0.1...v1.0.2) (2022-07-30)
 
 
