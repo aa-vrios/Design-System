@@ -1,9 +1,14 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 import React from 'react';
 import { Container } from '@mui/material';
-const logoNone: string = require('../../images/logo-none.svg').default;
-const logoRight: string = require('../../images/logo-right.svg').default;
-const logoBottom: string = require('../../images/logo-bottom.svg').default;
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+//@ts-ignore
+import logoNone from '../../images/logo-none.svg';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+//@ts-ignore
+import logoRight from '../../images/logo-right.svg';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+//@ts-ignore
+import logoBottom from '../../images/logo-bottom.svg';
 
 export interface ILogoProps {
   anchor: 'none' | 'right' | 'bottom';
