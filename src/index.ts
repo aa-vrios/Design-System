@@ -18,3 +18,4 @@ export { default as IconWithAnimatedText } from './componentes/IconWithAnimatedT
 export { default as Valoraciones } from './componentes/Valoraciones';
 export { default as Typography } from './componentes/Typography';
 export { default as Modal } from './componentes/Modal';
+export { default as Ratings } from './componentes/Rating';
