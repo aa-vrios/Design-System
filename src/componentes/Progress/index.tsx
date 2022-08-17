@@ -1,9 +1,6 @@
 import React from 'react';
 import { LinearProgress, CircularProgress } from '@mui/material';
-import type {
-  LinearProgressProps as LinearProgressPropsMUI,
-  CircularProgressProps as CircularProgressPropsMUI,
-} from '@mui/material';
+import type { CircularProgressProps as CircularProgressPropsMUI } from '@mui/material';
 
 export interface CircularProgressProps extends CircularProgressPropsMUI {
   shape: 'circular' | 'linear';
