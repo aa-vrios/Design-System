@@ -18,7 +18,7 @@
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
     "prepack": "npm run build",
-    "prepare-husky": "husky install",
+    "prepare": "husky install",
     "semantic-release": "semantic-release",
     "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded"
   },
