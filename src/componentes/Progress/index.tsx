@@ -5,16 +5,15 @@ import type {
   CircularProgressProps as CircularProgressPropsMUI,
 } from '@mui/material';
 
-export interface LinearProgressProps extends LinearProgressPropsMUI {
-  shape: 'circular' | 'linear';
-}
-
 export interface CircularProgressProps extends CircularProgressPropsMUI {
   shape: 'circular' | 'linear';
 }
 
-export default function Progress(props: CircularProgressProps) {
-  return props.shape === 'linear' ? (
+export default function Progress({
+  shape = 'linear',
+  ...props
+}: CircularProgressProps) {
+  return shape === 'linear' ? (
     <LinearProgress {...props} />
   ) : (
     <CircularProgress {...props} />
