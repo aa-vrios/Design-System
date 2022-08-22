@@ -1,7 +1,7 @@
 import React from 'react';
 import { ISvgProps } from '../constants';
 
-export default function Svg1({ width, height, color }: ISvgProps) {
+export default function Microsites({ width, height, color }: ISvgProps) {
   return (
     <svg
       width={width}

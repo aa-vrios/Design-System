@@ -1,7 +1,7 @@
 import React from 'react';
 import { ISvgProps } from '../constants';
 
-export default function Svg8({ width, height, color }: ISvgProps) {
+export default function OnlinePage({ width, height, color }: ISvgProps) {
   return (
     <svg
       width={width}
@@ -26,224 +26,224 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M31.3201 385.45H406.45"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M426.48 299.17L444.42 317.1"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 345.53L454.99 327.67"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M444.42 325.5L426.48 307.57"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 353.92L454.99 336.07"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M444.66 98.45L427.67 92.5"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 108.34L453.97 101.72"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M444.73 105.09L427.67 99.11"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 114.95L453.98 108.33"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M445.76 213.09L426.48 202.13"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 228.47L453.06 217.23"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M445.76 220.08L426.48 209.12"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M472.84 235.46L453 224.19"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M424.55 79.32V58.81"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M424.55 164.42V82.94"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M424.55 197.9V168.35"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M424.55 305.77V203.33"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M424.55 368.44V311.23"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M457.08 404.67L424.55 372.14"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M481.37 428.96L461.96 409.55"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M446.45 328.68V385.44"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M446.45 222.57V315.48"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M446.45 107.07V210.91"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M446.45 58.81V97.13"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M452.99 336.07V393.03"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M452.99 226.91V325.5"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M452.99 109.78V214.44"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M452.99 58.81V99.84"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M476.43 366.72V413.42"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M476.43 259.45V362.84"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M476.43 124.6V254.55"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M476.43 58.81V119.18"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M434.36 321.99V372.02"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M434.36 220.08V301.38"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M434.36 107.07V202.13"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M434.36 58.81V88.82"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M480.28 454.49L411.24 385.45V58.81"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M385.75 49.14H69.0701V231.15H385.75V49.14Z" fill={color} />
       <path
@@ -254,22 +254,22 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M385.75 49.14H69.0701V231.15H385.75V49.14Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M385.75 49.14H69.0701V67.57H385.75V49.14Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M237.72 54.01H88.5701V62.69H237.72V54.01Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M116.11 54.01H88.5701V62.69H116.11V54.01Z" fill={color} />
       <path
@@ -277,49 +277,49 @@ export default function Svg8({ width, height, color }: ISvgProps) {
         d="M116.11 54.01H88.5701V62.69H116.11V54.01Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M116.11 54.01H88.5701V62.69H116.11V54.01Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M244.39 159.83H139V168.51H244.39V159.83Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M381.97 177.74H299.17V186.42H381.97V177.74Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M381.97 195.17H299.17V203.85H381.97V195.17Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M381.97 212.6H299.17V221.28H381.97V212.6Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M166.54 159.83H139V168.51H166.54V159.83Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         opacity="0.7"
@@ -330,8 +330,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
         d="M381.66 74.08H139V88.21H381.66V74.08Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         opacity="0.5"
@@ -342,113 +342,113 @@ export default function Svg8({ width, height, color }: ISvgProps) {
         d="M183.81 74.08H139V88.21H183.81V74.08Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M172.28 99.42H142.25V108.89H172.28V99.42Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M329.2 163.77H299.17V173.24H329.2V163.77Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M107.42 138.85H77.3901V148.32H107.42V138.85Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M331.34 113.42H142.25V118.15H331.34V113.42Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M99.08 152.71H77.74V157.44H99.08V152.71Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M107.42 166.17H77.3901V175.64H107.42V166.17Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M104.5 180.03H77.74V184.76H104.5V180.03Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M101.25 189.16H77.74V193.89H101.25V189.16Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M95.82 198.29H77.74V203.02H95.82V198.29Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M104.5 207.42H77.74V212.15H104.5V207.42Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M99.08 216.54H77.74V221.27H99.08V216.54Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M346.53 122.68H142.25V127.41H346.53V122.68Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M323.39 131.95H142.25V136.68H323.39V131.95Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M341.47 141.21H142.25V145.94H341.47V141.21Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M381.66 54.01H372.98V62.69H381.66V54.01Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M360.25 54.01H351.57V62.69H360.25V54.01Z" fill={color} />
       <path
@@ -459,8 +459,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M360.25 54.01H351.57V62.69H360.25V54.01Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M370.95 54.01H362.27V62.69H370.95V54.01Z" fill={color} />
       <path
@@ -471,182 +471,182 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M370.95 54.01H362.27V62.69H370.95V54.01Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M133.51 74.08H77.3901V130.2H133.51V74.08Z" fill="white" />
       <path
         d="M103.67 82.32C103.67 82.32 93.92 81.96 95.19 84.87C96.46 87.78 89 88.43 90.8 91.61C92.6 94.79 87.41 99.1 90.03 100.78C92.65 102.46 91.44 105.63 90.19 107.3C88.94 108.97 92.19 111.14 94.76 111.11C97.33 111.08 93.76 114.11 94.76 114.84C95.76 115.57 97.21 112.99 99.12 113.53C101.03 114.07 105.36 112.41 106.54 112.87C107.72 113.33 123.21 114.24 123.35 113.19C123.49 112.14 121.92 111.96 122.25 110.93C122.58 109.9 125.12 110.93 125.64 108.72C126.16 106.51 124.17 105.48 124.47 103.33C124.77 101.18 126.38 102.14 126.74 99.2C127.1 96.26 122.84 95.35 122.74 93.85C122.64 92.35 126.81 92.85 125.59 90.03C124.37 87.21 119.92 87.67 118.94 86.03C117.96 84.39 121.61 84.57 119.25 82.34C116.89 80.11 107.46 78.7 103.67 82.32Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M93.25 105.75C92.12 108.15 94.25 108.57 96.17 109.22C98.09 109.87 96.98 112.7 96.98 112.7"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M92.22 100.54C93.2014 101.705 93.683 103.211 93.56 104.73"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M92.79 93C92.62 95.28 90.38 98.57 91.39 99.59"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M96.4001 87.64C96.4001 87.64 91.3501 89.64 92.5501 91.64"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M96.5701 85.32C96.8301 85.82 97.5701 85.86 97.5701 86.57"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M102.91 83.43C102.91 83.43 96.79 83.37 96.52 84.62"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M124.43 98.51C123.95 99.87 121.19 102.51 122.27 104.87C123.35 107.23 124.14 108.12 122.16 108.69"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M122.61 90.62C122.2 92.09 119.77 91.89 120.08 94.4C120.29 96.18 122.61 96.81 123.79 97.51"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M117.09 85.34C117.09 87.21 115.31 87.47 117.78 88.87C118.865 89.4797 120.086 89.8064 121.33 89.82"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M104.79 83.64C104.79 83.64 115.51 80.64 116.79 83.89"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M119.68 108.75C119.2 110.11 120.68 112 120.68 112"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M118.24 91.88C118.45 93.5 116.86 94.12 117.24 95.88C117.62 97.64 120.7 97.26 120.85 98.58C121 99.9 118.4 101.36 119 103.99C119.31 105.3 119.6 106.16 119.76 106.87"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M114.26 89C114.63 90.56 116.01 90.68 117.04 90.94"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M114.9 86.08C114.79 86.6166 114.605 87.1351 114.35 87.62"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M103.36 84.92C103.36 84.92 113.86 82.18 114.73 84.77"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M115.64 103.38C115.87 104.38 116.93 105.12 116.9 106.49C116.85 108.33 116.07 109.57 116.9 111.24"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M111.57 89.46C111.694 90.1982 111.969 90.903 112.376 91.5308C112.784 92.1587 113.316 92.6962 113.94 93.11C115.5 94.2 115.01 96.35 115.94 97.79C116.87 99.23 116.48 100.79 115.74 102.34"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M101.48 86.14C101.48 86.14 110.9 85.45 111.31 88.14"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M98.8501 85.6C98.8501 85.6 99.2901 84.25 101.59 85.16"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M92.7801 117.65C96.5801 116.57 102.11 114.73 108.78 114.73C113.07 114.73 116.87 116 120.22 116.8C123.79 117.66 128.57 117.88 126.43 130.12H88.4301C88.4301 130.12 87.1701 119.23 92.7801 117.65Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M112.34 112.08L110.34 103.99L104.84 105.65L103.19 112.21C103.033 112.841 102.74 113.429 102.33 113.934C101.921 114.439 101.405 114.847 100.82 115.13C99.9924 115.51 99.2051 115.972 98.47 116.51C98.47 116.51 105 125.42 117.53 116.51C116.699 115.907 115.799 115.403 114.85 115.01C114.233 114.75 113.685 114.349 113.25 113.841C112.814 113.332 112.503 112.729 112.34 112.08Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M95.23 92L94.51 96.79C94.4389 97.296 94.4799 97.8115 94.63 98.3L95.05 99.62L94.8 102.74C94.7899 102.903 94.7899 103.067 94.8 103.23C94.91 104.83 95.68 113.33 100.3 113.69C104.4 114 108.48 108.93 109.93 106.92C110.288 106.42 110.549 105.857 110.7 105.26L111.32 102.82C111.903 102.817 112.47 102.629 112.941 102.284C113.411 101.94 113.761 101.455 113.94 100.9C114.56 98.9 115.59 97.66 113.6 96.69C111.61 95.72 110.9 98.47 110.9 98.47C110.7 97.0488 110.344 95.6538 109.84 94.31C109.36 93.5 107.6 92.51 107.08 91.72C106.79 91.0952 106.556 90.446 106.38 89.78C106.38 89.78 100.38 90.94 95.73 90.01L95.23 92Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M98.0001 100.38L96.3601 104.38C96.3078 104.51 96.2868 104.65 96.299 104.79C96.3112 104.929 96.3562 105.064 96.4302 105.183C96.5043 105.302 96.6054 105.402 96.7252 105.474C96.8451 105.547 96.9804 105.59 97.1201 105.6L99.1201 105.73"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M104.14 106.43C102.83 108.65 101.24 108.18 100.27 107.56"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M100.48 99.9C100.48 100.58 100.74 101.13 101.05 101.13C101.36 101.13 101.63 100.58 101.63 99.9C101.63 99.22 101.37 98.66 101.05 98.66C100.73 98.66 100.48 99.22 100.48 99.9Z"
@@ -659,42 +659,42 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M100.27 97.18C100.944 96.9664 101.672 96.9978 102.325 97.2686C102.978 97.5394 103.515 98.0322 103.84 98.66"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M97.3001 97C97.3001 97 95.5201 96 94.6301 98.29"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M95.3801 88.82C95.3801 88.82 96.8701 94.37 99.5401 95.01C102.21 95.65 104.12 96.07 104.66 98.42C105.2 100.77 108.29 101.19 109.57 102.9C110.85 104.61 108.57 111.58 111.38 112.58C111.002 111.002 111.002 109.358 111.38 107.78C112.02 105.25 113.67 102.78 112.47 98.31C111.27 93.84 105.94 88.82 105.94 88.82L100.57 88.18L95.3801 88.82Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M97.79 89.78C98.3801 90.6816 99.1551 91.4475 100.064 92.0268C100.972 92.6061 101.994 92.9855 103.06 93.14C106.74 93.71 106.74 97.83 108.45 98.97C110.16 100.11 112.17 100.38 111.15 105.68"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M356 395.62C356.244 395.622 356.481 395.535 356.665 395.374C356.849 395.214 356.968 394.992 357 394.75C357.05 394.44 361.65 363.04 365.61 320.7C367.66 298.79 372.86 283.45 376.86 274.45C381.19 264.69 385.09 260.05 385.13 260C385.304 259.796 385.389 259.531 385.368 259.264C385.346 258.996 385.219 258.749 385.015 258.575C384.811 258.401 384.546 258.316 384.279 258.337C384.012 258.359 383.764 258.486 383.59 258.69C382.93 259.46 367.59 277.88 363.59 320.51C359.59 362.79 355.04 394.15 354.99 394.46C354.969 394.592 354.975 394.727 355.007 394.857C355.039 394.988 355.096 395.11 355.177 395.217C355.257 395.324 355.358 395.414 355.474 395.482C355.589 395.549 355.717 395.593 355.85 395.61L356 395.62Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M368.25 371.82H368.07C367.906 371.797 367.748 371.741 367.605 371.657C367.462 371.572 367.337 371.46 367.238 371.327C367.139 371.194 367.066 371.043 367.026 370.882C366.985 370.722 366.976 370.554 367 370.39C367 370.16 370.32 347.74 373.15 317.52C376.01 286.85 387.15 273.52 387.57 272.99C387.795 272.762 388.098 272.628 388.418 272.615C388.738 272.601 389.051 272.708 389.295 272.916C389.539 273.123 389.696 273.415 389.734 273.733C389.772 274.05 389.688 274.371 389.5 274.63C389.39 274.76 378.45 287.97 375.66 317.75C372.83 348.05 369.54 370.53 369.5 370.75C369.455 371.049 369.303 371.321 369.074 371.517C368.844 371.714 368.552 371.821 368.25 371.82Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M405.33 251C405.753 250.947 406.181 251.056 406.527 251.307C406.872 251.558 407.109 251.931 407.19 252.35C408.87 260.84 416.09 301.7 399.19 296.35C385.13 291.87 386.05 281.59 387.44 276.62C387.507 276.389 387.507 276.144 387.439 275.913C387.372 275.682 387.241 275.475 387.061 275.316C386.881 275.157 386.659 275.052 386.422 275.014C386.184 274.975 385.941 275.005 385.72 275.1C380.24 277.36 368.31 280.93 366.99 269.73C365.45 256.8 397.79 252 405.33 251Z"
@@ -718,8 +718,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
         d="M365.79 369.26C365.518 369.258 365.256 369.155 365.056 368.97C364.856 368.785 364.732 368.532 364.71 368.26C363.32 356.26 362.05 344.05 360.94 332.08C357.05 290.54 341.79 272.22 341.64 272.08C341.531 271.974 341.445 271.847 341.388 271.707C341.331 271.566 341.304 271.415 341.309 271.263C341.314 271.111 341.35 270.962 341.416 270.826C341.482 270.689 341.575 270.567 341.69 270.469C341.806 270.37 341.941 270.297 342.086 270.253C342.231 270.21 342.384 270.197 342.535 270.216C342.685 270.235 342.83 270.285 342.96 270.363C343.09 270.441 343.203 270.546 343.29 270.67C343.93 271.43 359.15 289.67 363.1 331.92C364.21 343.87 365.48 356.02 366.87 368.05C366.885 368.195 366.871 368.341 366.829 368.48C366.786 368.62 366.716 368.749 366.623 368.861C366.53 368.973 366.415 369.065 366.286 369.132C366.157 369.199 366.015 369.239 365.87 369.25L365.79 369.26Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M312.81 258C312.346 258.168 311.96 258.503 311.727 258.938C311.495 259.374 311.432 259.88 311.55 260.36C314.14 270.1 327.48 316.51 342.43 302.22C354.84 290.36 348.62 280.08 344.63 275.6C344.444 275.393 344.32 275.137 344.272 274.863C344.224 274.589 344.254 274.307 344.358 274.049C344.462 273.791 344.637 273.567 344.861 273.403C345.086 273.238 345.353 273.141 345.63 273.12C352.52 272.69 366.81 270.32 362.46 257.94C357.48 243.72 321.18 255.18 312.81 258Z"
@@ -734,8 +734,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
         d="M375.46 398.26H359.74C356.796 398.259 353.964 397.127 351.83 395.099C349.696 393.071 348.421 390.3 348.27 387.36L346.66 356.36H388.53L386.93 387.36C386.779 390.3 385.505 393.071 383.37 395.099C381.236 397.127 378.405 398.259 375.46 398.26Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M176.91 422.76H188.77V332.53H176.91V422.76Z" fill="white" />
       <path
@@ -746,8 +746,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M176.91 422.76H188.77V332.53H176.91V422.76Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M149.69 412.21H216C218.315 412.21 220.536 413.13 222.173 414.767C223.81 416.404 224.73 418.625 224.73 420.94V422.76H141V420.94C141 418.632 141.914 416.417 143.543 414.781C145.171 413.145 147.382 412.221 149.69 412.21Z"
@@ -761,22 +761,22 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M149.69 412.21H216C218.315 412.21 220.536 413.13 222.173 414.767C223.81 416.404 224.73 418.625 224.73 420.94V422.76H141V420.94C141 418.632 141.914 416.417 143.543 414.781C145.171 413.145 147.382 412.221 149.69 412.21V412.21Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M180.16 422.76H185.52V414.89C185.52 414.179 185.238 413.498 184.735 412.995C184.232 412.492 183.551 412.21 182.84 412.21C182.129 412.21 181.447 412.492 180.945 412.995C180.442 413.498 180.16 414.179 180.16 414.89V422.76Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M175.77 333.54H182.84H189.91V319.4H175.77V333.54Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path d="M141.44 319.17H153.3V287.42H141.44V319.17Z" fill="white" />
       <path
@@ -787,8 +787,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M141.44 319.17H153.3V287.42H141.44V319.17Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M136.59 324.65C167.3 328.5 198.37 328.5 229.08 324.65C229.685 324.572 230.27 324.376 230.799 324.072C231.328 323.767 231.792 323.361 232.164 322.877C232.535 322.393 232.808 321.84 232.965 321.25C233.122 320.66 233.161 320.045 233.08 319.44L232.33 314.66C232.131 313.464 231.47 312.394 230.49 311.679C229.51 310.965 228.29 310.664 227.09 310.84C197.682 314.48 167.938 314.48 138.53 310.84C137.33 310.664 136.109 310.965 135.129 311.679C134.15 312.394 133.489 313.464 133.29 314.66L132.54 319.44C132.459 320.049 132.5 320.668 132.66 321.26C132.82 321.853 133.097 322.408 133.474 322.893C133.851 323.378 134.32 323.783 134.855 324.085C135.39 324.386 135.98 324.578 136.59 324.65Z"
@@ -802,8 +802,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M136.59 324.65C167.3 328.5 198.37 328.5 229.08 324.65C229.685 324.572 230.27 324.376 230.799 324.072C231.328 323.767 231.792 323.361 232.164 322.877C232.535 322.393 232.808 321.84 232.965 321.25C233.122 320.66 233.161 320.045 233.08 319.44L232.33 314.66C232.131 313.464 231.47 312.394 230.49 311.679C229.51 310.965 228.29 310.664 227.09 310.84C197.682 314.48 167.938 314.48 138.53 310.84C137.33 310.664 136.109 310.965 135.129 311.679C134.15 312.394 133.489 313.464 133.29 314.66L132.54 319.44C132.459 320.049 132.5 320.668 132.66 321.26C132.82 321.853 133.097 322.408 133.474 322.893C133.851 323.378 134.32 323.783 134.855 324.085C135.39 324.386 135.98 324.578 136.59 324.65V324.65Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M136.87 295.93L164.16 292C171.09 291 175.67 284.88 174.59 278.51C171.868 262.493 171.023 246.213 172.07 230C172.211 226.975 171.202 224.009 169.248 221.696C167.293 219.383 164.536 217.895 161.53 217.53L138.84 214.28C132.32 213.35 125.95 218.28 124.84 225.47C121.835 244.718 121.126 264.255 122.73 283.67C123.36 291.33 130 296.91 136.87 295.93Z"
@@ -817,15 +817,15 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M136.87 295.93L164.16 292C171.09 291 175.67 284.88 174.59 278.51C171.868 262.493 171.023 246.213 172.07 230C172.211 226.975 171.202 224.009 169.248 221.696C167.293 219.383 164.536 217.895 161.53 217.53L138.84 214.28C132.32 213.35 125.95 218.28 124.84 225.47C121.835 244.718 121.126 264.255 122.73 283.67C123.36 291.33 130 296.91 136.87 295.93Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M260.08 371.81V385.51L277.56 403.14C277.56 403.14 286.09 407.3 286.81 411.04C287.53 414.78 283.47 417.61 273.35 414.78C263.23 411.95 261.84 408.53 258.03 406.87C254.22 405.21 243.7 404.03 244.16 399.1C244.62 394.17 249.48 386.71 249.48 386.71L248.87 375.83L260.08 371.81Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M248.43 388.39C250.15 389.88 250.84 392.94 250.84 392.94C250.84 392.94 259.7 397.54 259.84 393.74C259.95 391.17 262.49 390.08 264.11 389.64L277.5 403.14C277.5 403.14 286.03 407.3 286.75 411.04C287.47 414.78 283.41 417.61 273.29 414.78C263.17 411.95 261.78 408.53 257.97 406.87C254.16 405.21 243.64 404.03 244.1 399.1C244.46 395.61 247 390.87 248.43 388.39Z"
@@ -839,21 +839,21 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M248.43 388.39C250.15 389.88 250.84 392.94 250.84 392.94C250.84 392.94 259.7 397.54 259.84 393.74C259.95 391.17 262.49 390.08 264.11 389.64L277.5 403.14C277.5 403.14 286.03 407.3 286.75 411.04C287.47 414.78 283.41 417.61 273.29 414.78C263.17 411.95 261.78 408.53 257.97 406.87C254.16 405.21 243.64 404.03 244.1 399.1C244.46 395.61 247 390.87 248.43 388.39Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M244.13 399.1C244.13 398.81 244.2 398.51 244.26 398.2C245.173 399.156 246.178 400.02 247.26 400.78C252.03 404.19 259.35 403.51 262.1 406.06C264.121 407.789 266.42 409.165 268.9 410.13C271.44 408.13 275.54 410.83 280.48 411.41C282.557 411.702 284.668 411.218 286.41 410.05C286.582 410.363 286.706 410.7 286.78 411.05C287.5 414.79 283.44 417.62 273.32 414.79C263.2 411.96 261.81 408.54 258 406.88C254.19 405.22 243.67 404 244.13 399.1Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M286.86 412.71C286.86 412.71 284.56 415.95 271.79 411.41"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M178.32 286.36C178.32 286.36 253.32 281.36 256.7 291.92C260.08 302.48 261.7 336.4 261.9 349.85C262.1 363.3 261 380.34 261 380.34C256.497 381.698 251.693 381.698 247.19 380.34C247.19 380.34 243.9 360.79 241.51 351.28C239.12 341.77 236.61 329.11 238.05 309.08C238.05 309.08 166.22 319.9 165.81 307.34C165.4 294.78 178.32 286.36 178.32 286.36Z"
@@ -872,14 +872,14 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M178.32 286.36C178.32 286.36 253.32 281.36 256.7 291.92C260.08 302.48 261.7 336.4 261.9 349.85C262.1 363.3 261 380.34 261 380.34C256.497 381.698 251.693 381.698 247.19 380.34C247.19 380.34 243.9 360.79 241.51 351.28C239.12 341.77 236.61 329.11 238.05 309.08C238.05 309.08 166.22 319.9 165.81 307.34C165.4 294.78 178.32 286.36 178.32 286.36Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M246.1 302.23C246.1 302.23 245.33 305.71 240.48 309.08"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M262.74 376.05L262.23 381.12C262.23 381.12 253.65 385.72 246.11 381.46L244.53 376.46C244.53 376.46 249.64 380 262.74 376.05Z"
@@ -893,15 +893,15 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M262.74 376.05L262.23 381.12C262.23 381.12 253.65 385.72 246.11 381.46L244.53 376.46C244.53 376.46 249.64 380 262.74 376.05Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M198.31 367.66L193.47 375.84L191.24 402.16C191.24 402.16 195.15 413.52 192.45 416.22C189.75 418.92 178.88 415.22 175.56 405.22C172.24 395.22 174.28 392.22 173.56 388.09C172.84 383.96 168.44 375.49 172.79 373.09C177.14 370.69 184 369.45 184 369.45L187.84 361.18L198.31 367.66Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M173.52 388.1C172.75 384.02 168.4 375.5 172.75 373.1C175.612 371.686 178.634 370.621 181.75 369.93C181.505 371.07 181.032 372.148 180.36 373.1C180.36 373.1 180.19 376.17 181.36 377.53C182.53 378.89 185.62 375.83 190.05 377.53C192.1 378.32 192.87 379.32 193.11 380.17L193 382L191.29 402.2C191.29 402.2 195.2 413.56 192.5 416.26C189.8 418.96 178.93 415.26 175.61 405.26C172.29 395.26 174.28 392.19 173.52 388.1Z"
@@ -915,21 +915,21 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M173.52 388.1C172.75 384.02 168.4 375.5 172.75 373.1C175.612 371.686 178.634 370.621 181.75 369.93C181.505 371.07 181.032 372.148 180.36 373.1C180.36 373.1 180.19 376.17 181.36 377.53C182.53 378.89 185.62 375.83 190.05 377.53C192.1 378.32 192.87 379.32 193.11 380.17L193 382L191.29 402.2C191.29 402.2 195.2 413.56 192.5 416.26C189.8 418.96 178.93 415.26 175.61 405.26C172.29 395.26 174.28 392.19 173.52 388.1Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M175.56 405.23C172.24 395.23 174.28 392.23 173.56 388.1C172.84 383.97 168.44 375.5 172.79 373.1C173 372.98 173.23 372.88 173.45 372.77C173.23 374.462 173.21 376.174 173.39 377.87C173.98 382.64 176.62 383.87 176.96 394.23C177.3 404.59 180.2 405.47 180.2 405.47C180.2 405.47 187.02 408.37 190.42 411.95C191.77 413.37 192.74 413.49 193.42 413.14C193.489 414.243 193.155 415.334 192.48 416.21C189.76 418.91 178.88 415.2 175.56 405.23Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M190.89 414.94C190.89 414.94 186.29 415.07 179.39 407.4"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M152.5 289.18C152.5 289.18 141.87 310.44 155.45 312.32C169.03 314.2 210.61 311.78 210.61 311.78C205.404 320.13 200.789 328.835 196.8 337.83C191.42 350.57 186 363.66 186 363.66C186 363.66 188.34 369.94 197.84 371.19C197.84 371.19 205.55 359.19 222.41 340.34C239.27 321.49 243.94 302.68 240.35 296.22C236.76 289.76 218.11 286.22 187.98 284.88L152.5 289.18Z"
@@ -948,20 +948,20 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M152.5 289.18C152.5 289.18 141.87 310.44 155.45 312.32C169.03 314.2 210.61 311.78 210.61 311.78C205.404 320.13 200.789 328.835 196.8 337.83C191.42 350.57 186 363.66 186 363.66C186 363.66 188.34 369.94 197.84 371.19C197.84 371.19 205.55 359.19 222.41 340.34C239.27 321.49 243.94 302.68 240.35 296.22C236.76 289.76 218.11 286.22 187.98 284.88L152.5 289.18Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M213.86 308.42C214.86 307.57 216.96 305.9 222.44 303.42"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M219 300.53C219 300.53 210.25 307.7 212 308.78"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M201.1 369.4L197.87 373.34C197.87 373.34 188.19 372.45 184.24 364.74L185.68 359.74C185.68 359.74 188 365.45 201.1 369.4Z"
@@ -975,35 +975,35 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M201.1 369.4L197.87 373.34C197.87 373.34 188.19 372.45 184.24 364.74L185.68 359.74C185.68 359.74 188 365.45 201.1 369.4Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M213.25 267.69L214.72 276.16L207.89 278.33L202.64 268.25C202.64 268.25 208.73 263 213.25 267.69Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M225.17 281.72C226.17 282.72 228.58 282.8 226.96 280.63C225.627 278.888 223.827 277.56 221.77 276.8C218.16 275.19 216.77 275.52 213.49 274.8C210.21 274.08 209.62 275.41 208.49 276.03C205.8 277.51 205.15 277.76 204.49 279.24C203.83 280.72 203.06 282.66 205.16 282.66C207.08 282.66 207.16 279.49 209.06 279.66C210.96 279.83 211.83 282.66 213.13 282.66H213.63C214.74 282.66 214.8 281.73 214.12 280.28C213.44 278.83 212.7 277.52 212.7 277.52C213.797 278.097 214.675 279.017 215.2 280.14C216.09 282.03 216.25 282.83 217.89 282.83C219.53 282.83 219.41 281.61 217.78 278.93C218.725 279.493 219.508 280.293 220.05 281.25C220.85 282.76 221.27 282.66 222.32 282.66C223.69 282.66 223.6 280.39 221.16 278.9C221.15 278.9 221.69 278.24 225.17 281.72Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M215.64 276.3C215.64 276.3 216.64 276.25 217.2 277.87"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M189.7 202.12C189.699 201.851 189.761 201.586 189.881 201.345C190.002 201.105 190.177 200.897 190.394 200.737C190.61 200.577 190.861 200.47 191.126 200.426C191.391 200.381 191.663 200.4 191.92 200.48C195.38 201.56 201.62 204.48 201.34 210.99C200.96 219.99 201.34 238.32 201.34 238.32C201.34 238.32 204.79 236.85 208.84 250.84C212.89 264.83 213.44 268.74 213.44 268.74C213.44 268.74 208.6 265.25 203.77 270.44C203.77 270.44 192.77 249.7 191.13 240.76C189.73 233.23 189.68 209.48 189.7 202.12Z"
         fill={color}
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M214.72 270.44C214.72 270.44 209.09 266.79 203.77 272.64L200.45 268.74C200.45 268.74 204.45 265.2 208.84 265.08C213.23 264.96 214.72 266.54 214.72 266.54V270.44Z"
@@ -1017,8 +1017,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M214.72 270.44C214.72 270.44 209.09 266.79 203.77 272.64L200.45 268.74C200.45 268.74 204.45 265.2 208.84 265.08C213.23 264.96 214.72 266.54 214.72 266.54V270.44Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M202.4 250.68C202.15 238.97 205.33 224.57 198.98 216.76C198.98 216.76 199.23 204.56 189.71 199.92C180.19 195.28 156.52 193.09 150.42 197.97C145.29 202.08 152.36 242.97 153.42 273.42C153.61 279.17 151.68 284.55 151.42 289.23C151.42 289.23 153.37 292.89 163.13 289.23C172.89 285.57 200.95 284.48 200.95 284.48C200.95 284.48 202.64 262.39 202.4 250.68Z"
@@ -1032,8 +1032,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M202.4 250.68C202.15 238.97 205.33 224.57 198.98 216.76C198.98 216.76 199.23 204.56 189.71 199.92C180.19 195.28 156.52 193.09 150.42 197.97C145.29 202.08 152.36 242.97 153.42 273.42C153.61 279.17 151.68 284.55 151.42 289.23C151.42 289.23 153.37 292.89 163.13 289.23C172.89 285.57 200.95 284.48 200.95 284.48C200.95 284.48 202.64 262.39 202.4 250.68Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M188 199.17C189.54 202.17 191.84 207.35 191 209.36C189.7 212.29 186.44 205.78 184.65 206.1C182.86 206.42 181.4 210.55 177.98 210.1C174.83 209.7 170.15 200.24 162.92 195.21C171.32 195.07 181.68 196.68 188 199.17Z"
@@ -1047,26 +1047,26 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M188 199.17C189.54 202.17 191.84 207.35 191 209.36C189.7 212.29 186.44 205.78 184.65 206.1C182.86 206.42 181.4 210.55 177.98 210.1C174.83 209.7 170.15 200.24 162.92 195.21C171.32 195.07 181.68 196.68 188 199.17Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M165.71 283.13C152.04 284.55 162.85 277.79 162.85 277.79"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M187.56 251.05C183.94 261.45 176.81 278.72 168.24 282.45"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M190.12 243C190.12 243 189.66 244.62 188.83 247.22"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M191.54 278.33C191.54 278.33 196.2 280.49 197.72 281.26C198.21 281.51 200.45 282.36 198.82 283.13C197.42 283.79 193 281.55 193 281.55L188.73 280.69L191.54 278.33Z"
@@ -1080,27 +1080,27 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M191.54 278.33C191.54 278.33 196.2 280.49 197.72 281.26C198.21 281.51 200.45 282.36 198.82 283.13C197.42 283.79 193 281.55 193 281.55L188.73 280.69L191.54 278.33Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M164.62 273L177.43 280.2C179.733 282.208 182.675 283.331 185.73 283.37C187.139 283.401 188.534 283.084 189.79 282.445C191.046 281.806 192.125 280.867 192.93 279.71L195.61 280.07C195.61 280.07 198.9 283.12 199.88 281.78V281L197.72 278.93L196.59 278.13L198.46 278.48C199.268 279.294 200.274 279.883 201.38 280.19C201.38 280.19 206.75 283.19 207.32 281.32C207.32 281.32 208.95 281.65 209.32 280.84C209.69 280.03 208.67 278.93 208.67 278.93C209 278.976 209.337 278.925 209.639 278.783C209.941 278.641 210.195 278.414 210.37 278.13C210.86 277.18 208.37 276.28 207.69 275.79C207.01 275.3 203.46 272.7 201.51 272.54C199.56 272.38 186.22 275.31 184.26 274.33C182.3 273.35 169.78 263.51 169.78 263.51L163.03 271.73L164.62 273Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M206.59 280.11C206.59 280.11 199.92 276.05 198.94 275.64C197.96 275.23 194.31 275.64 194.31 275.64"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M206.92 277.79C205.185 276.658 203.392 275.617 201.55 274.67C201.184 274.411 200.758 274.249 200.313 274.196C199.868 274.144 199.416 274.203 199 274.37"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M152.59 198.84C151.88 197.95 151.15 197.59 150.42 197.97C150.42 197.97 146.03 199.44 143.26 211.97C140.49 224.5 139.03 254.92 141.47 258.5C143.91 262.08 164.74 273.79 164.74 273.79C164.74 273.79 165.74 269.89 172.74 265.66C172.74 265.66 159.89 253.13 157.94 253.66C157.94 253.66 159.45 251.98 156.15 251.38C156.15 251.38 157.15 240.81 157.15 235.27C157.15 235.27 159.75 230.39 158.94 222.1"
@@ -1109,26 +1109,26 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M152.59 198.84C151.88 197.95 151.15 197.59 150.42 197.97C150.42 197.97 146.03 199.44 143.26 211.97C140.49 224.5 139.03 254.92 141.47 258.5C143.91 262.08 164.74 273.79 164.74 273.79C164.74 273.79 165.74 269.89 172.74 265.66C172.74 265.66 159.89 253.13 157.94 253.66C157.94 253.66 159.45 251.98 156.15 251.38C156.15 251.38 157.15 240.81 157.15 235.27C157.15 235.27 159.75 230.39 158.94 222.1"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M154.7 222.55C155.7 225.99 156.97 230.97 156.28 232.74C155.18 235.55 153.68 227.26 151.03 225.3"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M153.59 219.08C153.59 219.08 153.81 219.71 154.13 220.71"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M152.59 254.61C151.59 255.04 150.06 255.36 149.45 257.88"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         opacity="0.3"
@@ -1147,15 +1147,15 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M175.75 267C175.75 267 170.87 268.59 167.82 275.91L163.31 274.56C163.31 274.56 164.16 267.98 172.82 263.22L175.75 267Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M191.9 148.19C191.9 148.19 206.9 149.33 204.43 153.56C201.96 157.79 213.22 160.07 209.96 164.62C206.7 169.17 213.84 176.62 209.54 178.77C205.24 180.92 206.54 185.93 208.17 188.7C209.8 191.47 204.43 194.23 200.53 193.7C196.63 193.17 201.53 198.42 199.88 199.4C198.23 200.38 196.46 196.14 193.45 196.63C190.44 197.12 184.1 193.84 182.23 194.34C180.36 194.84 156.52 193.54 156.48 191.91C156.44 190.28 158.88 190.29 158.56 188.66C158.24 187.03 154.16 188.21 153.76 184.66C153.36 181.11 156.56 179.96 156.48 176.66C156.4 173.36 153.76 174.5 153.72 169.95C153.68 165.4 160.35 164.74 160.83 162.47C161.31 160.2 154.78 160.23 157.14 156.14C159.5 152.05 166.2 153.52 167.99 151.24C169.78 148.96 164.16 148.54 168.15 145.55C172.14 142.56 186.74 142 191.9 148.19Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M185.06 199.14C186.2 200.53 189.3 204.97 182.31 204.8C175.32 204.63 164.74 195.22 164.74 195.22C164.74 195.22 168.97 193.58 171.74 187.07C172.95 184.23 175.65 175.36 175.65 175.36L186.35 186.91L183 196.18C183 196.18 184.6 198.58 185.06 199.14Z"
@@ -1168,27 +1168,27 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M185.06 199.14C186.2 200.53 189.3 204.97 182.31 204.8C175.32 204.63 164.74 195.22 164.74 195.22C164.74 195.22 168.97 193.58 171.74 187.07C172.95 184.23 175.65 175.36 175.65 175.36L186.35 186.91L183 196.18C183 196.18 184.6 198.58 185.06 199.14Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M201 159.74C201 159.74 203.11 169.66 201.4 172.92C199.69 176.18 201.24 180.4 197.82 184.31C194.4 188.22 191.91 195.21 187.74 194.23C182.28 192.94 176.13 185.61 175.74 182.68C175.534 180.812 175.534 178.928 175.74 177.06C175.281 177.093 174.82 177.02 174.393 176.847C173.967 176.674 173.586 176.404 173.28 176.06C171.98 174.84 170.28 169.89 173.28 168.25C175.92 166.82 176.99 169.88 176.99 169.88L184.58 158.98L201 159.74Z"
         fill="white"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M195.32 177.72C194.83 179.26 197.11 181.78 196.38 182.92C195.65 184.06 193.78 183.49 193.78 184.63"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M192.88 186.75C192.88 186.75 189.22 187.23 187.07 184.63"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M197.53 176.53C197.28 177.38 197.39 178.17 197.79 178.29C198.19 178.41 198.71 177.81 198.96 176.95C199.21 176.09 199.1 175.31 198.7 175.2C198.3 175.09 197.79 175.68 197.53 176.53Z"
@@ -1201,175 +1201,175 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M200.53 173.73C200.53 173.73 199.47 171.37 196.87 174.3"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M193.45 172.83C193.45 172.83 190.68 169.1 187.76 172.19"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M195.64 156.49C195.64 156.49 195.71 163.49 198.7 163.56C201.69 163.63 198.8 168.73 202.98 169.3C207.16 169.87 202.98 160.88 202.98 160.88L200.24 157.59L195.64 156.49Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M196.54 156.49C196.54 156.49 194.83 162.83 191.78 163.56C188.73 164.29 186.54 164.78 185.93 167.47C185.32 170.16 181.78 170.64 180.31 172.59C178.84 174.54 181.41 182.52 178.24 183.66C178.671 181.855 178.671 179.975 178.24 178.17C177.51 175.28 175.62 172.47 176.99 167.35C178.36 162.23 184.46 156.49 184.46 156.49L190.6 155.76L196.54 156.49Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M174.47 177.43C174.47 177.43 175.69 184.02 174.47 186.52C173.25 189.02 176.66 190.06 175.02 192.01C173.38 193.96 166.67 195.31 165.2 192.01C163.73 188.71 172.71 176.76 174.47 177.43Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M203.77 185.81C205.08 189.67 201.71 189.93 198.7 190.6C195.69 191.27 196.87 195.77 196.87 195.77"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M206.25 178C204.77 179.56 203.36 181.75 203.47 184.16"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M206.68 166.39C206.55 169.9 209.4 175.31 207.68 176.7"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M202.09 157.59C202.09 157.59 209.47 161.49 207.28 164.42"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M202.24 154C201.75 154.72 200.59 154.65 200.53 155.75"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M192.88 150C192.88 150 202.23 151 202.44 152.93"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M157.38 169.32C157.86 171.5 161.64 176 159.57 179.42C157.5 182.84 156.16 184.06 159.08 185.28"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M161.52 157.59C161.89 159.9 165.64 160.03 164.74 163.81C164.11 166.48 160.44 167.05 158.52 167.92"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M170.88 150.49C170.55 153.33 173.22 154.05 169.21 155.76C167.441 156.497 165.516 156.782 163.61 156.59"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M190 150C190 150 174.15 143.53 171.63 148.29"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M162.85 185.81C163.35 187.97 160.79 190.6 160.79 190.6"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M168 160.27C167.39 162.71 169.71 163.93 168.86 166.49C168.01 169.05 163.33 167.99 162.86 169.99C162.39 171.99 166.13 174.67 164.75 178.57C164.06 180.57 163.46 181.79 163.1 182.84"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M174.58 156.49C173.73 158.8 171.58 158.75 169.99 158.98"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M174.1 152C174.176 152.842 174.368 153.67 174.67 154.46"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M191.93 152.22C191.93 152.22 176.36 146.22 174.58 150.02"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M170 178.3C169.49 179.73 167.73 180.74 167.54 182.84C167.3 185.65 168.28 187.69 166.69 190.08"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M178.6 157.73C178.279 158.837 177.735 159.868 177.003 160.758C176.271 161.649 175.365 162.381 174.34 162.91C171.77 164.3 172.14 167.67 170.43 169.71C168.72 171.75 169.09 174.18 169.94 176.71"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M194.59 154.41C194.59 154.41 180.31 151.73 179.22 155.76"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M198.7 154.05C198.7 154.05 198.27 151.9 194.59 152.89"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M193.78 157.59C193.108 158.618 192.226 159.491 191.192 160.153C190.157 160.815 188.995 161.25 187.78 161.43C183.56 162.08 183.56 166.8 181.61 168.1C179.66 169.4 177.35 169.71 178.52 175.77"
         stroke="#7F7F7F"
-        stroke-width="0.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M183 196.18C183 196.18 181.84 198.29 184.28 200.41L183 196.18Z"
@@ -1378,15 +1378,15 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M183 196.18C183 196.18 181.84 198.29 184.28 200.41"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M207.76 283L226.34 249.46C226.71 248.795 227.25 248.24 227.906 247.853C228.562 247.467 229.309 247.262 230.07 247.26H231.6V285.82H209.42C209.089 285.82 208.765 285.733 208.478 285.569C208.191 285.405 207.952 285.169 207.785 284.884C207.617 284.599 207.527 284.276 207.522 283.945C207.518 283.615 207.6 283.289 207.76 283Z"
         fill="#263238"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M210.74 285.82H248.08C248.731 285.819 249.369 285.644 249.93 285.313C250.491 284.983 250.953 284.509 251.27 283.94L270.42 249.36C270.538 249.144 270.597 248.902 270.593 248.656C270.589 248.41 270.521 248.17 270.396 247.958C270.271 247.746 270.093 247.571 269.88 247.448C269.667 247.326 269.426 247.261 269.18 247.26H231.39C230.628 247.263 229.88 247.469 229.223 247.855C228.566 248.242 228.023 248.795 227.65 249.46L209.08 283C208.92 283.289 208.838 283.615 208.842 283.945C208.847 284.276 208.937 284.599 209.105 284.884C209.273 285.169 209.511 285.405 209.798 285.569C210.085 285.733 210.409 285.82 210.74 285.82Z"
@@ -1400,8 +1400,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M210.74 285.82H248.08C248.731 285.819 249.369 285.644 249.93 285.313C250.491 284.983 250.953 284.509 251.27 283.94L270.42 249.36C270.538 249.144 270.597 248.902 270.593 248.656C270.589 248.41 270.521 248.17 270.396 247.958C270.271 247.746 270.093 247.571 269.88 247.448C269.667 247.326 269.426 247.261 269.18 247.26H231.39C230.628 247.263 229.88 247.469 229.223 247.855C228.566 248.242 228.023 248.795 227.65 249.46L209.08 283C208.92 283.289 208.838 283.615 208.842 283.945C208.847 284.276 208.937 284.599 209.105 284.884C209.273 285.169 209.511 285.405 209.798 285.569C210.085 285.733 210.409 285.82 210.74 285.82V285.82Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         d="M178.24 285.82H206.36C206.667 285.82 206.962 285.698 207.18 285.48C207.398 285.263 207.52 284.968 207.52 284.66V283.13H175.52C175.518 283.486 175.588 283.839 175.725 284.168C175.861 284.497 176.062 284.795 176.315 285.046C176.569 285.296 176.869 285.494 177.2 285.627C177.53 285.76 177.884 285.825 178.24 285.82Z"
@@ -1415,8 +1415,8 @@ export default function Svg8({ width, height, color }: ISvgProps) {
       <path
         d="M178.24 285.82H206.36C206.667 285.82 206.962 285.698 207.18 285.48C207.398 285.263 207.52 284.968 207.52 284.66V283.13H175.52C175.518 283.486 175.588 283.839 175.725 284.168C175.861 284.497 176.062 284.795 176.315 285.046C176.569 285.296 176.869 285.494 177.2 285.627C177.53 285.76 177.884 285.825 178.24 285.82Z"
         stroke="#263238"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -1,37 +1,37 @@
-import Svg1 from './IllustrationSvgs/svg1';
-import Svg2 from './IllustrationSvgs/svg2';
-import Svg3 from './IllustrationSvgs/svg3';
-import Svg4 from './IllustrationSvgs/svg4';
-import Svg5 from './IllustrationSvgs/svg5';
-import Svg6 from './IllustrationSvgs/svg6';
-import Svg7 from './IllustrationSvgs/svg7';
-import Svg8 from './IllustrationSvgs/svg8';
-import Svg9 from './IllustrationSvgs/svg9';
-import Svg10 from './IllustrationSvgs/svg10';
-import Svg11 from './IllustrationSvgs/svg11';
-import Svg12 from './IllustrationSvgs/svg12';
-import Svg13 from './IllustrationSvgs/svg13';
-import Svg14 from './IllustrationSvgs/svg14';
-import Svg15 from './IllustrationSvgs/svg15';
-import Svg16 from './IllustrationSvgs/svg16';
+import Microsites from './IllustrationSvgs/microsites';
+import Confirmed from './IllustrationSvgs/confirmed';
+import FliyingKite from './IllustrationSvgs/flyingKite';
+import Globalization from './IllustrationSvgs/globalization';
+import HotelBooking from './IllustrationSvgs/hotelBooking';
+import Journey from './IllustrationSvgs/journey';
+import Nootebok from './IllustrationSvgs/notebook';
+import OnlinePage from './IllustrationSvgs/onlinePage';
+import Photo from './IllustrationSvgs/photo';
+import Relaxation from './IllustrationSvgs/relaxation';
+import RoadTrip from './IllustrationSvgs/roadTrip';
+import SeeYouSoon from './IllustrationSvgs/seeYouSoon';
+import SetUpWizard from './IllustrationSvgs/setUpWizard';
+import Travelers from './IllustrationSvgs/travelers';
+import Traveling from './IllustrationSvgs/traveling';
+import Trip from './IllustrationSvgs/trip';
 
 export const illustrationsRenders = {
-  Svg1,
-  Svg2,
-  Svg3,
-  Svg4,
-  Svg5,
-  Svg6,
-  Svg7,
-  Svg8,
-  Svg9,
-  Svg10,
-  Svg11,
-  Svg12,
-  Svg13,
-  Svg14,
-  Svg15,
-  Svg16,
+  Microsites,
+  Confirmed,
+  FliyingKite,
+  Globalization,
+  HotelBooking,
+  Journey,
+  Nootebok,
+  OnlinePage,
+  Photo,
+  Relaxation,
+  RoadTrip,
+  SeeYouSoon,
+  SetUpWizard,
+  Travelers,
+  Traveling,
+  Trip,
 } as const;
 export interface ISvgProps {
   width?: number;

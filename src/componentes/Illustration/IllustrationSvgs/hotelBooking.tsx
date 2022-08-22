@@ -1,7 +1,7 @@
 import React from 'react';
 import { ISvgProps } from '../constants';
 
-export default function Svg5({ width, height, color }: ISvgProps) {
+export default function HotelBooking({ width, height, color }: ISvgProps) {
   return (
     <svg
       width={width}
@@ -50,54 +50,54 @@ export default function Svg5({ width, height, color }: ISvgProps) {
         d="M433.201 32.6385H92.3345V436.343H433.201V32.6385Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M400.168 37.3047C400.168 37.8472 400.007 38.3776 399.706 38.8287C399.405 39.2798 398.976 39.6314 398.475 39.839C397.974 40.0466 397.422 40.1009 396.89 39.9951C396.358 39.8892 395.869 39.628 395.486 39.2443C395.102 38.8607 394.841 38.372 394.735 37.8398C394.629 37.3077 394.683 36.7562 394.891 36.255C395.099 35.7537 395.45 35.3253 395.901 35.0239C396.352 34.7225 396.883 34.5616 397.425 34.5616C398.153 34.5616 398.85 34.8506 399.365 35.3651C399.879 35.8795 400.168 36.5772 400.168 37.3047Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M410.457 37.3047C410.457 37.8472 410.296 38.3776 409.995 38.8287C409.694 39.2798 409.265 39.6314 408.764 39.839C408.263 40.0466 407.711 40.1009 407.179 39.9951C406.647 39.8892 406.158 39.628 405.775 39.2443C405.391 38.8607 405.13 38.372 405.024 37.8398C404.918 37.3077 404.972 36.7562 405.18 36.255C405.388 35.7537 405.739 35.3253 406.19 35.0239C406.641 34.7225 407.172 34.5616 407.714 34.5616C408.442 34.5616 409.14 34.8506 409.654 35.3651C410.168 35.8795 410.457 36.5772 410.457 37.3047Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M420.746 37.3048C420.746 37.8464 420.586 38.3759 420.286 38.8265C419.985 39.2772 419.558 39.6288 419.058 39.837C418.558 40.0452 418.007 40.1007 417.476 39.9966C416.944 39.8924 416.456 39.6333 416.071 39.2517C415.687 38.8702 415.424 38.3834 415.316 37.8527C415.207 37.322 415.259 36.7711 415.463 36.2695C415.667 35.768 416.016 35.3381 416.464 35.0342C416.912 34.7303 417.441 34.5659 417.982 34.5617C418.344 34.5589 418.703 34.6278 419.038 34.7644C419.374 34.9011 419.679 35.1027 419.936 35.3577C420.193 35.6127 420.396 35.916 420.536 36.2502C420.675 36.5844 420.746 36.9428 420.746 37.3048Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M433.201 41.5506H92.3345V445.255H433.201V41.5506Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M187.501 64.7459V57.389C187.501 55.5205 186.76 53.7284 185.439 52.4062C184.119 51.0839 182.328 50.3397 180.46 50.3369H108.341C106.471 50.3369 104.677 51.0799 103.354 52.4024C102.032 53.725 101.289 55.5187 101.289 57.389V64.7459H92.3345V445.256H433.201V64.7459H187.501Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M279.252 64.7459V57.389C279.252 55.5187 278.509 53.725 277.187 52.4024C275.864 51.0799 274.071 50.3369 272.2 50.3369H200.082C198.219 50.3508 196.438 51.0995 195.125 52.4203C193.812 53.741 193.074 55.5268 193.072 57.389V64.7459H92.3345V445.256H433.201V64.7459H279.252Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M377.688 64.7459V57.389C377.688 55.5278 376.952 53.742 375.641 52.4209C374.33 51.0999 372.549 50.3508 370.688 50.3369H298.527C296.656 50.3369 294.861 51.0796 293.537 52.4018C292.213 53.724 291.468 55.5177 291.465 57.389V64.7459H92.3345V445.256H433.201V64.7459H377.688Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M298.78 264.402H195.373V335.07H298.78V264.402Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path d="M425.56 134.731H100.343V239.704H425.56V134.731Z" fill={color} />
       <path
@@ -108,529 +108,529 @@ export default function Svg5({ width, height, color }: ISvgProps) {
         d="M419.779 239.704H313.304V121.615L419.779 155.625V239.704Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M419.779 239.704H313.304V218.379L419.779 224.527V239.704Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M336.625 146.029L320.251 141.604V134.216L336.625 138.977V146.029Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M339.442 151.852L317.108 146.134V138.683L339.442 144.852V151.852Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M360.757 152.556L346.631 148.741V141.888L360.757 145.998V152.556Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M363.194 157.926L343.93 152.997V146.092L363.194 151.41V157.926Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M381.745 158.231L369.438 154.91V148.52L381.745 152.094V158.231Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M383.878 163.213L367.083 158.914V152.482L383.878 157.117V163.213Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M400.157 163.213L389.343 160.291V154.311L400.157 157.453V163.213Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M402.039 167.858L387.283 164.085V158.063L402.039 162.13V167.858Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M416.459 167.627L406.863 165.031V159.408L416.459 162.193V167.627Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M418.13 171.968L405.045 168.626V162.961L418.13 166.576V171.968Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M336.625 166.419L320.251 162.95V155.562L336.625 159.366V166.419Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M339.442 172.072L317.108 167.669V160.217L339.442 165.073V172.072Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M360.756 171.526L346.63 168.531V161.678L360.756 164.957V171.526Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M363.194 176.739L343.93 172.955V166.04L363.194 170.233V176.739Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M381.745 175.962L369.438 173.355V166.976L381.745 169.824V175.962Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M383.878 180.817L367.083 177.507V171.075L383.878 174.722V180.817Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M400.157 179.86L389.343 177.569V171.589L400.157 174.101V179.86Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M402.039 184.39L387.283 181.49V175.457L402.039 178.673V184.39Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M416.459 183.308L406.863 181.28V175.657L416.459 177.874V183.308Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M418.13 187.553L405.045 184.979V179.324L418.13 182.162V187.553Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M336.625 186.797L320.251 184.296V176.907L336.625 179.745V186.797Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M339.442 192.283L317.108 189.204V181.752L339.442 185.284V192.283Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M360.757 190.486L346.631 188.331V181.479L360.757 183.917V190.486Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M363.194 195.563L343.93 192.904V185.999L363.194 189.046V195.563Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M381.745 193.692L369.438 191.81V185.42L381.745 187.554V193.692Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M383.878 198.421L367.083 196.098V189.666L383.878 192.325V198.421Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M400.157 196.508L389.343 194.847V188.867L400.157 190.738V196.508Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M402.039 200.922L387.283 198.883V192.861L402.039 195.205V200.922Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M416.459 198.999L406.863 197.528V191.905L416.459 193.566V198.999Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M418.13 203.151L405.045 201.343V195.678L418.13 197.748V203.151Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M336.625 207.187L320.251 205.642V198.253L336.625 200.124V207.187Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M339.442 212.504L317.108 210.739V203.277L339.442 205.505V212.504Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M360.757 209.446L346.631 208.122V201.269L360.757 202.888V209.446Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M363.194 214.385L343.93 212.861V205.946L363.194 207.869V214.385Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M381.745 211.422L369.438 210.266V203.876L381.745 205.284V211.422Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M383.878 216.025L367.083 214.69V208.258L383.878 209.929V216.025Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M400.157 213.145L389.343 212.136V206.145L400.157 207.386V213.145Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M402.039 217.455L387.283 216.288V210.266L402.039 211.737V217.455Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M416.459 214.68L406.863 213.776V208.153L416.459 209.246V214.68Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M418.13 218.736L405.045 217.696V212.031L418.13 213.334V218.736Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M289.846 129.171H262.709V239.661H289.846V129.171Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.155 122.172H287.019V239.661H314.155V122.172Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M262.71 239.546L153.302 239.703V151.137L262.71 129.171V239.546Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M262.71 239.546L153.302 239.704V223.708L262.71 219.619V239.546Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M168.405 162.151L157.496 164.001V158.305L168.405 156.308V162.151Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M170.444 166.04L155.562 168.437V162.761L170.444 160.176V166.04Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M187.732 158.862L175.898 160.88V154.942L187.732 152.777V158.862Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M189.95 162.897L173.807 165.504V159.587L189.95 156.781V162.897Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.752 155.288L195.867 157.474V151.284L208.752 148.93V155.288Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M211.169 159.482L193.597 162.309V156.15L211.169 153.102V159.482Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M231.706 151.379L217.623 153.775V147.311L231.706 144.726V151.379Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M234.354 155.751L215.142 158.841V152.409L234.354 149.067V155.751Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M256.867 147.091L241.417 149.718V142.95L256.867 140.133V147.091Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M259.777 151.652L238.705 155.047V148.31L259.777 144.653V151.652Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M168.405 179.02L157.496 180.481V174.774L168.405 173.187V179.02Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M170.444 182.982L155.562 184.832V179.156L170.444 177.117V182.982Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M187.732 176.445L175.898 178.021V172.083L187.732 170.36V176.445Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M189.95 180.564L173.807 182.572V176.655L189.95 174.448V180.564Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.752 173.639L195.867 175.352V169.161L208.752 167.28V173.639Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M211.169 177.927L193.597 180.113V173.944L211.169 171.537V177.927Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M231.706 170.57L217.623 172.451V165.987L231.706 163.927V170.57Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M234.354 175.047L215.142 177.433V170.99L234.354 168.363V175.047Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M256.867 167.217L241.417 169.277V162.509L256.867 160.249V167.217Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M259.777 171.883L238.705 174.5V167.764L259.777 164.884V171.883Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M168.405 195.888L157.496 196.95V191.243L168.405 190.055V195.888Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M170.444 199.935L155.562 201.238V195.563L170.444 194.07V199.935Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M187.732 194.018L175.898 195.163V189.236L187.732 187.943V194.018Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M189.95 198.222L173.807 199.64V193.734L189.95 192.115V198.222Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.752 191.989L195.867 193.24V187.049L208.752 185.641V191.989Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M211.169 196.361L193.597 197.906V191.747L211.169 189.981V196.361Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M231.706 189.772L217.623 191.127V184.664L231.706 183.119V189.772Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M234.354 194.333L215.142 196.014V189.582L234.354 187.659V194.333Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M256.867 187.333L241.417 188.825V182.057L256.867 180.365V187.333Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M259.777 192.115L238.705 193.954V187.218L259.777 185.105V192.115Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M168.405 212.767L157.496 213.419V207.722L168.405 206.924V212.767Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M170.444 216.876L155.562 217.633V211.958L170.444 211.012V216.876Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M187.732 211.6L175.898 212.315V206.377L187.732 205.515V211.6Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M189.95 215.888L173.807 216.708V210.802L189.95 209.772V215.888Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.752 210.339L195.867 211.117V204.926L208.752 203.991V210.339Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M211.169 214.806L193.597 215.699V209.54L211.169 208.426V214.806Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M231.706 208.963L217.623 209.814V203.34L231.706 202.32V208.963Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M234.354 213.629L215.142 214.607V208.175L234.354 206.955V213.629Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M256.867 207.449L241.417 208.384V201.616L256.867 200.491V207.449Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M259.777 212.336L238.705 213.408V206.671L259.777 205.336V212.336Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M310.582 239.704H274.113L303.288 112.524L310.582 120.28V239.704Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M303.288 239.704H266.829V120.354L303.288 112.524V239.704Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M319.505 259.126C317.066 259.126 314.727 260.095 313.003 261.819C311.278 263.544 310.309 265.883 310.309 268.322C310.309 273.409 319.505 283.793 319.505 283.793C319.505 283.793 328.712 273.409 328.712 268.322C328.709 265.882 327.738 263.543 326.012 261.819C324.285 260.094 321.945 259.126 319.505 259.126ZM319.505 271.654C318.882 271.654 318.272 271.469 317.754 271.122C317.235 270.776 316.831 270.283 316.592 269.707C316.354 269.131 316.291 268.497 316.413 267.886C316.534 267.274 316.835 266.712 317.276 266.271C317.717 265.83 318.278 265.53 318.89 265.408C319.502 265.287 320.136 265.349 320.712 265.588C321.288 265.826 321.78 266.23 322.127 266.749C322.473 267.267 322.658 267.877 322.658 268.501C322.658 269.337 322.326 270.139 321.735 270.73C321.143 271.321 320.341 271.654 319.505 271.654Z"
@@ -681,41 +681,41 @@ export default function Svg5({ width, height, color }: ISvgProps) {
         d="M283.183 280.503H210.991V307.124H283.183V280.503Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M215.143 303.026H278.969C280.084 303.026 281.154 303.469 281.942 304.257C282.73 305.046 283.173 306.115 283.173 307.23V326.085H210.939V307.209C210.945 306.098 211.39 305.034 212.178 304.25C212.965 303.466 214.032 303.026 215.143 303.026Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M234.406 302.343L231.296 301.628H217.622L213.786 302.343L214.753 299.474V291.56L213.786 288.68L217.748 289.521H231.895L234.406 288.68L233.45 292.033V298.749L234.406 302.343Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M256.467 302.343L253.356 301.628H239.682L235.846 302.343L236.813 299.474V291.56L235.846 288.68L239.808 289.521H253.955L256.467 288.68L255.51 292.033V298.749L256.467 302.343Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M278.527 302.343L275.416 301.628H261.743L257.907 302.343L258.863 299.474V291.56L257.907 288.68L261.869 289.521H276.015L278.527 288.68L277.571 292.033V298.749L278.527 302.343Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M195.08 326.074H298.644"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M205.21 296.594H203.602V303.562H205.21V296.594Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M209.771 283.992H199.051V297.392H209.771V283.992Z"
@@ -724,28 +724,28 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M210.307 304.098H198.515V326.074H210.307V304.098Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M210.307 304.098H198.515V307.314H210.307V304.098Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.164 309.458H200.124V314.544H208.164V309.458Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.164 316.962H200.124V322.048H208.164V316.962Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M290.97 296.594H289.362V303.562H290.97V296.594Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M295.521 283.992H284.801V297.392H295.521V283.992Z"
@@ -754,87 +754,87 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M296.058 304.098H284.266V326.074H296.058V304.098Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M296.058 304.098H284.266V307.314H296.058V304.098Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M293.914 309.458H285.874V314.544H293.914V309.458Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M293.914 316.962H285.874V322.048H293.914V316.962Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M210.307 394.682H198.515V416.659H210.307V394.682Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M210.307 394.682H198.515V397.899H210.307V394.682Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.164 400.042H200.124V405.129H208.164V400.042Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M208.164 407.546H200.124V412.633H208.164V407.546Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M296.058 394.682H284.266V416.659H296.058V394.682Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M296.058 394.682H284.266V397.899H296.058V394.682Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M293.914 400.042H285.874V405.129H293.914V400.042Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M293.914 407.546H285.874V412.633H293.914V407.546Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M298.78 354.997H195.373V425.666H298.78V354.997Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M283.183 371.088H210.991V397.709H283.183V371.088Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M215.142 393.621H278.968C280.083 393.621 281.153 394.064 281.941 394.852C282.729 395.64 283.172 396.71 283.172 397.825V416.679H210.938V397.804C210.944 396.692 211.389 395.628 212.177 394.844C212.964 394.061 214.031 393.621 215.142 393.621Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M195.08 416.659H298.644"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M109.202 87.5946V94.7623H107.426V78.8294H109.202V85.9971H113.112V78.8294H114.888V94.7623H113.112V87.5946H109.202Z"
@@ -887,47 +887,47 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M168.173 105.555H107.426V115.792H168.173V105.555Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M239.84 105.555H179.093V115.792H239.84V105.555Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M304.676 57.778H364.057"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M410.426 328.049H393.368V338.286H410.426V328.049Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M389.953 328.049H372.895V338.286H389.953V328.049Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 299.39H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 306.893H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 314.397H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 321.912H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M319.505 349.364C317.066 349.364 314.727 350.333 313.003 352.057C311.278 353.782 310.309 356.121 310.309 358.56C310.309 363.647 319.505 374.031 319.505 374.031C319.505 374.031 328.712 363.647 328.712 358.56C328.709 356.12 327.738 353.781 326.012 352.057C324.285 350.332 321.945 349.364 319.505 349.364ZM319.505 361.892C318.882 361.892 318.272 361.707 317.754 361.36C317.235 361.014 316.831 360.521 316.592 359.945C316.354 359.369 316.291 358.735 316.413 358.124C316.534 357.512 316.835 356.95 317.276 356.509C317.717 356.068 318.278 355.768 318.89 355.646C319.502 355.525 320.136 355.587 320.712 355.826C321.288 356.064 321.78 356.469 322.127 356.987C322.473 357.506 322.658 358.115 322.658 358.739C322.658 359.575 322.326 360.377 321.735 360.968C321.143 361.559 320.341 361.892 319.505 361.892Z"
@@ -977,62 +977,62 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M410.426 418.287H393.368V428.524H410.426V418.287Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M389.953 418.287H372.895V428.524H389.953V418.287Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 389.626H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 397.131H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 404.635H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M314.197 412.149H411.792"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
-      <path d="M207.082 57.778H266.452" stroke="white" stroke-miterlimit="10" />
-      <path d="M115.624 57.778H174.994" stroke="white" stroke-miterlimit="10" />
+      <path d="M207.082 57.778H266.452" stroke="white" strokeMiterlimit="10" />
+      <path d="M115.624 57.778H174.994" stroke="white" strokeMiterlimit="10" />
       <path
         d="M225.113 373.098L215.794 382.417L225.113 391.736L234.432 382.417L225.113 373.098Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M246.932 373.099L237.613 382.418L246.932 391.737L256.251 382.418L246.932 373.099Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M268.742 373.096L259.423 382.416L268.742 391.735L278.061 382.416L268.742 373.096Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M281.659 357.319H212.504V365.212H281.659V357.319Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M274.575 363.237H219.588V365.213H274.575V363.237Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M425.55 248.626H417.321V429.753H425.55V248.626Z"
@@ -1046,7 +1046,7 @@ export default function Svg5({ width, height, color }: ISvgProps) {
         d="M145.924 170.474C145.924 170.474 147.059 177.043 145.63 180.469C144.201 183.895 142.204 184.747 141.636 186.176C141.069 187.605 142.204 191.031 142.498 192.482C142.792 193.932 143.349 195.341 141.069 195.635C140.024 195.784 138.971 195.879 137.916 195.919C137.916 195.919 132.493 202.771 128.783 202.771C125.073 202.771 121.941 197.033 117.401 189.287C112.86 181.541 115.971 177.011 121.394 173.301C126.817 169.591 145.924 170.474 145.924 170.474Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M138.147 186.207C137.685 187.385 136.949 188.194 136.508 188.015C136.066 187.836 136.087 186.754 136.508 185.577C136.928 184.4 137.706 183.601 138.147 183.769C138.589 183.937 138.62 185.083 138.147 186.207Z"
@@ -1055,150 +1055,150 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M137.37 181.036C137.37 181.036 140.218 178.756 141.647 182.182"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M131.358 172.471L130.506 242.141C130.506 242.141 125.073 242.425 118.22 242.141C111.368 241.857 101.667 238.988 90.5269 231.862C79.3865 224.737 83.9583 201.899 83.9583 201.899L101.089 181.058L131.358 172.471Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M107.942 150.779C107.942 150.779 101.951 158.199 99.3764 164.768C96.8015 171.336 99.9544 178.189 99.9544 178.189L145.63 162.771C145.63 162.771 145.63 159.05 139.64 153.911C133.649 148.772 115.94 146.775 111.946 147.353C107.952 147.931 107.942 150.779 107.942 150.779Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M110.801 133.07C110.801 133.07 98.5251 136.79 96.2445 142.529C93.9638 148.267 100.238 153.942 104.516 155.372C108.793 156.801 121.647 152.219 123.654 147.952C125.662 143.685 124.758 138.84 121.079 135.077C117.401 131.315 112.23 132.534 110.801 133.07Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M107.658 171.62C107.658 171.62 100.238 174.468 98.1993 175.614C96.1604 176.759 97.0537 179.04 97.9155 180.753C98.7773 182.466 98.483 184.179 99.9124 184.179C101.342 184.179 128.457 175.33 137.885 173.049C147.312 170.769 148.163 173.049 148.731 170.191C149.298 167.332 149.876 161.341 147.879 159.912C145.883 158.483 122.792 165.051 107.658 171.62Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M63.6957 321.374L70.2538 377.886C70.2538 377.886 61.4045 391.875 59.1239 402.153C56.8432 412.432 45.1353 436.699 45.1353 436.699L55.6977 442.406C55.6977 442.406 75.1094 413.567 81.3943 403.572C87.6792 393.577 90.8532 389.3 90.8532 385.59C90.8532 381.88 98.8512 327.659 98.8512 327.659L63.6957 321.374Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M61.9823 442.102C61.9823 442.102 66.0076 443.826 65.0512 446.516C64.0948 449.207 52.9754 453.421 52.5865 453.989C52.1976 454.556 61.9823 442.102 61.9823 442.102Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M40.311 430.404C40.889 430.982 63.1384 441.334 63.1384 441.334C63.1384 441.334 54.1209 455.186 52.2397 458.213C50.3584 461.24 55.1089 468.187 56.4436 470.678C57.7784 473.169 65.6502 477.583 67.1847 478.35C68.7191 479.117 67.563 480.074 67.1847 482.754C66.8063 485.434 66.0286 486.012 64.1158 486.012C62.203 486.012 49.7278 484.677 45.7025 482.375C41.6772 480.074 40.7209 476.069 38.9972 474.514C37.2736 472.958 36.6956 472.979 36.6956 472.979L34.9614 475.47C34.9614 475.47 32.6703 475.659 28.8342 473.169C26.5396 471.678 24.7369 469.543 23.6528 467.031C23.6528 467.031 27.6781 459.747 30.3686 457.824C33.0592 455.901 35.3503 451.886 36.1175 449.416C36.8848 446.946 40.311 430.404 40.311 430.404Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M55.75 453.264C55.75 453.264 60.4899 447.725 62.5499 450.111C64.6098 452.496 55.75 453.264 55.75 453.264Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M55.75 453.263C55.75 453.263 65.8815 455.953 63.5063 456.742C61.1311 457.53 55.75 453.263 55.75 453.263Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M55.9072 461.019C55.1503 458.496 55.0958 455.814 55.7496 453.263C56.9483 457.237 57.7441 461.321 58.1248 465.454"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M60.4476 482.754C55.6551 482.375 45.4921 479.496 41.8451 473.547C38.7763 468.544 36.6743 470.867 31.3353 467.609C29.191 466.407 27.5306 464.497 26.6374 462.207C24.9978 464.624 23.6631 467.031 23.6631 467.031C24.7472 469.543 26.5499 471.678 28.8444 473.169C32.6805 475.66 34.9717 475.47 34.9717 475.47L36.7058 472.98C36.7058 472.98 37.2734 472.98 39.0075 474.514C40.7416 476.048 41.6875 480.074 45.7128 482.375C49.7381 484.677 62.2028 486.012 64.1261 486.012C66.0494 486.012 66.7745 485.455 67.1634 482.859C65.2927 482.943 62.8439 482.943 60.4476 482.754Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M72.5449 324.518L100.522 383.877C100.522 383.877 98.2415 397.015 101.09 406.715C103.938 416.416 117.905 442.974 117.905 442.974L119.335 447.262L131.327 441.261C131.327 441.261 123.907 417.572 122.194 408.145C120.48 398.717 121.91 385.874 119.041 377.025C116.171 368.176 107.049 323.95 107.049 323.95L72.5449 324.518Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M73.627 331.328L90.0959 367.324"
         stroke="#858585"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M136.319 444.898C136.319 444.898 137.906 435.239 139.167 435.239C140.428 435.239 145.473 436.185 143.445 439.359C141.416 442.533 137.139 450.594 137.139 450.594L136.319 444.898Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M135.352 436.416L112.514 446.978L126.502 470.1C126.993 473.144 127.858 476.117 129.077 478.949C130.79 482.375 131.642 483.805 131.642 483.805L143.917 479.811C143.917 479.811 143.917 477.814 145.346 477.53C146.081 477.432 146.826 477.453 147.554 477.593C148.778 477.798 150.036 477.61 151.148 477.057C155.72 474.787 167.354 468.996 169.404 467.851C171.978 466.421 172.189 462.68 171.327 461.25C170.465 459.821 167.617 458.098 164.758 458.098C161.9 458.098 151.095 459.527 147.06 458.381C143.024 457.236 142.204 457.814 140.491 455.817C138.778 453.82 135.352 436.416 135.352 436.416Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M137.106 450.594C137.106 450.594 141.857 445.055 143.917 447.441C145.977 449.827 137.106 450.594 137.106 450.594Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M137.106 450.593C137.106 450.593 147.238 453.284 144.863 454.082C142.488 454.881 137.106 450.593 137.106 450.593Z"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M137.264 458.34C136.514 455.816 136.46 453.136 137.107 450.583C138.31 454.556 139.106 458.641 139.482 462.775"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M169.403 467.851C171.715 465.822 172.199 462.333 171.201 461.072C165.045 465.867 158.342 469.913 151.232 473.127C137.569 479.317 132.188 479.317 129.445 479.653C130.916 482.554 130.496 483.657 131.662 483.857C141.121 485.034 143.938 479.863 143.938 479.863C143.938 479.863 143.938 477.867 145.367 477.583C146.063 477.467 146.773 477.467 147.469 477.583C148.846 477.793 151.673 478.213 152.892 477.583C157.622 475.218 164.695 472.002 169.403 467.851Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M109.949 226.723C109.949 226.723 122.561 294.827 127.08 308.532C129.741 316.295 131.559 324.321 132.503 332.473L111.368 334.47L109.949 226.723Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M85.3876 198.168C85.3876 198.168 75.9288 207.879 68.8346 227.291C61.7405 246.703 57.1266 298.821 55.4135 308.217C53.7004 317.613 52.8386 331.128 54.5517 331.696C56.2648 332.264 82.5395 339.978 97.3794 339.978C112.219 339.978 120.795 340.262 120.795 338.265C120.795 336.268 117.642 248.679 114.794 233.828C111.946 218.978 107.658 217.559 103.097 208.699C98.5355 199.839 85.3876 198.168 85.3876 198.168Z"
         fill="#7D7D7D"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M109.371 215.562C106.848 210.241 103.671 205.256 99.9125 200.722C93.9113 193.586 89.6338 186.439 85.9238 188.73C82.2139 191.021 78.4934 195.866 79.3552 199.009C80.217 202.151 97.4321 210.16 101.09 212.409C104.747 214.658 108.52 219.009 109.371 215.562Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M110.044 221.384C110.044 221.384 99.8598 215.372 92.2822 218.231C87.3734 220.262 82.9946 223.39 79.4812 227.375L76.8643 216.917C76.8643 216.917 87.3111 208.825 94.8887 208.825C102.466 208.825 108.184 213.281 110.044 221.384Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M152.966 237.044L151.589 235.993L164.695 213.365C164.756 213.259 164.839 213.167 164.939 213.095C165.039 213.024 165.153 212.974 165.273 212.95C165.394 212.927 165.518 212.929 165.637 212.957C165.757 212.985 165.869 213.038 165.966 213.113C166.134 213.239 166.249 213.422 166.29 213.628C166.33 213.833 166.294 214.046 166.187 214.227L152.966 237.044Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M138.62 243.865C140.512 242.363 141.856 240.28 142.446 237.937C143.181 234.301 143.991 228.93 145.388 227.753C146.786 226.576 152.745 224.6 153.691 224.201C154.637 223.802 156.539 224.201 155.415 226.913C154.29 229.624 150.36 230.517 150.36 230.517L155.121 232.945C155.121 232.945 157.99 227.407 158.831 227.585C159.671 227.764 159.997 228.983 160.554 232.01C161.111 235.037 159.976 236.214 158.4 238.316C156.823 240.418 157.096 241.837 155.804 243.907C154.511 245.977 144.726 252.346 143.507 252.725C142.288 253.103 138.62 243.865 138.62 243.865Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M90.2433 223.013C90.2433 223.013 85.6715 229.865 90.2433 241.857C94.8151 253.849 104.81 285.536 108.236 284.947C111.662 284.359 146.208 258.389 146.776 255.825C147.343 253.26 139.923 244.117 139.072 243.213C138.221 242.309 131.925 247.49 127.648 249.203C123.37 250.917 116.802 254.448 116.802 254.448C116.802 254.448 113.376 225.02 108.236 219.902C103.097 214.784 97.6633 217.905 96.812 218.189"
@@ -1207,59 +1207,59 @@ export default function Svg5({ width, height, color }: ISvgProps) {
       <path
         d="M90.2433 223.013C90.2433 223.013 85.6715 229.865 90.2433 241.857C94.8151 253.849 104.81 285.536 108.236 284.947C111.662 284.359 146.208 258.389 146.776 255.825C147.343 253.26 139.923 244.117 139.072 243.213C138.221 242.309 131.925 247.49 127.648 249.203C123.37 250.917 116.802 254.448 116.802 254.448C116.802 254.448 113.376 225.02 108.236 219.902C103.097 214.784 97.6633 217.905 96.812 218.189"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M137.359 263.843L133.355 257.558L137.065 254.7L140.785 261.268L137.359 263.843Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M78.0838 215.33C78.3886 216.465 78.3676 236.697 77.5163 256.928C76.665 277.16 72.3875 299.64 70.3906 308.511C68.3937 317.381 63.2649 318.474 54.4366 317.907C45.6083 317.339 33.0596 315.058 27.3632 310.497C21.6669 305.936 22.2344 295.972 25.3663 287.701C28.4983 279.43 33.3223 253.229 33.3223 242.12C33.3223 234.006 34.1736 225.462 36.9167 217.79C41.52 204.989 51.9037 205.052 63.8009 205.43C70.6218 205.651 76.192 208.362 78.0838 215.33Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M77.3477 213.26C74.983 207.827 69.8962 205.63 63.8215 205.43C51.9033 205.041 41.5196 204.989 36.9373 217.79C34.1942 225.462 33.3429 234.007 33.3429 242.12C33.3429 253.229 28.4978 279.441 25.3659 287.702C22.4126 295.489 21.74 304.78 26.4169 309.646C25.429 305.442 27.4048 296.582 33.3324 282.573C40.4581 265.757 39.8905 237.275 39.8905 237.275C39.8905 237.275 39.8905 218.179 42.1712 213.618C44.4518 209.056 53.2801 209.634 66.6697 211.053C70.2973 211.407 73.8769 212.147 77.3477 213.26Z"
         fill={color}
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M77.7994 220.176L78.2408 219.787C78.2656 218.3 78.213 216.812 78.0832 215.331C76.1914 208.363 70.6212 205.651 63.8213 205.43C51.9031 205.041 41.5194 204.989 36.9371 217.79C34.194 225.462 33.3427 234.007 33.3427 242.12C33.275 245.71 33.0013 249.293 32.5229 252.851C34.3306 254.059 36.9896 255.321 37.904 252.945C39.3333 249.235 41.057 225.62 41.8977 218.746C42.7385 211.873 51.5773 212.199 62.1292 213.618C72.6811 215.036 77.7994 220.176 77.7994 220.176Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M53.0066 283.718L51.0098 252.084L66.9637 253.513L64.9774 285.137L53.0066 283.718Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M42.7495 280.302L43.0333 261.774L58.4197 264.338L56.4228 284.853L42.7495 280.302Z"
         fill="white"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M71.809 278.621C50.1587 280.902 38.4717 275.195 38.4717 275.195C38.4717 275.195 31.924 293.157 29.9272 299.988C27.9303 306.819 31.924 308.249 41.0361 311.391C50.1481 314.534 63.832 317.371 66.3964 312.526C68.9608 307.681 71.809 278.621 71.809 278.621Z"
         fill="#263238"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M468.43 486.013H476.134"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
       <path
         d="M14.4043 486.013H457.921"
         stroke="#263238"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
       />
     </svg>
   );

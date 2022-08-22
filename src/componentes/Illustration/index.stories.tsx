@@ -15,19 +15,19 @@ export const DefaultIllustration = Template.bind({});
 DefaultIllustration.args = {
   color: 'primary',
   size: 'small',
-  name: 'Svg3',
+  name: 'Traveling',
 };
 
 export const SecondaryColorAndLarge = Template.bind({});
 SecondaryColorAndLarge.args = {
   color: 'secondary',
   size: 'large',
-  name: 'Svg1',
+  name: 'SeeYouSoon',
 };
 
 export const FullCostum = Template.bind({});
 FullCostum.args = {
   color: '#4C6210',
-  name: 'Svg1',
+  name: 'Relaxation',
   size: 450,
 };
