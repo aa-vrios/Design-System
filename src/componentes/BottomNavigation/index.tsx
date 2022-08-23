@@ -5,19 +5,19 @@ import {
   BottomNavigationProps,
 } from '@mui/material';
 
-interface IBottonNavigationOptions {
+interface IBottomNavigationOptions {
   label: string;
   icon: ReactElement;
 }
 
-interface IBottonNavigation extends BottomNavigationProps {
-  options: IBottonNavigationOptions[];
+interface IBottomNavigation extends BottomNavigationProps {
+  options: IBottomNavigationOptions[];
 }
 
-export default function BottonNavigation({
+export default function BottomNavigation({
   options,
   ...props
-}: IBottonNavigation) {
+}: IBottomNavigation) {
   return (
     <MaterialBottomNavigation {...props}>
       {options.map(({ label, icon }) => (

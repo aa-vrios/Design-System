@@ -1,16 +1,16 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
-import BottonNavigation from '.';
+import BottomNavigation from '.';
 
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 
 export default {
-  title: 'BottonNavigation',
-  component: BottonNavigation,
-} as ComponentMeta<typeof BottonNavigation>;
+  title: 'BottomNavigation',
+  component: BottomNavigation,
+} as ComponentMeta<typeof BottomNavigation>;
 
-const Template: ComponentStory<typeof BottonNavigation> = (args) => (
-  <BottonNavigation {...args} />
+const Template: ComponentStory<typeof BottomNavigation> = (args) => (
+  <BottomNavigation {...args} />
 );
 
 export const General = Template.bind({});
