@@ -22,3 +22,4 @@ export { default as Ratings } from './componentes/Rating';
 export { default as Progress } from './componentes/Progress';
 export { default as Icon } from './componentes/Icon';
 export { default as Grid } from './componentes/Grid';
+export { default as Divider } from './componentes/Divider';
