@@ -21,3 +21,4 @@ export { default as Modal } from './componentes/Modal';
 export { default as Ratings } from './componentes/Rating';
 export { default as Progress } from './componentes/Progress';
 export { default as Icon } from './componentes/Icon';
+export { default as Grid } from './componentes/Grid';
