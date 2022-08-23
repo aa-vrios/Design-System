@@ -33,7 +33,6 @@ describe('testeo del componente BottonNavigation', () => {
       <BottomNavigation options={defaultProps.options} />,
     );
     const buttons = container.querySelectorAll('button');
-    console.log(buttons.length);
     expect(buttons.length).toBe(defaultProps.options.length);
   });
 });

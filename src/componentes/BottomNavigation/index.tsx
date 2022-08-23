@@ -20,8 +20,8 @@ export default function BottomNavigation({
 }: IBottomNavigation) {
   return (
     <MaterialBottomNavigation {...props}>
-      {options.map(({ label, icon }) => (
-        <BottomNavigationAction key={label} label={label} icon={icon} />
+      {options.map(({ label, icon }, key) => (
+        <BottomNavigationAction key={key} label={label} icon={icon} />
       ))}
     </MaterialBottomNavigation>
   );
