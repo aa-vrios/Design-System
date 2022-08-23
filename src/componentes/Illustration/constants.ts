@@ -1,19 +1,19 @@
-import Microsites from './IllustrationSvgs/microsites';
-import Confirmed from './IllustrationSvgs/confirmed';
-import FliyingKite from './IllustrationSvgs/flyingKite';
-import Globalization from './IllustrationSvgs/globalization';
-import HotelBooking from './IllustrationSvgs/hotelBooking';
-import Journey from './IllustrationSvgs/journey';
-import Nootebok from './IllustrationSvgs/notebook';
-import OnlinePage from './IllustrationSvgs/onlinePage';
-import Photo from './IllustrationSvgs/photo';
-import Relaxation from './IllustrationSvgs/relaxation';
-import RoadTrip from './IllustrationSvgs/roadTrip';
-import SeeYouSoon from './IllustrationSvgs/seeYouSoon';
-import SetUpWizard from './IllustrationSvgs/setUpWizard';
-import Travelers from './IllustrationSvgs/travelers';
-import Traveling from './IllustrationSvgs/traveling';
-import Trip from './IllustrationSvgs/trip';
+import Microsites from './IllustrationSvgs/Microsites';
+import Confirmed from './IllustrationSvgs/Confirmed';
+import FliyingKite from './IllustrationSvgs/FlyingKite';
+import Globalization from './IllustrationSvgs/Globalization';
+import HotelBooking from './IllustrationSvgs/HotelBooking';
+import Journey from './IllustrationSvgs/Journey';
+import Nootebok from './IllustrationSvgs/Notebook';
+import OnlinePage from './IllustrationSvgs/OnlinePage';
+import Photo from './IllustrationSvgs/Photo';
+import Relaxation from './IllustrationSvgs/Relaxation';
+import RoadTrip from './IllustrationSvgs/RoadTrip';
+import SeeYouSoon from './IllustrationSvgs/SeeYouSoon';
+import SetUpWizard from './IllustrationSvgs/SetUpWizard';
+import Travelers from './IllustrationSvgs/Travelers';
+import Traveling from './IllustrationSvgs/Traveling';
+import Trip from './IllustrationSvgs/Trip';
 
 export const illustrationsRenders = {
   Microsites,
