@@ -12,3 +12,4 @@ npm-debug.log*
 #packs
 alquiler-argentina-demiurgo-*.tgz
 build-storybook.log
+/coverage
