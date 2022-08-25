@@ -1,31 +1,58 @@
 import React from 'react';
-import { EmptyState, Button } from '..';
-import { render } from '@testing-library/react';
+import { EmptyState } from '..';
+import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 describe('Rating', () => {
   test('It renders EmptyState', () => {
     const { container } = render(
       <EmptyState
-        illustration=""
+        illustrationProps={{
+          name: 'FliyingKite',
+          color: 'primary',
+        }}
         title="Title empty state"
         body="Lorem ipsum dolor sit amet consectetur."
       />,
     );
     const item = container.querySelector('.MuiGrid-root');
-    expect(item?.classList.contains('MuiGrid-container')).toBe(true);
+    expect(item?.classList.contains('MuiGrid-container')).toBeTruthy();
   });
 
   test('It renders EmptyState with a button', () => {
     const { container } = render(
       <EmptyState
-        illustration=""
+        illustrationProps={{
+          name: 'FliyingKite',
+          color: 'primary',
+        }}
         title="Title empty state"
         body="Lorem ipsum dolor sit amet consectetur."
-        button={<Button variant="contained" children="Label" />}
+        buttonProps={{ variant: 'contained', children: 'Label' }}
       />,
     );
     const item = container.querySelector('button');
-    expect(item?.classList.contains('MuiButton-root')).toBe(true);
+    expect(item?.classList.contains('MuiButton-root')).toBeTruthy();
+  });
+  test('It renders EmptyState with a button that has a callback', () => {
+    const func = jest.fn(() => console.log('Whoohoo!'));
+    render(
+      <EmptyState
+        illustrationProps={{
+          name: 'FliyingKite',
+          color: 'primary',
+        }}
+        title="Title empty state"
+        body="Lorem ipsum dolor sit amet consectetur."
+        buttonProps={{
+          variant: 'contained',
+          children: 'Label',
+          onClick: func,
+        }}
+      />,
+    );
+    const button = screen.getByText('Label');
+    fireEvent.click(button);
+    expect(func).toHaveBeenCalled();
   });
 });
