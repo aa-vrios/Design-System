@@ -38,6 +38,7 @@
   },
   "homepage": "https://gitlab.com/aa-dev/demiurgo#readme",
   "dependencies": {
+    "@alquiler-argentina/demiurgo": "^1.1.0",
     "@emotion/react": "^11.9.3",
     "@emotion/styled": "^11.9.3",
     "@mui/icons-material": "^5.6.2",
