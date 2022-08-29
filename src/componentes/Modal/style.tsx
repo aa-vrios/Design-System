@@ -5,6 +5,11 @@ export const styles = {
   large: { '& .MuiPaper-root': { width: '1200px', maxWidth: '1200px' } },
 };
 export const stylesModal = {
+  backdrop: {
+    '& .MuiBackdrop-root': {
+      backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    },
+  },
   container: {
     '& .MuiPaper-root': {
       borderRadius: '8px',

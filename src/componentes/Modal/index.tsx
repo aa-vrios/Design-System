@@ -7,6 +7,7 @@ import {
   DialogActions,
   styled,
   useMediaQuery,
+  Backdrop,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../Typography';
@@ -34,9 +35,11 @@ const DialogMUIStyled = styled(DialogMUI)(
   ({ size }: IStyledDialog) => styles[size],
 );
 
+const ModalStyled = styled(DialogMUI)((backdrop) => stylesModal.backdrop);
 const Dialog = ({ title, body, size, actions }: IDialog) => {
+  const { backdrop } = stylesModal;
   return (
-    <DialogMUIStyled open size={size}>
+    <DialogMUIStyled open size={size} sx={backdrop}>
       <DialogContent id="alert-dialog-title">
         <Typography variant="h6">{title}</Typography>
       </DialogContent>
@@ -57,11 +60,12 @@ const ModalCom = ({ title, body, handleClose }: IModal) => {
   const matches = useMediaQuery('(min-width:600px)');
   const { container, header, bodyContent, desk, button } = stylesModal;
   return (
-    <DialogMUI
+    <ModalStyled
       open
-      sx={matches ? { container, desk } : container}
+      sx={matches ? { container, desk } : { container }}
       fullScreen={!matches}
       scroll={'paper'}
+      PaperProps={{ elevation: 24 }}
     >
       <DialogContent sx={header}>
         <Typography variant="h6" fontWeight={700} id="alert-dialog-title">
@@ -78,7 +82,7 @@ const ModalCom = ({ title, body, handleClose }: IModal) => {
           {body}
         </DialogContentText>
       </DialogContent>
-    </DialogMUI>
+    </ModalStyled>
   );
 };
 const Modal = (props: IModal | IDialog) => {
