@@ -9,6 +9,7 @@ export const stylesModal = {
     '& .MuiPaper-root': {
       borderRadius: '8px',
       backgroundColor: '#FFFFFF',
+      color: 'rgba(0, 0, 0, .54)',
     },
   },
   header: {
@@ -24,5 +25,13 @@ export const stylesModal = {
   },
   desk: {
     '& .MuiPaper-root': { width: 328, maxWidth: 880, maxHeight: 768 },
+  },
+  button: {
+    '& ': {
+      color: 'rgba(0, 0, 0, .54)',
+    },
+    '&:hover': {
+      background: 'rgba(0, 0, 0, .09)',
+    },
   },
 };

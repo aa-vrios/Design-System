@@ -14,27 +14,27 @@ import Buttons from '../Button';
 import { styles, stylesModal } from './style';
 type Screen = 'xs' | 'small' | 'medium' | 'large';
 type Body = string | ReactElement;
-interface DialogProps extends DialogMUIProps {
+interface IDialog extends DialogMUIProps {
   variant: 'dialog';
   title: string;
   body: Body;
   size: Screen;
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
 }
-interface ModalProps extends DialogMUIProps {
+interface IModal extends DialogMUIProps {
   variant: 'modal';
   title: string;
   body: Body;
   handleClose: () => void;
 }
 interface IStyledDialog {
-  size: DialogProps['size'];
+  size: IDialog['size'];
 }
 const DialogMUIStyled = styled(DialogMUI)(
   ({ size }: IStyledDialog) => styles[size],
 );
 
-const Dialog: React.FC<DialogProps> = ({ title, body, size, actions }) => {
+const Dialog = ({ title, body, size, actions }: IDialog) => {
   return (
     <DialogMUIStyled open size={size}>
       <DialogContent id="alert-dialog-title">
@@ -53,9 +53,9 @@ const Dialog: React.FC<DialogProps> = ({ title, body, size, actions }) => {
     </DialogMUIStyled>
   );
 };
-const ModalCom: React.FC<ModalProps> = ({ title, body, handleClose }) => {
+const ModalCom = ({ title, body, handleClose }: IModal) => {
   const matches = useMediaQuery('(min-width:600px)');
-  const { container, header, bodyContent, desk } = stylesModal;
+  const { container, header, bodyContent, desk, button } = stylesModal;
   return (
     <DialogMUI
       open
@@ -67,7 +67,11 @@ const ModalCom: React.FC<ModalProps> = ({ title, body, handleClose }) => {
         <Typography variant="h6" fontWeight={700} id="alert-dialog-title">
           {title}
         </Typography>
-        <Buttons children={<CloseIcon />} onClick={handleClose}></Buttons>
+        <Buttons
+          sx={button}
+          children={<CloseIcon />}
+          onClick={handleClose}
+        ></Buttons>
       </DialogContent>
       <DialogContent sx={bodyContent}>
         <DialogContentText id="alert-dialog-description">
@@ -77,17 +81,15 @@ const ModalCom: React.FC<ModalProps> = ({ title, body, handleClose }) => {
     </DialogMUI>
   );
 };
-const Modal: React.FC<ModalProps | DialogProps> = (
-  props: ModalProps | DialogProps,
-) => {
+const Modal = (props: IModal | IDialog) => {
   const { variant } = props;
   if (variant === 'modal') {
-    const { title, body, handleClose }: ModalProps = props;
+    const { title, body, handleClose }: IModal = props;
     return (
       <ModalCom
+        open
         title={title}
         body={body}
-        open
         variant={'modal'}
         handleClose={handleClose}
       />
