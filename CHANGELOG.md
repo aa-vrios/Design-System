@@ -1,3 +1,34 @@
+# [1.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v1.1.0...v1.2.0) (2022-08-30)
+
+
+### Bug Fixes
+
+* **icon:** camelCase in svg props ([fc5dab1](https://gitlab.com/aa-dev/demiurgo/commit/fc5dab10a1c7190d2bbe5b8470426c498f147d10))
+* **illustration:** test FIx ([b967030](https://gitlab.com/aa-dev/demiurgo/commit/b9670300892ab4940804c0ada515d3dd97b806d3))
+* permitir poder agregar un elemento como hijo ([81c0439](https://gitlab.com/aa-dev/demiurgo/commit/81c043944cebd876bf8e2460b4abc523a0ede2a0))
+
+
+### Features
+
+* **add component buttonnavigation:** add component buttonNavigation ([bc26716](https://gitlab.com/aa-dev/demiurgo/commit/bc267160549317fa13bb702bd353b8b29c4274ac))
+* **add component buttonnavigation:** add component buttonNavigation ([f4e95ec](https://gitlab.com/aa-dev/demiurgo/commit/f4e95ecbf4d9f7b892692862c2c3f132827ab827))
+* **add component buttonnavigation:** add component ButtonNavigation ([0395f48](https://gitlab.com/aa-dev/demiurgo/commit/0395f488a52226907168ac39f0261ddcaf45f3ab))
+* **component:** added EmptyState component ([da6f70c](https://gitlab.com/aa-dev/demiurgo/commit/da6f70c55c1da84b78f63d9bbaa0bdc8e13f7a4a)), closes [#4](https://gitlab.com/aa-dev/demiurgo/issues/4)
+* **component:** added EmptyState component, plus tests ([5e4a88f](https://gitlab.com/aa-dev/demiurgo/commit/5e4a88f64f50b1520a488ad56b24d478ea1270f0))
+* **component:** added EmptyState component, plus tests ([b6cae98](https://gitlab.com/aa-dev/demiurgo/commit/b6cae988a0011d00beb5783bb01ee6db779a9b6c))
+* **component:** illustration ([fbb8612](https://gitlab.com/aa-dev/demiurgo/commit/fbb8612243cb3d63850a55d2673046b449852b12))
+* **divider:** new component ([cfacc48](https://gitlab.com/aa-dev/demiurgo/commit/cfacc487971d4317958015ced6e07b72f9c1f2c2))
+* **grid:** create Grid component ([25be47f](https://gitlab.com/aa-dev/demiurgo/commit/25be47fb0e209532326b3e051bfb5fdfa99d2d11))
+* **grid:** create Grid Component ([55bdbd3](https://gitlab.com/aa-dev/demiurgo/commit/55bdbd390596b60a8fa484ff3ad16ed1f288f3c5))
+* **grid:** create Grid Component ([1a8f58e](https://gitlab.com/aa-dev/demiurgo/commit/1a8f58e331275320373a1ec6e3bdcb266598e117))
+* **grid:** create Grid component (merge) ([7d73ffa](https://gitlab.com/aa-dev/demiurgo/commit/7d73ffa177aa281577446060fc7ced29dcc00a2f))
+* **icon:** icon new component ([910222d](https://gitlab.com/aa-dev/demiurgo/commit/910222deead63f1d1ef78ce49b2b30ffc525aafd))
+
+
+### Performance Improvements
+
+* **component:** illustration ([60723ac](https://gitlab.com/aa-dev/demiurgo/commit/60723ac7cf9ce3dcc5ea825a03bb543ca58341f5))
+
 # [1.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v1.0.3...v1.1.0) (2022-08-17)
 
 
