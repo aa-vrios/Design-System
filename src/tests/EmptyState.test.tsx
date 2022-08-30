@@ -3,7 +3,7 @@ import { EmptyState } from '..';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-describe('Rating', () => {
+describe('EmptyState component test suite', () => {
   test('It renders EmptyState', () => {
     const { container } = render(
       <EmptyState

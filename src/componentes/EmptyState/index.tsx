@@ -21,6 +21,24 @@ const StyledTypography = styled(Typography)`
   font-weight: 700;
 `;
 
+const StyledDiv = styled(`div`)(
+  ({ theme }) => `
+  width: ${theme.breakpoints.up('sm') ? '273px' : '220px'};
+  margin: 0 auto;
+  ${theme.breakpoints.up('sm')} {
+    margin: initial;
+  }
+`,
+);
+
+const StyledButton = styled(Button)(
+  (buttonProps) => `
+  background-color: ${buttonProps?.color};
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+`,
+);
+
 export default function EmptyState({
   illustrationProps,
   title,
@@ -29,24 +47,6 @@ export default function EmptyState({
 }: IEmptyState) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('sm'));
-
-  const StyledDiv = styled(`div`)(
-    (isDesktop) => `
-    width: ${isDesktop ? '273px' : '220px'};
-    margin: 0 auto;
-    ${theme.breakpoints.up('sm')} {
-      margin: initial;
-    }
-  `,
-  );
-
-  const StyledButton = styled(Button)(
-    (buttonProps) => `
-    background-color: ${buttonProps?.color};
-    padding: 1rem 1.5rem;
-    font-weight: 600;
-  `,
-  );
 
   return (
     <StyledContainer
