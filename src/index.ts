@@ -26,3 +26,4 @@ export { default as Divider } from './componentes/Divider';
 export { default as BottomNavigation } from './componentes/BottomNavigation';
 export { default as Illustration } from './componentes/Illustration';
 export { default as EmptyState } from './componentes/EmptyState';
+export { default as Accordion } from './componentes/Accordion';

@@ -1,0 +1,48 @@
+import * as React from 'react';
+import {
+  Accordion as AccordionMui,
+  AccordionSummary,
+  AccordionDetails,
+} from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
+import { styled } from '@mui/material';
+import Typography from '../Typography';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Grid from '../Grid';
+
+interface IAccordion {
+  accordionProps: {
+    title: string;
+    subtitle: string;
+    body: string | React.ReactNode;
+  }[];
+}
+
+const StyledAccordion = styled(AccordionMui)`
+  background-color: transparent;
+`;
+
+export default function Accordion({ accordionProps }: IAccordion) {
+  //
+
+  return (
+    <>
+      {accordionProps.map((elemento, i) => (
+        <StyledAccordion key={i} disableGutters>
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+            <Typography variant="h6">{elemento.title}</Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Grid container flexDirection="column">
+              <Grid item>
+                <Typography variant="body1">{elemento.subtitle}</Typography>
+              </Grid>
+              <Grid item>
+                <Typography variant="body2">{elemento.body}</Typography>{' '}
+              </Grid>
+            </Grid>
+          </AccordionDetails>
+        </StyledAccordion>
+      ))}
+    </>
+  );
+}
