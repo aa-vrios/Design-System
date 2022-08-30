@@ -7,12 +7,11 @@ import {
   DialogActions,
   styled,
   useMediaQuery,
-  Backdrop,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../Typography';
 import Buttons from '../Button';
-import { styles, stylesModal } from './style';
+//interfaces star/
 type Screen = 'xs' | 'small' | 'medium' | 'large';
 type Body = string | ReactElement;
 interface IDialog extends DialogMUIProps {
@@ -31,15 +30,56 @@ interface IModal extends DialogMUIProps {
 interface IStyledDialog {
   size: IDialog['size'];
 }
-const DialogMUIStyled = styled(DialogMUI)(
-  ({ size }: IStyledDialog) => styles[size],
-);
-
-const ModalStyled = styled(DialogMUI)((backdrop) => stylesModal.backdrop);
+//interfaces end/
+//styles star/
+const DialogMUIStyled = styled(DialogMUI)(({ size }: IStyledDialog) => {
+  const styles = {
+    xs: { '& .MuiPaper-root': { width: '444px', maxWidth: '444px' } },
+    small: { '& .MuiPaper-root': { width: '600px', maxWidth: '600px' } },
+    medium: { '& .MuiPaper-root': { width: '900px', maxWidth: '900px' } },
+    large: { '& .MuiPaper-root': { width: '1200px', maxWidth: '1200px' } },
+  };
+  return styles[size];
+});
+const ModalStyled = styled(DialogMUI)((props) => ({
+  desk: props.fullScreen === false ?? {
+    '& .MuiPaper-root': { width: 328, maxWidth: 880, maxHeight: 768 },
+  },
+  backdrop: {
+    '& .MuiBackdrop-root': {
+      backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    },
+  },
+  container: {
+    '& .MuiPaper-root': {
+      borderRadius: '8px',
+      backgroundColor: '#FFFFFF',
+      color: 'rgba(0, 0, 0, .54)',
+    },
+  },
+}));
+const HeadStyled = styled(DialogContent)({
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  borderBottom: 'solid 1px  rgba(0, 0, 0, 0.23)',
+  padding: '16px',
+  overflowY: 'hidden',
+  maxHeight: '7%',
+});
+const ButtonStyled = styled(Buttons)({
+  '& ': {
+    color: 'rgba(0, 0, 0, .54)',
+  },
+  '&:hover': {
+    background: 'rgba(0, 0, 0, .09)',
+  },
+});
+//styles end/
+//components Dialog ModalCom and Modal /
 const Dialog = ({ title, body, size, actions }: IDialog) => {
-  const { backdrop } = stylesModal;
   return (
-    <DialogMUIStyled open size={size} sx={backdrop}>
+    <DialogMUIStyled open size={size}>
       <DialogContent id="alert-dialog-title">
         <Typography variant="h6">{title}</Typography>
       </DialogContent>
@@ -58,26 +98,20 @@ const Dialog = ({ title, body, size, actions }: IDialog) => {
 };
 const ModalCom = ({ title, body, handleClose }: IModal) => {
   const matches = useMediaQuery('(min-width:600px)');
-  const { container, header, bodyContent, desk, button } = stylesModal;
   return (
     <ModalStyled
       open
-      sx={matches ? { container, desk } : { container }}
       fullScreen={!matches}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
     >
-      <DialogContent sx={header}>
+      <HeadStyled>
         <Typography variant="h6" fontWeight={700} id="alert-dialog-title">
           {title}
         </Typography>
-        <Buttons
-          sx={button}
-          children={<CloseIcon />}
-          onClick={handleClose}
-        ></Buttons>
-      </DialogContent>
-      <DialogContent sx={bodyContent}>
+        <ButtonStyled children={<CloseIcon />} onClick={handleClose} />
+      </HeadStyled>
+      <DialogContent>
         <DialogContentText id="alert-dialog-description">
           {body}
         </DialogContentText>
