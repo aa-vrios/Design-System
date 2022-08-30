@@ -5,7 +5,7 @@ import styles from './style';
 import type { LinkProps } from '@mui/material';
 export interface IIconWithTextProps {
   icon: ReactNode;
-  children: string;
+  children: string | ReactNode;
   anchor: 'left' | 'right' | 'bottom';
   linkAttributes?: LinkProps;
   testid?: string;
