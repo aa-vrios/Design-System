@@ -1,7 +1,7 @@
 import React from 'react';
 import { IllustrationsNames, illustrationsRenders } from './constants';
 
-interface IllustrationSvgProps {
+export interface IllustrationSvgProps {
   size?: number | 'small' | 'large' | 'small';
   color?: string | 'primary' | 'secondary';
   name: IllustrationsNames;

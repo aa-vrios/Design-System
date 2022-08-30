@@ -25,3 +25,4 @@ export { default as Grid } from './componentes/Grid';
 export { default as Divider } from './componentes/Divider';
 export { default as BottomNavigation } from './componentes/BottomNavigation';
 export { default as Illustration } from './componentes/Illustration';
+export { default as EmptyState } from './componentes/EmptyState';
