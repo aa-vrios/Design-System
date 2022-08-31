@@ -1,4 +1,4 @@
-import React, { ReactElement } from 'react';
+import React, { ReactElement, ReactNode } from 'react';
 import {
   Dialog as DialogMUI,
   DialogProps as DialogMUIProps,
@@ -7,30 +7,28 @@ import {
   DialogActions,
   styled,
   useMediaQuery,
+  useTheme,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../Typography';
 import Buttons from '../Button';
-//interfaces star/
 type Screen = 'xs' | 'small' | 'medium' | 'large';
-type Body = string | ReactElement;
 interface IDialog extends DialogMUIProps {
   variant: 'dialog';
   title: string;
-  body: Body;
+  body: ReactNode | ReactElement;
   size: Screen;
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
 }
 interface IModal extends DialogMUIProps {
   variant: 'modal';
   title: string;
-  body: Body;
+  body: ReactNode | ReactElement;
   handleClose: () => void;
 }
 interface IStyledDialog {
   size: IDialog['size'];
 }
-//interfaces end/
 //styles star/
 const DialogMUIStyled = styled(DialogMUI)(({ size }: IStyledDialog) => {
   const styles = {
@@ -76,8 +74,8 @@ const ButtonStyled = styled(Buttons)({
   },
 });
 //styles end/
-//components Dialog ModalCom and Modal /
-const Dialog = ({ title, body, size, actions }: IDialog) => {
+//components DialogVariant, ModalVariant and Modal /
+const DialogVariant = ({ title, body, size, actions }: IDialog) => {
   return (
     <DialogMUIStyled open size={size}>
       <DialogContent id="alert-dialog-title">
@@ -96,12 +94,13 @@ const Dialog = ({ title, body, size, actions }: IDialog) => {
     </DialogMUIStyled>
   );
 };
-const ModalCom = ({ title, body, handleClose }: IModal) => {
-  const matches = useMediaQuery('(min-width:600px)');
+const ModalVariant = ({ title, body, handleClose }: IModal) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <ModalStyled
       open
-      fullScreen={!matches}
+      fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
     >
@@ -124,7 +123,7 @@ const Modal = (props: IModal | IDialog) => {
   if (variant === 'modal') {
     const { title, body, handleClose }: IModal = props;
     return (
-      <ModalCom
+      <ModalVariant
         open
         title={title}
         body={body}
@@ -135,7 +134,7 @@ const Modal = (props: IModal | IDialog) => {
   } else {
     const { title, body, size, actions } = props;
     return (
-      <Dialog
+      <DialogVariant
         variant={'dialog'}
         title={title}
         body={body}
