@@ -12,12 +12,11 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../Typography';
 import Buttons from '../Button';
-type Screen = 'xs' | 'small' | 'medium' | 'large';
 interface IDialog extends DialogMUIProps {
   variant: 'dialog';
   title: string;
   body: ReactNode | ReactElement;
-  size: Screen;
+  size: 'xs' | 'small' | 'medium' | 'large';
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
 }
 interface IModal extends DialogMUIProps {
