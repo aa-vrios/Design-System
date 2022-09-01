@@ -1,4 +1,4 @@
-import React, { ReactElement, ReactNode } from 'react';
+import React, { ReactElement, ReactNode, useMemo } from 'react';
 import {
   Dialog as DialogMUI,
   DialogProps as DialogMUIProps,
@@ -8,6 +8,7 @@ import {
   styled,
   useMediaQuery,
   useTheme,
+  Box,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../Typography';
@@ -55,7 +56,7 @@ const ModalStyled = styled(DialogMUI)((props) => ({
     },
   },
 }));
-const HeadStyled = styled(DialogContent)({
+const HeadStyled = styled(Box)({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
@@ -117,31 +118,34 @@ const ModalVariant = ({ title, body, handleClose }: IModal) => {
     </ModalStyled>
   );
 };
-const Modal = (props: IModal | IDialog) => {
-  const { variant } = props;
-  if (variant === 'modal') {
-    const { title, body, handleClose }: IModal = props;
-    return (
-      <ModalVariant
-        open
-        title={title}
-        body={body}
-        variant={'modal'}
-        handleClose={handleClose}
-      />
-    );
-  } else {
-    const { title, body, size, actions } = props;
-    return (
-      <DialogVariant
-        variant={'dialog'}
-        title={title}
-        body={body}
-        open
-        size={size}
-        actions={actions}
-      />
-    );
-  }
-};
+function Modal(props: IModal | IDialog) {
+  const { variant, title, body } = props;
+  const memory = useMemo(() => {
+    if (variant === 'modal') {
+      const { handleClose } = props;
+      return (
+        <ModalVariant
+          open
+          title={title}
+          body={body}
+          variant={'modal'}
+          handleClose={handleClose}
+        />
+      );
+    } else {
+      const { size, actions } = props;
+      return (
+        <DialogVariant
+          variant={'dialog'}
+          title={title}
+          body={body}
+          open
+          size={size}
+          actions={actions}
+        />
+      );
+    }
+  }, [variant, title, body]);
+  return memory;
+}
 export default Modal;
