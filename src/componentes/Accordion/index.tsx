@@ -9,12 +9,13 @@ import Typography from '../Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Grid from '../Grid';
 
+interface IAccordionProps {
+  title: string;
+  subtitle: string;
+  body: string | React.ReactNode;
+}
 interface IAccordion {
-  accordionProps: {
-    title: string;
-    subtitle: string;
-    body: string | React.ReactNode;
-  }[];
+  accordionProps: IAccordionProps[];
 }
 
 const StyledAccordion = styled(AccordionMui)`
@@ -22,8 +23,6 @@ const StyledAccordion = styled(AccordionMui)`
 `;
 
 export default function Accordion({ accordionProps }: IAccordion) {
-  //
-
   return (
     <>
       {accordionProps.map((elemento, i) => (
