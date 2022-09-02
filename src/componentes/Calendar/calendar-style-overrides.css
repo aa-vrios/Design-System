@@ -1,0 +1,43 @@
+/* Variables */
+:root {
+    --main-color: rgb(0, 172, 193);
+    --main-color-light: rgba(0, 171, 193, 0.849);
+  }
+
+/* Month name */
+span.css-10wpov9-MuiTypography-root {
+    font-weight: 700;
+}
+
+/* Arrows */
+.css-i4bv87-MuiSvgIcon-root {
+    color: var(--main-color)
+}
+
+/* Date number */
+button.css-jwafdq-MuiButtonBase-root-MuiPickersDay-root-MuiDateRangePickerDay-day.Mui-selected {
+    border-radius: initial;
+    background-color: var(--main-color);
+}
+
+button.css-jwafdq-MuiButtonBase-root-MuiPickersDay-root-MuiDateRangePickerDay-day.Mui-selected:hover {
+    background-color: var(--main-color-light);
+}
+
+button.css-pgdzhj-MuiButtonBase-root-MuiPickersDay-root-MuiDateRangePickerDay-day.Mui-selected {
+    border-radius: initial;
+    background-color: var(--main-color);
+}
+
+/* Date range band */
+div.css-1f2kitb-MuiDateRangePickerDay-root {
+    background-color: rgba(0, 172, 193, 0.12);
+}
+
+div.css-1f2kitb-MuiDateRangePickerDay-root:last-of-type {
+    border-radius: initial;
+}
+
+div.css-1f2kitb-MuiDateRangePickerDay-root:first-of-type {
+    border-radius: initial;
+}
