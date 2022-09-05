@@ -35,7 +35,6 @@ export const Medium = Template.bind({});
 Medium.args = {
   ...props,
   size: 'medium',
-  open: true,
 };
 
 export const Large = Template.bind({});

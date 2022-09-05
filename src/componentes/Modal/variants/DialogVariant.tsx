@@ -20,14 +20,14 @@ interface IStyledDialog {
 }
 const DialogMUIStyled = styled(DialogMUI)(({ size }: IStyledDialog) => {
   const styles = {
-    xs: { '& .MuiPaper-root': { width: '444px', maxWidth: '444px' } },
-    small: { '& .MuiPaper-root': { width: '600px', maxWidth: '600px' } },
-    medium: { '& .MuiPaper-root': { width: '900px', maxWidth: '900px' } },
-    large: { '& .MuiPaper-root': { width: '1200px', maxWidth: '1200px' } },
+    xs: `& .MuiPaper-root { width: 444px; max-width: 444px }`,
+    small: `& .MuiPaper-root { width: 600px; max-width: 600px }`,
+    medium: `& .MuiPaper-root { width: 900px; max-width: 900px }`,
+    large: `& .MuiPaper-root { width: 1200px; max-width: 1200px }`,
   };
   return styles[size];
 });
-const DialogVariant = ({ title, body, size, actions }: IDialog) => {
+export default function DialogVariant({ title, body, size, actions }: IDialog) {
   return (
     <DialogMUIStyled open size={size}>
       <DialogContent id="alert-dialog-title">
@@ -45,5 +45,4 @@ const DialogVariant = ({ title, body, size, actions }: IDialog) => {
       </DialogActions>
     </DialogMUIStyled>
   );
-};
-export default DialogVariant;
+}

@@ -1,14 +1,15 @@
 import React, { useMemo } from 'react';
 import ModalVariant, { IModal } from './variants/ModalVariant';
 import DialogVariant, { IDialog } from './variants/DialogVariant';
+
 function Modal(props: IModal | IDialog) {
   const { variant, title, body } = props;
   const memory = useMemo(() => {
     if (variant === 'modal') {
-      const { handleClose } = props;
+      const { handleClose, open } = props;
       return (
         <ModalVariant
-          open
+          open={open}
           title={title}
           body={body}
           variant={'modal'}
