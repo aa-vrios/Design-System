@@ -12,29 +12,95 @@ const Template: ComponentStory<typeof Lists> = (args) => <Lists {...args} />;
 
 export const VariantPrimary = Template.bind({});
 VariantPrimary.args = {
-  listItemText: { primary: 'primary' },
+  content: [
+    { listItemText: { children: 'primary' } },
+    { listItemText: { children: 'primary' } },
+    { listItemText: { children: 'primary' } },
+    { listItemText: { children: 'primary' } },
+    { listItemText: { children: 'primary' } },
+  ],
 };
 
 export const VariantPrimaryAndSecondary = Template.bind({});
 VariantPrimaryAndSecondary.args = {
-  listItemText: { primary: 'primary', secondary: 'dsfds' },
+  content: [
+    {
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+    {
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+
+    {
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+  ],
 };
 
 export const VariantAvatar = Template.bind({});
 VariantAvatar.args = {
-  iconAvatar: { children: 'MO' },
-  listItemText: { primary: 'primary', secondary: 'dsfds' },
+  content: [
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+    },
+  ],
 };
 
 export const VariantSecondaryAction = Template.bind({});
 VariantSecondaryAction.args = {
-  listItemText: { primary: 'primary', secondary: 'dsfds' },
-  secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+  content: [
+    {
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
+  ],
 };
 
 export const VariantAvatarAndSecondaryAction = Template.bind({});
 VariantAvatarAndSecondaryAction.args = {
-  iconAvatar: { children: 'MO' },
-  listItemText: { primary: 'primary', secondary: 'dsfds' },
-  secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+  content: [
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
+    {
+      iconAvatar: { children: 'MO' },
+      listItemText: { primary: 'primary', secondary: 'dsfds' },
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
+  ],
+  title: {
+    iconAvatar: { children: 'TI' },
+    listItemText: {
+      children: <p>Titulo</p>,
+    },
+  },
 };
