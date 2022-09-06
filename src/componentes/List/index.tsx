@@ -1,29 +1,39 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import {
-  List,
-  ListItem as ListItemMui,
-  ListItemText,
-  Avatar,
-  ListItemAvatar,
-  IconButton,
-  ListItemSecondaryAction,
+  List as ListMui,
+  ListItemTextProps,
   AvatarProps,
   IconButtonProps,
-  ListItemTextProps,
+  ListItemAvatar,
+  Avatar,
+  ListItemText,
+  IconButton,
+  ListItemSecondaryAction,
 } from '@mui/material';
-interface IItems {
+import ListItem from './ListItem';
+
+interface ILists {
+  content?: ReactNode[];
+  title?: ReactNode;
   listItemText?: ListItemTextProps;
   iconAvatar?: AvatarProps;
   secondaryIcon?: IconButtonProps;
 }
-interface ILists {
-  content?: [IItems];
-  title?: IItems;
-}
-const ListItem = (prop: IItems) => {
-  const { iconAvatar, listItemText, secondaryIcon } = prop;
+
+export default function List({
+  title,
+  content,
+  listItemText,
+  iconAvatar,
+  secondaryIcon,
+}: ILists) {
   return (
-    <ListItemMui>
+    <ListMui>
+      {title && <ListItem>{title}</ListItem>}
+      {content
+        ? content.length > 0 &&
+          content.map((itemList) => <ListItem>{itemList}</ListItem>)
+        : null}
       {iconAvatar && (
         <ListItemAvatar>
           <Avatar {...iconAvatar} />
@@ -35,20 +45,6 @@ const ListItem = (prop: IItems) => {
           <IconButton {...secondaryIcon}></IconButton>
         </ListItemSecondaryAction>
       )}
-    </ListItemMui>
-  );
-};
-export default function Lists(prop: ILists) {
-  const { content, title } = prop;
-
-  return (
-    <List>
-      {title && <ListItem {...title} />}
-      {content && content.length > 0
-        ? content.map((itemList) => {
-            return <ListItem {...itemList} />;
-          })
-        : null}
-    </List>
+    </ListMui>
   );
 }

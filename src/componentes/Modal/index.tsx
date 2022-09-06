@@ -1,35 +1,34 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import ModalVariant, { IModal } from './variants/ModalVariant';
 import DialogVariant, { IDialog } from './variants/DialogVariant';
 
-function Modal(props: IModal | IDialog) {
-  const { variant, title, body } = props;
-  const memory = useMemo(() => {
-    if (variant === 'modal') {
-      const { handleClose, open } = props;
-      return (
-        <ModalVariant
-          open={open}
-          title={title}
-          body={body}
-          variant={'modal'}
-          handleClose={handleClose}
-        />
-      );
-    } else {
-      const { size, actions } = props;
-      return (
-        <DialogVariant
-          variant={'dialog'}
-          title={title}
-          body={body}
-          open
-          size={size}
-          actions={actions}
-        />
-      );
-    }
-  }, [variant, title, body]);
-  return memory;
+export enum VARIANTS {
+  MODAL = 'modal',
+  DIALOG = 'dialog',
 }
-export default Modal;
+export type TModal =
+  | ({
+      variant: VARIANTS.DIALOG;
+    } & IDialog)
+  | ({
+      variant: VARIANTS.MODAL;
+    } & IModal);
+
+export default function Modal({
+  variant,
+  title,
+  children,
+  handleClose,
+  size,
+  actions,
+}: TModal) {
+  return variant === VARIANTS.MODAL ? (
+    <ModalVariant open title={title} handleClose={handleClose}>
+      {children}
+    </ModalVariant>
+  ) : (
+    <DialogVariant title={title} open size={size} actions={actions}>
+      {children}
+    </DialogVariant>
+  );
+}

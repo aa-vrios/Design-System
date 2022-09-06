@@ -8,34 +8,40 @@ import {
   styled,
 } from '@mui/material';
 import Typography from '../../Typography';
+
 export interface IDialog extends DialogMUIProps {
-  variant: 'dialog';
   title: string;
-  body: ReactNode | ReactElement;
+  children: ReactNode;
   size: 'xs' | 'small' | 'medium' | 'large';
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
+  handleClose?: never;
 }
 interface IStyledDialog {
   size: IDialog['size'];
 }
-const DialogMUIStyled = styled(DialogMUI)(({ size }: IStyledDialog) => {
-  const styles = {
-    xs: `& .MuiPaper-root { width: 444px; max-width: 444px }`,
-    small: `& .MuiPaper-root { width: 600px; max-width: 600px }`,
-    medium: `& .MuiPaper-root { width: 900px; max-width: 900px }`,
-    large: `& .MuiPaper-root { width: 1200px; max-width: 1200px }`,
+const StyledDialog = styled(DialogMUI)<IStyledDialog>(({ size }) => {
+  const number = {
+    xs: 444,
+    small: 600,
+    medium: 900,
+    large: 1200,
   };
-  return styles[size];
+  return `& .MuiPaper-root{width: ${number[size]}px; max-width: ${number[size]}px}`;
 });
-export default function DialogVariant({ title, body, size, actions }: IDialog) {
+export default function DialogVariant({
+  title,
+  children,
+  size,
+  actions,
+}: IDialog) {
   return (
-    <DialogMUIStyled open size={size}>
-      <DialogContent id="alert-dialog-title">
+    <StyledDialog open size={size}>
+      <DialogContent id={`${title}`}>
         <Typography variant="h6">{title}</Typography>
       </DialogContent>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
-          {body}
+          {children}
         </DialogContentText>
       </DialogContent>
       <DialogActions>
@@ -43,6 +49,6 @@ export default function DialogVariant({ title, body, size, actions }: IDialog) {
           <div key={index}>{action}</div>
         ))}
       </DialogActions>
-    </DialogMUIStyled>
+    </StyledDialog>
   );
 }

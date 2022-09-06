@@ -2,19 +2,21 @@ import React from 'react';
 import { Modal, Button } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { VARIANTS } from '../componentes/Modal';
 
 describe('Modal component', () => {
   test('Modal standard', () => {
     render(
       <Modal
-        variant="modal"
-        body="hi! i'm a modal!"
+        variant={VARIANTS.MODAL}
         title="Title of a modal"
         open
         handleClose={() => {
           console.log('close');
         }}
-      />,
+      >
+        {"hi! i'm a modal!"}
+      </Modal>,
     );
 
     const modal = screen.getByText("hi! i'm a modal!");
@@ -26,9 +28,9 @@ describe('Dialog', () => {
   test('Extra Small Dialog', () => {
     render(
       <Modal
-        variant={'dialog'}
+        variant={VARIANTS.DIALOG}
         title={'dialog title'}
-        body={'hola'}
+        children={'hola'}
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="xs"
@@ -40,9 +42,9 @@ describe('Dialog', () => {
   test('Small modal', () => {
     render(
       <Modal
-        variant={'dialog'}
+        variant={VARIANTS.DIALOG}
         title={'dialog title'}
-        body={'hola'}
+        children={'hola'}
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="small"
@@ -54,9 +56,9 @@ describe('Dialog', () => {
   test('Medium modal', () => {
     render(
       <Modal
-        variant={'dialog'}
+        variant={VARIANTS.DIALOG}
         title={'dialog title'}
-        body={'hola'}
+        children={'hola'}
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="medium"
@@ -68,9 +70,9 @@ describe('Dialog', () => {
   test('Large modal', () => {
     render(
       <Modal
-        variant={'dialog'}
+        variant={VARIANTS.DIALOG}
         title={'dialaasasog title'}
-        body={'hola'}
+        children={'hola'}
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="large"
