@@ -13,5 +13,7 @@ const Template: ComponentStory<typeof Calendar> = (args) => (
 
 export const StandardCalendar = Template.bind({});
 StandardCalendar.args = {
-  value: 1,
+  actions: ['clear', 'accept'],
+  startDate: null,
+  endDate: null,
 };
