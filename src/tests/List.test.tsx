@@ -6,25 +6,29 @@ import '@testing-library/jest-dom';
 
 describe('content', () => {
   test('Se renderiza el texto primary', () => {
-    const { container } = render(
-      <List listItemText={{ primary: 'primary' }} />,
-    );
+    const { container } = render(<List content={[{ children: 'primary' }]} />);
     const item = container.querySelector('.MuiListItemText-root');
     expect(item?.classList.contains('MuiListItemText-root')).toBe(true);
   });
   test('Se renderiza el texto primary y secondary', () => {
     const { container } = render(
       <List
-        content={[<h2>hola</h2>, <p>esto es un parrafo</p>]}
-        listItemText={{ primary: 'primary', secondary: 'secondary' }}
+        content={[
+          <p>Esto es un parrafo</p>,
+          <h2>Esto es un titulo</h2>,
+          <span>es un span</span>,
+        ]}
       />,
     );
-    const item = container.querySelector('.MuiListItemText-multiline');
-    expect(item?.classList.contains('MuiListItemText-multiline')).toBe(true);
+    const item = container.querySelector('.MuiListItemText-root');
+    expect(item?.classList.contains('MuiListItemText-root')).toBe(true);
   });
   test('Se renderiza el avatar', () => {
     const { container } = render(
-      <List title={<h1>Titulo</h1>} iconAvatar={{ children: 'MO' }} />,
+      <List
+        title={<h1>Titulo</h1>}
+        content={[{ iconAvatar: { children: 'MO' } }]}
+      />,
     );
     const avatar = container.querySelector('.MuiListItemAvatar-root');
     expect(avatar).toHaveClass('MuiListItemAvatar-root');
@@ -32,8 +36,10 @@ describe('content', () => {
   test('Se renderiza el secondary icon', () => {
     const { container } = render(
       <List
-        secondaryIcon={{ children: <DeleteIcon />, edge: 'end' }}
-        content={[<p>solo un parrafo</p>]}
+        content={[
+          <p>solo un parrafo</p>,
+          { secondaryIcon: { children: <DeleteIcon />, edge: 'end' } },
+        ]}
       />,
     );
     const item = container.querySelector('.MuiListItemSecondaryAction-root');
@@ -44,8 +50,12 @@ describe('content', () => {
   test('Se renderiza el avatar y el secondary icon', () => {
     const { container } = render(
       <List
-        secondaryIcon={{ children: <DeleteIcon />, edge: 'end' }}
-        iconAvatar={{ children: 'MO' }}
+        content={[
+          {
+            iconAvatar: { children: 'MO' },
+            secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+          },
+        ]}
       />,
     );
 
@@ -56,12 +66,7 @@ describe('content', () => {
     const { container } = render(
       <List
         title={<h6>subtitulo</h6>}
-        content={[
-          <div>Esto es un div</div>,
-          <p>esto es un parrafo</p>,
-          <button> el boton</button>,
-        ]}
-        iconAvatar={{ children: 'MO' }}
+        content={[{ iconAvatar: { children: 'MO' } }]}
       />,
     );
     const item = container.querySelector('.MuiListItemAvatar-root');
