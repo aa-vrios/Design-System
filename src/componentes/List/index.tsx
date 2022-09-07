@@ -30,20 +30,23 @@ export default function List({
   return (
     <ListMui>
       {title && <ListItem>{title}</ListItem>}
-      {content
-        ? content.length > 0 &&
-          content.map((itemList) => <ListItem>{itemList}</ListItem>)
-        : null}
-      {iconAvatar && (
-        <ListItemAvatar>
-          <Avatar {...iconAvatar} />
-        </ListItemAvatar>
-      )}
-      <ListItemText {...listItemText} />
-      {secondaryIcon && (
-        <ListItemSecondaryAction>
-          <IconButton {...secondaryIcon}></IconButton>
-        </ListItemSecondaryAction>
+      {content ? (
+        content.length > 0 &&
+        content.map((itemList) => <ListItem>{itemList}</ListItem>)
+      ) : (
+        <ListItem>
+          {iconAvatar && (
+            <ListItemAvatar>
+              <Avatar {...iconAvatar} />
+            </ListItemAvatar>
+          )}
+          <ListItemText {...listItemText} />
+          {secondaryIcon && (
+            <ListItemSecondaryAction>
+              <IconButton {...secondaryIcon}></IconButton>
+            </ListItemSecondaryAction>
+          )}
+        </ListItem>
       )}
     </ListMui>
   );

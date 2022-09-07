@@ -19,15 +19,16 @@ export interface IDialog extends DialogMUIProps {
 interface IStyledDialog {
   size: IDialog['size'];
 }
-const StyledDialog = styled(DialogMUI)<IStyledDialog>(({ size }) => {
-  const number = {
-    xs: 444,
-    small: 600,
-    medium: 900,
-    large: 1200,
-  };
-  return `& .MuiPaper-root{width: ${number[size]}px; max-width: ${number[size]}px}`;
-});
+const number = {
+  xs: 444,
+  small: 600,
+  medium: 900,
+  large: 1200,
+};
+const StyledDialog = styled(DialogMUI)<IStyledDialog>(
+  ({ size }) =>
+    `& .MuiPaper-root{width: ${number[size]}px; max-width: ${number[size]}px}`,
+);
 export default function DialogVariant({
   title,
   children,
