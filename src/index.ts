@@ -12,7 +12,6 @@ export { default as List } from './componentes/List';
 export { default as Logo } from './componentes/Logo';
 export { default as Drawer } from './componentes/Drawer';
 export { default as Avatar } from './componentes/Avatar';
-export { default as Dialog } from './componentes/Dialog';
 export { default as IconWithText } from './componentes/IconWithText';
 export { default as IconWithAnimatedText } from './componentes/IconWithAnimatedText';
 export { default as Valoraciones } from './componentes/Valoraciones';
