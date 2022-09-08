@@ -1,20 +1,20 @@
-import * as React from 'react';
+import React from 'react';
 import dayjs, { Dayjs } from 'dayjs';
-import { LocalizationProvider } from '@mui/x-date-pickers-pro';
-import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
-import { useMediaQuery, useTheme, styled, Paper } from '@mui/material';
-import { DateRange } from '@mui/x-date-pickers-pro/DateRangePicker';
-import './calendar-style-overrides.css';
 import {
+  LocalizationProvider,
   DateRangePickerDay as MuiDateRangePickerDay,
   DateRangePickerDayProps,
-} from '@mui/x-date-pickers-pro/DateRangePickerDay';
+  DateRange,
+  StaticDateRangePicker,
+} from '@mui/x-date-pickers-pro';
+import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
+import { useMediaQuery, useTheme, styled, Paper } from '@mui/material';
+require('./calendar-style-overrides.css');
 import { PickersActionBarProps } from '@mui/x-date-pickers/PickersActionBar';
 import {
   useLocaleText,
   WrapperVariantContext,
 } from '@mui/x-date-pickers/internals';
-import { StaticDateRangePicker } from '@mui/x-date-pickers-pro/StaticDateRangePicker';
 import Grid from '../Grid';
 import Input from '../Input';
 import Button from '../Button';

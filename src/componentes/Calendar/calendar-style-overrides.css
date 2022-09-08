@@ -156,6 +156,10 @@ div.css-20b7q8-MuiDateRangePickerDay-root {
   background-color: transparent;
 }
 
+div.css-18i6itm-MuiDateRangePickerDay-rangeIntervalPreview {
+  background-color: rgba(0, 172, 193, 0.12);
+}
+
 /* Buttons */
 
 @media (max-width: 599.95px) {
@@ -177,4 +181,11 @@ div.css-20b7q8-MuiDateRangePickerDay-root {
   div.css-193bp28 {
     margin-inline-end: 10px;
   }
+}
+
+
+button.css-170wqfs-MuiDateRangePickerDay-root:last-of-type.MuiDateRangePickerDay-rangeIntervalDayPreview {
+  border-top-right-radius: initial;
+  border-bottom-right-radius: initial;
+  background-color: firebrick;
 }
