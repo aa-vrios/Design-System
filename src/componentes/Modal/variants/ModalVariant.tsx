@@ -3,7 +3,6 @@ import {
   Dialog as DialogMUI,
   DialogProps as DialogMUIProps,
   DialogContent,
-  DialogContentText,
   styled,
   useMediaQuery,
   useTheme,
@@ -28,7 +27,8 @@ const StyledModal = styled(DialogMUI)`
     color: rgba(0, 0, 0, 0.54);
     ${({ fullScreen }) =>
       fullScreen === false &&
-      `max-width: 880px;
+      `width: 328px;
+      max-width: 880px;
       max-height: 768px;
     `}
   }
@@ -77,11 +77,7 @@ export default function ModalVariant({ title, children, handleClose }: IModal) {
           <CloseIcon />
         </StyledButton>
       </StyledHead>
-      <DialogContent>
-        <DialogContentText id="alert-dialog-description">
-          {children}
-        </DialogContentText>
-      </DialogContent>
+      <DialogContent>{children}</DialogContent>
     </StyledModal>
   );
 }
