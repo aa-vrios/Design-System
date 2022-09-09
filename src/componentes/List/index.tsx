@@ -13,13 +13,13 @@ export default function List({ title, content }: ILists) {
       {title && <ListItem>{title}</ListItem>}
       {content
         ? content.length > 0 &&
-          content.map((itemList, index) => (
+          content?.map(({ iconAvatar, secondaryIcon, children }, index) => (
             <ListItem
               key={`k-${title}-${index}`}
-              iconAvatar={itemList.iconAvatar}
-              secondaryIcon={itemList.secondaryIcon}
+              iconAvatar={iconAvatar}
+              secondaryIcon={secondaryIcon}
             >
-              {itemList.children}
+              {children}
             </ListItem>
           ))
         : null}

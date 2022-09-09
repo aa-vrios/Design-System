@@ -34,7 +34,7 @@ describe('testeo de componente IconWithText', () => {
     expect(component).toHaveClass('MuiSvgIcon-root');
   });
 
-  test('el componente debería tener un link', () => {
+  test('el componente debería tener un elemento', () => {
     render(
       <IconWithText
         icon={props.icon}
@@ -43,7 +43,7 @@ describe('testeo de componente IconWithText', () => {
       />,
     );
     const link = screen.getByText('Label');
-    expect(link).toHaveClass('MuiLink-root');
+    expect(link).toHaveClass('MuiBox-root');
   });
 
   test('el componente debería renderizar con el texto a la derecha del icono', () => {
