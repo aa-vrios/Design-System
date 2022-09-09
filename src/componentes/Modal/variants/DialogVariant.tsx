@@ -15,6 +15,7 @@ export interface IDialog extends DialogMUIProps {
   size: 'xs' | 'small' | 'medium' | 'large';
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
   handleClose?: never;
+  width?: never;
 }
 interface IStyledDialog {
   size: IDialog['size'];

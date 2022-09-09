@@ -21,9 +21,10 @@ export default function Modal({
   handleClose,
   size,
   actions,
+  width,
 }: TModal) {
   return variant === VARIANTS.MODAL ? (
-    <ModalVariant open title={title} handleClose={handleClose}>
+    <ModalVariant open title={title} handleClose={handleClose} width={width}>
       {children}
     </ModalVariant>
   ) : (
