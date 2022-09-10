@@ -6,6 +6,7 @@ import {
   DateRangePickerDayProps,
   DateRange,
   StaticDateRangePicker,
+  StaticDateRangePickerProps,
 } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 import { useMediaQuery, useTheme, styled, Paper } from '@mui/material';
@@ -26,35 +27,42 @@ interface ICalendar {
   endDate: string | null;
 }
 
-const StyledContainer = styled(Paper)(
-  ({ theme }) => `
-    max-width: 590px;
-    justify-content: center;
-    ${theme.breakpoints.down('sm')}: {
-      max-width: 100%,
-    }
-`,
-);
+const StyledContainer = styled(Paper)(({ theme }) => ({
+  maxWidth: '36.875rem', // 590
+  justifyContent: 'center',
+  borderRadius: '.5rem',
+  boxShadow: theme.shadows[4],
+  padding: '1.5rem',
+}));
 
-const StyledGrid = styled(Grid)`
-  justify-content: flex-end;
-  & button {
-    margin: 0.5rem;
-  }
-`;
+const StyledGrid = styled(Grid)(({ theme }) => ({
+  justifyContent: 'flex-end',
+  [theme.breakpoints.down('sm')]: {
+    justifyContent: 'space-between',
+    borderBlockStart: '.063rem solid #E0E0E0',
+    paddingBlock: '.5rem',
+    paddingInline: '.2rem',
+  },
+}));
 
-const StyledButton = styled(Button)`
-  text-transform: none;
-  font-weight: 600;
-  color: rgb(0, 172, 193);
-  &:last-child {
-    background-color: rgb(0, 172, 193);
-    color: white;
-    &:hover {
-      background-color: rgba(0, 171, 193, 0.849);
-    }
-  }
-`;
+const StyledButton = styled(Button)(({ theme }) => ({
+  textTransform: 'none',
+  fontWeight: 600,
+  color: 'rgb(0, 172, 193)',
+  padding: '.5rem 1.375rem',
+  '&:last-child': {
+    backgroundColor: 'rgb(0, 172, 193)',
+    color: 'white',
+    boxShadow: theme.shadows[2],
+    marginInlineStart: '.5rem',
+    '&:hover': {
+      backgroundColor: 'rgba(0, 171, 193, 0.849)',
+    },
+    [theme.breakpoints.down('sm')]: {
+      flexGrow: 2,
+    },
+  },
+}));
 
 const DateRangePickerDay = styled(MuiDateRangePickerDay)(
   ({
@@ -64,6 +72,7 @@ const DateRangePickerDay = styled(MuiDateRangePickerDay)(
     isEndOfHighlighting,
     isStartOfPreviewing,
     isEndOfPreviewing,
+    isPreviewing,
   }) => ({
     ...(isHighlighting && {
       borderRadius: 0,
@@ -74,28 +83,28 @@ const DateRangePickerDay = styled(MuiDateRangePickerDay)(
       },
     }),
     ...(isStartOfHighlighting && {
-      borderTopLeftRadius: '4px',
-      borderBottomLeftRadius: '4px',
+      borderTopLeftRadius: '.25rem',
+      borderBottomLeftRadius: '.25rem',
       borderTopRightRadius: '0',
       borderBottomRightRadius: '0',
     }),
     ...(isEndOfHighlighting && {
-      borderTopRightRadius: '4px',
-      borderBottomRightRadius: '4px',
+      borderTopRightRadius: '.25rem',
+      borderBottomRightRadius: '.25rem',
       borderTopLeftRadius: '0',
       borderBottomLeftRadius: '0',
     }),
     ...(isStartOfPreviewing && {
       backgroundColor: 'rgba(0, 171, 193, 0.849)',
-      borderTopLeftRadius: '4px',
-      borderBottomLeftRadius: '4px',
+      borderTopLeftRadius: '.25rem',
+      borderBottomLeftRadius: '.25rem',
       borderTopRightRadius: '0',
       borderBottomRightRadius: '0',
     }),
     ...(isEndOfPreviewing && {
       backgroundColor: 'rgba(0, 171, 193, 0.849)',
-      borderTopRightRadius: '4px',
-      borderBottomRightRadius: '4px',
+      borderTopRightRadius: '.25rem',
+      borderBottomRightRadius: '.25rem',
       borderTopLeftRadius: '0',
       borderBottomLeftRadius: '0',
     }),
@@ -146,7 +155,7 @@ const CustomActionBar = ({
   );
 };
 
-export default function Calendar({ actions, startDate, endDate }: ICalendar) {
+function DateRangePicker({ actions, startDate, endDate }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -159,46 +168,65 @@ export default function Calendar({ actions, startDate, endDate }: ICalendar) {
     date: Dayjs,
     dateRangePickerDayProps: DateRangePickerDayProps<Dayjs>,
   ) => {
-    return <DateRangePickerDay {...dateRangePickerDayProps} />;
+    return <DateRangePickerDay {...dateRangePickerDayProps} {...date} />;
   };
 
   return (
+    <LocalizationProvider
+      dateAdapter={AdapterDayjs}
+      adapterLocale="es"
+      localeText={{ start: 'Entrada', end: 'Salida' }}
+    >
+      <StaticDateRangePicker
+        displayStaticWrapperAs="desktop"
+        value={dateRange}
+        onChange={(newDateRange) => {
+          setDateRange(newDateRange);
+        }}
+        components={{
+          ActionBar: CustomActionBar,
+        }}
+        componentsProps={{
+          actionBar: {
+            actions: actions,
+          },
+        }}
+        calendars={isMobile ? 1 : 2}
+        dayOfWeekFormatter={(day: any) =>
+          `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
+        }
+        disablePast
+        disableHighlightToday
+        renderDay={renderWeekPickerDay}
+        renderInput={(startProps, endProps) => (
+          <>
+            <Input {...startProps} />
+            <Grid sx={{ mx: 2 }}> - </Grid>
+            <Input {...endProps} />
+          </>
+        )}
+      />
+    </LocalizationProvider>
+  );
+}
+
+export default function Calendar({ actions, startDate, endDate }: ICalendar) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  return isMobile ? (
+    <DateRangePicker
+      actions={actions}
+      startDate={startDate}
+      endDate={endDate}
+    />
+  ) : (
     <StyledContainer>
-      <LocalizationProvider
-        dateAdapter={AdapterDayjs}
-        adapterLocale="es"
-        localeText={{ start: 'Entrada', end: 'Salida' }}
-      >
-        <StaticDateRangePicker
-          displayStaticWrapperAs="desktop"
-          value={dateRange}
-          onChange={(newDateRange) => {
-            setDateRange(newDateRange);
-          }}
-          components={{
-            ActionBar: CustomActionBar,
-          }}
-          componentsProps={{
-            actionBar: {
-              actions: actions,
-            },
-          }}
-          calendars={isMobile ? 1 : 2}
-          dayOfWeekFormatter={(day: any) =>
-            `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
-          }
-          disablePast
-          disableHighlightToday
-          renderDay={renderWeekPickerDay}
-          renderInput={(startProps, endProps) => (
-            <>
-              <Input {...startProps} />
-              <Grid sx={{ mx: 2 }}> - </Grid>
-              <Input {...endProps} />
-            </>
-          )}
-        />
-      </LocalizationProvider>
+      <DateRangePicker
+        actions={actions}
+        startDate={startDate}
+        endDate={endDate}
+      />
     </StyledContainer>
   );
 }
