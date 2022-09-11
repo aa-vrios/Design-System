@@ -2,11 +2,10 @@ import React from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import {
   LocalizationProvider,
-  DateRangePickerDay as MuiDateRangePickerDay,
   DateRangePickerDayProps,
   DateRange,
   StaticDateRangePicker,
-  StaticDateRangePickerProps,
+  DateRangePickerDay,
 } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 import { useMediaQuery, useTheme, styled, Paper } from '@mui/material';
@@ -22,9 +21,10 @@ import Button from '../Button';
 require('dayjs/locale/es');
 
 interface ICalendar {
-  actions: Array<any>;
+  actions?: ['clear', 'cancel', 'accept', 'today'];
   startDate: string | null;
   endDate: string | null;
+  blockedDays?: string[];
 }
 
 const StyledContainer = styled(Paper)(({ theme }) => ({
@@ -63,53 +63,6 @@ const StyledButton = styled(Button)(({ theme }) => ({
     },
   },
 }));
-
-const DateRangePickerDay = styled(MuiDateRangePickerDay)(
-  ({
-    theme,
-    isHighlighting,
-    isStartOfHighlighting,
-    isEndOfHighlighting,
-    isStartOfPreviewing,
-    isEndOfPreviewing,
-    isPreviewing,
-  }) => ({
-    ...(isHighlighting && {
-      borderRadius: 0,
-      backgroundColor: 'rgba(0, 172, 193, 0.12)',
-      color: theme.palette.common.white,
-      '&:hover, &:focus': {
-        backgroundColor: 'rgba(0, 171, 193, 0.849)',
-      },
-    }),
-    ...(isStartOfHighlighting && {
-      borderTopLeftRadius: '.25rem',
-      borderBottomLeftRadius: '.25rem',
-      borderTopRightRadius: '0',
-      borderBottomRightRadius: '0',
-    }),
-    ...(isEndOfHighlighting && {
-      borderTopRightRadius: '.25rem',
-      borderBottomRightRadius: '.25rem',
-      borderTopLeftRadius: '0',
-      borderBottomLeftRadius: '0',
-    }),
-    ...(isStartOfPreviewing && {
-      backgroundColor: 'rgba(0, 171, 193, 0.849)',
-      borderTopLeftRadius: '.25rem',
-      borderBottomLeftRadius: '.25rem',
-      borderTopRightRadius: '0',
-      borderBottomRightRadius: '0',
-    }),
-    ...(isEndOfPreviewing && {
-      backgroundColor: 'rgba(0, 171, 193, 0.849)',
-      borderTopRightRadius: '.25rem',
-      borderBottomRightRadius: '.25rem',
-      borderTopLeftRadius: '0',
-      borderBottomLeftRadius: '0',
-    }),
-  }),
-) as React.ComponentType<DateRangePickerDayProps<Dayjs>>;
 
 const CustomActionBar = ({
   onAccept,
@@ -155,7 +108,12 @@ const CustomActionBar = ({
   );
 };
 
-function DateRangePicker({ actions, startDate, endDate }: ICalendar) {
+function DateRangePicker({
+  actions,
+  startDate,
+  endDate,
+  blockedDays,
+}: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -164,11 +122,15 @@ function DateRangePicker({ actions, startDate, endDate }: ICalendar) {
     endDate ? dayjs(endDate) : null,
   ]);
 
-  const renderWeekPickerDay = (
+  const renderBlockedDays = (
     date: Dayjs,
     dateRangePickerDayProps: DateRangePickerDayProps<Dayjs>,
   ) => {
-    return <DateRangePickerDay {...dateRangePickerDayProps} {...date} />;
+    const stringifiedDate = date.toISOString().slice(0, 10);
+    if (blockedDays?.includes(stringifiedDate)) {
+      return <DateRangePickerDay {...dateRangePickerDayProps} disabled />;
+    }
+    return <DateRangePickerDay {...dateRangePickerDayProps} />;
   };
 
   return (
@@ -197,7 +159,7 @@ function DateRangePicker({ actions, startDate, endDate }: ICalendar) {
         }
         disablePast
         disableHighlightToday
-        renderDay={renderWeekPickerDay}
+        renderDay={renderBlockedDays}
         renderInput={(startProps, endProps) => (
           <>
             <Input {...startProps} />
@@ -210,7 +172,12 @@ function DateRangePicker({ actions, startDate, endDate }: ICalendar) {
   );
 }
 
-export default function Calendar({ actions, startDate, endDate }: ICalendar) {
+export default function Calendar({
+  actions,
+  startDate,
+  endDate,
+  blockedDays,
+}: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -219,6 +186,7 @@ export default function Calendar({ actions, startDate, endDate }: ICalendar) {
       actions={actions}
       startDate={startDate}
       endDate={endDate}
+      blockedDays={blockedDays}
     />
   ) : (
     <StyledContainer>
@@ -226,6 +194,7 @@ export default function Calendar({ actions, startDate, endDate }: ICalendar) {
         actions={actions}
         startDate={startDate}
         endDate={endDate}
+        blockedDays={blockedDays}
       />
     </StyledContainer>
   );

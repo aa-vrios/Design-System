@@ -17,3 +17,17 @@ StandardCalendar.args = {
   startDate: null,
   endDate: null,
 };
+
+export const CalendarWithoutButtons = Template.bind({});
+CalendarWithoutButtons.args = {
+  startDate: null,
+  endDate: null,
+};
+
+export const CalendarWithBlockedDays = Template.bind({});
+CalendarWithBlockedDays.args = {
+  actions: ['clear', 'accept'],
+  startDate: null,
+  endDate: null,
+  blockedDays: ['2022-09-08', '2022-10-12', '2022-09-24'],
+};
