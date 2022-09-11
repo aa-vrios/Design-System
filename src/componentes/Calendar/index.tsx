@@ -21,7 +21,7 @@ import Button from '../Button';
 require('dayjs/locale/es');
 
 interface ICalendar {
-  actions?: ['clear', 'cancel', 'accept', 'today'];
+  actions?: Array<any>;
   startDate: string | null;
   endDate: string | null;
   blockedDays?: string[];
