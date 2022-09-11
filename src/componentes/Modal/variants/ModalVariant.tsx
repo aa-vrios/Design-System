@@ -17,22 +17,26 @@ export interface IModal extends DialogMUIProps {
   children: ReactNode;
   handleClose: () => void;
   width?: string;
+  height?: string;
   size?: never;
   actions?: never;
 }
 interface IStyleModal extends DialogMUIProps {
   width?: string;
+  height?: string;
 }
 const StyledModal = styled(DialogMUI)<IStyleModal>`
   & .MuiDialog-paper {
     border-radius: 8px;
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
-    ${({ fullScreen, width }) =>
+    ${({ fullScreen, width, height }) =>
       fullScreen === false &&
-      `min-width: ${width ? width : '328px'};
+      `min-width: 328px;
       max-width: 880px;
+      width: ${width && width};
       max-height: 768px;
+      height: ${height && height};
     `}
   }
   ,
@@ -67,6 +71,7 @@ export default function ModalVariant({
   children,
   handleClose,
   width,
+  height,
 }: IModal) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -77,6 +82,7 @@ export default function ModalVariant({
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
       width={width}
+      height={height}
     >
       <StyledHead>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>

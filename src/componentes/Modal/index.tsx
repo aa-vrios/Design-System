@@ -22,9 +22,16 @@ export default function Modal({
   size,
   actions,
   width,
+  height,
 }: TModal) {
   return variant === VARIANTS.MODAL ? (
-    <ModalVariant open title={title} handleClose={handleClose} width={width}>
+    <ModalVariant
+      open
+      title={title}
+      handleClose={handleClose}
+      width={width}
+      height={height}
+    >
       {children}
     </ModalVariant>
   ) : (
