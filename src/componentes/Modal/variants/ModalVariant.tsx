@@ -12,18 +12,16 @@ import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
 import Buttons from '../../Button';
 
-export interface IModal extends DialogMUIProps {
-  title: string;
-  children: ReactNode;
-  handleClose: () => void;
-  width?: string;
-  height?: string;
-  size?: never;
-  actions?: never;
-}
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
+}
+export interface IModal extends IStyleModal {
+  title: string;
+  children: ReactNode;
+  handleClose: () => void;
+  size?: never;
+  actions?: never;
 }
 const StyledModal = styled(DialogMUI)<IStyleModal>`
   & .MuiDialog-paper {
@@ -34,9 +32,9 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
       fullScreen === false &&
       `min-width: 328px;
       max-width: 880px;
-      width: ${width && width};
+      ${width && `width: ${width};`};
       max-height: 768px;
-      height: ${height && height};
+      ${height && `height: ${height};`};
     `}
   }
   ,
