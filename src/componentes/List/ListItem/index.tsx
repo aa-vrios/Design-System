@@ -6,16 +6,22 @@ import {
   IconButtonProps,
   ListItemAvatar,
   Avatar,
-  ListItemText,
   IconButton,
   ListItemSecondaryAction,
+  styled,
 } from '@mui/material';
 
 export interface IItem extends ListItemProps {
   children?: ReactNode;
   iconAvatar?: AvatarProps;
   secondaryIcon?: IconButtonProps;
+  paddingConf?: string;
 }
+const StyledListItem = styled(ListItemMui)`
+  & .MuiListItem-root {
+    ${({ paddingConf }: IItem) => paddingConf && `padding: ${paddingConf};`}
+  }
+`;
 
 export default function ListItem({
   children,
@@ -23,18 +29,18 @@ export default function ListItem({
   secondaryIcon,
 }: IItem) {
   return (
-    <ListItemMui>
+    <StyledListItem>
       {iconAvatar && (
         <ListItemAvatar>
           <Avatar {...iconAvatar} />
         </ListItemAvatar>
       )}
-      <ListItemText>{children} </ListItemText>
+      {children}
       {secondaryIcon && (
         <ListItemSecondaryAction>
           <IconButton {...secondaryIcon}></IconButton>
         </ListItemSecondaryAction>
       )}
-    </ListItemMui>
+    </StyledListItem>
   );
 }
