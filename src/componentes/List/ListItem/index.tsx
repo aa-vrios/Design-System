@@ -15,11 +15,11 @@ export interface IItem extends ListItemProps {
   children?: ReactNode;
   iconAvatar?: AvatarProps;
   secondaryIcon?: IconButtonProps;
-  paddingConf?: string;
+  itemPadding?: string;
 }
 const StyledListItem = styled(ListItemMui)`
   & .MuiListItem-root {
-    ${({ paddingConf }: IItem) => paddingConf && `padding: ${paddingConf};`}
+    ${({ itemPadding }: IItem) => itemPadding && `padding: ${itemPadding};`}
   }
 `;
 

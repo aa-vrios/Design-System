@@ -5,10 +5,10 @@ import ListItem, { IItem } from './ListItem';
 interface ILists {
   content?: IItem[];
   title?: ReactNode;
-  paddingConf?: string;
+  itemPadding?: string;
 }
 
-export default function List({ title, content, paddingConf }: ILists) {
+export default function List({ title, content, itemPadding }: ILists) {
   return (
     <ListMui key={`k-${title}`}>
       {title && <ListItem>{title}</ListItem>}
@@ -19,7 +19,7 @@ export default function List({ title, content, paddingConf }: ILists) {
               key={`k-${title}-${index}`}
               iconAvatar={iconAvatar}
               secondaryIcon={secondaryIcon}
-              paddingConf={paddingConf}
+              itemPadding={itemPadding}
             >
               {children}
             </ListItem>
