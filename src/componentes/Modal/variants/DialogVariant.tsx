@@ -17,6 +17,7 @@ export interface IDialog extends DialogMUIProps {
   handleClose?: never;
   width?: never;
   height?: never;
+  paddingHead?: never;
 }
 interface IStyledDialog {
   size: IDialog['size'];
