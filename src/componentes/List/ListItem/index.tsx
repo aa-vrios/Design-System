@@ -15,13 +15,13 @@ export interface IItem extends ListItemProps {
   children?: ReactNode;
   iconAvatar?: AvatarProps;
   secondaryIcon?: IconButtonProps;
-  itemPadding?: string;
+  itempadding?: string;
 }
 const StyledListItem = styled(ListItemMui)<IItem>`
-  ${({ itemPadding }) =>
-    itemPadding &&
+  ${({ itempadding }) =>
+    itempadding &&
     `& {
-    padding: ${itemPadding};
+    padding: ${itempadding};
   }`}
 `;
 
@@ -29,10 +29,10 @@ export default function ListItem({
   children,
   iconAvatar,
   secondaryIcon,
-  itemPadding,
+  itempadding,
 }: IItem) {
   return (
-    <StyledListItem itemPadding={itemPadding}>
+    <StyledListItem itempadding={itempadding}>
       {iconAvatar && (
         <ListItemAvatar>
           <Avatar {...iconAvatar} />
