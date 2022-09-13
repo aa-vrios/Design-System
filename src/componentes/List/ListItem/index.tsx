@@ -17,7 +17,7 @@ export interface IItem extends ListItemProps {
   secondaryIcon?: IconButtonProps;
 }
 const StyledListItem = styled(ListItemMui)`
-  padding-bottom: 10px;
+  padding: 0px 16px 8px 16px;
 `;
 export default function ListItem({
   children,
