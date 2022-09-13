@@ -67,5 +67,4 @@ VariantAvatarAndSecondaryAction.args = {
     },
   ],
   title: 'titulo',
-  itemPadding: '50px 50px',
 };

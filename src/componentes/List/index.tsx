@@ -2,12 +2,12 @@ import React, { ReactNode } from 'react';
 import { List as ListMui } from '@mui/material';
 import ListItem, { IItem } from './ListItem';
 
-interface ILists extends Pick<IItem, 'itempadding'> {
+interface ILists {
   content?: IItem[];
   title?: ReactNode;
 }
 
-export default function List({ title, content, itempadding }: ILists) {
+export default function List({ title, content }: ILists) {
   return (
     <ListMui key={`k-${title}`}>
       {title && <ListItem>{title}</ListItem>}
@@ -18,7 +18,6 @@ export default function List({ title, content, itempadding }: ILists) {
               key={`k-${title}-${index}`}
               iconAvatar={iconAvatar}
               secondaryIcon={secondaryIcon}
-              itempadding={itempadding}
             >
               {children}
             </ListItem>
