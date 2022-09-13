@@ -55,6 +55,16 @@ VariantAvatarAndSecondaryAction.args = {
       children: 'hola',
       secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
     },
+    {
+      iconAvatar: 'MO',
+      children: 'hola',
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
+    {
+      iconAvatar: 'MO',
+      children: 'hola',
+      secondaryIcon: { children: <DeleteIcon />, edge: 'end' },
+    },
   ],
   title: 'titulo',
 };
