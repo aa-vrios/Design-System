@@ -17,19 +17,22 @@ export interface IItem extends ListItemProps {
   secondaryIcon?: IconButtonProps;
   itemPadding?: string;
 }
-const StyledListItem = styled(ListItemMui)`
-  & .MuiListItem-root {
-    ${({ itemPadding }: IItem) => itemPadding && `padding: ${itemPadding};`}
-  }
+const StyledListItem = styled(ListItemMui)<IItem>`
+  ${({ itemPadding }) =>
+    itemPadding &&
+    `& {
+    padding: ${itemPadding};
+  }`}
 `;
 
 export default function ListItem({
   children,
   iconAvatar,
   secondaryIcon,
+  itemPadding,
 }: IItem) {
   return (
-    <StyledListItem>
+    <StyledListItem itemPadding={itemPadding}>
       {iconAvatar && (
         <ListItemAvatar>
           <Avatar {...iconAvatar} />

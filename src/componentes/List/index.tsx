@@ -2,10 +2,10 @@ import React, { ReactNode } from 'react';
 import { List as ListMui } from '@mui/material';
 import ListItem, { IItem } from './ListItem';
 
-interface ILists {
+interface ILists extends Pick<IItem, 'itemPadding'> {
   content?: IItem[];
   title?: ReactNode;
-  itemPadding?: string;
+  itemPadding?: IItem['itemPadding'];
 }
 
 export default function List({ title, content, itemPadding }: ILists) {
