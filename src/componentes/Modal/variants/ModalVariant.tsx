@@ -73,6 +73,9 @@ export default function ModalVariant({
   children,
   handleClose,
   open,
+  width,
+  height,
+  paddingHead,
 }: IModal) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
