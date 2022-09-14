@@ -21,6 +21,7 @@ export interface IModal extends IStyleModal {
   title: string;
   children: ReactNode;
   handleClose: () => void;
+  open: boolean;
   size?: never;
   actions?: never;
 }
@@ -71,6 +72,7 @@ export default function ModalVariant({
   title,
   children,
   handleClose,
+  open,
   width,
   height,
   paddingHead,
@@ -79,7 +81,7 @@ export default function ModalVariant({
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <StyledModal
-      open
+      open={open}
       fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}

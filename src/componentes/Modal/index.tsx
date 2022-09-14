@@ -21,13 +21,14 @@ export default function Modal({
   handleClose,
   size,
   actions,
+  open,
   width,
   height,
   paddingHead,
 }: TModal) {
   return variant === VARIANTS.MODAL ? (
     <ModalVariant
-      open
+      open={open}
       title={title}
       handleClose={handleClose}
       width={width}
@@ -37,7 +38,7 @@ export default function Modal({
       {children}
     </ModalVariant>
   ) : (
-    <DialogVariant title={title} open size={size} actions={actions}>
+    <DialogVariant title={title} open={open} size={size} actions={actions}>
       {children}
     </DialogVariant>
   );
