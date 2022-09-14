@@ -17,6 +17,7 @@ export interface IModal extends DialogMUIProps {
   title: string;
   children: ReactNode;
   handleClose: () => void;
+  open: boolean;
   size?: never;
   actions?: never;
 }
@@ -59,12 +60,17 @@ const StyledButton = styled(Buttons)`
     background: rgba(0, 0, 0, 0.1);
   }
 `;
-export default function ModalVariant({ title, children, handleClose }: IModal) {
+export default function ModalVariant({
+  title,
+  children,
+  handleClose,
+  open,
+}: IModal) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <StyledModal
-      open
+      open={open}
       fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}

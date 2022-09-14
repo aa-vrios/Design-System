@@ -13,6 +13,7 @@ export interface IDialog extends DialogMUIProps {
   title: string;
   children: ReactNode;
   size: 'xs' | 'small' | 'medium' | 'large';
+  open: boolean;
   actions: ReactElement[]; //En la prop actions se debe pasar un Array de componentes a renderizar (Por lo gral seran botones)
   handleClose?: never;
 }
@@ -34,9 +35,10 @@ export default function DialogVariant({
   children,
   size,
   actions,
+  open,
 }: IDialog) {
   return (
-    <StyledDialog open size={size}>
+    <StyledDialog open={open} size={size}>
       <DialogContent id={`${title}`}>
         <Typography variant="h6">{title}</Typography>
       </DialogContent>
