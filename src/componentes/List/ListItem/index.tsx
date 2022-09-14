@@ -6,9 +6,9 @@ import {
   IconButtonProps,
   ListItemAvatar,
   Avatar,
-  ListItemText,
   IconButton,
   ListItemSecondaryAction,
+  styled,
 } from '@mui/material';
 
 export interface IItem extends ListItemProps {
@@ -16,25 +16,27 @@ export interface IItem extends ListItemProps {
   iconAvatar?: AvatarProps;
   secondaryIcon?: IconButtonProps;
 }
-
+const StyledListItem = styled(ListItemMui)`
+  padding: 0px 16px 8px 16px;
+`;
 export default function ListItem({
   children,
   iconAvatar,
   secondaryIcon,
 }: IItem) {
   return (
-    <ListItemMui>
+    <StyledListItem>
       {iconAvatar && (
         <ListItemAvatar>
           <Avatar {...iconAvatar} />
         </ListItemAvatar>
       )}
-      <ListItemText>{children} </ListItemText>
+      {children}
       {secondaryIcon && (
         <ListItemSecondaryAction>
           <IconButton {...secondaryIcon}></IconButton>
         </ListItemSecondaryAction>
       )}
-    </ListItemMui>
+    </StyledListItem>
   );
 }

@@ -3,7 +3,6 @@ import {
   Dialog as DialogMUI,
   DialogProps as DialogMUIProps,
   DialogContent,
-  DialogContentText,
   styled,
   useMediaQuery,
   useTheme,
@@ -13,7 +12,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
 import Buttons from '../../Button';
 
-export interface IModal extends DialogMUIProps {
+interface IStyleModal extends DialogMUIProps {
+  width?: string;
+  height?: string;
+  paddingHead?: string;
+}
+export interface IModal extends IStyleModal {
   title: string;
   children: ReactNode;
   handleClose: () => void;
@@ -21,16 +25,18 @@ export interface IModal extends DialogMUIProps {
   size?: never;
   actions?: never;
 }
-
-const StyledModal = styled(DialogMUI)`
+const StyledModal = styled(DialogMUI)<IStyleModal>`
   & .MuiDialog-paper {
     border-radius: 8px;
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
-    ${({ fullScreen }) =>
+    ${({ fullScreen, width, height }) =>
       fullScreen === false &&
-      `max-width: 880px;
+      `min-width: 328px;
+      max-width: 880px;
+      ${width && `width: ${width};`};
       max-height: 768px;
+      ${height && `height: ${height};`};
     `}
   }
   ,
@@ -38,14 +44,16 @@ const StyledModal = styled(DialogMUI)`
     background: rgba(0, 0, 0, 0.6);
   }
 `;
-
-const StyledHead = styled(Box)`
+interface IStyledHead {
+  paddingHead: IStyleModal['paddingHead'];
+}
+const StyledHead = styled(Box)<IStyledHead>`
   & {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: solid 1px rgba(0, 0, 0, 0.23);
-    padding: 16px;
+    padding: ${({ paddingHead }) => (paddingHead ? paddingHead : '16px')};
     max-height: 7%;
     font-weight: 700;
     color: rgba(0, 0, 0, 0.87);
@@ -74,8 +82,11 @@ export default function ModalVariant({
       fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
+      width={width}
+      height={height}
+      paddingHead={paddingHead}
     >
-      <StyledHead>
+      <StyledHead paddingHead={paddingHead}>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
           {title}
         </Typography>
@@ -83,11 +94,7 @@ export default function ModalVariant({
           <CloseIcon />
         </StyledButton>
       </StyledHead>
-      <DialogContent>
-        <DialogContentText id="alert-dialog-description">
-          {children}
-        </DialogContentText>
-      </DialogContent>
+      <DialogContent>{children}</DialogContent>
     </StyledModal>
   );
 }

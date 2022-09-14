@@ -7,8 +7,8 @@ import '@testing-library/jest-dom';
 describe('content', () => {
   test('Se renderiza el texto primary', () => {
     const { container } = render(<List content={[{ children: 'primary' }]} />);
-    const item = container.querySelector('.MuiListItemText-root');
-    expect(item?.classList.contains('MuiListItemText-root')).toBe(true);
+    const item = container.querySelector('.MuiListItem-root');
+    expect(item?.classList.contains('MuiListItem-root')).toBe(true);
   });
   test('Se renderiza el texto primary y secondary', () => {
     const { container } = render(
@@ -20,8 +20,8 @@ describe('content', () => {
         ]}
       />,
     );
-    const item = container.querySelector('.MuiListItemText-root');
-    expect(item?.classList.contains('MuiListItemText-root')).toBe(true);
+    const item = container.querySelector('.MuiListItem-root');
+    expect(item?.classList.contains('MuiListItem-root')).toBe(true);
   });
   test('Se renderiza el avatar', () => {
     const { container } = render(

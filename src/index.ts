@@ -16,7 +16,10 @@ export { default as IconWithText } from './componentes/IconWithText';
 export { default as IconWithAnimatedText } from './componentes/IconWithAnimatedText';
 export { default as Valoraciones } from './componentes/Valoraciones';
 export { default as Typography } from './componentes/Typography';
-export { default as Modal } from './componentes/Modal';
+export {
+  default as Modal,
+  VARIANTS as VARIANTS_MODAL,
+} from './componentes/Modal';
 export { default as Ratings } from './componentes/Rating';
 export { default as Progress } from './componentes/Progress';
 export { default as Icon } from './componentes/Icon';
@@ -24,3 +27,5 @@ export { default as Grid } from './componentes/Grid';
 export { default as Divider } from './componentes/Divider';
 export { default as BottomNavigation } from './componentes/BottomNavigation';
 export { default as Illustration } from './componentes/Illustration';
+export { default as EmptyState } from './componentes/EmptyState';
+export { default as Accordion } from './componentes/Accordion';
