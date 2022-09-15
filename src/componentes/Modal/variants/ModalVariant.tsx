@@ -15,10 +15,12 @@ import Buttons from '../../Button';
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
-  paddingHead?: string;
+<<<<<<< HEAD
   paddingContent?: string;
+=======
+>>>>>>> 1134d11 (refactor(modal): fixes pipeline)
 }
-export interface IModal extends IStyleModal {
+export interface IModal extends IStyleModal, IStyledHead {
   title: string;
   children: ReactNode;
   handleClose: () => void;
@@ -46,7 +48,7 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
   }
 `;
 interface IStyledHead {
-  paddingHead: IStyleModal['paddingHead'];
+  paddingHead?: string;
 }
 interface IStyledContent {
   paddingContent: IStyleModal['paddingContent'];
@@ -60,10 +62,13 @@ const StyledHead = styled(Box)<IStyledHead>`
   max-height: 7%;
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);
+<<<<<<< HEAD
 `;
 const StyledContent = styled(DialogContent)<IStyledContent>`
   padding: ${({ paddingContent }) =>
     paddingContent ? paddingContent : '24px'};
+=======
+>>>>>>> 1134d11 (refactor(modal): fixes pipeline)
 `;
 const StyledButton = styled(Buttons)`
   & {
