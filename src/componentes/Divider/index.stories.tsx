@@ -29,3 +29,10 @@ DividerHorizontalWithChildren.args = {
   size: 'middle',
   children: 'o',
 };
+
+export const DividerHorizontalWithMargins = Template.bind({});
+DividerHorizontal.args = {
+  orientation: 'horizontal',
+  size: 'middle',
+  margin: '150px 10px 10px 80px',
+};
