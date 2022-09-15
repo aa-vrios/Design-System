@@ -15,9 +15,8 @@ import Buttons from '../../Button';
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
-  paddingHead?: string;
 }
-export interface IModal extends IStyleModal {
+export interface IModal extends IStyleModal, IStyledHead {
   title: string;
   children: ReactNode;
   handleClose: () => void;
@@ -45,19 +44,17 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
   }
 `;
 interface IStyledHead {
-  paddingHead: IStyleModal['paddingHead'];
+  paddingHead?: string;
 }
 const StyledHead = styled(Box)<IStyledHead>`
-  & {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: solid 1px rgba(0, 0, 0, 0.23);
-    padding: ${({ paddingHead }) => (paddingHead ? paddingHead : '16px')};
-    max-height: 7%;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.87);
-  }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.23);
+  padding: ${({ paddingHead }) => (paddingHead ? paddingHead : '16px')};
+  max-height: 7%;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.87);
 `;
 const StyledButton = styled(Buttons)`
   & {
@@ -87,7 +84,6 @@ export default function ModalVariant({
       PaperProps={{ elevation: 24 }}
       width={width}
       height={height}
-      paddingHead={paddingHead}
     >
       <StyledHead paddingHead={paddingHead}>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
