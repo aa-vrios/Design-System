@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-empty-function */
 import React from 'react';
 import { Modal, Button } from '..';
 import { render, screen } from '@testing-library/react';
@@ -11,9 +12,7 @@ describe('Modal component', () => {
         variant={VARIANTS.MODAL}
         title="Title of a modal"
         open
-        handleClose={() => {
-          console.log('close');
-        }}
+        handleClose={() => {}}
       >
         hi! i'm a modal!
       </Modal>,
