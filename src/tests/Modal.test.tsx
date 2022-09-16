@@ -15,7 +15,7 @@ describe('Modal component', () => {
           console.log('close');
         }}
       >
-        {"hi! i'm a modal!"}
+        hi! i'm a modal!
       </Modal>,
     );
 
@@ -29,12 +29,13 @@ describe('Dialog', () => {
     render(
       <Modal
         variant={VARIANTS.DIALOG}
-        title={'dialog title'}
-        children={'hola'}
+        title="dialog title"
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="xs"
-      />,
+      >
+        hola
+      </Modal>,
     );
     const modal = screen.getByRole('dialog');
     expect(window.getComputedStyle(modal).width).toBe('444px');
@@ -43,12 +44,13 @@ describe('Dialog', () => {
     render(
       <Modal
         variant={VARIANTS.DIALOG}
-        title={'dialog title'}
-        children={'hola'}
+        title="dialog title"
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="small"
-      />,
+      >
+        hola
+      </Modal>,
     );
     const modal = screen.getByRole('dialog');
     expect(window.getComputedStyle(modal).width).toBe('600px');
@@ -57,12 +59,13 @@ describe('Dialog', () => {
     render(
       <Modal
         variant={VARIANTS.DIALOG}
-        title={'dialog title'}
-        children={'hola'}
+        title="dialog title"
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="medium"
-      />,
+      >
+        hola
+      </Modal>,
     );
     const modal = screen.getByRole('dialog');
     expect(window.getComputedStyle(modal).width).toBe('900px');
@@ -71,12 +74,13 @@ describe('Dialog', () => {
     render(
       <Modal
         variant={VARIANTS.DIALOG}
-        title={'dialaasasog title'}
-        children={'hola'}
+        title="dialaasasog title"
         actions={[<Button children="Ok" />, <Button children="Cancel" />]}
         open
         size="large"
-      />,
+      >
+        hola
+      </Modal>,
     );
     const modal = screen.getByRole('dialog');
     expect(window.getComputedStyle(modal).width).toBe('1200px');
