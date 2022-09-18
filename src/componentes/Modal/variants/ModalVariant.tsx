@@ -15,10 +15,8 @@ import Buttons from '../../Button';
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
-<<<<<<< HEAD
+  paddingHead?: string;
   paddingContent?: string;
-=======
->>>>>>> 1134d11 (refactor(modal): fixes pipeline)
 }
 export interface IModal extends IStyleModal, IStyledHead {
   title: string;
@@ -53,6 +51,9 @@ interface IStyledHead {
 interface IStyledContent {
   paddingContent: IStyleModal['paddingContent'];
 }
+interface IStyledContent {
+  paddingContent: IStyleModal['paddingContent'];
+}
 const StyledHead = styled(Box)<IStyledHead>`
   display: flex;
   justify-content: space-between;
@@ -69,6 +70,10 @@ const StyledContent = styled(DialogContent)<IStyledContent>`
     paddingContent ? paddingContent : '24px'};
 =======
 >>>>>>> 1134d11 (refactor(modal): fixes pipeline)
+`;
+const StyledContent = styled(DialogContent)<IStyledContent>`
+  padding: ${({ paddingContent }) =>
+    paddingContent ? paddingContent : '24px'};
 `;
 const StyledButton = styled(Buttons)`
   & {
