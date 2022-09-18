@@ -16,6 +16,7 @@ interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
   paddingHead?: string;
+  paddingContent?: string;
 }
 export interface IModal extends IStyleModal {
   title: string;
@@ -47,6 +48,9 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
 interface IStyledHead {
   paddingHead: IStyleModal['paddingHead'];
 }
+interface IStyledContent {
+  paddingContent: IStyleModal['paddingContent'];
+}
 const StyledHead = styled(Box)<IStyledHead>`
   & {
     display: flex;
@@ -58,6 +62,10 @@ const StyledHead = styled(Box)<IStyledHead>`
     font-weight: 700;
     color: rgba(0, 0, 0, 0.87);
   }
+`;
+const StyledContent = styled(DialogContent)<IStyledContent>`
+  padding: ${({ paddingContent }) =>
+    paddingContent ? paddingContent : '24px'};
 `;
 const StyledButton = styled(Buttons)`
   & {
@@ -76,6 +84,7 @@ export default function ModalVariant({
   width,
   height,
   paddingHead,
+  paddingContent,
 }: IModal) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -97,7 +106,7 @@ export default function ModalVariant({
           <CloseIcon />
         </StyledButton>
       </StyledHead>
-      <DialogContent>{children}</DialogContent>
+      <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
   );
 }
