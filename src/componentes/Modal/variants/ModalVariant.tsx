@@ -82,7 +82,6 @@ export default function ModalVariant({
   width,
   height,
   paddingHead,
-  paddingContent,
 }: IModal) {
   return (
     <StyledModal
