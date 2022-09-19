@@ -13,7 +13,6 @@ const Template: ComponentStory<typeof Divider> = (args) => (
 
 export const DividerHorizontal = Template.bind({});
 DividerHorizontal.args = {
-  orientation: 'horizontal',
   size: 'middle',
 };
 
@@ -25,14 +24,12 @@ DividerVertical.args = {
 
 export const DividerHorizontalWithChildren = Template.bind({});
 DividerHorizontalWithChildren.args = {
-  orientation: 'horizontal',
   size: 'middle',
   children: 'o',
 };
 
 export const DividerHorizontalWithMargins = Template.bind({});
-DividerHorizontal.args = {
-  orientation: 'horizontal',
+DividerHorizontalWithMargins.args = {
   size: 'middle',
   margin: '150px 10px 10px 80px',
 };
