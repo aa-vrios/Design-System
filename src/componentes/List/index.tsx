@@ -1,39 +1,28 @@
-import React from 'react';
-import {
-  List,
-  ListItem,
-  ListItemText,
-  Avatar,
-  ListItemAvatar,
-  IconButton,
-  ListItemSecondaryAction,
-  AvatarProps,
-  IconButtonProps,
-  ListItemTextProps,
-} from '@mui/material';
+import React, { ReactNode } from 'react';
+import { List as ListMui } from '@mui/material';
+import ListItem, { IItem } from './ListItem';
 
 interface ILists {
-  iconAvatar?: AvatarProps;
-  listItemText?: ListItemTextProps;
-  secondaryIcon?: IconButtonProps;
+  content?: IItem[];
+  title?: ReactNode;
 }
 
-export default function Lists(prop: ILists) {
+export default function List({ title, content }: ILists) {
   return (
-    <List>
-      <ListItem>
-        {prop.iconAvatar && (
-          <ListItemAvatar>
-            <Avatar {...prop.iconAvatar} />
-          </ListItemAvatar>
-        )}
-        <ListItemText {...prop.listItemText} />
-        {prop.secondaryIcon && (
-          <ListItemSecondaryAction>
-            <IconButton {...prop.secondaryIcon}></IconButton>
-          </ListItemSecondaryAction>
-        )}
-      </ListItem>
-    </List>
+    <ListMui key={`k-${title}`}>
+      {title && <ListItem>{title}</ListItem>}
+      {content
+        ? content.length > 0 &&
+          content?.map(({ iconAvatar, secondaryIcon, children }, index) => (
+            <ListItem
+              key={`k-${title}-${index}`}
+              iconAvatar={iconAvatar}
+              secondaryIcon={secondaryIcon}
+            >
+              {children}
+            </ListItem>
+          ))
+        : null}
+    </ListMui>
   );
 }

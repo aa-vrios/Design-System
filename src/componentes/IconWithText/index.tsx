@@ -1,13 +1,10 @@
 import React, { ReactNode } from 'react';
-import Link from '../Link';
 import { Box, styled } from '@mui/material';
-import styles from './style';
-import type { LinkProps } from '@mui/material';
+
 export interface IIconWithTextProps {
   icon: ReactNode;
   children: string | ReactNode;
   anchor: 'left' | 'right' | 'bottom';
-  linkAttributes?: LinkProps;
   testid?: string;
 }
 
@@ -15,7 +12,7 @@ interface IStyledIconWithText {
   anchor: IIconWithTextProps['anchor'];
 }
 
-const StyledBox = styled(Box)(({ anchor }: IStyledIconWithText) => {
+/* const StyledBox = styled(Box)(({ anchor }: IStyledIconWithText) => {
   let anchorDirection;
   switch (anchor) {
     case 'right':
@@ -28,22 +25,48 @@ const StyledBox = styled(Box)(({ anchor }: IStyledIconWithText) => {
       anchorDirection = styles.left;
   }
   return anchorDirection;
-});
+}); */
+const StyledBox = styled(Box)<IStyledIconWithText>(
+  ({ anchor }) => `
+  & { 
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    ${
+      anchor === 'left'
+        ? `
+    flex-direction: row;
+    justify-content: flex-start;
+    `
+        : anchor === 'bottom'
+        ? `
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    `
+        : anchor === 'right' ??
+          `
+    flex-direction: row;
+    justify-content: flex-start;
+    `
+    }
+  }
+`,
+);
 
 const IconWithText = ({
   icon,
   children,
   anchor,
-  linkAttributes,
   testid,
   ...defaultProps
 }: IIconWithTextProps) => {
   return (
     <StyledBox anchor={anchor} {...defaultProps} data-testid={testid}>
       {icon}
-      <Link {...linkAttributes}>{children}</Link>
+      {children}
     </StyledBox>
   );
 };
 
 export default IconWithText;
+/*  */
