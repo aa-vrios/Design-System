@@ -1,25 +1,47 @@
 import React from 'react';
-import { Divider as DividerMui } from '@mui/material';
+import { Divider as DividerMui, DividerProps, styled } from '@mui/material';
 
-interface IDividerProps {
-  size?: 'fullWidth' | 'inset' | 'middle';
-  orientation?: 'horizontal' | 'vertical';
-  children?: string;
+export enum SIZE {
+  FULLWIDTH = 'fullWidth',
+  INSET = 'inset',
+  MIDDLE = 'middle',
 }
 
-const defaultProps = {
-  size: 'fullWidth',
-  orientation: 'horizontal',
-};
+export enum ORIENTATION {
+  HORIZONTAL = 'horizontal',
+  VERTICAL = 'vertical',
+}
+
+interface IDividerProps extends DividerProps {
+  orientation?: ORIENTATION;
+  size?: SIZE;
+  children?: string;
+  margin?: string;
+}
+interface IStyledDivider {
+  margin: IDividerProps['margin'];
+}
+
+const StyledDivider = styled(DividerMui)<IStyledDivider>(
+  ({ margin }) => `
+  margin: ${margin};
+`,
+);
 
 export default function Divider({
-  size,
   orientation,
+  size,
   children,
+  margin,
 }: IDividerProps) {
   return (
-    <DividerMui orientation={orientation} variant={size} children={children} />
+    <StyledDivider
+      orientation={orientation}
+      variant={size}
+      children={children}
+      margin={margin}
+      flexItem
+    />
   );
 }
-
-Divider.defaultProps = defaultProps;
+//the vertical divider works fine, but has to be inside a container and set flex display to be shown
