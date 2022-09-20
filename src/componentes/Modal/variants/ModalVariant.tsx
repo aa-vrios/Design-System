@@ -31,8 +31,8 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
     border-radius: 8px;
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
-    ${({ fullScreen, width, height }) =>
-      fullScreen === false &&
+    ${({ width, height }) =>
+      useMediaQuery(useTheme().breakpoints.down('sm')) === false &&
       `min-width: 328px;
       max-width: 880px;
       ${width && `width: ${width};`};
@@ -84,12 +84,9 @@ export default function ModalVariant({
   paddingHead,
   paddingContent,
 }: IModal) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <StyledModal
       open={open}
-      fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
       width={width}
