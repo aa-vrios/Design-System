@@ -7,7 +7,7 @@ export enum SIZE {
   MIDDLE = 'middle',
 }
 
-declare enum ORIENTATION {
+export enum ORIENTATION {
   HORIZONTAL = 'horizontal',
   VERTICAL = 'vertical',
 }
