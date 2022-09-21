@@ -19,7 +19,10 @@ const StyledCard = styled(Card)`
 
 const StyledCardContent = styled(CardContent)`
   padding: 16px 16px 40px 16px;
-  height: 600px;
+`;
+
+const StyledCardActions = styled(CardActions)`
+  padding: 16px;
 `;
 
 export default function SelectPeople() {
@@ -58,7 +61,7 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <Divider />
+        <Divider margin="20px 0 20px 0" />
         <Grid
           container
           flexDirection="row"
@@ -88,7 +91,7 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <Divider />
+        <Divider margin="20px 0 20px 0" />
         <Grid
           container
           flexDirection="row"
@@ -118,7 +121,7 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <Divider />
+        <Divider margin="20px 0 20px 0" />
         <Grid
           container
           flexDirection="row"
@@ -136,11 +139,11 @@ export default function SelectPeople() {
           </Grid>
         </Grid>
       </StyledCardContent>
-      <CardActions>
+      <StyledCardActions>
         <Button variant="contained" size="large">
           Aplicar
         </Button>
-      </CardActions>
+      </StyledCardActions>
     </StyledCard>
   );
 }
