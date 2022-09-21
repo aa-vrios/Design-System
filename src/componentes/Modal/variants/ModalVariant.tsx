@@ -18,7 +18,7 @@ interface IStyleModal extends DialogMUIProps {
   paddingHead?: string;
   paddingContent?: string;
 }
-export interface IModal extends IStyleModal, IStyledHead {
+export interface IModal extends IStyleModal {
   title: string;
   children: ReactNode;
   handleClose: () => void;
@@ -46,7 +46,7 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
   }
 `;
 interface IStyledHead {
-  paddingHead?: string;
+  paddingHead: IStyleModal['paddingHead'];
 }
 interface IStyledContent {
   paddingContent: IStyleModal['paddingContent'];
