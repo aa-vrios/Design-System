@@ -25,6 +25,7 @@ export default function Modal({
   width,
   height,
   paddingHead,
+  paddingContent,
 }: TModal) {
   return variant === VARIANTS.MODAL ? (
     <ModalVariant
@@ -34,6 +35,7 @@ export default function Modal({
       width={width}
       height={height}
       paddingHead={paddingHead}
+      paddingContent={paddingContent}
     >
       {children}
     </ModalVariant>

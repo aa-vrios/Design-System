@@ -15,6 +15,8 @@ import Buttons from '../../Button';
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
+  paddingHead?: string;
+  paddingContent?: string;
 }
 export interface IModal extends IStyleModal, IStyledHead {
   title: string;
@@ -29,8 +31,8 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
     border-radius: 8px;
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
-    ${({ fullScreen, width, height }) =>
-      fullScreen === false &&
+    ${({ width, height }) =>
+      useMediaQuery(useTheme().breakpoints.down('sm')) === false &&
       `min-width: 328px;
       max-width: 880px;
       ${width && `width: ${width};`};
@@ -46,6 +48,9 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
 interface IStyledHead {
   paddingHead?: string;
 }
+interface IStyledContent {
+  paddingContent: IStyleModal['paddingContent'];
+}
 const StyledHead = styled(Box)<IStyledHead>`
   display: flex;
   justify-content: space-between;
@@ -55,6 +60,10 @@ const StyledHead = styled(Box)<IStyledHead>`
   max-height: 7%;
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);
+`;
+const StyledContent = styled(DialogContent)<IStyledContent>`
+  padding: ${({ paddingContent }) =>
+    paddingContent ? paddingContent : '24px'};
 `;
 const StyledButton = styled(Buttons)`
   & {
@@ -73,13 +82,11 @@ export default function ModalVariant({
   width,
   height,
   paddingHead,
+  paddingContent,
 }: IModal) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <StyledModal
       open={open}
-      fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
       width={width}
@@ -93,7 +100,7 @@ export default function ModalVariant({
           <CloseIcon />
         </StyledButton>
       </StyledHead>
-      <DialogContent>{children}</DialogContent>
+      <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
   );
 }
