@@ -18,6 +18,13 @@ StandardCalendar.args = {
   endDate: null,
 };
 
+export const CalendarWithSelectedDates = Template.bind({});
+CalendarWithSelectedDates.args = {
+  actions: ['clear', 'accept'],
+  startDate: '2022-09-25',
+  endDate: '2022-09-30',
+};
+
 export const CalendarWithoutButtons = Template.bind({});
 CalendarWithoutButtons.args = {
   startDate: null,
@@ -29,5 +36,5 @@ CalendarWithBlockedDays.args = {
   actions: ['clear', 'accept'],
   startDate: null,
   endDate: null,
-  blockedDays: ['2022-09-08', '2022-10-12', '2022-09-24'],
+  blockedDays: ['2022-10-08', '2022-10-12', '2022-10-24'],
 };
