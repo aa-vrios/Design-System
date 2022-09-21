@@ -8,122 +8,139 @@ import IconLabelButtons from '../IconButton';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+
+const StyledCard = styled(Card)`
+  padding: 16px;
+  height: 600px;
+`;
+
+const StyledCardContent = styled(CardContent)`
+  padding: 16px 16px 40px 16px;
+  height: 600px;
+`;
 
 export default function SelectPeople() {
   return (
-    <>
-      <Typography variant="subtitle2">
-        Elegí la cantidad de huespedes
-      </Typography>
-      <Grid
-        container
-        flexDirection="row"
-        justifyContent="space-between"
-        columns={2}
-      >
-        <Grid item>
-          <Typography variant="subtitle1">Adultos</Typography>
-          <Typography variant="caption">Más de 18 años</Typography>
+    <StyledCard>
+      <StyledCardContent>
+        <Typography variant="subtitle2">
+          Elegí la cantidad de huespedes
+        </Typography>
+        <Grid
+          container
+          flexDirection="row"
+          justifyContent="space-between"
+          columns={2}
+        >
+          <Grid item>
+            <Typography variant="subtitle1">Adultos</Typography>
+            <Typography variant="caption">Más de 18 años</Typography>
+          </Grid>
+          <Grid item>
+            <Grid
+              container
+              flexDirection="row"
+              justifyContent="space-between"
+              columns={2}
+            >
+              <IconLabelButtons
+                size="small"
+                startIcon={<RemoveCircleOutlineIcon />}
+              ></IconLabelButtons>
+              <Typography variant="body2">2</Typography>
+              <IconLabelButtons
+                size="small"
+                startIcon={<AddCircleOutlineIcon />}
+              ></IconLabelButtons>
+            </Grid>
+          </Grid>
         </Grid>
-        <Grid item>
-          <Grid
-            container
-            flexDirection="row"
-            justifyContent="space-between"
-            columns={2}
-          >
+        <Divider />
+        <Grid
+          container
+          flexDirection="row"
+          justifyContent="space-between"
+          columns={2}
+        >
+          <Grid item>
+            <Typography variant="subtitle1">Menores</Typography>
+            <Typography variant="caption">2 a 17 años</Typography>
+          </Grid>
+          <Grid item>
+            <Grid
+              container
+              flexDirection="row"
+              justifyContent="space-between"
+              columns={2}
+            >
+              <IconLabelButtons
+                size="small"
+                startIcon={<RemoveCircleOutlineIcon />}
+              ></IconLabelButtons>
+              <Typography variant="body2">2</Typography>
+              <IconLabelButtons
+                size="small"
+                startIcon={<AddCircleOutlineIcon />}
+              ></IconLabelButtons>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Divider />
+        <Grid
+          container
+          flexDirection="row"
+          justifyContent="space-between"
+          columns={2}
+        >
+          <Grid item>
+            <Typography variant="subtitle1">Bebés</Typography>
+            <Typography variant="caption">Menos de 2 años</Typography>
+          </Grid>
+          <Grid item>
+            <Grid
+              container
+              flexDirection="row"
+              justifyContent="space-between"
+              columns={2}
+            >
+              <IconLabelButtons
+                size="small"
+                startIcon={<RemoveCircleOutlineIcon />}
+              ></IconLabelButtons>
+              <Typography variant="body2">2</Typography>
+              <IconLabelButtons
+                size="small"
+                startIcon={<AddCircleOutlineIcon />}
+              ></IconLabelButtons>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Divider />
+        <Grid
+          container
+          flexDirection="row"
+          justifyContent="space-between"
+          columns={2}
+        >
+          <Grid item>
+            <Typography variant="subtitle1">¿Viajás con mascotas?</Typography>
+          </Grid>
+          <Grid item>
             <IconLabelButtons
               size="small"
-              startIcon={<RemoveCircleOutlineIcon />}
-            ></IconLabelButtons>
-            <Typography variant="body2">2</Typography>
-            <IconLabelButtons
-              size="small"
-              startIcon={<AddCircleOutlineIcon />}
+              startIcon={<CheckBoxOutlineBlankIcon />}
             ></IconLabelButtons>
           </Grid>
         </Grid>
-      </Grid>
-      <Divider></Divider>
-      <Grid
-        container
-        flexDirection="row"
-        justifyContent="space-between"
-        columns={2}
-      >
-        <Grid item>
-          <Typography variant="subtitle1">Menores</Typography>
-          <Typography variant="caption">2 a 17 años</Typography>
-        </Grid>
-        <Grid item>
-          <Grid
-            container
-            flexDirection="row"
-            justifyContent="space-between"
-            columns={2}
-          >
-            <IconLabelButtons
-              size="small"
-              startIcon={<RemoveCircleOutlineIcon />}
-            ></IconLabelButtons>
-            <Typography variant="body2">2</Typography>
-            <IconLabelButtons
-              size="small"
-              startIcon={<AddCircleOutlineIcon />}
-            ></IconLabelButtons>
-          </Grid>
-        </Grid>
-      </Grid>
-      <Divider></Divider>
-      <Grid
-        container
-        flexDirection="row"
-        justifyContent="space-between"
-        columns={2}
-      >
-        <Grid item>
-          <Typography variant="subtitle1">Bebés</Typography>
-          <Typography variant="caption">Menos de 2 años</Typography>
-        </Grid>
-        <Grid item>
-          <Grid
-            container
-            flexDirection="row"
-            justifyContent="space-between"
-            columns={2}
-          >
-            <IconLabelButtons
-              size="small"
-              startIcon={<RemoveCircleOutlineIcon />}
-            ></IconLabelButtons>
-            <Typography variant="body2">2</Typography>
-            <IconLabelButtons
-              size="small"
-              startIcon={<AddCircleOutlineIcon />}
-            ></IconLabelButtons>
-          </Grid>
-        </Grid>
-      </Grid>
-      <Divider></Divider>
-      <Grid
-        container
-        flexDirection="row"
-        justifyContent="space-between"
-        columns={2}
-      >
-        <Grid item>
-          <Typography variant="subtitle1">¿Viajás con mascotas?</Typography>
-        </Grid>
-        <Grid item>
-          <IconLabelButtons
-            size="small"
-            startIcon={<CheckBoxOutlineBlankIcon />}
-          ></IconLabelButtons>
-        </Grid>
-      </Grid>
-      <Button variant="contained" size="large">
-        Label
-      </Button>
-    </>
+      </StyledCardContent>
+      <CardActions>
+        <Button variant="contained" size="large">
+          Aplicar
+        </Button>
+      </CardActions>
+    </StyledCard>
   );
 }
