@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
 import { styled } from '@mui/material';
@@ -25,6 +25,41 @@ const StyledCardActions = styled(CardActions)`
   padding: 16px;
 `;
 
+const AppCounter = () => {
+  const [count, setCount] = useState(0);
+  const IncNum = () => {
+    setCount(count + 1);
+  };
+  const DecNum = () => {
+    if (count > 0) setCount(count - 1);
+    else {
+      setCount(0);
+    }
+  };
+  return (
+    <>
+      <Grid
+        container
+        flexDirection="row"
+        justifyContent="space-between"
+        columns={2}
+      >
+        <IconLabelButtons
+          onClick={DecNum}
+          size="small"
+          startIcon={<RemoveCircleOutlineIcon />}
+        ></IconLabelButtons>
+        <Typography variant="body2">{count}</Typography>
+        <IconLabelButtons
+          onClick={IncNum}
+          size="small"
+          startIcon={<AddCircleOutlineIcon />}
+        ></IconLabelButtons>
+      </Grid>
+    </>
+  );
+};
+
 export default function SelectPeople() {
   return (
     <StyledCard>
@@ -42,24 +77,7 @@ export default function SelectPeople() {
             <Typography variant="subtitle1">Adultos</Typography>
             <Typography variant="caption">Más de 18 años</Typography>
           </Grid>
-          <Grid item>
-            <Grid
-              container
-              flexDirection="row"
-              justifyContent="space-between"
-              columns={2}
-            >
-              <IconLabelButtons
-                size="small"
-                startIcon={<RemoveCircleOutlineIcon />}
-              ></IconLabelButtons>
-              <Typography variant="body2">2</Typography>
-              <IconLabelButtons
-                size="small"
-                startIcon={<AddCircleOutlineIcon />}
-              ></IconLabelButtons>
-            </Grid>
-          </Grid>
+          <Grid item> "Acá va la funcion cont" </Grid>
         </Grid>
         <Divider margin="20px 0 20px 0" />
         <Grid
