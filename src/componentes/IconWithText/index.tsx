@@ -29,7 +29,7 @@ interface IStyledIconWithText {
 const StyledBox = styled(Box)<IStyledIconWithText>(
   ({ anchor }) => `
   & { 
-    display: flex;
+    display: inline-flex;
     gap: 0.3rem;
     align-items: center;
     ${
@@ -40,14 +40,15 @@ const StyledBox = styled(Box)<IStyledIconWithText>(
     `
         : anchor === 'bottom'
         ? `
-    flex-direction: row-reverse;
+    flex-direction: column;
     justify-content: flex-end;
     `
-        : anchor === 'right' ??
-          `
-    flex-direction: row;
+        : anchor === 'right'
+        ? `
+    flex-direction: row-reverse;
     justify-content: flex-start;
     `
+        : ''
     }
   }
 `,
