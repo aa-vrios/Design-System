@@ -17,7 +17,8 @@ const StyledCard = styled(Card)`
   height: 600px;
 `;
 
-//para investigar
+//para investigar, cómo estilizar los componentes creados?
+
 const StyledDivider = styled(Divider)`
   & .Mui-divider-root {
     margin: 2000px 0 20px 0;
@@ -30,6 +31,14 @@ const StyledCardContent = styled(CardContent)`
 
 const StyledCardActions = styled(CardActions)`
   padding: 16px;
+`;
+
+const StyledTypographyHeader = styled(Typography)`
+  padding: 16px;
+`;
+
+const StyledIconLabelButtons = styled(IconLabelButtons)`
+  padding: 0px 0px 0px 10px;
 `;
 
 //preguntar si hay un límite general por tipologia o por edad
@@ -47,17 +56,17 @@ export default function SelectPeople() {
   const IncNumAdults = () => {
     if (totalPeople < typologyCapacity) {
       setCountAdults(countAdults + 1);
+      setTotalPeople(totalPeople + 1);
     } else {
       return false;
     }
   };
   const DecNumAdults = () => {
-    if (totalPeople > 0) {
+    if (totalPeople > 0 && countAdults > 0) {
       setCountAdults(countAdults - 1);
       setTotalPeople(totalPeople - 1);
     } else {
-      setCountAdults(0);
-      setTotalPeople(0);
+      return false;
     }
   };
 
@@ -68,21 +77,19 @@ export default function SelectPeople() {
       setCountChildren(countChildren + 1);
       setTotalPeople(totalPeople + 1);
     } else {
-      setCountChildren(totalPeople);
-      setTotalPeople(totalPeople);
+      return false;
     }
   };
   const DecNumChildren = () => {
-    if (totalPeople > 0) {
-      setCountChildren(countAdults - 1);
+    if (totalPeople > 0 && countChildren > 0) {
+      setCountChildren(countChildren - 1);
       setTotalPeople(totalPeople - 1);
     } else {
-      setCountChildren(0);
-      setTotalPeople(0);
+      return false;
     }
   };
 
-  // Babies state
+  // Babies state - this count doesnt affect to totalPeople.
 
   const IncNumBabies = () => {
     if (countBabies < typologyCapacity) {
@@ -102,9 +109,9 @@ export default function SelectPeople() {
   return (
     <StyledCard>
       <StyledCardContent>
-        <Typography variant="subtitle2">
+        <StyledTypographyHeader variant="subtitle2">
           Elegí la cantidad de huespedes
-        </Typography>
+        </StyledTypographyHeader>
         <Grid
           container
           flexDirection="row"
@@ -122,17 +129,17 @@ export default function SelectPeople() {
               justifyContent="space-between"
               columns={2}
             >
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 onClick={DecNumAdults}
                 size="small"
                 startIcon={<RemoveCircleOutlineIcon />}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
               <Typography variant="body2">{countAdults}</Typography>
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 onClick={IncNumAdults}
                 size="small"
                 startIcon={<AddCircleOutlineIcon />}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
             </Grid>
           </Grid>
         </Grid>
@@ -154,17 +161,17 @@ export default function SelectPeople() {
               justifyContent="space-between"
               columns={2}
             >
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 size="small"
                 startIcon={<RemoveCircleOutlineIcon />}
                 onClick={DecNumChildren}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
               <Typography variant="body2">{countChildren}</Typography>
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 size="small"
                 startIcon={<AddCircleOutlineIcon />}
                 onClick={IncNumChildren}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
             </Grid>
           </Grid>
         </Grid>
@@ -186,17 +193,17 @@ export default function SelectPeople() {
               justifyContent="space-between"
               columns={2}
             >
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 onClick={DecNumBabies}
                 size="small"
                 startIcon={<RemoveCircleOutlineIcon />}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
               <Typography variant="body2">{countBabies}</Typography>
-              <IconLabelButtons
+              <StyledIconLabelButtons
                 onClick={IncNumBabies}
                 size="small"
                 startIcon={<AddCircleOutlineIcon />}
-              ></IconLabelButtons>
+              ></StyledIconLabelButtons>
             </Grid>
           </Grid>
         </Grid>
@@ -211,10 +218,10 @@ export default function SelectPeople() {
             <Typography variant="subtitle1">¿Viajás con mascotas?</Typography>
           </Grid>
           <Grid item>
-            <IconLabelButtons
+            <StyledIconLabelButtons
               size="small"
               startIcon={<CheckBoxOutlineBlankIcon />}
-            ></IconLabelButtons>
+            ></StyledIconLabelButtons>
           </Grid>
         </Grid>
       </StyledCardContent>
