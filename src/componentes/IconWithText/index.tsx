@@ -12,25 +12,11 @@ interface IStyledIconWithText {
   anchor: IIconWithTextProps['anchor'];
 }
 
-/* const StyledBox = styled(Box)(({ anchor }: IStyledIconWithText) => {
-  let anchorDirection;
-  switch (anchor) {
-    case 'right':
-      anchorDirection = styles.right;
-      break;
-    case 'bottom':
-      anchorDirection = styles.bottom;
-      break;
-    default:
-      anchorDirection = styles.left;
-  }
-  return anchorDirection;
-}); */
 const StyledBox = styled(Box)<IStyledIconWithText>(
   ({ anchor }) => `
   & { 
-    display: inline-flex;
-    gap: 0.3rem;
+    display: flex;
+    gap: 0.25rem;
     align-items: center;
     ${
       anchor === 'left'
