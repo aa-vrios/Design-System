@@ -17,6 +17,7 @@ interface IStyleModal extends DialogMUIProps {
   height?: string;
   paddingHead?: string;
   paddingContent?: string;
+  fullScreen?: boolean;
 }
 export interface IModal extends IStyleModal {
   title: string;
@@ -39,6 +40,9 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
       max-height: 768px;
       ${height && `height: ${height};`};
     `}
+    ${({ fullScreen }) =>
+      (fullScreen && useMediaQuery(useTheme().breakpoints.down('sm'))) ??
+      'border-radius: 0'}
   }
   ,
   & .MuiBackdrop-root {
@@ -83,6 +87,7 @@ export default function ModalVariant({
   height,
   paddingHead,
   paddingContent,
+  fullScreen,
 }: IModal) {
   return (
     <StyledModal
@@ -91,6 +96,7 @@ export default function ModalVariant({
       PaperProps={{ elevation: 24 }}
       width={width}
       height={height}
+      fullScreen={fullScreen}
     >
       <StyledHead paddingHead={paddingHead}>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
