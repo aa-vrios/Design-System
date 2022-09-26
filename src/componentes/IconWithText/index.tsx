@@ -12,25 +12,11 @@ interface IStyledIconWithText {
   anchor: IIconWithTextProps['anchor'];
 }
 
-/* const StyledBox = styled(Box)(({ anchor }: IStyledIconWithText) => {
-  let anchorDirection;
-  switch (anchor) {
-    case 'right':
-      anchorDirection = styles.right;
-      break;
-    case 'bottom':
-      anchorDirection = styles.bottom;
-      break;
-    default:
-      anchorDirection = styles.left;
-  }
-  return anchorDirection;
-}); */
 const StyledBox = styled(Box)<IStyledIconWithText>(
   ({ anchor }) => `
   & { 
     display: flex;
-    gap: 0.3rem;
+    gap: 0.25rem;
     align-items: center;
     ${
       anchor === 'left'
@@ -40,14 +26,15 @@ const StyledBox = styled(Box)<IStyledIconWithText>(
     `
         : anchor === 'bottom'
         ? `
-    flex-direction: row-reverse;
+    flex-direction: column;
     justify-content: flex-end;
     `
-        : anchor === 'right' ??
-          `
-    flex-direction: row;
+        : anchor === 'right'
+        ? `
+    flex-direction: row-reverse;
     justify-content: flex-start;
     `
+        : ''
     }
   }
 `,
