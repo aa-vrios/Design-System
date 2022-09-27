@@ -57,4 +57,5 @@ ModalPrueba.args = {
   open: true,
   width: '900px',
   height: '900px',
+  fullScreen: true,
 };

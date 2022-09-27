@@ -10,13 +10,14 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
-import Buttons from '../../Button';
+import IconButton from '../../IconButton';
 
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
   paddingHead?: string;
   paddingContent?: string;
+  fullScreen?: boolean;
 }
 export interface IModal extends IStyleModal {
   title: string;
@@ -39,6 +40,9 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
       max-height: 768px;
       ${height && `height: ${height};`};
     `}
+    ${({ fullScreen }) =>
+      (fullScreen && useMediaQuery(useTheme().breakpoints.down('sm'))) ??
+      'border-radius: 0'}
   }
   ,
   & .MuiBackdrop-root {
@@ -65,15 +69,7 @@ const StyledContent = styled(DialogContent)<IStyledContent>`
   padding: ${({ paddingContent }) =>
     paddingContent ? paddingContent : '24px'};
 `;
-const StyledButton = styled(Buttons)`
-  & {
-    color: rgba(0, 0, 0, 0.54);
-    transition: background 0.5s;
-  }
-  &:hover {
-    background: rgba(0, 0, 0, 0.1);
-  }
-`;
+
 export default function ModalVariant({
   title,
   children,
@@ -83,6 +79,7 @@ export default function ModalVariant({
   height,
   paddingHead,
   paddingContent,
+  fullScreen,
 }: IModal) {
   return (
     <StyledModal
@@ -91,14 +88,15 @@ export default function ModalVariant({
       PaperProps={{ elevation: 24 }}
       width={width}
       height={height}
+      fullScreen={fullScreen}
     >
       <StyledHead paddingHead={paddingHead}>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
           {title}
         </Typography>
-        <StyledButton onClick={handleClose}>
+        <IconButton onClick={handleClose} color="inherit">
           <CloseIcon />
-        </StyledButton>
+        </IconButton>
       </StyledHead>
       <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
