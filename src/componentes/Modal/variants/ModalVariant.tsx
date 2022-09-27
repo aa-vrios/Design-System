@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
-import Buttons from '../../Button';
+import IconButton from '../../IconButton';
 
 interface IStyleModal extends DialogMUIProps {
   width?: string;
@@ -69,15 +69,7 @@ const StyledContent = styled(DialogContent)<IStyledContent>`
   padding: ${({ paddingContent }) =>
     paddingContent ? paddingContent : '24px'};
 `;
-const StyledButton = styled(Buttons)`
-  & {
-    color: rgba(0, 0, 0, 0.54);
-    transition: background 0.5s;
-  }
-  &:hover {
-    background: rgba(0, 0, 0, 0.1);
-  }
-`;
+
 export default function ModalVariant({
   title,
   children,
@@ -102,9 +94,9 @@ export default function ModalVariant({
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
           {title}
         </Typography>
-        <StyledButton onClick={handleClose}>
+        <IconButton onClick={handleClose} color="inherit">
           <CloseIcon />
-        </StyledButton>
+        </IconButton>
       </StyledHead>
       <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
