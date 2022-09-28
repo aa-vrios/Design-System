@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
-import { styled } from '@mui/material';
+import { useMediaQuery, useTheme, styled, Box } from '@mui/material';
 import Typography from '../Typography';
 import Button from '../Button';
 import IconLabelButtons from '../IconButton';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
-import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
+import CardHeader from '@mui/material/CardHeader';
+import CloseIcon from '@mui/icons-material/Close';
+import Checkbox from '@mui/material/Checkbox';
+
+/* This is for the checkbox */
+const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
 const StyledCard = styled(Card)`
   padding: 16px;
@@ -18,12 +23,6 @@ const StyledCard = styled(Card)`
 `;
 
 //para investigar, cómo estilizar los componentes creados?
-
-const StyledDivider = styled(Divider)`
-  & .Mui-divider-root {
-    margin: 2000px 0 20px 0;
-  }
-`;
 
 const StyledCardContent = styled(CardContent)`
   padding: 16px 16px 40px 16px;
@@ -33,8 +32,22 @@ const StyledCardActions = styled(CardActions)`
   padding: 16px;
 `;
 
+const StyledDiv = styled('div')`
+  padding: 20px 0 20px 0;
+`;
+
+const StyledDivider = styled('div')`
+  padding-top: 20px;
+`;
+
 const StyledTypographyHeader = styled(Typography)`
-  padding: 16px;
+  font-size: 14px;
+`;
+
+const StyledCloseIcon = styled(CloseIcon)`
+font - size: 20px;
+color: rgba(0, 0, 0, 0.54);
+padding - top: 5px;
 `;
 
 const StyledIconLabelButtons = styled(IconLabelButtons)`
@@ -46,6 +59,8 @@ const StyledIconLabelButtons = styled(IconLabelButtons)`
 const typologyCapacity = 6;
 
 export default function SelectPeople() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [countAdults, setCountAdults] = useState(0);
   const [countChildren, setCountChildren] = useState(0);
   const [countBabies, setCountBabies] = useState(0);
@@ -108,15 +123,24 @@ export default function SelectPeople() {
 
   return (
     <StyledCard>
+      {isMobile && (
+        <CardHeader
+          title={
+            <StyledTypographyHeader>
+              Elegi la cantidad de huespedes
+            </StyledTypographyHeader>
+          }
+          action={<StyledCloseIcon />}
+          disableTypography
+        />
+      )}
       <StyledCardContent>
-        <StyledTypographyHeader variant="subtitle2">
-          Elegí la cantidad de huespedes
-        </StyledTypographyHeader>
         <Grid
           container
           flexDirection="row"
           justifyContent="space-between"
           columns={2}
+          alignItems="center"
         >
           <Grid item>
             <Typography variant="subtitle1">Adultos</Typography>
@@ -143,12 +167,15 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <StyledDivider />
+        <StyledDiv>
+          <Divider />
+        </StyledDiv>
         <Grid
           container
           flexDirection="row"
           justifyContent="space-between"
           columns={2}
+          alignItems="center"
         >
           <Grid item>
             <Typography variant="subtitle1">Menores</Typography>
@@ -175,12 +202,15 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <StyledDivider />
+        <StyledDiv>
+          <Divider />
+        </StyledDiv>
         <Grid
           container
           flexDirection="row"
           justifyContent="space-between"
           columns={2}
+          alignItems="center"
         >
           <Grid item>
             <Typography variant="subtitle1">Bebés</Typography>
@@ -207,26 +237,38 @@ export default function SelectPeople() {
             </Grid>
           </Grid>
         </Grid>
-        <StyledDivider margin="20px 0 20px 0" />
+        <StyledDiv>
+          <Divider />
+        </StyledDiv>
         <Grid
           container
           flexDirection="row"
           justifyContent="space-between"
           columns={2}
+          alignItems="center"
         >
           <Grid item>
             <Typography variant="subtitle1">¿Viajás con mascotas?</Typography>
           </Grid>
           <Grid item>
-            <StyledIconLabelButtons
-              size="small"
-              startIcon={<CheckBoxOutlineBlankIcon />}
-            ></StyledIconLabelButtons>
+            <Checkbox {...label} />
           </Grid>
         </Grid>
       </StyledCardContent>
+      <StyledDivider>
+        <Divider />
+      </StyledDivider>
       <StyledCardActions>
-        <Button variant="contained" size="large">
+        <StyledDiv>
+          <Divider />
+        </StyledDiv>
+        {/* IDK how to position this button to the right in desktop view. 
+If we put it inside a DIV or a BOX, it losses the fullWidth prop */}
+        <Button
+          size="large"
+          variant="contained"
+          fullWidth={isMobile ? true : false}
+        >
           Aplicar
         </Button>
       </StyledCardActions>
