@@ -40,7 +40,7 @@ export default function Divider({
       variant={size}
       children={children}
       margin={margin}
-      flexItem
+      flexItem={orientation === ORIENTATION.VERTICAL}
     />
   );
 }
