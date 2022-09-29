@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
-import { useMediaQuery, useTheme, styled, Box } from '@mui/material';
+import { useMediaQuery, useTheme, styled } from '@mui/material';
 import Typography from '../Typography';
 import Button from '../Button';
 import IconLabelButtons from '../IconButton';
@@ -13,6 +13,16 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import CloseIcon from '@mui/icons-material/Close';
 import Checkbox from '@mui/material/Checkbox';
+
+interface ISelectPeople {
+  typologyMaxCapacity: number;
+  capacity?: {
+    adults: number | null;
+    children: number | null;
+    babies: number | null;
+  };
+  /*   totalPeople?: number | null; */ //this property will be assigned later
+}
 
 /* This is for the checkbox */
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
@@ -54,13 +64,16 @@ const StyledIconLabelButtons = styled(IconLabelButtons)`
   padding: 0px 0px 0px 10px;
 `;
 
-//preguntar si hay un límite general por tipologia o por edad
+/* const typologyMaxCapacity = 6; */
 
-const typologyCapacity = 6;
-
-export default function SelectPeople() {
+export default function SelectPeople({
+  typologyMaxCapacity,
+  capacity,
+}: ISelectPeople) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  //this states must be replaced by the functions
+
   const [countAdults, setCountAdults] = useState(0);
   const [countChildren, setCountChildren] = useState(0);
   const [countBabies, setCountBabies] = useState(0);
@@ -69,7 +82,7 @@ export default function SelectPeople() {
   // Adult state
 
   const IncNumAdults = () => {
-    if (totalPeople < typologyCapacity) {
+    if (totalPeople < typologyMaxCapacity) {
       setCountAdults(countAdults + 1);
       setTotalPeople(totalPeople + 1);
     } else {
@@ -88,7 +101,7 @@ export default function SelectPeople() {
   // Children state
 
   const IncNumChildren = () => {
-    if (totalPeople < typologyCapacity) {
+    if (totalPeople < typologyMaxCapacity) {
       setCountChildren(countChildren + 1);
       setTotalPeople(totalPeople + 1);
     } else {
@@ -107,10 +120,9 @@ export default function SelectPeople() {
   // Babies state - this count doesnt affect to totalPeople.
 
   const IncNumBabies = () => {
-    if (countBabies < typologyCapacity) {
+    if (countBabies < 100) {
+      //This 100 value should be re-thought
       setCountBabies(countBabies + 1);
-    } else {
-      setCountBabies(typologyCapacity);
     }
   };
   const DecNumBabies = () => {
@@ -158,7 +170,8 @@ export default function SelectPeople() {
                 size="small"
                 startIcon={<RemoveCircleOutlineIcon />}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countAdults}</Typography>
+              <Typography variant="body2">{countAdults}</Typography>{' '}
+              {/* to be replaced by capacity.adults  */}
               <StyledIconLabelButtons
                 onClick={IncNumAdults}
                 size="small"
@@ -193,7 +206,8 @@ export default function SelectPeople() {
                 startIcon={<RemoveCircleOutlineIcon />}
                 onClick={DecNumChildren}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countChildren}</Typography>
+              <Typography variant="body2">{countChildren}</Typography>{' '}
+              {/* to be replaced by capacity.children  */}
               <StyledIconLabelButtons
                 size="small"
                 startIcon={<AddCircleOutlineIcon />}
@@ -228,7 +242,8 @@ export default function SelectPeople() {
                 size="small"
                 startIcon={<RemoveCircleOutlineIcon />}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countBabies}</Typography>
+              <Typography variant="body2">{countBabies}</Typography>{' '}
+              {/* to be replaced by capacity.babies  */}
               <StyledIconLabelButtons
                 onClick={IncNumBabies}
                 size="small"
@@ -262,15 +277,15 @@ export default function SelectPeople() {
         <StyledDiv>
           <Divider />
         </StyledDiv>
-        {/* IDK how to position this button to the right in desktop view. 
-If we put it inside a DIV or a BOX, it losses the fullWidth prop */}
-        <Button
-          size="large"
-          variant="contained"
-          fullWidth={isMobile ? true : false}
-        >
-          Aplicar
-        </Button>
+        <Grid container justifyContent={'flex-end'}>
+          <Button
+            size="large"
+            variant="contained"
+            fullWidth={isMobile ? true : false}
+          >
+            Aplicar
+          </Button>
+        </Grid>
       </StyledCardActions>
     </StyledCard>
   );

@@ -1,12 +1,14 @@
 import React from 'react';
-import { Grid } from '..';
+import { SelectPeople } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-describe('testeo de componente Grid', () => {
-  test('debería renderizar el componente grid en el documento', () => {
-    render(<Grid data-testid="custom-element" />);
-    const element = screen.getByTestId('custom-element');
+const props = { typologyMaxCapacity: 6 };
+
+describe('testeo de componente SelectPeople', () => {
+  test('debería renderizar el componente SelectPeople en el documento', () => {
+    const { container } = render(<SelectPeople {...props} />);
+    const element = container.querySelector('.MuiPaper-root');
     expect(element).toBeInTheDocument();
   });
 });

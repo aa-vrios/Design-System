@@ -8,8 +8,8 @@ export default {
 } as ComponentMeta<typeof SelectPeople>;
 
 const Template: ComponentStory<typeof SelectPeople> = (args) => (
-  <SelectPeople />
+  <SelectPeople {...args} />
 );
 
-export const VariantMobile = Template.bind({});
-VariantMobile.args = {};
+export const VariantStandard = Template.bind({});
+VariantStandard.args = { typologyMaxCapacity: 6 };
