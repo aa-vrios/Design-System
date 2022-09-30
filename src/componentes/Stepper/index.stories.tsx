@@ -16,6 +16,7 @@ export const DefaultStepper = Template.bind({});
 DefaultStepper.args = {
   activeStep: 1,
   steps: steps,
+  alternativeLabel: true,
 };
 export const VerticalStepper = Template.bind({});
 VerticalStepper.args = {

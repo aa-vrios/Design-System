@@ -7,18 +7,21 @@ import {
   styled,
 } from '@mui/material';
 import Typography from '../Typography';
+import themeAA from '../../styles/theme';
 
 interface IStepper extends StepperProps {
   activeStep: number;
   steps: string[];
 }
-const StyledStepLabel = styled(StepLabel)(
-  ({ theme }) => `
-& .MuiStepLabel-iconContainer .Mui-active, .MuiStepLabel-iconContainer .Mui-completed {
-  color: ${theme.palette.primary.light} ;
-}
-`,
-);
+const StyledStepLabel = styled(StepLabel)`
+  & .MuiStepLabel-iconContainer .Mui-active,
+  .MuiStepLabel-iconContainer .Mui-completed {
+    color: ${themeAA.palette.primary.main};
+  }
+  & .MuiStepLabel-labelContainer .MuiStepLabel-alternativeLabel {
+    margin-top: 4px;
+  }
+`;
 
 function Stepper({ activeStep, steps, ...props }: IStepper) {
   return (
