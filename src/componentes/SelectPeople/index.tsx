@@ -5,8 +5,8 @@ import { useMediaQuery, useTheme, styled } from '@mui/material';
 import Typography from '../Typography';
 import Button from '../Button';
 import IconLabelButtons from '../IconButton';
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
@@ -32,10 +32,8 @@ const StyledCard = styled(Card)`
   height: 600px;
 `;
 
-//para investigar, cómo estilizar los componentes creados?
-
 const StyledCardContent = styled(CardContent)`
-  padding: 16px 16px 40px 16px;
+  padding: 16px 0 40px 16px;
 `;
 
 const StyledCardActions = styled(CardActions)`
@@ -52,16 +50,75 @@ const StyledDivider = styled('div')`
 
 const StyledTypographyHeader = styled(Typography)`
   font-size: 14px;
+  line-height: 21.98px;
+  width: 207px;
+  height: 22px;
+  font-weight: 500;
+`;
+
+const StyledTypographyCategory = styled(Typography)`
+  font-size: 16px;
+  line-height: 28px;
+  width: 60px;
+  height: 28px;
+  font-weight: 600;
+`;
+
+const StyledTypographyDescription = styled(Typography)`
+  font-size: 14px;
+  width: 90px;
+  height: 20px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 19.92px;
+  letter: 0.4px;
+  color: rgba(0, 0, 0, 0.6);
+`;
+
+const StyledTypographyCount = styled(Typography)`
+  height: 32px;
+  width: 28px;
+  margin: 5px 0px 0px 0px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 28px;
+`;
+
+const StyledTypographyFooter = styled(Typography)`
+  font-size: 16px;
+  line-height: 28px;
+  height: 28px;
+  font-weight: 600;
 `;
 
 const StyledCloseIcon = styled(CloseIcon)`
-font - size: 20px;
-color: rgba(0, 0, 0, 0.54);
-padding - top: 5px;
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.54);
+  padding-top: 5px;
 `;
 
 const StyledIconLabelButtons = styled(IconLabelButtons)`
-  padding: 0px 0px 0px 10px;
+  margint: 2px 0px 0px 2px;
+  padding: 0px 0px 0px 0px;
+  color: rgba(0, 172, 193, 1);
+`;
+
+const StyledRemoveCircleOutlineOutlinedIcon = styled(
+  RemoveCircleOutlineOutlinedIcon,
+)`
+  height: 20px;
+  width: 20px;
+`;
+
+const StyledAddCircleOutlineOutlinedIcon = styled(AddCircleOutlineOutlinedIcon)`
+  height: 20px;
+  width: 20px;
+`;
+const StyledCheckbox = styled(Checkbox)`
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0 0;
+  color: rgba(0, 172, 193, 1);
 `;
 
 /* const typologyMaxCapacity = 6; */
@@ -138,8 +195,8 @@ export default function SelectPeople({
       {isMobile && (
         <CardHeader
           title={
-            <StyledTypographyHeader>
-              Elegi la cantidad de huespedes
+            <StyledTypographyHeader variant="subtitle2">
+              Elegí la cantidad de huespedes
             </StyledTypographyHeader>
           }
           action={<StyledCloseIcon />}
@@ -155,8 +212,12 @@ export default function SelectPeople({
           alignItems="center"
         >
           <Grid item>
-            <Typography variant="subtitle1">Adultos</Typography>
-            <Typography variant="caption">Más de 18 años</Typography>
+            <StyledTypographyCategory variant="subtitle1">
+              Adultos
+            </StyledTypographyCategory>
+            <StyledTypographyDescription variant="caption">
+              Más de 18 años
+            </StyledTypographyDescription>
           </Grid>
           <Grid item>
             <Grid
@@ -168,14 +229,16 @@ export default function SelectPeople({
               <StyledIconLabelButtons
                 onClick={DecNumAdults}
                 size="small"
-                startIcon={<RemoveCircleOutlineIcon />}
+                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countAdults}</Typography>{' '}
+              <StyledTypographyCount variant="subtitle2">
+                {countAdults}
+              </StyledTypographyCount>{' '}
               {/* to be replaced by capacity.adults  */}
               <StyledIconLabelButtons
                 onClick={IncNumAdults}
                 size="small"
-                startIcon={<AddCircleOutlineIcon />}
+                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
               ></StyledIconLabelButtons>
             </Grid>
           </Grid>
@@ -191,8 +254,12 @@ export default function SelectPeople({
           alignItems="center"
         >
           <Grid item>
-            <Typography variant="subtitle1">Menores</Typography>
-            <Typography variant="caption">2 a 17 años</Typography>
+            <StyledTypographyCategory variant="subtitle1">
+              Menores
+            </StyledTypographyCategory>
+            <StyledTypographyDescription variant="caption">
+              2 a 17 años
+            </StyledTypographyDescription>
           </Grid>
           <Grid item>
             <Grid
@@ -203,14 +270,16 @@ export default function SelectPeople({
             >
               <StyledIconLabelButtons
                 size="small"
-                startIcon={<RemoveCircleOutlineIcon />}
+                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
                 onClick={DecNumChildren}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countChildren}</Typography>{' '}
+              <StyledTypographyCount variant="subtitle2">
+                {countChildren}
+              </StyledTypographyCount>{' '}
               {/* to be replaced by capacity.children  */}
               <StyledIconLabelButtons
                 size="small"
-                startIcon={<AddCircleOutlineIcon />}
+                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
                 onClick={IncNumChildren}
               ></StyledIconLabelButtons>
             </Grid>
@@ -227,8 +296,12 @@ export default function SelectPeople({
           alignItems="center"
         >
           <Grid item>
-            <Typography variant="subtitle1">Bebés</Typography>
-            <Typography variant="caption">Menos de 2 años</Typography>
+            <StyledTypographyCategory variant="subtitle1">
+              Bebés
+            </StyledTypographyCategory>
+            <StyledTypographyDescription variant="caption">
+              Menos de 2 años
+            </StyledTypographyDescription>
           </Grid>
           <Grid item>
             <Grid
@@ -240,14 +313,16 @@ export default function SelectPeople({
               <StyledIconLabelButtons
                 onClick={DecNumBabies}
                 size="small"
-                startIcon={<RemoveCircleOutlineIcon />}
+                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
               ></StyledIconLabelButtons>
-              <Typography variant="body2">{countBabies}</Typography>{' '}
+              <StyledTypographyCount variant="subtitle2">
+                {countBabies}
+              </StyledTypographyCount>{' '}
               {/* to be replaced by capacity.babies  */}
               <StyledIconLabelButtons
                 onClick={IncNumBabies}
                 size="small"
-                startIcon={<AddCircleOutlineIcon />}
+                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
               ></StyledIconLabelButtons>
             </Grid>
           </Grid>
@@ -263,10 +338,12 @@ export default function SelectPeople({
           alignItems="center"
         >
           <Grid item>
-            <Typography variant="subtitle1">¿Viajás con mascotas?</Typography>
+            <StyledTypographyFooter variant="subtitle1">
+              ¿Viajás con mascotas?
+            </StyledTypographyFooter>
           </Grid>
           <Grid item>
-            <Checkbox {...label} />
+            <StyledCheckbox {...label} />
           </Grid>
         </Grid>
       </StyledCardContent>
