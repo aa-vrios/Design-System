@@ -36,5 +36,12 @@ CalendarWithBlockedDays.args = {
   actions: ['clear', 'accept'],
   startDate: null,
   endDate: null,
-  blockedDays: ['2022-10-08', '2022-10-12', '2022-10-24'],
+  blockedDays: [
+    '2022-10-08',
+    '2022-10-09',
+    '2022-10-10',
+    '2022-10-11',
+    '2022-10-12',
+    '2022-10-30',
+  ],
 };
