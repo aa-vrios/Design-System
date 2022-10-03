@@ -34,3 +34,4 @@ export { default as Illustration } from './componentes/Illustration';
 export { default as EmptyState } from './componentes/EmptyState';
 export { default as Accordion } from './componentes/Accordion';
 export { default as Calendar } from './componentes/Calendar';
+export { default as Stepper } from './componentes/Stepper';
