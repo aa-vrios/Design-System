@@ -28,16 +28,17 @@ interface ISelectPeople {
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
 const StyledCard = styled(Card)`
-  padding: 16px;
+  padding: 0 0 0 0;
   height: 600px;
 `;
 
 const StyledCardContent = styled(CardContent)`
-  padding: 16px 0 40px 16px;
+  padding: 16px 16px 40px 16px;
 `;
 
 const StyledCardActions = styled(CardActions)`
-  padding: 16px;
+  padding: 0px;
+  flex-direction: column;
 `;
 
 const StyledDiv = styled('div')`
@@ -53,7 +54,6 @@ const StyledTypographyHeader = styled(Typography)`
   line-height: 21.98px;
   width: 207px;
   height: 22px;
-  font-weight: 500;
 `;
 
 const StyledTypographyCategory = styled(Typography)`
@@ -98,9 +98,16 @@ const StyledCloseIcon = styled(CloseIcon)`
 `;
 
 const StyledIconLabelButtons = styled(IconLabelButtons)`
-  margint: 2px 0px 0px 2px;
+  min-width: 27px;
+  margin: 0px 0px 0px 0px;
   padding: 0px 0px 0px 0px;
   color: rgba(0, 172, 193, 1);
+`;
+
+const StyledButtonApply = styled(Button)`
+  text-transform: none;
+  margin: 16px 16px 16px 16px;
+  background-color: rgba(0, 172, 193, 1);
 `;
 
 const StyledRemoveCircleOutlineOutlinedIcon = styled(
@@ -354,14 +361,18 @@ export default function SelectPeople({
         <StyledDiv>
           <Divider />
         </StyledDiv>
-        <Grid container justifyContent={'flex-end'}>
-          <Button
+        <Grid
+          container
+          justifyContent={isMobile ? 'center' : 'flex-end'}
+          margin={'8px'}
+        >
+          <StyledButtonApply
             size="large"
             variant="contained"
             fullWidth={isMobile ? true : false}
           >
             Aplicar
-          </Button>
+          </StyledButtonApply>
         </Grid>
       </StyledCardActions>
     </StyledCard>
