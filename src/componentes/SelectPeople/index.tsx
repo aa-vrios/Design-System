@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
-import { useMediaQuery, useTheme, styled } from '@mui/material';
+import { useMediaQuery, useTheme, styled, IconButton } from '@mui/material';
 import Typography from '../Typography';
 import Button from '../Button';
-import IconLabelButtons from '../IconButton';
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import Card from '@mui/material/Card';
@@ -29,24 +28,31 @@ const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
 const StyledCard = styled(Card)`
   padding: 0 0 0 0;
-  height: 600px;
+  max-height: 600px;
 `;
 
-const StyledCardContent = styled(CardContent)`
+const StyledCardContent = styled(CardContent)(
+  ({ theme }) => `
   padding: 16px 16px 40px 16px;
-`;
+  ${theme.breakpoints.down('sm')}{
+    margin-bottom: 80px;
+  }
+`,
+);
 
 const StyledCardActions = styled(CardActions)`
-  padding: 0px;
+  padding: 0px 0px 0px 0px;
   flex-direction: column;
+  margin: 0 0px 0px 0px;
 `;
 
 const StyledDiv = styled('div')`
   padding: 20px 0 20px 0;
+  margin-bottom: 0px;
 `;
 
-const StyledDivider = styled('div')`
-  padding-top: 20px;
+const StyledDividerFooter = styled('div')`
+  padding-top: 0px;
 `;
 
 const StyledTypographyHeader = styled(Typography)`
@@ -76,12 +82,12 @@ const StyledTypographyDescription = styled(Typography)`
 `;
 
 const StyledTypographyCount = styled(Typography)`
-  height: 32px;
-  width: 28px;
-  margin: 5px 0px 0px 0px;
+  // height: 32px;
+  // width: 28px;
+  // margin: 5px 0px 0px 0px;
   font-weight: 600;
   font-size: 16px;
-  line-height: 28px;
+  // line-height: 28px;
 `;
 
 const StyledTypographyFooter = styled(Typography)`
@@ -97,17 +103,14 @@ const StyledCloseIcon = styled(CloseIcon)`
   padding-top: 5px;
 `;
 
-const StyledIconLabelButtons = styled(IconLabelButtons)`
-  min-width: 27px;
-  margin: 0px 0px 0px 0px;
-  padding: 0px 0px 0px 0px;
-  color: rgba(0, 172, 193, 1);
+const StyledIconLabelButtons = styled(IconButton)`
+  color: #00acc1;
 `;
 
 const StyledButtonApply = styled(Button)`
   text-transform: none;
   margin: 16px 16px 16px 16px;
-  background-color: rgba(0, 172, 193, 1);
+  background-color: #00acc1;
 `;
 
 const StyledRemoveCircleOutlineOutlinedIcon = styled(
@@ -226,27 +229,29 @@ export default function SelectPeople({
               Más de 18 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item>
+          <Grid item container xs={3}>
             <Grid
+              item
               container
-              flexDirection="row"
-              justifyContent="space-between"
-              columns={2}
+              alignItems={'center'}
+              justifyContent={'flex-end'}
             >
-              <StyledIconLabelButtons
-                onClick={DecNumAdults}
-                size="small"
-                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
-              ></StyledIconLabelButtons>
-              <StyledTypographyCount variant="subtitle2">
-                {countAdults}
-              </StyledTypographyCount>{' '}
+              <Grid item>
+                <StyledIconLabelButtons onClick={DecNumAdults}>
+                  <StyledRemoveCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
+              <Grid item>
+                <StyledTypographyCount variant="subtitle2">
+                  {countAdults}
+                </StyledTypographyCount>
+              </Grid>
               {/* to be replaced by capacity.adults  */}
-              <StyledIconLabelButtons
-                onClick={IncNumAdults}
-                size="small"
-                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
-              ></StyledIconLabelButtons>
+              <Grid item>
+                <StyledIconLabelButtons onClick={IncNumAdults}>
+                  <StyledAddCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
             </Grid>
           </Grid>
         </Grid>
@@ -268,27 +273,29 @@ export default function SelectPeople({
               2 a 17 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item>
+          <Grid item container xs={3}>
             <Grid
+              item
               container
-              flexDirection="row"
-              justifyContent="space-between"
-              columns={2}
+              alignItems={'center'}
+              justifyContent={'flex-end'}
             >
-              <StyledIconLabelButtons
-                size="small"
-                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
-                onClick={DecNumChildren}
-              ></StyledIconLabelButtons>
-              <StyledTypographyCount variant="subtitle2">
-                {countChildren}
-              </StyledTypographyCount>{' '}
+              <Grid item>
+                <StyledIconLabelButtons onClick={DecNumChildren}>
+                  <StyledRemoveCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
+              <Grid item>
+                <StyledTypographyCount variant="subtitle2">
+                  {countChildren}
+                </StyledTypographyCount>{' '}
+              </Grid>
               {/* to be replaced by capacity.children  */}
-              <StyledIconLabelButtons
-                size="small"
-                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
-                onClick={IncNumChildren}
-              ></StyledIconLabelButtons>
+              <Grid item>
+                <StyledIconLabelButtons onClick={IncNumChildren}>
+                  <StyledAddCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
             </Grid>
           </Grid>
         </Grid>
@@ -310,27 +317,29 @@ export default function SelectPeople({
               Menos de 2 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item>
+          <Grid item container xs={3}>
             <Grid
+              item
               container
-              flexDirection="row"
-              justifyContent="space-between"
-              columns={2}
+              alignItems={'center'}
+              justifyContent={'flex-end'}
             >
-              <StyledIconLabelButtons
-                onClick={DecNumBabies}
-                size="small"
-                startIcon={<StyledRemoveCircleOutlineOutlinedIcon />}
-              ></StyledIconLabelButtons>
-              <StyledTypographyCount variant="subtitle2">
-                {countBabies}
-              </StyledTypographyCount>{' '}
+              <Grid item>
+                <StyledIconLabelButtons onClick={DecNumBabies}>
+                  <StyledRemoveCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
+              <Grid item>
+                <StyledTypographyCount variant="subtitle2">
+                  {countBabies}
+                </StyledTypographyCount>{' '}
+              </Grid>
               {/* to be replaced by capacity.babies  */}
-              <StyledIconLabelButtons
-                onClick={IncNumBabies}
-                size="small"
-                startIcon={<StyledAddCircleOutlineOutlinedIcon />}
-              ></StyledIconLabelButtons>
+              <Grid item>
+                <StyledIconLabelButtons onClick={IncNumBabies}>
+                  <StyledAddCircleOutlineOutlinedIcon />
+                </StyledIconLabelButtons>
+              </Grid>
             </Grid>
           </Grid>
         </Grid>
@@ -349,23 +358,18 @@ export default function SelectPeople({
               ¿Viajás con mascotas?
             </StyledTypographyFooter>
           </Grid>
-          <Grid item>
+          <Grid item sx={{ padding: '8px' }}>
             <StyledCheckbox {...label} />
           </Grid>
         </Grid>
       </StyledCardContent>
-      <StyledDivider>
-        <Divider />
-      </StyledDivider>
-      <StyledCardActions>
-        <StyledDiv>
+      {isMobile && (
+        <StyledDividerFooter>
           <Divider />
-        </StyledDiv>
-        <Grid
-          container
-          justifyContent={isMobile ? 'center' : 'flex-end'}
-          margin={'8px'}
-        >
+        </StyledDividerFooter>
+      )}
+      <StyledCardActions>
+        <Grid container justifyContent={'flex-end'}>
           <StyledButtonApply
             size="large"
             variant="contained"
