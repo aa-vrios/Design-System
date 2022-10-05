@@ -82,12 +82,8 @@ const StyledTypographyDescription = styled(Typography)`
 `;
 
 const StyledTypographyCount = styled(Typography)`
-  // height: 32px;
-  // width: 28px;
-  // margin: 5px 0px 0px 0px;
   font-weight: 600;
   font-size: 16px;
-  // line-height: 28px;
 `;
 
 const StyledTypographyFooter = styled(Typography)`
@@ -130,8 +126,6 @@ const StyledCheckbox = styled(Checkbox)`
   margin: 3px 0 0 0;
   color: rgba(0, 172, 193, 1);
 `;
-
-/* const typologyMaxCapacity = 6; */
 
 export default function SelectPeople({
   typologyMaxCapacity,
@@ -229,13 +223,8 @@ export default function SelectPeople({
               Más de 18 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item container xs={3}>
-            <Grid
-              item
-              container
-              alignItems={'center'}
-              justifyContent={'flex-end'}
-            >
+          <Grid item container xs={6}>
+            <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
                 <StyledIconLabelButtons onClick={DecNumAdults}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
@@ -273,13 +262,8 @@ export default function SelectPeople({
               2 a 17 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item container xs={3}>
-            <Grid
-              item
-              container
-              alignItems={'center'}
-              justifyContent={'flex-end'}
-            >
+          <Grid item container xs={6}>
+            <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
                 <StyledIconLabelButtons onClick={DecNumChildren}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
@@ -317,13 +301,8 @@ export default function SelectPeople({
               Menos de 2 años
             </StyledTypographyDescription>
           </Grid>
-          <Grid item container xs={3}>
-            <Grid
-              item
-              container
-              alignItems={'center'}
-              justifyContent={'flex-end'}
-            >
+          <Grid item container xs={6}>
+            <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
                 <StyledIconLabelButtons onClick={DecNumBabies}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
