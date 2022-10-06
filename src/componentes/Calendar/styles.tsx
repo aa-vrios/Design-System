@@ -8,7 +8,7 @@ const colors: any = {
   secondaryColor: 'rgba(0, 172, 193, 0.12)',
 };
 
-const StyledCalendar = styled(StaticDateRangePicker, colors)`
+const StyledCalendar: any = styled(StaticDateRangePicker)`
   & div.css-193bp28 {
     width: 100%;
     min-width: 280px;

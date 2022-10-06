@@ -163,7 +163,7 @@ function DateRangePicker({
         disablePast
         disableHighlightToday
         renderDay={renderBlockedDays}
-        renderInput={(startProps, endProps) => (
+        renderInput={(startProps: any, endProps: any) => (
           <>
             <Input {...startProps} />
             <Grid sx={{ mx: 2 }}> - </Grid>
