@@ -13,7 +13,7 @@
     "strict": true,
     "rootDir": "./src"
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "index.d.ts"],
   "exclude": [
     "node_modules",
     "**/*.stories.ts",
