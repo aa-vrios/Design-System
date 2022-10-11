@@ -36,3 +36,4 @@ export { default as Accordion } from './componentes/Accordion';
 export { default as Calendar } from './componentes/Calendar';
 export { default as SelectPeople } from './componentes/SelectPeople';
 export { default as Stepper } from './componentes/Stepper';
+export { default as Slider } from './componentes/Slider';
