@@ -1,3 +1,94 @@
+# [2.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v1.3.0...v2.0.0) (2022-10-13)
+
+
+### Bug Fixes
+
+* **3366-arreglar-el-componente-iconwithtext-en-demiurgo:** 3366-arreglar-el-componente-iconwithtext ([dbbe7d6](https://gitlab.com/aa-dev/demiurgo/commit/dbbe7d627c47a80d05d3500a193eb158bb7d701c))
+* **calendar:** add carrot ([88532de](https://gitlab.com/aa-dev/demiurgo/commit/88532de991f9e7e21d19a83794a18c1b4875cc71))
+* **calendar:** added one more config to rollup ([ac1a262](https://gitlab.com/aa-dev/demiurgo/commit/ac1a2628a5c9421bdd9f0655699054b9307ff829))
+* **calendar:** changed a type so I can pass the actions props ([a0566d3](https://gitlab.com/aa-dev/demiurgo/commit/a0566d36ba62a3a69be606d0978ba83908ad3eb7))
+* **calendar:** remove carrot from dependency to keep its version fixed ([7167904](https://gitlab.com/aa-dev/demiurgo/commit/716790420abb5c2fa6f6f75c229eba0b53239a29))
+* **chages cr for martini:** chages CR for Martini ([f97afcd](https://gitlab.com/aa-dev/demiurgo/commit/f97afcd5425e49ec325bb7b8fe2da874edb90c85))
+* **modal:** add new props to fullscreen use ([19ef40d](https://gitlab.com/aa-dev/demiurgo/commit/19ef40dfc61b95bd4de01ec230ec8a6cb975e1cf))
+* **modal:** add paddingContent prop to personalizate case of spacing in the content ([1a99ac9](https://gitlab.com/aa-dev/demiurgo/commit/1a99ac9a35d13c0e4bd388caf00904a5b3c26a50))
+* **modal:** fixes in test and storybook ([a975db6](https://gitlab.com/aa-dev/demiurgo/commit/a975db6a9222a8c56fb20159abc3077064efa2af))
+* **modal:** modificate paddingHead type ([650e31a](https://gitlab.com/aa-dev/demiurgo/commit/650e31af2ef34dfbd668d778e653f93fb1cdf461))
+
+
+* * feat(3394-slider): added to index and test ([9dcd9c7](https://gitlab.com/aa-dev/demiurgo/commit/9dcd9c7a13723d2f23c4ee2dd2af766eee319452))
+* * feat(3394-slider): added to index and test ([20385ee](https://gitlab.com/aa-dev/demiurgo/commit/20385ee57ca46645db391f2b47477b5c0cff56f1))
+* * Revert "chore(calendar): remove index.d.ts too se what happens" ([f5a2fb2](https://gitlab.com/aa-dev/demiurgo/commit/f5a2fb21a734ad34d4f4e318a484e4b332dff251))
+
+
+### Features
+
+* **3365-stepper:** stepper component ([fd15854](https://gitlab.com/aa-dev/demiurgo/commit/fd15854e3c88371856b30bdcf179c1488ed74b12))
+* **3394-slider:** added to index and test ([7176c08](https://gitlab.com/aa-dev/demiurgo/commit/7176c083130c9842f1abaf1a6551894ac43a3e19))
+* **3394-slider:** creating the component and adding it to Storybook ([b1a5e5d](https://gitlab.com/aa-dev/demiurgo/commit/b1a5e5d0bff717d2741abf0e6d42dd6bf547ff65))
+* **accordion:** added Accordion back after deleting it ([c106e87](https://gitlab.com/aa-dev/demiurgo/commit/c106e875c86848836efac553e4708f4acd974f6c))
+* **calendar:** added blocked dates ([c62e03e](https://gitlab.com/aa-dev/demiurgo/commit/c62e03e7c90e0a2022b71f42729abe07c9bc49e6))
+* **calendar:** added more styles ([b58275b](https://gitlab.com/aa-dev/demiurgo/commit/b58275b61ba3a9bec6094383101393d2d189189f))
+* **calendar:** added tests and more styles ([97a5e55](https://gitlab.com/aa-dev/demiurgo/commit/97a5e55fe5488f370a506ec6a4620e65bccbbe27)), closes [#11](https://gitlab.com/aa-dev/demiurgo/issues/11)
+* **calendar:** changed styles from pure CSS to styled components ([a19a4b3](https://gitlab.com/aa-dev/demiurgo/commit/a19a4b37a767c924d9f43ad920aaa9bcbb435e67))
+* **calendar:** fix pipeline ([7c24aa8](https://gitlab.com/aa-dev/demiurgo/commit/7c24aa87ad29b2fe1e7be44622681684c73d4d7b))
+* **component:** added Calendar component and its story ([2495c55](https://gitlab.com/aa-dev/demiurgo/commit/2495c551ea800482bb1bfe82672a069abdaf2210))
+* **divider:** added flexItem property conditional to orientation='vertical' ([42ac59e](https://gitlab.com/aa-dev/demiurgo/commit/42ac59e0c2338a9e81745d1c1345744e26b59b11))
+* **divider:** added flexItem property conditional to orientation='vertical' ([4a592e2](https://gitlab.com/aa-dev/demiurgo/commit/4a592e248a0aefb29262a69e5168b71535c42f65))
+* **divider:** adding enums to properties ([7438456](https://gitlab.com/aa-dev/demiurgo/commit/74384562c2314fcb17353c59a9ce8c101c349a0d))
+* **divider:** importing Enums over the Index and Test ([6235b3d](https://gitlab.com/aa-dev/demiurgo/commit/6235b3d29caf5701ca807a2eb1ba0921052ac1b0))
+* **divider:** optional Margin property added ([4de133a](https://gitlab.com/aa-dev/demiurgo/commit/4de133a50206e393e4c8400aad6d2b8f4a0eb6d3))
+* **modal:** change component and color of button close ([5bcf79d](https://gitlab.com/aa-dev/demiurgo/commit/5bcf79d7bb2220bbae147dcf14ee258d5715a22d))
+* **modal:** rmeove fullscreeen responsive ([73b8279](https://gitlab.com/aa-dev/demiurgo/commit/73b8279cc020023c844d2852a7df27ef1fcb84e6))
+* **selectpeople:** a few more styling fixes ([ea741c8](https://gitlab.com/aa-dev/demiurgo/commit/ea741c83bc0ffedbd284266ae9e41ba3b4d1a7f5))
+* **selectpeople:** added component Test file and default export on Index ([b95d278](https://gitlab.com/aa-dev/demiurgo/commit/b95d2781530cdef16984d59ea0d019e17b999200))
+* **selectpeople:** added counter with Typology capacity limit ([1cab94a](https://gitlab.com/aa-dev/demiurgo/commit/1cab94a754d0b8d33b12e7dd9cf2b176620f0c3b))
+* **selectpeople:** fix some styling details according to the Figma model ([346f20c](https://gitlab.com/aa-dev/demiurgo/commit/346f20c692ffc87fa4e46d25d845d2103f193b28))
+* **selectpeople:** just a couple more of styling details ([c8ae031](https://gitlab.com/aa-dev/demiurgo/commit/c8ae0310cecac6d09de9ca32e12c9883ad439cb4))
+* **selectpeople:** renewed the branch to clear a bad rebase process ([b164af4](https://gitlab.com/aa-dev/demiurgo/commit/b164af4db9b7d7de9bdf0c7bf2aa035e3d4b03e5))
+* **selectpeople:** selectPeople fully Styled ([3892c32](https://gitlab.com/aa-dev/demiurgo/commit/3892c322b2c611356d7d1085a4e1ec960090594a))
+* **selectpeople:** selectPeople fully Styled ([fea1e97](https://gitlab.com/aa-dev/demiurgo/commit/fea1e97945ecf2a57c130bdec3b26113711281ca))
+* **selectpeople:** selectPeople fully Styled ([68fed02](https://gitlab.com/aa-dev/demiurgo/commit/68fed026ea4ab77b682a7b078ed7c208323cb999))
+* **selectpeople:** selectPeople with test and props ([2c31496](https://gitlab.com/aa-dev/demiurgo/commit/2c3149678ce450ab072f9431091cdf085011d412))
+* **selectpeople:** styled according to Figma design ([0fc645d](https://gitlab.com/aa-dev/demiurgo/commit/0fc645df4a1a36dfef3eb9b4cfdf68823c806e54))
+* **stepper:** add colors and change margin-top in alternative label ([f12f06e](https://gitlab.com/aa-dev/demiurgo/commit/f12f06eb566270b85e3435d17e8bd50d7f190ee0))
+* **themeaa:** new style theme personalizate ([7fa54a2](https://gitlab.com/aa-dev/demiurgo/commit/7fa54a21fac78485c0ddc6f5907acdd0bd0e021f))
+* **themeaa:** new style theme personalizate ([661e54a](https://gitlab.com/aa-dev/demiurgo/commit/661e54af277883725ac6f91f5f2da742d0bef792))
+
+
+### BREAKING CHANGES
+
+* Haven't seen any yet.
+
+* feat(accordion): added Accordion back after deleting it
+
+I don't know why it got deleted
+
+* feat(component): added Calendar component and its story
+
+From staging to main
+feat(accordion): added Accordion back after deleting it - Approved-by: Andres Erezuma <aerezuma@alquilerargentina.com> Merged by Martin Ortiz <mortiz@alquilerargentina.com>
+* Haven't seen any yet.
+
+* feat(accordion): added Accordion back after deleting it
+
+I don't know why it got deleted
+
+* feat(component): added Calendar component and its story
+
+From dev to staging
+Release dev to staging -  Merged by Martin Ortiz <mortiz@alquilerargentina.com>
+* Haven't seen any yet.
+
+* feat(accordion): added Accordion back after deleting it
+
+I don't know why it got deleted
+
+* feat(component): added Calendar component and its story
+
+From 3300-calendar to dev
+3300 calendar - Approved-by: Martin Ortiz <mortiz@alquilerargentina.com> Merged by Yasmin Ledesma <yledesma@alquilerargentina.com>
+* **calendar:** Haven't seen any yet.
+
 # [1.3.0](https://gitlab.com/aa-dev/demiurgo/compare/v1.2.0...v1.3.0) (2022-09-16)
 
 
