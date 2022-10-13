@@ -48,8 +48,6 @@ chromatic_publish:
     - npm run chromatic --project-token=$CHROMATIC_PROJECT_TOKEN
   only:
     - dev
-    - staging
-    - main
 
 publish:
   before_script:
