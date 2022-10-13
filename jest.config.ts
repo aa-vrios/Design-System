@@ -19,6 +19,9 @@ const config: Config.InitialOptions = {
   ],
   coverageReporters: ['html', 'text', 'text-summary', 'cobertura'],
   testMatch: ['**/*.test.tsx'],
+  moduleNameMapper: {
+    '\\.(css|less)$': '<rootDir>/styleMock.js',
+  },
 };
 
 export default config;

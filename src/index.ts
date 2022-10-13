@@ -24,8 +24,16 @@ export { default as Ratings } from './componentes/Rating';
 export { default as Progress } from './componentes/Progress';
 export { default as Icon } from './componentes/Icon';
 export { default as Grid } from './componentes/Grid';
-export { default as Divider } from './componentes/Divider';
+export {
+  default as Divider,
+  SIZE as SIZE_DIVIDER,
+  ORIENTATION as ORIENTARION_DIVIDER,
+} from './componentes/Divider';
 export { default as BottomNavigation } from './componentes/BottomNavigation';
 export { default as Illustration } from './componentes/Illustration';
 export { default as EmptyState } from './componentes/EmptyState';
 export { default as Accordion } from './componentes/Accordion';
+export { default as Calendar } from './componentes/Calendar';
+export { default as SelectPeople } from './componentes/SelectPeople';
+export { default as Stepper } from './componentes/Stepper';
+export { default as Slider } from './componentes/Slider';
