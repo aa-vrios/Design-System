@@ -10,13 +10,16 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
-import Buttons from '../../Button';
+import IconButton from '../../IconButton';
 
 interface IStyleModal extends DialogMUIProps {
   width?: string;
   height?: string;
+  paddingHead?: string;
+  paddingContent?: string;
+  fullScreen?: boolean;
 }
-export interface IModal extends IStyleModal, IStyledHead {
+export interface IModal extends IStyleModal {
   title: string;
   children: ReactNode;
   handleClose: () => void;
@@ -29,14 +32,17 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
     border-radius: 8px;
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
-    ${({ fullScreen, width, height }) =>
-      fullScreen === false &&
+    ${({ width, height }) =>
+      useMediaQuery(useTheme().breakpoints.down('sm')) === false &&
       `min-width: 328px;
       max-width: 880px;
       ${width && `width: ${width};`};
       max-height: 768px;
       ${height && `height: ${height};`};
     `}
+    ${({ fullScreen }) =>
+      (fullScreen && useMediaQuery(useTheme().breakpoints.down('sm'))) ??
+      'border-radius: 0'}
   }
   ,
   & .MuiBackdrop-root {
@@ -44,7 +50,10 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
   }
 `;
 interface IStyledHead {
-  paddingHead?: string;
+  paddingHead: IStyleModal['paddingHead'];
+}
+interface IStyledContent {
+  paddingContent: IStyleModal['paddingContent'];
 }
 const StyledHead = styled(Box)<IStyledHead>`
   display: flex;
@@ -56,15 +65,11 @@ const StyledHead = styled(Box)<IStyledHead>`
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);
 `;
-const StyledButton = styled(Buttons)`
-  & {
-    color: rgba(0, 0, 0, 0.54);
-    transition: background 0.5s;
-  }
-  &:hover {
-    background: rgba(0, 0, 0, 0.1);
-  }
+const StyledContent = styled(DialogContent)<IStyledContent>`
+  padding: ${({ paddingContent }) =>
+    paddingContent ? paddingContent : '24px'};
 `;
+
 export default function ModalVariant({
   title,
   children,
@@ -73,27 +78,27 @@ export default function ModalVariant({
   width,
   height,
   paddingHead,
+  paddingContent,
+  fullScreen,
 }: IModal) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <StyledModal
       open={open}
-      fullScreen={isMobile}
       scroll={'paper'}
       PaperProps={{ elevation: 24 }}
       width={width}
       height={height}
+      fullScreen={fullScreen}
     >
       <StyledHead paddingHead={paddingHead}>
         <Typography variant="h6" fontWeight={700} id={`${title}`}>
           {title}
         </Typography>
-        <StyledButton onClick={handleClose}>
+        <IconButton onClick={handleClose} color="inherit">
           <CloseIcon />
-        </StyledButton>
+        </IconButton>
       </StyledHead>
-      <DialogContent>{children}</DialogContent>
+      <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
   );
 }
