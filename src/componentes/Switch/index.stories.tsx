@@ -14,14 +14,6 @@ VariantStandard.args = {
   disabled: false,
 };
 
-/* You can provide a label to the Switch thanks to the FormControlLabel component. */
-
-/* export const VariantWithLabel = Template.bind({});
-VariantWithLabel.args = {
-  disabled: false,
-  label: 'Label',
-}; */
-
 export const VariantDisabled = Template.bind({});
 VariantDisabled.args = {
   disabled: true,
