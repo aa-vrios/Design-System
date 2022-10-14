@@ -38,3 +38,4 @@ export { default as SelectPeople } from './componentes/SelectPeople';
 export { default as Stepper } from './componentes/Stepper';
 export { default as Slider } from './componentes/Slider';
 export { default as Switch } from './componentes/Switch';
+export { default as ButtonGroup } from './componentes/ButtonGroup';
