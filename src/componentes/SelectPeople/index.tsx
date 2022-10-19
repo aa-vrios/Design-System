@@ -20,6 +20,7 @@ interface ISelectPeople {
     children: number | null;
     babies: number | null;
   };
+  returnTotalPeople: (value: number) => void;
   /*   totalPeople?: number | null; */ //this property will be assigned later
 }
 
@@ -130,6 +131,7 @@ const StyledCheckbox = styled(Checkbox)`
 export default function SelectPeople({
   typologyMaxCapacity,
   capacity,
+  returnTotalPeople,
 }: ISelectPeople) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -352,6 +354,7 @@ export default function SelectPeople({
           <StyledButtonApply
             size="large"
             variant="contained"
+            onClick={() => returnTotalPeople(totalPeople)}
             fullWidth={isMobile ? true : false}
           >
             Aplicar
