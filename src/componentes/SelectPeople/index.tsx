@@ -21,7 +21,6 @@ interface ISelectPeople {
     babies: number | null;
   };
   returnTotalPeople: (value: number) => void;
-  /*   totalPeople?: number | null; */ //this property will be assigned later
 }
 
 /* This is for the checkbox */
@@ -130,7 +129,6 @@ const StyledCheckbox = styled(Checkbox)`
 
 export default function SelectPeople({
   typologyMaxCapacity,
-  capacity,
   returnTotalPeople,
 }: ISelectPeople) {
   const theme = useTheme();
