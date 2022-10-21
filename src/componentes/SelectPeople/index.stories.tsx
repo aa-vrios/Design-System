@@ -17,4 +17,8 @@ VariantStandard.args = {
   returnTotalPeople: () => {
     console.log('test');
   },
+  returnMascotas: () => {
+    console.log('test');
+  },
+  aceptaMascotas: false,
 };
