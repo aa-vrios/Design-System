@@ -24,7 +24,6 @@ export default function Modal({
   open,
   width,
   height,
-  paddingHead,
   paddingContent,
   fullScreen,
 }: TModal) {
@@ -35,7 +34,6 @@ export default function Modal({
       handleClose={handleClose}
       width={width}
       height={height}
-      paddingHead={paddingHead}
       paddingContent={paddingContent}
       fullScreen={fullScreen}
     >

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { useState } from 'react';
 import {
   Dialog as DialogMUI,
   DialogProps as DialogMUIProps,
@@ -7,10 +7,11 @@ import {
   useMediaQuery,
   useTheme,
   Box,
+  IconButton,
 } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
+import { Close as CloseIcon } from '@mui/icons-material';
 import Typography from '../../Typography';
-import IconButton from '../../IconButton';
+import Grid from '../../Grid';
 
 interface IStyleModal extends DialogMUIProps {
   width?: string;
@@ -21,7 +22,7 @@ interface IStyleModal extends DialogMUIProps {
 }
 export interface IModal extends IStyleModal {
   title: string;
-  children: ReactNode;
+  children: React.ReactNode;
   handleClose: () => void;
   open: boolean;
   size?: never;
@@ -36,38 +37,43 @@ const StyledModal = styled(DialogMUI)<IStyleModal>`
       useMediaQuery(useTheme().breakpoints.down('sm')) === false &&
       `min-width: 328px;
       max-width: 880px;
-      ${width && `width: ${width};`};
+      ${width && `width: ${width};`}
       max-height: 768px;
-      ${height && `height: ${height};`};
+      ${height && `height: ${height};`}
     `}
-    ${({ fullScreen }) =>
-      (fullScreen && useMediaQuery(useTheme().breakpoints.down('sm'))) ??
-      'border-radius: 0'}
   }
   ,
   & .MuiBackdrop-root {
     background: rgba(0, 0, 0, 0.6);
   }
 `;
+
+const StyledCloseIcon = styled(CloseIcon)`
+  fill: rgba(0, 0, 0, 0.54);
+`;
+
 interface IStyledHead {
   paddingHead: IStyleModal['paddingHead'];
 }
 interface IStyledContent {
   paddingContent: IStyleModal['paddingContent'];
 }
-const StyledHead = styled(Box)<IStyledHead>`
-  display: flex;
+const StyledHead = styled(Grid)`
   justify-content: space-between;
   align-items: center;
   border-bottom: solid 1px rgba(0, 0, 0, 0.23);
-  padding: ${({ paddingHead }) => (paddingHead ? paddingHead : '16px')};
-  max-height: 7%;
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);
+  padding: 16px;
 `;
 const StyledContent = styled(DialogContent)<IStyledContent>`
   padding: ${({ paddingContent }) =>
     paddingContent ? paddingContent : '24px'};
+`;
+
+const StyledTitle = styled(Typography)`
+  font-size: 20px;
+  font-weight: 700;
 `;
 
 export default function ModalVariant({
@@ -89,14 +95,19 @@ export default function ModalVariant({
       width={width}
       height={height}
       fullScreen={fullScreen}
+      onClose={handleClose}
     >
-      <StyledHead paddingHead={paddingHead}>
-        <Typography variant="h6" fontWeight={700} id={`${title}`}>
-          {title}
-        </Typography>
-        <IconButton onClick={handleClose} color="inherit">
-          <CloseIcon />
-        </IconButton>
+      <StyledHead container>
+        <Grid item>
+          <StyledTitle variant="h6" id={`${title}`}>
+            {title}
+          </StyledTitle>
+        </Grid>
+        <Grid item>
+          <IconButton onClick={handleClose} color="inherit">
+            <StyledCloseIcon />
+          </IconButton>
+        </Grid>
       </StyledHead>
       <StyledContent paddingContent={paddingContent}>{children}</StyledContent>
     </StyledModal>
