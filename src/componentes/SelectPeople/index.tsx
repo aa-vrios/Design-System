@@ -383,7 +383,7 @@ export default function SelectPeople({
               <StyledTypographyDescription variant="caption">
                 {`Este alojamiento admite un máximo de ${typologyMaxCapacity}
                personas, sin contar bebés. ${
-                 aceptaMascotas ? 'No permite hospedarse con mascotas' : ''
+                 !aceptaMascotas ? 'No permite hospedarse con mascotas' : ''
                }`}
               </StyledTypographyDescription>
             </Grid>
