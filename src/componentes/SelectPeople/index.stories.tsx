@@ -12,4 +12,13 @@ const Template: ComponentStory<typeof SelectPeople> = (args) => (
 );
 
 export const VariantStandard = Template.bind({});
-VariantStandard.args = { typologyMaxCapacity: 6 };
+VariantStandard.args = {
+  typologyMaxCapacity: 6,
+  returnTotalPeople: () => {
+    console.log('test');
+  },
+  returnMascotas: () => {
+    console.log('test');
+  },
+  aceptaMascotas: false,
+};
