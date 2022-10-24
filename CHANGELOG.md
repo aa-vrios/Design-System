@@ -1,3 +1,24 @@
+# [2.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.0.0...v2.1.0) (2022-10-24)
+
+
+### Bug Fixes
+
+* **stepper:** correct steps font-weight ([84697aa](https://gitlab.com/aa-dev/demiurgo/commit/84697aaf8b20ee64e257eb06d775426a6c9a46c4))
+
+
+### Features
+
+* **3395-switch:** changed some copypasted words in switch-test file. Omitted package-lock.json file ([ccd95db](https://gitlab.com/aa-dev/demiurgo/commit/ccd95db2b96f80bfdddb881cf35fcaaf96894fa3))
+* **3395-switch:** switch component ([cf26426](https://gitlab.com/aa-dev/demiurgo/commit/cf26426b535b2065bbf3cbc131b86acd6512dedc))
+* **3395-switch:** trying to fix pipeline ([7b4f01e](https://gitlab.com/aa-dev/demiurgo/commit/7b4f01e0a23a418cd5eae42ac0650dd79e9c4774))
+* **3411-buttongroup:** created component and generated test ([983b274](https://gitlab.com/aa-dev/demiurgo/commit/983b274df2ff96f283a53a3c292616a846928312))
+* **fix chromatic:** fix chromatic ([dcf6fa2](https://gitlab.com/aa-dev/demiurgo/commit/dcf6fa249113302e3bedda02efdacedabdef49c1))
+* **modal:** fix styles in ModalVariant ([fdff558](https://gitlab.com/aa-dev/demiurgo/commit/fdff55840681d0fcd30a6fa1600734ccf3e02e7d))
+* **new functionality selectpeople:** new functionality selectpeople ([08e9daf](https://gitlab.com/aa-dev/demiurgo/commit/08e9daf378e646853910050f8ac6b78de6d51c94))
+* **selectpeoplefunctionalities:** selectPeopleFunctionalities ([bcb6431](https://gitlab.com/aa-dev/demiurgo/commit/bcb6431d4ffd507eb0134b31083532a348008ecb))
+* **selectpeople:** functionality to select People ([03fd3e2](https://gitlab.com/aa-dev/demiurgo/commit/03fd3e2498305b82dcbd0fdaf08a739b338b73da))
+* **selectpeople:** selectPeople ([2e8c400](https://gitlab.com/aa-dev/demiurgo/commit/2e8c400fcb79baa824232da91e21081a421b4677))
+
 # [2.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v1.3.0...v2.0.0) (2022-10-13)
 
 
