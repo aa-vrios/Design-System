@@ -32,8 +32,11 @@ const number = {
   large: 1200,
 };
 const StyledDialog = styled(DialogMUI)<IStyledDialog>(
-  ({ size }) =>
-    `& .MuiPaper-root{width: ${number[size]}px; max-width: ${number[size]}px}`,
+  ({ size }) => `
+  & .MuiPaper-root {
+    width: ${number[size]}px; 
+    max-width: ${number[size]}px}
+  `,
 );
 export default function DialogVariant({
   title,

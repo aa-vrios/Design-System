@@ -28,9 +28,7 @@ function Stepper({ activeStep, steps, ...props }: IStepper) {
     <StepperMui activeStep={activeStep} {...props}>
       {steps.map((label) => (
         <Step key={label}>
-          <StyledStepLabel>
-            <Typography variant="subtitle2">{label}</Typography>
-          </StyledStepLabel>
+          <StyledStepLabel>{label}</StyledStepLabel>
         </Step>
       ))}
     </StepperMui>
