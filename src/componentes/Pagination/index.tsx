@@ -3,5 +3,10 @@ import { Pagination as PaginationMui } from '@mui/material';
 import type { PaginationProps } from '@mui/material';
 
 export default function Pagination(props: PaginationProps) {
-  return <PaginationMui {...props} />;
+  const propsDefault: PaginationProps = {
+    shape: 'rounded',
+    ...props,
+  };
+
+  return <PaginationMui {...propsDefault} />;
 }
