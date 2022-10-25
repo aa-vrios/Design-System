@@ -1,4 +1,6 @@
+import { DateRange } from '@mui/x-date-pickers-pro';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
+import dayjs, { Dayjs } from 'dayjs';
 import React from 'react';
 import Calendar from './index';
 
@@ -7,9 +9,28 @@ export default {
   component: Calendar,
 } as ComponentMeta<typeof Calendar>;
 
-const Template: ComponentStory<typeof Calendar> = (args) => (
-  <Calendar {...args} />
-);
+const Template: ComponentStory<typeof Calendar> = ({
+  startDate,
+  endDate,
+  ...args
+}) => {
+  const [dateRange, setDateRange] = React.useState<DateRange<Dayjs>>([
+    startDate ? dayjs(startDate) : null,
+    endDate ? dayjs(endDate) : null,
+  ]);
+  const [isOpen, setClose] = React.useState(false);
+  console.log(isOpen);
+  return (
+    <Calendar
+      {...args}
+      startDate={dateRange[0]}
+      endDate={dateRange[1]}
+      onChange={setDateRange}
+      setClose={setClose}
+      actions={['cancel', 'accept']}
+    />
+  );
+};
 
 export const StandardCalendar = Template.bind({});
 StandardCalendar.args = {
@@ -21,8 +42,8 @@ StandardCalendar.args = {
 export const CalendarWithSelectedDates = Template.bind({});
 CalendarWithSelectedDates.args = {
   actions: ['clear', 'accept'],
-  startDate: '2022-09-25',
-  endDate: '2022-09-30',
+  startDate: dayjs('2022-09-25'),
+  endDate: dayjs('2022-09-30'),
 };
 
 export const CalendarWithoutButtons = Template.bind({});
