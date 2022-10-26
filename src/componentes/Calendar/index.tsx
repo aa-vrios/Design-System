@@ -82,11 +82,11 @@ const CustomActionBar = ({
   actions,
 }: IActions) => {
   const handleAccept = () => {
-    setClose(true);
+    setClose(false);
   };
   const handleCancel = () => {
     onClear;
-    setClose(true);
+    setClose(false);
   };
   const wrapperVariant = React.useContext(WrapperVariantContext);
   const localeText = useLocaleText();
@@ -131,6 +131,7 @@ function DateRangePicker({
   endDate,
   blockedDays,
   onChange,
+  setClose,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -160,10 +161,12 @@ function DateRangePicker({
         onChange={onChange}
         components={{
           ActionBar: CustomActionBar,
+          setClose: setClose,
         }}
         componentsProps={{
           actionBar: {
             actions: actions,
+            setClose: setClose,
           },
         }}
         calendars={isMobile ? 1 : 2}
