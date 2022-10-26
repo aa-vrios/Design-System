@@ -14,7 +14,7 @@ describe('Calendar tests', () => {
         onChange={console.log}
         startDate={startDate}
         endDate={endDate}
-        setClose={console.log}
+        handleClose={console.log}
       />,
     );
     const element = container.querySelector('.MuiPickerStaticWrapper-root');
