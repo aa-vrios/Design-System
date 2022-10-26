@@ -1,3 +1,22 @@
+# [2.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.1.0...v2.2.0) (2022-10-26)
+
+
+### Bug Fixes
+
+* **3444-pagination:** 3444-pagination ([82e551a](https://gitlab.com/aa-dev/demiurgo/commit/82e551aaba6365dc7332254ee39c5e870851d017))
+* **changes:** chnages cr ([7246d56](https://gitlab.com/aa-dev/demiurgo/commit/7246d560fafdb7690ec5bbbc7688d7ebc351bac7))
+* **delete packake.json:** delete packake.json ([a55db56](https://gitlab.com/aa-dev/demiurgo/commit/a55db565c9c53c8aa462c547b2619cdaf1995fba))
+
+
+### Features
+
+* **calendar:** calendar actions ([a077739](https://gitlab.com/aa-dev/demiurgo/commit/a077739bdad5288195057043f31ab584375d257c))
+* **fixes:** fixes ([8ed4b81](https://gitlab.com/aa-dev/demiurgo/commit/8ed4b81842801f56a22f5ea37cea657a15dde07b))
+* **fix:** fix ([a042a16](https://gitlab.com/aa-dev/demiurgo/commit/a042a16e96276beb98f2ced841a548f91ef10fb4))
+* **fix:** fix ([6cda7db](https://gitlab.com/aa-dev/demiurgo/commit/6cda7dbe9bb36bc8646a59329aeb22cfe25dbe44))
+* **modify:** modify ([f65cf80](https://gitlab.com/aa-dev/demiurgo/commit/f65cf80367892a36794f98f5072a8cd2ad30c5ab))
+* **new functionality:** new functionality ([3d14867](https://gitlab.com/aa-dev/demiurgo/commit/3d1486724ab788da6279c690e97ea61eaae645b6))
+
 # [2.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.0.0...v2.1.0) (2022-10-24)
 
 
