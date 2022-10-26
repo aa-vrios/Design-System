@@ -18,13 +18,14 @@ const Template: ComponentStory<typeof Calendar> = ({
     startDate ? dayjs(startDate) : null,
     endDate ? dayjs(endDate) : null,
   ]);
+  const [isOpen, setOpen] = React.useState(true);
   return (
     <Calendar
       {...args}
       startDate={dateRange[0]}
       endDate={dateRange[1]}
       onChange={setDateRange}
-      setClose={console.log}
+      setClose={setOpen}
       actions={['cancel', 'accept']}
     />
   );
