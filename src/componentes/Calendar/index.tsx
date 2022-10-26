@@ -25,11 +25,11 @@ interface ICalendar {
   endDate?: Dayjs | null;
   blockedDays?: string[];
   onChange?: (e: DateRange<Dayjs>) => void;
-  setClose: (value: boolean) => void;
+  handleClose: (value: boolean) => void;
 }
 
 interface IActions extends PickersActionBarProps {
-  setClose: (value: boolean) => void;
+  handleClose: (value: boolean) => void;
 }
 
 const StyledContainer = styled(Paper)(
@@ -78,15 +78,15 @@ const StyledButton = styled(Button)(
 const CustomActionBar = ({
   onClear,
   onSetToday,
-  setClose,
+  handleClose,
   actions,
 }: IActions) => {
   const handleAccept = () => {
-    setClose(false);
+    handleClose(false);
   };
   const handleCancel = () => {
     onClear;
-    setClose(false);
+    handleClose(false);
   };
   const wrapperVariant = React.useContext(WrapperVariantContext);
   const localeText = useLocaleText();
@@ -131,7 +131,7 @@ function DateRangePicker({
   endDate,
   blockedDays,
   onChange,
-  setClose,
+  handleClose,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -161,12 +161,12 @@ function DateRangePicker({
         onChange={onChange}
         components={{
           ActionBar: CustomActionBar,
-          setClose: setClose,
+          handleClose: handleClose,
         }}
         componentsProps={{
           actionBar: {
             actions: actions,
-            setClose: setClose,
+            handleClose: handleClose,
           },
         }}
         calendars={isMobile ? 1 : 2}
@@ -194,14 +194,14 @@ export default function Calendar({
   endDate,
   blockedDays,
   onChange,
-  setClose,
+  handleClose,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   return isMobile ? (
     <DateRangePicker
-      setClose={setClose}
+      handleClose={handleClose}
       onChange={onChange}
       actions={actions}
       startDate={startDate}
@@ -211,7 +211,7 @@ export default function Calendar({
   ) : (
     <StyledContainer>
       <DateRangePicker
-        setClose={setClose}
+        handleClose={handleClose}
         onChange={onChange}
         actions={actions}
         startDate={startDate}
