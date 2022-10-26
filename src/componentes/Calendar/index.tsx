@@ -1,5 +1,5 @@
 import React from 'react';
-import dayjs, { Dayjs } from 'dayjs';
+import { Dayjs } from 'dayjs';
 import {
   LocalizationProvider,
   DateRangePickerDayProps,
@@ -21,9 +21,15 @@ import StyledCalendar from './styles';
 
 interface ICalendar {
   actions?: Array<'clear' | 'accept' | 'cancel' | 'today'>;
-  startDate: string | null;
-  endDate: string | null;
+  startDate?: Dayjs | null;
+  endDate?: Dayjs | null;
   blockedDays?: string[];
+  onChange?: (e: DateRange<Dayjs>) => void;
+  handleClose: (value: boolean) => void;
+}
+
+interface IActions extends PickersActionBarProps {
+  handleClose: (value: boolean) => void;
 }
 
 const StyledContainer = styled(Paper)(
@@ -70,12 +76,18 @@ const StyledButton = styled(Button)(
 );
 
 const CustomActionBar = ({
-  onAccept,
   onClear,
-  onCancel,
   onSetToday,
+  handleClose,
   actions,
-}: PickersActionBarProps) => {
+}: IActions) => {
+  const handleAccept = () => {
+    handleClose(false);
+  };
+  const handleCancel = () => {
+    onClear;
+    handleClose(false);
+  };
   const wrapperVariant = React.useContext(WrapperVariantContext);
   const localeText = useLocaleText();
   const actionsArray =
@@ -90,9 +102,9 @@ const CustomActionBar = ({
       case 'clear':
         return { label: localeText.clearButtonLabel, func: onClear };
       case 'cancel':
-        return { label: localeText.cancelButtonLabel, func: onCancel };
+        return { label: 'Cancelar', func: handleCancel };
       case 'accept':
-        return { label: localeText.okButtonLabel, func: onAccept };
+        return { label: 'Aceptar', func: handleAccept };
       case 'today':
         return { label: localeText.todayButtonLabel, func: onSetToday };
       default:
@@ -118,14 +130,13 @@ function DateRangePicker({
   startDate,
   endDate,
   blockedDays,
+  onChange,
+  handleClose,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [dateRange, setDateRange] = React.useState<DateRange<Dayjs>>([
-    startDate ? dayjs(startDate) : null,
-    endDate ? dayjs(endDate) : null,
-  ]);
+  const dateRange = [startDate ? startDate : null, endDate ? endDate : null];
 
   const renderBlockedDays = (
     date: any,
@@ -147,13 +158,15 @@ function DateRangePicker({
       <StyledCalendar
         displayStaticWrapperAs="desktop"
         value={dateRange}
-        onChange={(newDateRange: DateRange<any>) => setDateRange(newDateRange)}
+        onChange={onChange}
         components={{
           ActionBar: CustomActionBar,
+          handleClose: handleClose,
         }}
         componentsProps={{
           actionBar: {
             actions: actions,
+            handleClose: handleClose,
           },
         }}
         calendars={isMobile ? 1 : 2}
@@ -180,12 +193,16 @@ export default function Calendar({
   startDate,
   endDate,
   blockedDays,
+  onChange,
+  handleClose,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   return isMobile ? (
     <DateRangePicker
+      handleClose={handleClose}
+      onChange={onChange}
       actions={actions}
       startDate={startDate}
       endDate={endDate}
@@ -194,6 +211,8 @@ export default function Calendar({
   ) : (
     <StyledContainer>
       <DateRangePicker
+        handleClose={handleClose}
+        onChange={onChange}
         actions={actions}
         startDate={startDate}
         endDate={endDate}
