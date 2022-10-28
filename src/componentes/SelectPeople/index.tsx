@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
 import { useMediaQuery, useTheme, styled, IconButton } from '@mui/material';
@@ -13,13 +13,6 @@ import CardHeader from '@mui/material/CardHeader';
 import CloseIcon from '@mui/icons-material/Close';
 import Checkbox from '@mui/material/Checkbox';
 
-interface ISelectPeople {
-  typologyMaxCapacity: number;
-  aceptaMascotas: boolean;
-  returnTotalPeople: (value: number) => void;
-  returnMascotas: (value: boolean) => void;
-}
-
 /* This is for the checkbox */
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 
@@ -29,8 +22,11 @@ const StyledCard = styled(Card)`
 `;
 
 const StyledCardContent = styled(CardContent)(
-  `
+  ({ theme }) => `
   padding: 16px 16px 40px 16px;
+  ${theme.breakpoints.down('sm')}{
+    margin-bottom: 80px;
+  }
 `,
 );
 
@@ -121,54 +117,49 @@ const StyledCheckbox = styled(Checkbox)`
   color: rgba(0, 172, 193, 1);
 `;
 
+export enum PeopleOptions {
+  ADULTS = 'adults',
+  CHILDREN = 'children',
+  BABIES = 'babies',
+  TOTAL = 'total',
+}
+
+interface ISelectPeople {
+  typologyMaxCapacity: number;
+  capacity?: {
+    adults: number | null;
+    children: number | null;
+    babies: number | null;
+  };
+  persons: {
+    [T in PeopleOptions]: number;
+  };
+  changeProps: (key: string, value: number) => void;
+
+  /*   totalPeople?: number | null; */ //this property will be assigned later
+}
+
 export default function SelectPeople({
   typologyMaxCapacity,
-  aceptaMascotas,
-  returnTotalPeople,
-  returnMascotas,
+  capacity,
+  persons: { adults, children, babies, total },
+  changeProps,
 }: ISelectPeople) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const [countAdults, setCountAdults] = useState(
-    typologyMaxCapacity >= 2 ? 2 : 1,
-  );
-  const [countChildren, setCountChildren] = useState(0);
-  const [countBabies, setCountBabies] = useState(0);
-  const [totalPeople, setTotalPeople] = useState(
-    typologyMaxCapacity >= 2 ? 2 : 1,
-  );
-  const [mascotas, setMascotas] = useState(false);
-  const [checked, setCheck] = useState(false);
-
-  const onClickAplicar = () => {
-    returnTotalPeople(totalPeople);
-    returnMascotas(mascotas);
-  };
-
-  const onClickMascotas = () => {
-    setMascotas(true);
-    setCheck(!checked);
-  };
-
-  const onErrorMascotas = () => {
-    setCheck(false);
-  };
+  //this states must be replaced by the functions
 
   // Adult state
-
+  const addCondition = total < typologyMaxCapacity;
   const IncNumAdults = () => {
-    if (totalPeople < typologyMaxCapacity) {
-      setCountAdults(countAdults + 1);
-      setTotalPeople(totalPeople + 1);
-    } else {
-      return false;
+    if (addCondition) {
+      changeProps(PeopleOptions.ADULTS, adults + 1);
     }
   };
   const DecNumAdults = () => {
-    if (totalPeople > 0 && countAdults > 1) {
-      setCountAdults(countAdults - 1);
-      setTotalPeople(totalPeople - 1);
+    if (total > 0 && adults > 0) {
+      changeProps(PeopleOptions.ADULTS, adults - 1);
     } else {
       return false;
     }
@@ -177,17 +168,15 @@ export default function SelectPeople({
   // Children state
 
   const IncNumChildren = () => {
-    if (totalPeople < typologyMaxCapacity) {
-      setCountChildren(countChildren + 1);
-      setTotalPeople(totalPeople + 1);
+    if (total < typologyMaxCapacity) {
+      changeProps(PeopleOptions.CHILDREN, children + 1);
     } else {
       return false;
     }
   };
   const DecNumChildren = () => {
-    if (totalPeople > 0 && countChildren > 0) {
-      setCountChildren(countChildren - 1);
-      setTotalPeople(totalPeople - 1);
+    if (total > 0 && children > 0) {
+      changeProps(PeopleOptions.CHILDREN, children - 1);
     } else {
       return false;
     }
@@ -196,16 +185,16 @@ export default function SelectPeople({
   // Babies state - this count doesnt affect to totalPeople.
 
   const IncNumBabies = () => {
-    if (countBabies < 100) {
+    if (babies < 100) {
       //This 100 value should be re-thought
-      setCountBabies(countBabies + 1);
+      changeProps(PeopleOptions.BABIES, babies + 1);
     }
   };
   const DecNumBabies = () => {
-    if (countBabies > 0) {
-      setCountBabies(countBabies - 1);
+    if (babies > 0) {
+      changeProps(PeopleOptions.BABIES, babies - 1);
     } else {
-      setCountBabies(0);
+      changeProps(PeopleOptions.BABIES, 0);
     }
   };
 
@@ -241,25 +230,24 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons
-                  disabled={countAdults === 1}
-                  onClick={DecNumAdults}
-                >
+                <StyledIconLabelButtons onClick={DecNumAdults}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
                 <StyledTypographyCount variant="subtitle2">
-                  {countAdults}
+                  {adults}
                 </StyledTypographyCount>
               </Grid>
               {/* to be replaced by capacity.adults  */}
               <Grid item>
                 <StyledIconLabelButtons
-                  disabled={totalPeople === typologyMaxCapacity}
                   onClick={IncNumAdults}
+                  disabled={!addCondition}
                 >
-                  <StyledAddCircleOutlineOutlinedIcon />
+                  <StyledAddCircleOutlineOutlinedIcon
+                    color={addCondition ? undefined : 'disabled'}
+                  />
                 </StyledIconLabelButtons>
               </Grid>
             </Grid>
@@ -286,25 +274,24 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons
-                  disabled={countChildren === 0}
-                  onClick={DecNumChildren}
-                >
+                <StyledIconLabelButtons onClick={DecNumChildren}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
                 <StyledTypographyCount variant="subtitle2">
-                  {countChildren}
+                  {children}
                 </StyledTypographyCount>{' '}
               </Grid>
               {/* to be replaced by capacity.children  */}
               <Grid item>
                 <StyledIconLabelButtons
-                  disabled={totalPeople === typologyMaxCapacity}
                   onClick={IncNumChildren}
+                  disabled={!addCondition}
                 >
-                  <StyledAddCircleOutlineOutlinedIcon />
+                  <StyledAddCircleOutlineOutlinedIcon
+                    color={addCondition ? undefined : 'disabled'}
+                  />
                 </StyledIconLabelButtons>
               </Grid>
             </Grid>
@@ -331,24 +318,18 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons
-                  disabled={countBabies === 0}
-                  onClick={DecNumBabies}
-                >
+                <StyledIconLabelButtons onClick={DecNumBabies}>
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
                 <StyledTypographyCount variant="subtitle2">
-                  {countBabies}
+                  {babies}
                 </StyledTypographyCount>{' '}
               </Grid>
               {/* to be replaced by capacity.babies  */}
               <Grid item>
-                <StyledIconLabelButtons
-                  disabled={countBabies === 20}
-                  onClick={IncNumBabies}
-                >
+                <StyledIconLabelButtons onClick={IncNumBabies}>
                   <StyledAddCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
@@ -371,22 +352,7 @@ export default function SelectPeople({
             </StyledTypographyFooter>
           </Grid>
           <Grid item sx={{ padding: '8px' }}>
-            <StyledCheckbox
-              disabled={!aceptaMascotas}
-              onClick={aceptaMascotas ? onClickMascotas : onErrorMascotas}
-              checked={checked}
-              {...label}
-            />
-          </Grid>
-          <Grid container textAlign="center">
-            <Grid item marginTop={4}>
-              <StyledTypographyDescription variant="caption">
-                {`Este alojamiento admite un máximo de ${typologyMaxCapacity}
-               personas, sin contar bebés. ${
-                 !aceptaMascotas ? 'No permite hospedarse con mascotas' : ''
-               }`}
-              </StyledTypographyDescription>
-            </Grid>
+            <StyledCheckbox {...label} />
           </Grid>
         </Grid>
       </StyledCardContent>
@@ -400,7 +366,6 @@ export default function SelectPeople({
           <StyledButtonApply
             size="large"
             variant="contained"
-            onClick={onClickAplicar}
             fullWidth={isMobile ? true : false}
           >
             Aplicar
