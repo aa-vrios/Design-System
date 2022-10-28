@@ -1,3 +1,11 @@
+## [2.2.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.2.0...v2.2.1) (2022-10-28)
+
+
+### Bug Fixes
+
+* **cambiov2:** cambiov2 ([c0cb8c7](https://gitlab.com/aa-dev/demiurgo/commit/c0cb8c782757fdf982840af42de1fde03c8949c2))
+* **changes in test:** changes in test ([45657d9](https://gitlab.com/aa-dev/demiurgo/commit/45657d92fd8fc0161bff8131cc803eb826108ed6))
+
 # [2.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.1.0...v2.2.0) (2022-10-26)
 
 
