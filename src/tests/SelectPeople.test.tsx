@@ -4,18 +4,15 @@ import { SelectPeople } from '..';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-const props = { typologyMaxCapacity: 6 };
+const props = {
+  typologyMaxCapacity: 6,
+  persons: { adults: 0, children: 0, babies: 0, total: 0 },
+  changeProps: () => {},
+};
 
 describe('testeo de componente SelectPeople', () => {
   test('debería renderizar el componente SelectPeople en el documento', () => {
-    const { container } = render(
-      <SelectPeople
-        aceptaMascotas
-        returnMascotas={() => {}}
-        returnTotalPeople={() => {}}
-        {...props}
-      />,
-    );
+    const { container } = render(<SelectPeople {...props} />);
     const element = container.querySelector('.MuiPaper-root');
     expect(element).toBeInTheDocument();
   });

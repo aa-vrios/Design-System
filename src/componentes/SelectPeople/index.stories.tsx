@@ -1,24 +1,59 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import React from 'react';
-import SelectPeople from './index';
+import React, { useState } from 'react';
+import SelectPeople, { PeopleOptions } from './index';
 
 export default {
   title: 'SelectPeople',
   component: SelectPeople,
 } as ComponentMeta<typeof SelectPeople>;
 
-const Template: ComponentStory<typeof SelectPeople> = (args) => (
-  <SelectPeople {...args} />
-);
+const defaultPropsPersons = {
+  [PeopleOptions.ADULTS]: 0,
+  [PeopleOptions.CHILDREN]: 0,
+  [PeopleOptions.BABIES]: 0,
+  [PeopleOptions.TOTAL]: 0,
+};
+
+const Template: ComponentStory<typeof SelectPeople> = ({
+  persons,
+  ...args
+}) => {
+  const [valuePersons, setValueValuePersons] = useState(persons);
+
+  const handleChange = (key, value) => {
+    const total = Object.keys(valuePersons).reduce((acc, innerKey) => {
+      if (
+        innerKey == key ||
+        PeopleOptions.BABIES == innerKey ||
+        PeopleOptions.TOTAL == innerKey
+      )
+        return acc;
+      return acc + valuePersons[innerKey];
+    }, 0);
+    setValueValuePersons({
+      ...valuePersons,
+      [key]: value,
+      [PeopleOptions.TOTAL]: total + value,
+    });
+  };
+
+  return (
+    <SelectPeople {...args} changeProps={handleChange} persons={valuePersons} />
+  );
+};
 
 export const VariantStandard = Template.bind({});
 VariantStandard.args = {
   typologyMaxCapacity: 6,
-  returnTotalPeople: () => {
-    console.log('test');
+  persons: defaultPropsPersons,
+};
+
+export const VariantManyPeople = Template.bind({});
+VariantManyPeople.args = {
+  typologyMaxCapacity: 20,
+  persons: {
+    ...defaultPropsPersons,
+    [PeopleOptions.ADULTS]: 15,
+    [PeopleOptions.TOTAL]: 15,
   },
-  returnMascotas: () => {
-    console.log('test');
-  },
-  aceptaMascotas: false,
 };
