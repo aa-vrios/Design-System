@@ -6,8 +6,10 @@ import '@testing-library/jest-dom';
 
 const props = {
   typologyMaxCapacity: 6,
-  persons: { adults: 0, children: 0, babies: 0, total: 0 },
-  changeProps: () => {},
+  persons: { adults: 0, children: 0, babies: 0, total: 0, mascotas: false },
+  aceptaMascotas: true,
+  handleClose: console.log,
+  changeProps: console.log,
 };
 
 describe('testeo de componente SelectPeople', () => {
