@@ -36,7 +36,10 @@ export { default as Illustration } from './componentes/Illustration';
 export { default as EmptyState } from './componentes/EmptyState';
 export { default as Accordion } from './componentes/Accordion';
 export { default as Calendar } from './componentes/Calendar';
-export { default as SelectPeople } from './componentes/SelectPeople';
+export {
+  default as SelectPeople,
+  PeopleOptions as PeopleOptions,
+} from './componentes/SelectPeople';
 export { default as Stepper } from './componentes/Stepper';
 export { default as Slider } from './componentes/Slider';
 export { default as Switch } from './componentes/Switch';
