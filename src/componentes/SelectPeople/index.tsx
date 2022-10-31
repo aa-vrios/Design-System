@@ -121,35 +121,43 @@ export enum PeopleOptions {
   ADULTS = 'adults',
   CHILDREN = 'children',
   BABIES = 'babies',
+  MASCOTAS = 'mascotas',
   TOTAL = 'total',
 }
 
 interface ISelectPeople {
   typologyMaxCapacity: number;
+  aceptaMascotas: boolean;
   capacity?: {
     adults: number | null;
     children: number | null;
     babies: number | null;
   };
   persons: {
-    [T in PeopleOptions]: number;
+    adults: number;
+    children: number;
+    babies: number;
+    total: number;
+    mascotas: boolean;
   };
-  changeProps: (key: string, value: number) => void;
-
+  changeProps: (key: string, value: unknown) => void;
+  handleClose: (value: boolean) => void;
   /*   totalPeople?: number | null; */ //this property will be assigned later
 }
 
 export default function SelectPeople({
   typologyMaxCapacity,
-  capacity,
-  persons: { adults, children, babies, total },
+  persons: { adults, children, babies, mascotas, total },
+  aceptaMascotas,
   changeProps,
+  handleClose,
 }: ISelectPeople) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
+  const onClose = () => {
+    handleClose(false);
+  };
   //this states must be replaced by the functions
-
   // Adult state
   const addCondition = total < typologyMaxCapacity;
   const IncNumAdults = () => {
@@ -174,6 +182,13 @@ export default function SelectPeople({
       return false;
     }
   };
+  const onClickMascotas = () => {
+    if (!mascotas) {
+      changeProps(PeopleOptions.MASCOTAS, true);
+    } else {
+      changeProps(PeopleOptions.MASCOTAS, false);
+    }
+  };
   const DecNumChildren = () => {
     if (total > 0 && children > 0) {
       changeProps(PeopleOptions.CHILDREN, children - 1);
@@ -185,7 +200,7 @@ export default function SelectPeople({
   // Babies state - this count doesnt affect to totalPeople.
 
   const IncNumBabies = () => {
-    if (babies < 100) {
+    if (babies < 20) {
       //This 100 value should be re-thought
       changeProps(PeopleOptions.BABIES, babies + 1);
     }
@@ -352,7 +367,11 @@ export default function SelectPeople({
             </StyledTypographyFooter>
           </Grid>
           <Grid item sx={{ padding: '8px' }}>
-            <StyledCheckbox {...label} />
+            <StyledCheckbox
+              onClick={onClickMascotas}
+              disabled={!aceptaMascotas}
+              {...label}
+            />
           </Grid>
         </Grid>
       </StyledCardContent>
@@ -367,6 +386,7 @@ export default function SelectPeople({
             size="large"
             variant="contained"
             fullWidth={isMobile ? true : false}
+            onClick={onClose}
           >
             Aplicar
           </StyledButtonApply>
