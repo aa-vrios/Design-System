@@ -6,7 +6,7 @@ import { styled } from '@mui/material';
 
 interface IValoraciones {
   anchor: string;
-  average: string;
+  average: number;
   href?: string;
   children: number;
 }
@@ -20,27 +20,31 @@ export default function Valoraciones(props: IValoraciones) {
 
   const pluralOSingular = () => {
     if (children == 0) {
-      return '';
+      return 0;
     } else if (children == 1) {
       return 'valoración';
     } else {
       return 'valoraciones';
     }
   };
-
+  const averageToShow = new Intl.NumberFormat().format(average);
   //Evalúo el anchor y según el caso  elijo qué renderizar
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <div>{average}</div>;
+      selectedAnchorRender = <div>{averageToShow}</div>;
       break;
     case 'valoracionTotal':
-      selectedAnchorRender = <div>{`${average} · (${children})`}</div>;
+      selectedAnchorRender = (
+        <div>
+          {averageToShow} · {children}
+        </div>
+      );
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
         <div>
-          {`${average} · `}
+          {`${averageToShow} · `}
           <Link
             underline="always"
             href={href}
