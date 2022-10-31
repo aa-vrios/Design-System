@@ -1,3 +1,10 @@
+# [2.3.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.2.1...v2.3.0) (2022-10-31)
+
+
+### Features
+
+* **fix eport:** fix eport ([6a724d3](https://gitlab.com/aa-dev/demiurgo/commit/6a724d370dfe047dab212cc834544aa6fb1cce88))
+
 ## [2.2.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.2.0...v2.2.1) (2022-10-28)
 
 
