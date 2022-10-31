@@ -1,3 +1,10 @@
+# [2.4.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.3.0...v2.4.0) (2022-10-31)
+
+
+### Features
+
+* **fixes:** fixes ([dfbc1c7](https://gitlab.com/aa-dev/demiurgo/commit/dfbc1c7e047d03c5d86a95eb3face4e50497a07a))
+
 # [2.3.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.2.1...v2.3.0) (2022-10-31)
 
 
