@@ -11,6 +11,7 @@ const defaultPropsPersons = {
   [PeopleOptions.ADULTS]: 0,
   [PeopleOptions.CHILDREN]: 0,
   [PeopleOptions.BABIES]: 0,
+  [PeopleOptions.MASCOTAS]: false,
   [PeopleOptions.TOTAL]: 0,
 };
 
@@ -45,12 +46,16 @@ const Template: ComponentStory<typeof SelectPeople> = ({
 export const VariantStandard = Template.bind({});
 VariantStandard.args = {
   typologyMaxCapacity: 6,
+  handleClose: console.log,
+  aceptaMascotas: true,
   persons: defaultPropsPersons,
 };
 
 export const VariantManyPeople = Template.bind({});
 VariantManyPeople.args = {
   typologyMaxCapacity: 20,
+  handleClose: console.log,
+  aceptaMascotas: true,
   persons: {
     ...defaultPropsPersons,
     [PeopleOptions.ADULTS]: 15,
