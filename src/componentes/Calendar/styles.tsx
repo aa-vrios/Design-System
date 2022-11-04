@@ -18,7 +18,7 @@ const StyledCalendar: any = styled(StaticDateRangePicker)`
     margin: 0.094rem;
   }
 
-  & span.css-10wpov9-MuiTypography-root {
+  & span.MuiTypography-subtitle1 {
     font-weight: 700;
     text-transform: capitalize;
   }
@@ -118,18 +118,18 @@ const StyledCalendar: any = styled(StaticDateRangePicker)`
     border-bottom-left-radius: 4px;
   }
 
-  & div.css-1f2kitb-MuiDateRangePickerDay-root {
+  & .MuiDateRangePickerDay-rangeIntervalDayHighlight {
     background-color: ${colors.secondaryColor};
   }
 
-  &
-    button.css-jwafdq-MuiButtonBase-root-MuiPickersDay-root-MuiDateRangePickerDay-day:focus.Mui-selected {
+  & .Mui-selected {
     background-color: ${colors.mainColor};
+    font-weight: 600;
   }
 
-  &
-    button.css-pgdzhj-MuiButtonBase-root-MuiPickersDay-root-MuiDateRangePickerDay-day.Mui-selected {
+  & .Mui-selected {
     background-color: ${colors.mainColor};
+    font-weight: 600;
   }
 
   &
