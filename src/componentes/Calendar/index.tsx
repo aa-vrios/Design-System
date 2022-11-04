@@ -104,7 +104,7 @@ const CustomActionBar = ({
       case 'cancel':
         return { label: 'Cancelar', func: handleCancel };
       case 'accept':
-        return { label: 'Aceptar', func: handleAccept };
+        return { label: 'Aplicar', func: handleAccept };
       case 'today':
         return { label: localeText.todayButtonLabel, func: onSetToday };
       default:
