@@ -1,3 +1,23 @@
+# [2.5.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.4.0...v2.5.0) (2022-11-04)
+
+
+### Bug Fixes
+
+* **3471-v01-mediaplaceholderimage:** 3471-v01-mediaplaceholderimage ([9752f26](https://gitlab.com/aa-dev/demiurgo/commit/9752f26084233c20f0a51bebf3252a0a1712694d))
+
+
+### Features
+
+* **fixes:** fixes ([5f88797](https://gitlab.com/aa-dev/demiurgo/commit/5f88797154c3b92e43af0a50a79ecf112f0576c7))
+* rebase ([b7a10e4](https://gitlab.com/aa-dev/demiurgo/commit/b7a10e4b63e3c0d2aa76e3ae8d24c99b0cd9f1bf))
+* **valoration:** fixed test ([a9e25be](https://gitlab.com/aa-dev/demiurgo/commit/a9e25be000d57d10c43f138339d1c27abc3f6312))
+* **valoration:** rebase ([ae0ca20](https://gitlab.com/aa-dev/demiurgo/commit/ae0ca20ddd468654fba542696d3f5dc767388c23))
+* **valoration:** rebase ([fc82e63](https://gitlab.com/aa-dev/demiurgo/commit/fc82e6399769765faeaceff09c38aadb9c75d2bd))
+* **valoration:** rebase ([c34ff0e](https://gitlab.com/aa-dev/demiurgo/commit/c34ff0ecea832ed51ebbea9bfb8f04d42f6f7de7))
+* **valoration:** rebase ([ae2c3bf](https://gitlab.com/aa-dev/demiurgo/commit/ae2c3bf4f037647173930538ea3d8dcc065b5c60))
+* **valoration:** rebase ([0d94d27](https://gitlab.com/aa-dev/demiurgo/commit/0d94d2797f1376ab9e865785c41815530e091903))
+* **valoration:** rebase ([20a2eb6](https://gitlab.com/aa-dev/demiurgo/commit/20a2eb6ef8ed92934175929cf1a3a24e2f644df4))
+
 # [2.4.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.3.0...v2.4.0) (2022-10-31)
 
 
