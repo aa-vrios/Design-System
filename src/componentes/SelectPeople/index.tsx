@@ -165,8 +165,9 @@ export default function SelectPeople({
       changeProps(PeopleOptions.ADULTS, adults + 1);
     }
   };
+  const decCondition = total > 1 && adults > 1;
   const DecNumAdults = () => {
-    if (total > 0 && adults > 0) {
+    if (decCondition) {
       changeProps(PeopleOptions.ADULTS, adults - 1);
     } else {
       return false;
@@ -245,7 +246,10 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons onClick={DecNumAdults}>
+                <StyledIconLabelButtons
+                  onClick={DecNumAdults}
+                  disabled={!decCondition}
+                >
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
