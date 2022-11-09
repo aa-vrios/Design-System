@@ -39,7 +39,7 @@ function Stepper({ activeStep, errorProps, steps, ...props }: IStepper) {
     <StepperMui activeStep={activeStep} {...props}>
       {steps.map((label, index) => (
         <Step key={label}>
-          {Number(index) === Number(errorProps ? errorProps[0] : null) ? (
+          {Number(index) === (errorProps ? errorProps[0] : false) ? (
             <StyledStepLabelError error>
               {errorProps ? errorProps[1] : 'error'}
             </StyledStepLabelError>
