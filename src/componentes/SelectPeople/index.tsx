@@ -374,6 +374,7 @@ export default function SelectPeople({
             <StyledCheckbox
               onClick={onClickMascotas}
               disabled={!aceptaMascotas}
+              checked={mascotas}
               {...label}
             />
           </Grid>
