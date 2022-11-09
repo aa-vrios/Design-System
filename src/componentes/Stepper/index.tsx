@@ -11,6 +11,7 @@ import themeAA from '../../styles/theme';
 
 interface IStepper extends StepperProps {
   activeStep: number;
+  errorProps?: [number, string];
   steps: string[];
 }
 const StyledStepLabel = styled(StepLabel)`
@@ -23,12 +24,28 @@ const StyledStepLabel = styled(StepLabel)`
   }
 `;
 
-function Stepper({ activeStep, steps, ...props }: IStepper) {
+const StyledStepLabelError = styled(StepLabel)`
+  & .MuiStepLabel-iconContainer .Mui-active,
+  .MuiStepLabel-iconContainer .Mui-completed {
+    color: rgb(211, 47, 47);
+  }
+  & .MuiStepLabel-labelContainer .MuiStepLabel-alternativeLabel {
+    margin-top: 4px;
+  }
+`;
+
+function Stepper({ activeStep, errorProps, steps, ...props }: IStepper) {
   return (
     <StepperMui activeStep={activeStep} {...props}>
-      {steps.map((label) => (
+      {steps.map((label, index) => (
         <Step key={label}>
-          <StyledStepLabel>{label}</StyledStepLabel>
+          {Number(index) === Number(errorProps ? errorProps[0] : null) ? (
+            <StyledStepLabelError error>
+              {errorProps ? errorProps[1] : 'error'}
+            </StyledStepLabelError>
+          ) : (
+            <StyledStepLabel>{label}</StyledStepLabel>
+          )}
         </Step>
       ))}
     </StepperMui>
