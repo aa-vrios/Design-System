@@ -1,3 +1,18 @@
+# [2.6.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.5.0...v2.6.0) (2022-11-09)
+
+
+### Bug Fixes
+
+* adding checked ([145daa6](https://gitlab.com/aa-dev/demiurgo/commit/145daa6d13e96b22d04ed6b39d9ebf0faee2f338))
+* **update component with error:** update component with error ([09c7ee7](https://gitlab.com/aa-dev/demiurgo/commit/09c7ee7f309adc1ae8dc8d2fbb4dd1c716cc744c))
+* **update error strepper:** update error strepper ([cc3c4a4](https://gitlab.com/aa-dev/demiurgo/commit/cc3c4a4a68a1c6b6549696efab066e13d56166eb))
+
+
+### Features
+
+* **selectpeople:** added Decrease condition that disables the decrease button in case the adults>1 ([359e5b9](https://gitlab.com/aa-dev/demiurgo/commit/359e5b9a908b58709817db8f4cd6e4caead28b64))
+* **selectpeople:** small fix - Changed variable name (decreaseCondition) ([57d2cb8](https://gitlab.com/aa-dev/demiurgo/commit/57d2cb80ce5a601558f2c0099d2f53cac14df4f8))
+
 # [2.5.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.4.0...v2.5.0) (2022-11-04)
 
 
