@@ -34,3 +34,10 @@ StartStepper.args = {
   activeStep: 0,
   steps: steps,
 };
+export const StartStepperError = Template.bind({});
+StartStepperError.args = {
+  activeStep: 2,
+  errorProps: [2, 'Mensaje de error'],
+  steps: steps,
+  alternativeLabel: true,
+};
