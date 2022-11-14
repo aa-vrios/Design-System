@@ -32,3 +32,10 @@ ValoracionLink.args = {
   anchor: 'valoracionLink',
   href: './',
 };
+
+export const ValoracionTotalDecimales = Template.bind({});
+ValoracionTotalDecimales.args = {
+  average: '4.0',
+  children: 12,
+  anchor: 'valoracionTotal',
+};

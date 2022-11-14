@@ -27,24 +27,24 @@ export default function Valoraciones(props: IValoraciones) {
       return 'valoraciones';
     }
   };
-  const averageToShow = new Intl.NumberFormat().format(average);
+
   //Evalúo el anchor y según el caso  elijo qué renderizar
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <div>{averageToShow}</div>;
+      selectedAnchorRender = <div>{average}</div>;
       break;
     case 'valoracionTotal':
       selectedAnchorRender = (
         <div>
-          {averageToShow} · {children}
+          {average} · {children}
         </div>
       );
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
         <div>
-          {`${averageToShow} · `}
+          {`${average} · `}
           <Link
             underline="always"
             href={href}
