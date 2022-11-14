@@ -8,7 +8,7 @@ export default {
 } as ComponentMeta<typeof SelectPeople>;
 
 const defaultPropsPersons = {
-  [PeopleOptions.ADULTS]: 0,
+  [PeopleOptions.ADULTS]: 1,
   [PeopleOptions.CHILDREN]: 0,
   [PeopleOptions.BABIES]: 0,
   [PeopleOptions.MASCOTAS]: false,
