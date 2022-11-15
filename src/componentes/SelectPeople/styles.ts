@@ -16,9 +16,10 @@ export const StyledContentMobile = styled(Grid)`
   position: fixed;
   bottom: 0;
   left: 0;
-  border-radius: 8px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
   box-shadow: 0px -1px 12px -4px rgba(0, 0, 0, 0.25);
-  z-index: 99999;
+  z-index: 999999;
 `;
 
 export const StyledCard = styled(Card)`
