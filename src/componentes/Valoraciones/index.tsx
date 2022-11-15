@@ -28,23 +28,35 @@ export default function Valoraciones(props: IValoraciones) {
     }
   };
 
+  const averageToShow = new Intl.NumberFormat().format(average);
+
+  let numeroMostrar = '';
+
+  if (averageToShow.length == 1) {
+    numeroMostrar = averageToShow + ',0';
+  } else if (averageToShow.length > 3) {
+    numeroMostrar = averageToShow.slice(0, -1);
+  } else {
+    numeroMostrar = averageToShow;
+  }
+
   //Evalúo el anchor y según el caso  elijo qué renderizar
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <div>{average}</div>;
+      selectedAnchorRender = <div>{numeroMostrar}</div>;
       break;
     case 'valoracionTotal':
       selectedAnchorRender = (
         <div>
-          {average} · {children}
+          {numeroMostrar} · {children}
         </div>
       );
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
         <div>
-          {`${average} · `}
+          {`${numeroMostrar} · `}
           <Link
             underline="always"
             href={href}
