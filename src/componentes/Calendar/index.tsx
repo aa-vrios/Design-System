@@ -20,7 +20,7 @@ require('dayjs/locale/es');
 import StyledCalendar from './styles';
 
 interface ICalendar {
-  actions?: Array<'clear' | 'accept' | 'cancel' | 'today'>;
+  actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
   startDate?: Dayjs | null;
   endDate?: Dayjs | null;
   blockedDays?: string[];
@@ -56,23 +56,33 @@ const StyledGrid = styled(Grid)(
 
 const StyledButton = styled(Button)(
   ({ theme }) => `
-  text-transform: none;
+  text-transform: capitalize;
   font-weight: 600;
   color: rgb(0, 172, 193);
   padding: .5rem 1.375rem;
   &:last-of-type {
-    background-color: rgb(0, 172, 193);
-    color: white;
-    box-shadow: ${theme.shadows[2]};
+  box-shadow: ${theme.shadows[2]};
     margin-inline-start: .5rem;
-    &:hover: {
-      backgroundColor: rgba(0, 171, 193, 0.849);
-    };
     ${theme.breakpoints.down('sm')} {
       flex-grow: 2;
     };
   };
 `,
+);
+const StyledButtonAccept = styled(Button)(
+  ({ theme }) => ` 
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #00ACC1;
+  box-shadow: ${theme.shadows[2]};
+  padding: .5rem 1.375rem;
+  margin-inline-start: .5rem;
+  &:hover {
+    background: #0097a7;
+  }
+  ${theme.breakpoints.down('sm')} {
+    flex-grow: 2;
+  }; `,
 );
 
 const CustomActionBar = ({
@@ -104,9 +114,11 @@ const CustomActionBar = ({
       case 'cancel':
         return { label: 'Cancelar', func: handleCancel };
       case 'accept':
-        return { label: 'Aplicar', func: handleAccept };
+        return { label: 'Aplicar', func: handleAccept, name: 'accept' };
       case 'today':
         return { label: localeText.todayButtonLabel, func: onSetToday };
+      case 'disabled':
+        return { label: 'Aplicar', name: 'disable' };
       default:
         return null;
     }
@@ -115,6 +127,28 @@ const CustomActionBar = ({
   return (
     <StyledGrid container>
       {actionItems.map((action: any) => {
+        if (action.name === 'accept') {
+          return (
+            <StyledButtonAccept
+              key={action.label}
+              onClick={action.func}
+              variant="contained"
+            >
+              {action.label}
+            </StyledButtonAccept>
+          );
+        } else if (action.name === 'disable') {
+          return (
+            <StyledButton
+              id="disable"
+              key={action.label}
+              variant="contained"
+              disabled
+            >
+              {action.label}
+            </StyledButton>
+          );
+        }
         return (
           <StyledButton key={action.label} onClick={action.func}>
             {action.label}

@@ -25,14 +25,14 @@ const Template: ComponentStory<typeof Calendar> = ({
       endDate={dateRange[1]}
       onChange={setDateRange}
       handleClose={console.log}
-      actions={['cancel', 'accept']}
+      actions={['cancel', 'disabled', 'accept']}
     />
   );
 };
 
 export const StandardCalendar = Template.bind({});
 StandardCalendar.args = {
-  actions: ['clear', 'accept'],
+  actions: ['clear', 'disabled', 'accept'],
   startDate: null,
   endDate: null,
 };
