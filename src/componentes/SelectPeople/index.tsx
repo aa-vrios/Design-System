@@ -1,121 +1,33 @@
 import React from 'react';
 import Grid from '../Grid';
 import Divider from '../Divider';
-import { useMediaQuery, useTheme, styled, IconButton } from '@mui/material';
-import Typography from '../Typography';
-import Button from '../Button';
-import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
-import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
+import { useMediaQuery, useTheme } from '@mui/material';
 import CardHeader from '@mui/material/CardHeader';
-import CloseIcon from '@mui/icons-material/Close';
-import Checkbox from '@mui/material/Checkbox';
+import IconButton from '@mui/material/IconButton';
+import FormHelperText from '@mui/material/FormHelperText';
+import {
+  StyledCard,
+  StyledCardContent,
+  StyledCardActions,
+  StyledDiv,
+  StyledDividerFooter,
+  StyledTypographyHeader,
+  StyledTypographyCategory,
+  StyledTypographyDescription,
+  StyledTypographyCount,
+  StyledTypographyFooter,
+  StyledCloseIcon,
+  StyledIconLabelButtons,
+  StyledButtonApply,
+  StyledRemoveCircleOutlineOutlinedIcon,
+  StyledAddCircleOutlineOutlinedIcon,
+  StyledContentMobile,
+  StyledCheckbox,
+} from './styles';
+import { ISelectPeople } from './interfaces';
 
 /* This is for the checkbox */
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
-
-const StyledCard = styled(Card)`
-  padding: 0 0 0 0;
-  max-height: 600px;
-`;
-
-const StyledCardContent = styled(CardContent)(
-  ({ theme }) => `
-  padding: 16px 16px 40px 16px;
-  ${theme.breakpoints.down('sm')}{
-    margin-bottom: 80px;
-  }
-`,
-);
-
-const StyledCardActions = styled(CardActions)`
-  padding: 0px 0px 0px 0px;
-  flex-direction: column;
-  margin: 0 0px 0px 0px;
-`;
-
-const StyledDiv = styled('div')`
-  padding: 20px 0 20px 0;
-  margin-bottom: 0px;
-`;
-
-const StyledDividerFooter = styled('div')`
-  padding-top: 0px;
-`;
-
-const StyledTypographyHeader = styled(Typography)`
-  font-size: 14px;
-  line-height: 21.98px;
-  width: 207px;
-  height: 22px;
-`;
-
-const StyledTypographyCategory = styled(Typography)`
-  font-size: 16px;
-  line-height: 28px;
-  width: 60px;
-  height: 28px;
-  font-weight: 600;
-`;
-
-const StyledTypographyDescription = styled(Typography)`
-  font-size: 14px;
-  width: 90px;
-  height: 20px;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 19.92px;
-  letter: 0.4px;
-  color: rgba(0, 0, 0, 0.6);
-`;
-
-const StyledTypographyCount = styled(Typography)`
-  font-weight: 600;
-  font-size: 16px;
-`;
-
-const StyledTypographyFooter = styled(Typography)`
-  font-size: 16px;
-  line-height: 28px;
-  height: 28px;
-  font-weight: 600;
-`;
-
-const StyledCloseIcon = styled(CloseIcon)`
-  font-size: 20px;
-  color: rgba(0, 0, 0, 0.54);
-  padding-top: 5px;
-`;
-
-const StyledIconLabelButtons = styled(IconButton)`
-  color: #00acc1;
-`;
-
-const StyledButtonApply = styled(Button)`
-  text-transform: none;
-  margin: 16px 16px 16px 16px;
-  background-color: #00acc1;
-`;
-
-const StyledRemoveCircleOutlineOutlinedIcon = styled(
-  RemoveCircleOutlineOutlinedIcon,
-)`
-  height: 20px;
-  width: 20px;
-`;
-
-const StyledAddCircleOutlineOutlinedIcon = styled(AddCircleOutlineOutlinedIcon)`
-  height: 20px;
-  width: 20px;
-`;
-const StyledCheckbox = styled(Checkbox)`
-  width: 18px;
-  height: 18px;
-  margin: 3px 0 0 0;
-  color: rgba(0, 172, 193, 1);
-`;
 
 export enum PeopleOptions {
   ADULTS = 'adults',
@@ -123,26 +35,6 @@ export enum PeopleOptions {
   BABIES = 'babies',
   MASCOTAS = 'mascotas',
   TOTAL = 'total',
-}
-
-interface ISelectPeople {
-  typologyMaxCapacity: number;
-  aceptaMascotas: boolean;
-  capacity?: {
-    adults: number | null;
-    children: number | null;
-    babies: number | null;
-  };
-  persons: {
-    adults: number;
-    children: number;
-    babies: number;
-    total: number;
-    mascotas: boolean;
-  };
-  changeProps: (key: string, value: unknown) => void;
-  handleClose: (value: boolean) => void;
-  /*   totalPeople?: number | null; */ //this property will be assigned later
 }
 
 export default function SelectPeople({
@@ -154,9 +46,11 @@ export default function SelectPeople({
 }: ISelectPeople) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const onClose = () => {
     handleClose(false);
   };
+
   //this states must be replaced by the functions
   // Adult state
   const addCondition = total < typologyMaxCapacity;
@@ -165,7 +59,10 @@ export default function SelectPeople({
       changeProps(PeopleOptions.ADULTS, adults + 1);
     }
   };
+
   const decreaseCondition = total > 1 && adults > 1;
+  const decreaseConditionChildren = total > 0 && children > 0;
+
   const DecNumAdults = () => {
     if (decreaseCondition) {
       changeProps(PeopleOptions.ADULTS, adults - 1);
@@ -214,19 +111,8 @@ export default function SelectPeople({
     }
   };
 
-  return (
-    <StyledCard>
-      {isMobile && (
-        <CardHeader
-          title={
-            <StyledTypographyHeader variant="subtitle2">
-              Elegí la cantidad de huespedes
-            </StyledTypographyHeader>
-          }
-          action={<StyledCloseIcon />}
-          disableTypography
-        />
-      )}
+  function Content() {
+    return (
       <StyledCardContent>
         <Grid
           container
@@ -293,7 +179,10 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons onClick={DecNumChildren}>
+                <StyledIconLabelButtons
+                  onClick={DecNumChildren}
+                  disabled={!decreaseConditionChildren}
+                >
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
@@ -337,7 +226,10 @@ export default function SelectPeople({
           <Grid item container xs={6}>
             <Grid item container alignItems="center" justifyContent="flex-end">
               <Grid item>
-                <StyledIconLabelButtons onClick={DecNumBabies}>
+                <StyledIconLabelButtons
+                  onClick={DecNumBabies}
+                  disabled={babies <= 0}
+                >
                   <StyledRemoveCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
@@ -348,7 +240,10 @@ export default function SelectPeople({
               </Grid>
               {/* to be replaced by capacity.babies  */}
               <Grid item>
-                <StyledIconLabelButtons onClick={IncNumBabies}>
+                <StyledIconLabelButtons
+                  onClick={IncNumBabies}
+                  disabled={babies >= 20}
+                >
                   <StyledAddCircleOutlineOutlinedIcon />
                 </StyledIconLabelButtons>
               </Grid>
@@ -370,7 +265,7 @@ export default function SelectPeople({
               ¿Viajás con mascotas?
             </StyledTypographyFooter>
           </Grid>
-          <Grid item sx={{ padding: '8px' }}>
+          <Grid item padding="8px">
             <StyledCheckbox
               onClick={onClickMascotas}
               disabled={!aceptaMascotas}
@@ -379,24 +274,61 @@ export default function SelectPeople({
             />
           </Grid>
         </Grid>
-      </StyledCardContent>
-      {isMobile && (
-        <StyledDividerFooter>
-          <Divider />
-        </StyledDividerFooter>
-      )}
-      <StyledCardActions>
-        <Grid container justifyContent={'flex-end'}>
-          <StyledButtonApply
-            size="large"
-            variant="contained"
-            fullWidth={isMobile ? true : false}
-            onClick={onClose}
-          >
-            Aplicar
-          </StyledButtonApply>
+        <Grid item padding="30px 0">
+          <FormHelperText>
+            Este alojamiento admite un máximo de {typologyMaxCapacity} personas,
+            sin contar bebés.{' '}
+            {!aceptaMascotas && 'No permite hospedarse con mascotas.'}
+          </FormHelperText>
         </Grid>
-      </StyledCardActions>
-    </StyledCard>
+      </StyledCardContent>
+    );
+  }
+
+  return (
+    <div>
+      {isMobile ? (
+        <StyledContentMobile>
+          <CardHeader
+            title={
+              <StyledTypographyHeader variant="subtitle2">
+                Elegí la cantidad de huéspedes
+              </StyledTypographyHeader>
+            }
+            action={
+              <IconButton onClick={onClose}>
+                <StyledCloseIcon />
+              </IconButton>
+            }
+            disableTypography
+          />
+          <Content />
+          <StyledDividerFooter>
+            <Divider />
+          </StyledDividerFooter>
+          <Grid container>
+            <StyledButtonApply variant="contained" fullWidth onClick={onClose}>
+              Aplicar
+            </StyledButtonApply>
+          </Grid>
+        </StyledContentMobile>
+      ) : (
+        <StyledCard>
+          <Content />
+          <StyledCardActions>
+            <Grid container justifyContent={'flex-end'}>
+              <StyledButtonApply
+                size="large"
+                variant="contained"
+                fullWidth={isMobile ? true : false}
+                onClick={onClose}
+              >
+                Aplicar
+              </StyledButtonApply>
+            </Grid>
+          </StyledCardActions>
+        </StyledCard>
+      )}
+    </div>
   );
 }
