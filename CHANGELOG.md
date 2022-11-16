@@ -1,3 +1,18 @@
+# [2.7.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.6.0...v2.7.0) (2022-11-16)
+
+
+### Bug Fixes
+
+* **3519-v05-header:** 3519-v05-header ([8192281](https://gitlab.com/aa-dev/demiurgo/commit/8192281bdafb36de357600054a6bff4c7ba8cc2b))
+* **complete valoration with coma:** complete valoration with coma ([7f0c826](https://gitlab.com/aa-dev/demiurgo/commit/7f0c82646ff52591a0b45fd14da7f862871d79e4))
+* **selectpeople:** bug fixes, change styles and add helper text ([1b4035f](https://gitlab.com/aa-dev/demiurgo/commit/1b4035fb2198677dd6af368c0279dad24f69cd42))
+* **selectpeople:** change style details ([fe32b9d](https://gitlab.com/aa-dev/demiurgo/commit/fe32b9d32d330c9f73528dbb6c3a3ebc01fd64e8))
+
+
+### Features
+
+* **add disabled action in component:** add disable action option in calendar component ([72adfd5](https://gitlab.com/aa-dev/demiurgo/commit/72adfd5e7822538531c428e03f59fc85575d54e6))
+
 # [2.6.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.5.0...v2.6.0) (2022-11-09)
 
 
