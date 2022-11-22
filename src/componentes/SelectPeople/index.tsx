@@ -4,7 +4,6 @@ import Divider from '../Divider';
 import { useMediaQuery, useTheme } from '@mui/material';
 import CardHeader from '@mui/material/CardHeader';
 import IconButton from '@mui/material/IconButton';
-import FormHelperText from '@mui/material/FormHelperText';
 import {
   StyledCard,
   StyledCardContent,
@@ -23,6 +22,7 @@ import {
   StyledAddCircleOutlineOutlinedIcon,
   StyledContentMobile,
   StyledCheckbox,
+  StyledHelperText,
 } from './styles';
 import { ISelectPeople } from './interfaces';
 
@@ -135,8 +135,9 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={DecNumAdults}
                   disabled={!decreaseCondition}
+                  size="large"
                 >
-                  <StyledRemoveCircleOutlineOutlinedIcon />
+                  <StyledRemoveCircleOutlineOutlinedIcon fontSize="large" />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
@@ -149,9 +150,11 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={IncNumAdults}
                   disabled={!addCondition}
+                  size="large"
                 >
                   <StyledAddCircleOutlineOutlinedIcon
                     color={addCondition ? undefined : 'disabled'}
+                    fontSize="large"
                   />
                 </StyledIconLabelButtons>
               </Grid>
@@ -182,8 +185,9 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={DecNumChildren}
                   disabled={!decreaseConditionChildren}
+                  size="large"
                 >
-                  <StyledRemoveCircleOutlineOutlinedIcon />
+                  <StyledRemoveCircleOutlineOutlinedIcon fontSize="large" />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
@@ -196,9 +200,11 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={IncNumChildren}
                   disabled={!addCondition}
+                  size="large"
                 >
                   <StyledAddCircleOutlineOutlinedIcon
                     color={addCondition ? undefined : 'disabled'}
+                    fontSize="large"
                   />
                 </StyledIconLabelButtons>
               </Grid>
@@ -229,8 +235,9 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={DecNumBabies}
                   disabled={babies <= 0}
+                  size="large"
                 >
-                  <StyledRemoveCircleOutlineOutlinedIcon />
+                  <StyledRemoveCircleOutlineOutlinedIcon fontSize="large" />
                 </StyledIconLabelButtons>
               </Grid>
               <Grid item>
@@ -243,8 +250,9 @@ export default function SelectPeople({
                 <StyledIconLabelButtons
                   onClick={IncNumBabies}
                   disabled={babies >= 20}
+                  size="large"
                 >
-                  <StyledAddCircleOutlineOutlinedIcon />
+                  <StyledAddCircleOutlineOutlinedIcon fontSize="large" />
                 </StyledIconLabelButtons>
               </Grid>
             </Grid>
@@ -274,12 +282,21 @@ export default function SelectPeople({
             />
           </Grid>
         </Grid>
-        <Grid item padding="30px 0">
-          <FormHelperText>
-            Este alojamiento admite un máximo de {typologyMaxCapacity} personas,
-            sin contar bebés.{' '}
-            {!aceptaMascotas && 'No permite hospedarse con mascotas.'}
-          </FormHelperText>
+        <Grid item padding="30px 0 0">
+          {!aceptaMascotas ? (
+            <StyledHelperText>
+              Este alojamiento admite un{' '}
+              <strong>máximo de {typologyMaxCapacity}</strong> personas, sin
+              contar bebés. <strong>No permite</strong> hospedarse con{' '}
+              <strong>mascotas</strong>.
+            </StyledHelperText>
+          ) : (
+            <StyledHelperText>
+              Este alojamiento admite un{' '}
+              <strong>máximo de {typologyMaxCapacity}</strong> personas, sin
+              contar bebés.
+            </StyledHelperText>
+          )}
         </Grid>
       </StyledCardContent>
     );
