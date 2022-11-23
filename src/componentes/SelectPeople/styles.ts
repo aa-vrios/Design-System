@@ -1,4 +1,4 @@
-import { styled, IconButton } from '@mui/material';
+import { styled, IconButton, FormHelperText } from '@mui/material';
 import Grid from '../Grid';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
@@ -29,7 +29,7 @@ export const StyledCard = styled(Card)`
 
 export const StyledCardContent = styled(CardContent)(
   ({ theme }) => `
-  padding: 16px 16px 40px 16px;
+  padding: 16px 16px 16px 16px;
   ${theme.breakpoints.down('sm')}{
     margin-bottom: 0px;
   }
@@ -105,6 +105,7 @@ export const StyledButtonApply = styled(Button)`
   text-transform: none;
   margin: 16px 16px 16px 16px;
   background-color: #00acc1;
+  font-weight: 600;
 `;
 
 export const StyledRemoveCircleOutlineOutlinedIcon = styled(
@@ -120,9 +121,14 @@ export const StyledAddCircleOutlineOutlinedIcon = styled(
   height: 20px;
   width: 20px;
 `;
+
 export const StyledCheckbox = styled(Checkbox)`
   width: 18px;
   height: 18px;
   margin: 3px 0 0 0;
   color: rgba(0, 172, 193, 1);
+`;
+
+export const StyledHelperText = styled(FormHelperText)`
+  font-size: 0.9rem;
 `;
