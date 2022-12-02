@@ -1,30 +1,24 @@
 import React from 'react';
-import Grid from '../Grid';
-import Divider from '../Divider';
-import { useMediaQuery, useTheme } from '@mui/material';
-import CardHeader from '@mui/material/CardHeader';
-import IconButton from '@mui/material/IconButton';
-import {
-  StyledCard,
-  StyledCardContent,
-  StyledCardActions,
-  StyledDiv,
-  StyledDividerFooter,
-  StyledTypographyHeader,
-  StyledTypographyCategory,
-  StyledTypographyDescription,
-  StyledTypographyCount,
-  StyledTypographyFooter,
-  StyledCloseIcon,
-  StyledIconLabelButtons,
-  StyledButtonApply,
-  StyledRemoveCircleOutlineOutlinedIcon,
-  StyledAddCircleOutlineOutlinedIcon,
-  StyledContentMobile,
-  StyledCheckbox,
-  StyledHelperText,
-} from './styles';
 import { ISelectPeople } from './interfaces';
+import Typography from '../Typography';
+import Grid from '../Grid';
+import Button from '../Button';
+import Divider from '../Divider';
+import {
+  styled,
+  IconButton,
+  CardHeader,
+  useMediaQuery,
+  useTheme,
+  CardActions,
+  CardContent,
+  Card,
+  Checkbox,
+} from '@mui/material';
+
+import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import CloseIcon from '@mui/icons-material/Close';
+import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 
 /* This is for the checkbox */
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
@@ -36,6 +30,123 @@ export enum PeopleOptions {
   MASCOTAS = 'mascotas',
   TOTAL = 'total',
 }
+
+const StyledContentMobile = styled(Grid)`
+  width: 100%;
+  background-color: #fff;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 0px -1px 12px -4px rgba(0, 0, 0, 0.25);
+  z-index: 999999;
+`;
+
+const StyledCard = styled(Card)`
+  padding: 0 0 0 0;
+  max-height: 600px;
+`;
+
+const StyledCardContent = styled(CardContent)(
+  ({ theme }) => `
+  padding: 16px 16px 16px 16px;
+  ${theme.breakpoints.down('sm')}{
+    margin-bottom: 0px;
+  }
+`,
+);
+
+const StyledCardActions = styled(CardActions)`
+  padding: 0px 0px 0px 0px;
+  flex-direction: column;
+  margin: 0 0px 0px 0px;
+`;
+
+const StyledDiv = styled('div')`
+  padding: 20px 0 20px 0;
+  margin-bottom: 0px;
+`;
+
+const StyledDividerFooter = styled('div')`
+  padding-top: 0px;
+`;
+
+const StyledTypographyHeader = styled(Typography)`
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21.98px;
+  width: 207px;
+  height: 22px;
+`;
+
+const StyledTypographyCategory = styled(Typography)`
+  font-size: 16px;
+  line-height: 28px;
+  width: 60px;
+  height: 28px;
+  font-weight: 600;
+`;
+
+const StyledTypographyDescription = styled(Typography)`
+  font-size: 14px;
+  width: 90px;
+  height: 20px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 19.92px;
+  color: rgba(0, 0, 0, 0.6);
+`;
+
+const StyledTypographyCount = styled(Typography)`
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  width: 20px;
+`;
+
+const StyledTypographyFooter = styled(Typography)`
+  font-size: 16px;
+  line-height: 28px;
+  height: 28px;
+  font-weight: 600;
+`;
+
+const StyledCloseIcon = styled(CloseIcon)`
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.54);
+  padding-top: 5px;
+`;
+
+const StyledIconLabelButtons = styled(IconButton)`
+  color: #00acc1;
+`;
+
+const StyledButtonApply = styled(Button)`
+  text-transform: none;
+  margin: 16px 16px 16px 16px;
+  background-color: #00acc1;
+  font-weight: 600;
+`;
+
+const StyledRemoveCircleOutlineOutlinedIcon = styled(
+  RemoveCircleOutlineOutlinedIcon,
+)`
+  height: 20px;
+  width: 20px;
+`;
+
+const StyledAddCircleOutlineOutlinedIcon = styled(AddCircleOutlineOutlinedIcon)`
+  height: 20px;
+  width: 20px;
+`;
+
+const StyledCheckbox = styled(Checkbox)`
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0 0;
+  color: rgba(0, 172, 193, 1);
+`;
 
 export default function SelectPeople({
   typologyMaxCapacity,
@@ -51,7 +162,6 @@ export default function SelectPeople({
     handleClose(false);
   };
 
-  //this states must be replaced by the functions
   // Adult state
   const addCondition = total < typologyMaxCapacity;
   const IncNumAdults = () => {
@@ -276,27 +386,20 @@ export default function SelectPeople({
           <Grid item padding="8px">
             <StyledCheckbox
               onClick={onClickMascotas}
-              disabled={!aceptaMascotas}
               checked={mascotas}
               {...label}
             />
           </Grid>
         </Grid>
-        <Grid item padding="30px 0 0">
-          {!aceptaMascotas ? (
-            <StyledHelperText>
-              Este alojamiento admite un{' '}
-              <strong>máximo de {typologyMaxCapacity}</strong> personas, sin
-              contar bebés. <strong>No permite</strong> hospedarse con{' '}
-              <strong>mascotas</strong>.
-            </StyledHelperText>
-          ) : (
-            <StyledHelperText>
-              Este alojamiento admite un{' '}
-              <strong>máximo de {typologyMaxCapacity}</strong> personas, sin
-              contar bebés.
-            </StyledHelperText>
-          )}
+        <Grid container marginTop={3}>
+          <Grid item>
+            <Typography variant="body2">
+              {`Este alojamiento admite un máximo de ${typologyMaxCapacity}
+              personas, sin contar bebés.${
+                !aceptaMascotas ? ' No permite hospedarse con mascotas.' : ''
+              } `}
+            </Typography>
+          </Grid>
         </Grid>
       </StyledCardContent>
     );
