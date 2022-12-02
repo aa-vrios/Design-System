@@ -1,19 +1,24 @@
 import React from 'react';
-import Divider from '../Divider';
-import { useMediaQuery, useTheme } from '@mui/material';
-import CardHeader from '@mui/material/CardHeader';
 import { ISelectPeople } from './interfaces';
 import Typography from '../Typography';
-import { styled, IconButton, FormHelperText } from '@mui/material';
 import Grid from '../Grid';
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
-import Checkbox from '@mui/material/Checkbox';
+import Button from '../Button';
+import Divider from '../Divider';
+import {
+  styled,
+  IconButton,
+  CardHeader,
+  useMediaQuery,
+  useTheme,
+  CardActions,
+  CardContent,
+  Card,
+  Checkbox,
+} from '@mui/material';
+
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
-import Button from '../Button';
 
 /* This is for the checkbox */
 const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
@@ -143,10 +148,6 @@ const StyledCheckbox = styled(Checkbox)`
   color: rgba(0, 172, 193, 1);
 `;
 
-const StyledHelperText = styled(FormHelperText)`
-  font-size: 0.9rem;
-`;
-
 export default function SelectPeople({
   typologyMaxCapacity,
   persons: { adults, children, babies, mascotas, total },
@@ -161,7 +162,6 @@ export default function SelectPeople({
     handleClose(false);
   };
 
-  //this states must be replaced by the functions
   // Adult state
   const addCondition = total < typologyMaxCapacity;
   const IncNumAdults = () => {
