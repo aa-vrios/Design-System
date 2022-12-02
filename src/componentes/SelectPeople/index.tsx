@@ -373,10 +373,19 @@ export default function SelectPeople({
           <Grid item sx={{ padding: '8px' }}>
             <StyledCheckbox
               onClick={onClickMascotas}
-              disabled={!aceptaMascotas}
               checked={mascotas}
               {...label}
             />
+          </Grid>
+        </Grid>
+        <Grid container marginTop={3}>
+          <Grid item>
+            <Typography variant="body2">
+              {`Este alojamiento admite un máximo de ${typologyMaxCapacity}
+              personas, sin contar bebés.${
+                !aceptaMascotas ? ' No permite hospedarse con mascotas.' : ''
+              } `}
+            </Typography>
           </Grid>
         </Grid>
       </StyledCardContent>
