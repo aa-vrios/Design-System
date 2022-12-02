@@ -13,22 +13,29 @@ const Template: ComponentStory<typeof Valoraciones> = (args) => (
 
 export const ValoracionPromedio = Template.bind({});
 ValoracionPromedio.args = {
-  average: '4.9',
+  average: '4.00',
   children: 0,
   anchor: 'valoracionPromedio',
 };
 
 export const ValoracionTotal = Template.bind({});
 ValoracionTotal.args = {
-  average: '4.9',
+  average: '2.67',
   children: 12,
   anchor: 'valoracionTotal',
 };
 
 export const ValoracionLink = Template.bind({});
 ValoracionLink.args = {
-  average: '4.9',
+  average: '3.90',
   children: 1,
   anchor: 'valoracionLink',
   href: './',
+};
+
+export const ValoracionTotalDecimales = Template.bind({});
+ValoracionTotalDecimales.args = {
+  average: '5.00',
+  children: 12,
+  anchor: 'valoracionTotal',
 };
