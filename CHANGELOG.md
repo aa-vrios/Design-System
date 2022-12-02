@@ -1,3 +1,17 @@
+# [2.8.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.7.0...v2.8.0) (2022-12-02)
+
+
+### Bug Fixes
+
+* **fix select people:** fix select people ([af55c42](https://gitlab.com/aa-dev/demiurgo/commit/af55c429d84ddb37045cc6c0322715d8bde62bf5))
+* **select people:** change styles ([b22ca25](https://gitlab.com/aa-dev/demiurgo/commit/b22ca258777fb34dfefe2e52436dec0fd8af5c4d))
+
+
+### Features
+
+* **fix imports:** fix imports ([bc9ef63](https://gitlab.com/aa-dev/demiurgo/commit/bc9ef632065189c2293bf9e6dacc98f29c2f172c))
+* **fix select people:** fix select people ([9b1900b](https://gitlab.com/aa-dev/demiurgo/commit/9b1900b9a35bc155c8b1bf2de0e3aef8b806b152))
+
 # [2.7.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.6.0...v2.7.0) (2022-11-16)
 
 
