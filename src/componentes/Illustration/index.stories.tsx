@@ -28,6 +28,6 @@ SecondaryColorAndLarge.args = {
 export const FullCostum = Template.bind({});
 FullCostum.args = {
   color: '#4C6210',
-  name: 'Relaxation',
+  name: 'NoResults',
   size: 450,
 };
