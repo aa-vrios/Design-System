@@ -1,3 +1,11 @@
+## [2.8.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.8.0...v2.8.1) (2022-12-07)
+
+
+### Bug Fixes
+
+* header modal nowrap for long titles, mobile bug close icon ([3a0e008](https://gitlab.com/aa-dev/demiurgo/commit/3a0e0085fcb8bb9a5425918a1322dc6da0502d53))
+* **pipeline fix:** pipeline fix ([9a2f70b](https://gitlab.com/aa-dev/demiurgo/commit/9a2f70bc50f88a657919bf560d11be2f52f3d5fd))
+
 # [2.8.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.7.0...v2.8.0) (2022-12-02)
 
 
