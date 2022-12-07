@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode } from 'react';
 import { Modal, Box, IconButton } from '@mui/material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -8,25 +8,25 @@ interface ILightBox {
   open: boolean;
   imagesList: ReactNode[];
   handleClose: () => void;
+  gotoNext: () => void;
+  gotoPrevious: () => void;
   active: number;
 }
 
-function LightBox({ open, active, imagesList, handleClose }: ILightBox) {
-  const [currentImageIndex, setCurrentIndex] = useState(active);
-
-  const gotoPrevious = () =>
-    currentImageIndex > 0 && setCurrentIndex(currentImageIndex - 1);
-
-  const gotoNext = () =>
-    currentImageIndex + 1 < imagesList.length &&
-    setCurrentIndex(currentImageIndex + 1);
+function LightBox({
+  open,
+  active,
+  imagesList,
+  handleClose,
+  gotoPrevious,
+  gotoNext,
+}: ILightBox) {
   return (
     <Modal open={open}>
       <Box
         sx={{
           display: 'flex',
           height: '100%',
-          width: '100%',
           flexDirection: 'column',
           padding: '1rem',
         }}
@@ -37,7 +37,10 @@ function LightBox({ open, active, imagesList, handleClose }: ILightBox) {
             justifyContent: 'flex-end',
           }}
         >
-          <IconButton sx={{ marginRight: '1rem' }} onClick={handleClose}>
+          <IconButton
+            sx={{ color: '#FFFFFF', paddingRight: '1%' }}
+            onClick={handleClose}
+          >
             <CloseIcon fontSize="large" />
           </IconButton>
         </Box>
@@ -45,15 +48,31 @@ function LightBox({ open, active, imagesList, handleClose }: ILightBox) {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
             height: '100%',
           }}
         >
-          <IconButton onClick={() => gotoPrevious}>
+          <IconButton
+            onClick={gotoPrevious}
+            sx={{
+              color: '#FFFFFF',
+              position: 'absolute',
+              left: '1%',
+              top: '50%',
+            }}
+          >
             <ChevronLeftIcon fontSize="large" />
           </IconButton>
-          {imagesList[currentImageIndex]}
-          <IconButton onClick={() => gotoNext}>
+          {imagesList[active]}
+          <IconButton
+            onClick={gotoNext}
+            sx={{
+              color: '#FFFFFF',
+              position: 'absolute',
+              right: '1%',
+              top: '50%',
+            }}
+          >
             <ChevronRightIcon fontSize="large" />
           </IconButton>
         </Box>

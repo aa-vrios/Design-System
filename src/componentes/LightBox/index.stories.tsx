@@ -14,8 +14,9 @@ const Template: ComponentStory<typeof LightBox> = (args) => (
 const arrayImgs = [
   <img
     src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/220px-Image_created_with_a_mobile_phone.png"
-    height={600}
-    width={1200}
+    height={400}
+    width={320}
+    style={{ borderRadius: '8px' }}
   />,
   <img
     src="https://en.wikipedia.org/wiki/File:Italy-3104_-_Apollo_(5378415112).jpg"
