@@ -1,3 +1,10 @@
+# [2.9.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.8.1...v2.9.0) (2022-12-07)
+
+
+### Features
+
+* **new illustration for apollo:** new illustration for Apollo ([8c925f6](https://gitlab.com/aa-dev/demiurgo/commit/8c925f6feddaadc4b6ac5226cced1f56b1ec9ccc))
+
 ## [2.8.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.8.0...v2.8.1) (2022-12-07)
 
 
