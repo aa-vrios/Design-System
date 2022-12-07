@@ -61,6 +61,7 @@ interface IStyledContent {
 const StyledHead = styled(Grid)`
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
   border-bottom: solid 1px rgba(0, 0, 0, 0.23);
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);

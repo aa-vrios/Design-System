@@ -8,7 +8,7 @@ describe('testeo de componente InputPassword', () => {
     label: 'Contraseña',
     value: 'password',
     onChange: () => {
-      console.log('click!');
+      console.log('click');
     },
   };
 
