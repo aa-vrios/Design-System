@@ -27,6 +27,8 @@ describe('testeo de componente Icon', () => {
       <LightBox
         open
         handleClose={() => console.log('close')}
+        gotoNext={() => console.log('next')}
+        gotoPrevious={() => console.log('Previous')}
         active={0}
         imagesList={arrayImgs}
       />,
