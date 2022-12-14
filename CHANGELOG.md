@@ -1,3 +1,18 @@
+# [2.10.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.9.0...v2.10.0) (2022-12-14)
+
+
+### Bug Fixes
+
+* **avatar:** fix bad import ([adaffff](https://gitlab.com/aa-dev/demiurgo/commit/adaffff9c2c38c2ce80a47568897ad603db01499))
+
+
+### Features
+
+* **apply styled component:** fix style ([e1eaf90](https://gitlab.com/aa-dev/demiurgo/commit/e1eaf90e3a4b1e345949f1625521eb37ef09141a))
+* **change style and lógic component:** change style and remove logic ([397f41f](https://gitlab.com/aa-dev/demiurgo/commit/397f41fc2421a12756c2d9671ce9c11f1230d9f1))
+* **fix test:** add new props in test ([74aae43](https://gitlab.com/aa-dev/demiurgo/commit/74aae43b976c334cd8bd1d1b193c31a956140e4b))
+* **lightbox:** new component lightbox ([112baf8](https://gitlab.com/aa-dev/demiurgo/commit/112baf8254c3fffddac08f30c61423955d66b74b))
+
 # [2.9.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.8.1...v2.9.0) (2022-12-07)
 
 
