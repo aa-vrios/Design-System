@@ -1,8 +1,8 @@
 import React from 'react';
 import { Drawer } from '..';
+import { Button } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { Button } from '@mui/material';
 
 const props = {
   children: <Button>Botón</Button>,

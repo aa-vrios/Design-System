@@ -1,34 +1,30 @@
 import React from 'react';
 import Drawer from './index';
-import {
-  Star,
-  EventNoteOutlined,
-  AttachMoney,
-  CreateOutlined,
-  SaveAlt,
-  CommentOutlined,
-  CompareArrows,
-  HandymanOutlined,
-  SupportAgentOutlined,
-  HelpOutlineOutlined,
-  AnnouncementOutlined,
-  LogoutOutlined,
-  RateReviewOutlined,
-  MoveToInboxOutlined,
-  ExpandLess,
-} from '@mui/icons-material';
-import {
-  Divider,
-  List,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  ListSubheader,
-  Box,
-  Collapse,
-  Button,
-} from '@mui/material';
+import StarIcon from '@mui/icons-material/Star';
+import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import CreateOutlinedIcon from '@mui/icons-material/CreateOutlined';
+import SaveAltIcon from '@mui/icons-material/SaveAlt';
+import CommentOutlinedIcon from '@mui/icons-material/CommentOutlined';
+import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
+import HandymanOutlinedIcon from '@mui/icons-material/HandymanOutlined';
+import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import AnnouncementOutlinedIcon from '@mui/icons-material/AnnouncementOutlined';
+import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
+import MoveToInboxOutlinedIcon from '@mui/icons-material/MoveToInboxOutlined';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
+import Box from '@mui/material/Box';
+import Collapse from '@mui/material/Collapse';
+import Button from '../Button';
 import Avatar from '../Avatar';
+import Divider from '../Divider';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
@@ -93,32 +89,35 @@ const props = {
   header1: 'Subheader',
   header2: 'CARLOS',
   body1: [
-    { text: 'List item', icon: <Star />, rightIcon: <Star /> },
-    { text: 'List item', icon: <Star /> },
-    { text: 'List item', icon: <Star /> },
-    { text: 'List item', icon: <Star /> },
-    { text: 'List item', icon: <Star />, rightIcon: <Star /> },
+    { text: 'List item', icon: <StarIcon />, rightIcon: <StarIcon /> },
+    { text: 'List item', icon: <StarIcon /> },
+    { text: 'List item', icon: <StarIcon /> },
+    { text: 'List item', icon: <StarIcon /> },
+    { text: 'List item', icon: <StarIcon />, rightIcon: <StarIcon /> },
   ],
   body2: [
-    { text: 'Gestor de reservas', icon: <EventNoteOutlined /> },
-    { text: 'Tarifas y promociones', icon: <AttachMoney /> },
-    { text: 'Editar anuncio', icon: <CreateOutlined /> },
-    { text: 'Consultas', icon: <MoveToInboxOutlined /> },
-    { text: 'Comentarios', icon: <CommentOutlined /> },
-    { text: 'Intercambio turístico', icon: <CompareArrows /> },
+    { text: 'Gestor de reservas', icon: <EventNoteOutlinedIcon /> },
+    { text: 'Tarifas y promociones', icon: <AttachMoneyIcon /> },
+    { text: 'Editar anuncio', icon: <CreateOutlinedIcon /> },
+    { text: 'Consultas', icon: <MoveToInboxOutlinedIcon /> },
+    { text: 'Comentarios', icon: <CommentOutlinedIcon /> },
+    { text: 'Intercambio turístico', icon: <CompareArrowsIcon /> },
     {
       text: 'Herramientas',
-      icon: <HandymanOutlined />,
-      rightIcon: <ExpandLess />,
+      icon: <HandymanOutlinedIcon />,
+      rightIcon: <ExpandLessIcon />,
       subitems: {
-        item1: { text: 'Descargas', icon: <SaveAlt /> },
-        item2: { text: 'Solicitar comentarios', icon: <RateReviewOutlined /> },
+        item1: { text: 'Descargas', icon: <SaveAltIcon /> },
+        item2: {
+          text: 'Solicitar comentarios',
+          icon: <RateReviewOutlinedIcon />,
+        },
       },
     },
-    { text: 'Soporte', icon: <SupportAgentOutlined /> },
-    { text: 'Ayuda', icon: <HelpOutlineOutlined /> },
-    { text: 'Sugerencias', icon: <AnnouncementOutlined /> },
-    { text: 'Salir', icon: <LogoutOutlined /> },
+    { text: 'Soporte', icon: <SupportAgentOutlinedIcon /> },
+    { text: 'Ayuda', icon: <HelpOutlineOutlinedIcon /> },
+    { text: 'Sugerencias', icon: <AnnouncementOutlinedIcon /> },
+    { text: 'Salir', icon: <LogoutOutlinedIcon /> },
   ],
   list: () => (
     <List

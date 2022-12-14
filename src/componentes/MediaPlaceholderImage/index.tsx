@@ -1,6 +1,7 @@
-import { Box, styled } from '@mui/material';
 import React from 'react';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import Box from '@mui/material/Box';
+import { styled } from '@mui/material';
 import IconWithText from '../IconWithText';
 import Typography from '../Typography';
 

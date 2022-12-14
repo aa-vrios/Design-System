@@ -2,7 +2,7 @@ import React from 'react';
 import { Breadcrums } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { LinkProps } from '@mui/material';
+import { LinkProps } from '@mui/material/Link';
 
 const DUMMY_LINKS: LinkProps[] = [
   {

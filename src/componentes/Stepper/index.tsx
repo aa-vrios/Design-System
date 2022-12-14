@@ -1,12 +1,8 @@
 import React from 'react';
-import {
-  Stepper as StepperMui,
-  Step,
-  StepLabel,
-  StepperProps,
-  styled,
-} from '@mui/material';
-import Typography from '../Typography';
+import { styled } from '@mui/material';
+import StepperMui, { StepperProps } from '@mui/material/Stepper';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
 import themeAA from '../../styles/theme';
 
 interface IStepper extends StepperProps {

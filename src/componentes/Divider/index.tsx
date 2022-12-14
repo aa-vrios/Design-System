@@ -1,5 +1,6 @@
 import React from 'react';
-import { Divider as DividerMui, DividerProps, styled } from '@mui/material';
+import { styled } from '@mui/material';
+import DividerMui, { DividerProps } from '@mui/material/Divider';
 
 export enum SIZE {
   FULLWIDTH = 'fullWidth',

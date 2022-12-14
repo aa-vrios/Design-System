@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button } from '@mui/material';
-import type { ButtonProps } from '@mui/material';
+import Button from '../Button';
+import { ButtonProps } from '@mui/material/Button';
 
 export default function IconLabelButtons(props: ButtonProps) {
   return <Button {...props} />;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AvatarProps as MUIAvatarProps } from '@mui/material';
+import { AvatarProps as MUIAvatarProps } from '@mui/material/Avatar';
 import { StyledBadge, StyledAvatar, IStyledAvatarProps } from './style';
 
 export interface AvatarProps extends IStyledAvatarProps, MUIAvatarProps {

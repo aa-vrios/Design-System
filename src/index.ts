@@ -17,7 +17,7 @@ export { default as IconWithAnimatedText } from './componentes/IconWithAnimatedT
 export { default as Valoraciones } from './componentes/Valoraciones';
 export { default as Typography } from './componentes/Typography';
 export { default as Pagination } from './componentes/Pagination';
-
+export { default as LightBox } from './componentes/LightBox';
 export {
   default as Modal,
   VARIANTS as VARIANTS_MODAL,

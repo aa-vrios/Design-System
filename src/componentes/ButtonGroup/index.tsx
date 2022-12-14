@@ -1,6 +1,5 @@
-import * as React from 'react';
-import { ButtonGroup as ButtonGroupMUI } from '@mui/material';
-import type { ButtonGroupProps } from '@mui/material/ButtonGroup';
+import React from 'react';
+import ButtonGroupMUI, { ButtonGroupProps } from '@mui/material/ButtonGroup';
 
 export default function ButtonGroup({ children, ...props }: ButtonGroupProps) {
   const propsDefault: ButtonGroupProps = {
