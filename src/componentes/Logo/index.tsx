@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container } from '@mui/material';
+import Container from '@mui/material/Container';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 //@ts-ignore
 import logoNone from '../../images/logo-none.svg';

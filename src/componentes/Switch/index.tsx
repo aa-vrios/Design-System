@@ -1,6 +1,5 @@
 import React from 'react';
-import { Switch as SwitchMUI } from '@mui/material';
-import type { SwitchProps } from '@mui/material';
+import SwitchMUI, { SwitchProps } from '@mui/material/Switch';
 
 export default function Switch(props: SwitchProps) {
   const propsDefault: SwitchProps = {

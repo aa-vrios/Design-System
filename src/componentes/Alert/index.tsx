@@ -1,6 +1,5 @@
 import React from 'react';
-import { Alert as AlertMUI } from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
-import type { AlertProps } from '@mui/lab';
+import AlertMUI, { AlertProps } from '@mui/material/Alert'; //cambio el nombre para que no choque con el de mi componente
 
 export default function Alert(props: AlertProps) {
   return <AlertMUI {...props}></AlertMUI>;

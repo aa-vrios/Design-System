@@ -1,5 +1,5 @@
 import React from 'react';
-import IconWithAnimatedText from './index';
+import IconWithAnimatedText from '.';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { ComponentMeta, ComponentStory } from '@storybook/react';

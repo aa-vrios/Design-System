@@ -1,6 +1,5 @@
 import React from 'react';
-import { Slider as SliderMUI } from '@mui/material';
-import type { SliderProps } from '@mui/material';
+import SliderMUI, { SliderProps } from '@mui/material/Slider';
 
 export default function Slider(props: SliderProps) {
   const propsDefault: SliderProps = {

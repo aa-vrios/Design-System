@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Box, Collapse, CircularProgress, Grid } from '@mui/material';
+import Box from '@mui/material/Box';
+import Collapse from '@mui/material/Collapse';
+import CircularProgress from '@mui/material/CircularProgress';
+import Grid from '../Grid';
 import IconLabelButtons from '../IconButton';
 
 export interface IconWithAnimatedTextProps {
