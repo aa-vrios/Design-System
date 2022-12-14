@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  Drawer as MUIDrawer,
-  DrawerProps as MUIDrawerProps,
-} from '@mui/material';
+import MUIDrawer, { DrawerProps as MUIDrawerProps } from '@mui/material/Drawer';
 import styles from './style';
 
 const Drawer: React.FC<MUIDrawerProps> = (props) => {

@@ -2,7 +2,7 @@ import { DateRange } from '@mui/x-date-pickers-pro';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import dayjs, { Dayjs } from 'dayjs';
 import React from 'react';
-import Calendar from './index';
+import Calendar from '.';
 
 export default {
   title: 'Calendar',
@@ -56,11 +56,11 @@ CalendarWithBlockedDays.args = {
   startDate: null,
   endDate: null,
   blockedDays: [
-    '2022-10-08',
-    '2022-10-09',
-    '2022-10-10',
-    '2022-10-11',
-    '2022-10-12',
-    '2022-10-30',
+    '2022-12-08',
+    '2022-12-09',
+    '2022-12-10',
+    '2022-12-11',
+    '2022-12-12',
+    '2022-12-30',
   ],
 };

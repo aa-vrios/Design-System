@@ -1,6 +1,5 @@
 import React from 'react';
-import { Button } from '@mui/material';
-import type { ButtonProps } from '@mui/material';
+import Button, { ButtonProps } from '@mui/material/Button';
 
 export default function Buttons(props: ButtonProps) {
   const propsDefault: ButtonProps = {

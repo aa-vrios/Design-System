@@ -1,12 +1,10 @@
 import React, { ReactNode, ReactElement } from 'react';
-import {
-  Dialog as DialogMUI,
-  DialogProps as DialogMUIProps,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  styled,
-} from '@mui/material';
+import { styled } from '@mui/material';
+import DialogMUI, { DialogProps as DialogMUIProps } from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogActions from '@mui/material/DialogActions';
+
 import Typography from '../../Typography';
 
 export interface IDialog extends DialogMUIProps {

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Pagination as PaginationMui } from '@mui/material';
-import type { PaginationProps } from '@mui/material';
+import PaginationMui, { PaginationProps } from '@mui/material/Pagination';
 
 export default function Pagination(props: PaginationProps) {
   return <PaginationMui {...props} />;

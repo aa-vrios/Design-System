@@ -1,15 +1,10 @@
 import React, { ReactNode } from 'react';
-import {
-  ListItem as ListItemMui,
-  ListItemProps,
-  AvatarProps,
-  IconButtonProps,
-  ListItemAvatar,
-  Avatar,
-  IconButton,
-  ListItemSecondaryAction,
-  styled,
-} from '@mui/material';
+import { styled } from '@mui/material';
+import ListItemMui, { ListItemProps } from '@mui/material/ListItem';
+import Avatar, { AvatarProps } from '@mui/material/Avatar';
+import IconButton, { IconButtonProps } from '@mui/material/IconButton';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
 
 export interface IItem extends ListItemProps {
   children?: ReactNode;

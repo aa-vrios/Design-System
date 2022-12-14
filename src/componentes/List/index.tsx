@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { List as ListMui } from '@mui/material';
+import ListMui from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
 
 interface ILists {

@@ -1,9 +1,8 @@
 import React, { ReactElement } from 'react';
-import {
-  BottomNavigation as MaterialBottomNavigation,
-  BottomNavigationAction,
+import MaterialBottomNavigation, {
   BottomNavigationProps,
-} from '@mui/material';
+} from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 
 interface IBottomNavigationOptions {
   label: string;
