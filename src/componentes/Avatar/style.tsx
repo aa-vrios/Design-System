@@ -1,5 +1,5 @@
 import { styled } from '@mui/material';
-import Avatar from '.';
+import Avatar from '@mui/material/Avatar';
 import Badge from '@mui/material/Badge';
 
 export const StyledBadge: any = styled(Badge)(() => ({
