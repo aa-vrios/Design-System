@@ -4,17 +4,14 @@ import Typography from '../Typography';
 import Grid from '../Grid';
 import Button from '../Button';
 import Divider from '../Divider';
-import {
-  styled,
-  IconButton,
-  CardHeader,
-  useMediaQuery,
-  useTheme,
-  CardActions,
-  CardContent,
-  Card,
-  Checkbox,
-} from '@mui/material';
+import { styled, useTheme } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import Checkbox from '@mui/material/Checkbox';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import CloseIcon from '@mui/icons-material/Close';

@@ -1,8 +1,8 @@
-import { styled } from '@mui/material';
 import React from 'react';
 import ReactInputVerificationCode, {
   ReactInputVerificationCodeProps,
 } from 'react-input-verification-code';
+import { styled } from '@mui/material';
 import {
   customStylesDisabled,
   customStylesOnError,

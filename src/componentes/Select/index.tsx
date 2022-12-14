@@ -1,11 +1,9 @@
 import React, { ChangeEventHandler } from 'react';
-import {
-  FormControl,
-  MenuItem,
-  FormHelperText,
-  TextField,
-  styled,
-} from '@mui/material';
+import { styled } from '@mui/material';
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import FormHelperText from '@mui/material/FormHelperText';
+import Input from '../Input';
 import styles from './style';
 
 export interface ISelect {
@@ -50,7 +48,7 @@ function Select({
 }: ISelect) {
   return (
     <StyledFormControl name={name} error={error ? error : false}>
-      <TextField
+      <Input
         select
         label={placeholder}
         value={value}
@@ -77,7 +75,7 @@ function Select({
             </MenuItem>
           );
         })}
-      </TextField>
+      </Input>
       {error ? (
         <FormHelperText>El campo {campo} es obligatorio</FormHelperText>
       ) : null}

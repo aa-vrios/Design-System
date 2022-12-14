@@ -1,14 +1,14 @@
 import React from 'react';
-import Chips from './index';
+import Chip from '.';
 import FaceIcon from '@mui/icons-material/Face';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
-  title: 'Chips',
-  component: Chips,
-} as ComponentMeta<typeof Chips>;
+  title: 'Chip',
+  component: Chip,
+} as ComponentMeta<typeof Chip>;
 
-const Template: ComponentStory<typeof Chips> = (args) => <Chips {...args} />;
+const Template: ComponentStory<typeof Chip> = (args) => <Chip {...args} />;
 
 export const VariantPrimaryOutlined = Template.bind({});
 VariantPrimaryOutlined.args = {

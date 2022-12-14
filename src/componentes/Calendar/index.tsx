@@ -7,7 +7,9 @@ import {
   DateRangePickerDay,
 } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
-import { useMediaQuery, useTheme, styled, Paper } from '@mui/material';
+import { useTheme, styled } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import Paper from '@mui/material/Paper';
 import { PickersActionBarProps } from '@mui/x-date-pickers/PickersActionBar';
 import {
   useLocaleText,

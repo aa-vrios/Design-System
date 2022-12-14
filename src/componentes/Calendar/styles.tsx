@@ -1,4 +1,4 @@
-import { StaticDateRangePicker } from '@mui/x-date-pickers-pro';
+import { StaticDateRangePicker } from '@mui/x-date-pickers-pro/StaticDateRangePicker';
 import { styled } from '@mui/material';
 
 const colors: any = {

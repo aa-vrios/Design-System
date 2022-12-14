@@ -1,4 +1,6 @@
-import { Avatar, Badge, styled } from '@mui/material';
+import { styled } from '@mui/material';
+import Avatar from '.';
+import Badge from '@mui/material/Badge';
 
 export const StyledBadge: any = styled(Badge)(() => ({
   '& .MuiBadge-badge': {
