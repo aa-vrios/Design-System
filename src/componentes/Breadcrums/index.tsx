@@ -1,5 +1,5 @@
 import React from 'react';
-import { Breadcrumbs as BreadcrumbsMUI } from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
+import BreadcrumbsMUI from '@mui/material/Breadcrumbs'; //cambio el nombre para que no choque con el de mi componente
 import Link from '../Link';
 import { LinkProps } from '@mui/material';
 

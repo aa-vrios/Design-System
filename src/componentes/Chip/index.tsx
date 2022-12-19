@@ -1,6 +1,6 @@
 import React from 'react';
-import { Chip, ChipProps } from '@mui/material';
+import ChipMUI, { ChipProps } from '@mui/material/Chip';
 
-export default function Chips(props: ChipProps) {
-  return <Chip {...props} />;
+export default function Chip(props: ChipProps) {
+  return <ChipMUI {...props} />;
 }

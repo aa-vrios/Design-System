@@ -1,10 +1,10 @@
 import React from 'react';
-import { Grid, useMediaQuery, useTheme, styled } from '@mui/material';
+import { useTheme, styled, ButtonProps } from '@mui/material';
+import Grid from '@mui/material/Grid';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Typography from './../Typography';
 import Button from '../Button';
-import Illustration from '../Illustration';
-import { IllustrationSvgProps } from '../Illustration';
-import type { ButtonProps } from '@mui/material';
+import Illustration, { IllustrationSvgProps } from '../Illustration';
 
 export interface IEmptyState {
   illustrationProps: IllustrationSvgProps;

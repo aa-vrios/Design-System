@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
-import {
-  Dialog as DialogMUI,
-  DialogProps as DialogMUIProps,
-  DialogContent,
-  styled,
-  useMediaQuery,
-  useTheme,
-  Box,
-  IconButton,
-} from '@mui/material';
-import { Close as CloseIcon } from '@mui/icons-material';
+import React from 'react';
+import { styled, useTheme } from '@mui/material';
+import DialogMUI, { DialogProps as DialogMUIProps } from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
 import Typography from '../../Typography';
 import Grid from '../../Grid';
 
@@ -61,6 +56,7 @@ interface IStyledContent {
 const StyledHead = styled(Grid)`
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
   border-bottom: solid 1px rgba(0, 0, 0, 0.23);
   font-weight: 700;
   color: rgba(0, 0, 0, 0.87);

@@ -1,7 +1,6 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import BottomNavigation from '.';
-
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 
 export default {

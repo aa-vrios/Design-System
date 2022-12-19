@@ -1,5 +1,5 @@
 import React from 'react';
-import Lists from './index';
+import Lists from '.';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 

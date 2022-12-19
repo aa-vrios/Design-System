@@ -1,9 +1,7 @@
-import * as React from 'react';
-import {
-  Accordion as AccordionMui,
-  AccordionSummary,
-  AccordionDetails,
-} from '@mui/material'; //cambio el nombre para que no choque con el de mi componente
+import React from 'react';
+import AccordionMui from '@mui/material/Accordion';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import AccordionDetails from '@mui/material/AccordionDetails'; //cambio el nombre para que no choque con el de mi componente
 import { styled } from '@mui/material';
 import Typography from '../Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';

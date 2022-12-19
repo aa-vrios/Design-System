@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { TextField, InputAdornment, IconButton } from '@mui/material';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
-import type { TextFieldProps } from '@mui/material';
+import TextField, { TextFieldProps } from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+import IconButton from '@mui/material/IconButton';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import PropTypes from 'prop-types';
 
 const InputPassword = (props: TextFieldProps) => {
@@ -16,7 +18,7 @@ const InputPassword = (props: TextFieldProps) => {
     endAdornment: (
       <InputAdornment position="end">
         <IconButton onClick={handleClickShowPassword}>
-          {showPassword === true ? <Visibility /> : <VisibilityOff />}
+          {showPassword === true ? <VisibilityIcon /> : <VisibilityOffIcon />}
         </IconButton>
       </InputAdornment>
     ),
