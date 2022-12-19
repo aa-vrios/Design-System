@@ -44,24 +44,24 @@ export default function Valoraciones(props: IValoraciones) {
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <div>{numeroMostrar}</div>;
+      selectedAnchorRender = <p>{numeroMostrar}</p>;
       break;
     case 'valoracionTotal':
       selectedAnchorRender = (
-        <div>
+        <p>
           {numeroMostrar} · {children}
-        </div>
+        </p>
       );
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
-        <div>
+        <p>
           {`${numeroMostrar} · `}
           <Link
             underline="always"
             href={href}
           >{`${children} ${pluralOSingular()}`}</Link>
-        </div>
+        </p>
       );
       break;
   }
