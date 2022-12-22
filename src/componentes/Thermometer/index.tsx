@@ -1,17 +1,13 @@
 import React from 'react';
-import './style.tsx';
-import { defaultStyles } from './style';
-import { styled } from '@mui/material';
+import './style.css';
 
 interface IThermometerProps {
   number?: number;
 }
 
-const StyledGrid = styled(`div`)(defaultStyles);
-
 export default function Thermometer({ number }: IThermometerProps) {
   return (
-    <StyledGrid className="rectangle-container">
+    <div className="rectangle-container">
       <div
         id="rectangle-1"
         className={
@@ -62,6 +58,6 @@ export default function Thermometer({ number }: IThermometerProps) {
             : 'rectangle-disabled'
         }
       ></div>
-    </StyledGrid>
+    </div>
   );
 }
