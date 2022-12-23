@@ -2,7 +2,6 @@
 import typescript from '@rollup/plugin-typescript';
 import svg from 'rollup-plugin-svg';
 import dts from 'rollup-plugin-dts';
-import css from 'rollup-plugin-import-css';
 
 export default [
   {
@@ -28,11 +27,11 @@ export default [
       'prop-types',
       'calendar-style-overrides.css',
     ],
-    plugins: [svg(), css(), typescript({ tsconfig: './tsconfig.json' })],
+    plugins: [svg(), typescript({ tsconfig: './tsconfig.json' })],
   },
   {
     input: './dist/dts/index.d.ts',
     output: [{ file: 'dist/index.d.ts', format: 'es' }],
-    plugins: [dts(), css()],
+    plugins: [dts()],
   },
 ];
