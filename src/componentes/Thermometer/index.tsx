@@ -18,7 +18,7 @@ const Rectangle = styled('div')<IRectangle>`
   width: 59px;
   height: 8px;
   border-radius: 8px;
-  margin: 8px;
+  margin: 4px;
   background-color: ${({ highlated, disabled }) =>
     `${highlated}${disabled ? '1F' : ''}`};
 `;
