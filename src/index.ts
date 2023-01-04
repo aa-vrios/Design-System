@@ -2,6 +2,7 @@ export { default as Select } from './componentes/Select';
 export { default as Alert } from './componentes/Alert';
 export { default as Breadcrums } from './componentes/Breadcrums';
 export { default as Button } from './componentes/Button';
+export { default as Card } from './componentes/Card';
 export { default as Chip } from './componentes/Chip';
 export { default as IconButton } from './componentes/IconButton';
 export { default as Input } from './componentes/Input';
