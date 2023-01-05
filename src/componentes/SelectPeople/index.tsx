@@ -390,14 +390,14 @@ export default function SelectPeople({
         </Grid>
         <Grid container marginTop={3}>
           <Grid item>
-            <Typography variant="body2" data-testid="TipologyMaxCapacity">
-              {typologyMaxCapacity > 0
-                ? `Este alojamiento admite un máximo de ${typologyMaxCapacity}
+            {typologyMaxCapacity > 0 ? (
+              <Typography variant="body2" data-testid="TipologyMaxCapacity">
+                {`Este alojamiento admite un máximo de ${typologyMaxCapacity}
               personas, sin contar bebés.${
                 !aceptaMascotas ? ' No permite hospedarse con mascotas.' : ''
-              } `
-                : ''}
-            </Typography>
+              } `}
+              </Typography>
+            ) : null}
           </Grid>
         </Grid>
       </StyledCardContent>
