@@ -62,3 +62,10 @@ VariantManyPeople.args = {
     [PeopleOptions.TOTAL]: 15,
   },
 };
+export const VariantNoMaxCapacity = Template.bind({});
+VariantNoMaxCapacity.args = {
+  typologyMaxCapacity: 0,
+  handleClose: console.log,
+  aceptaMascotas: true,
+  persons: defaultPropsPersons,
+};
