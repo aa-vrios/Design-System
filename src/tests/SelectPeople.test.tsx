@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import React from 'react';
 import { SelectPeople } from '..';
-import { render, getByTestId, getByText } from '@testing-library/react';
+import { render, queryByTestId } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 const props = {
@@ -27,7 +27,7 @@ describe('Testing typology text no render', () => {
     );
 
     return expect(
-      getByTestId(container, 'TipologyMaxCapacity').innerText === '',
-    ).toBe(false);
+      queryByTestId(container, 'TipologyMaxCapacity'),
+    ).not.toBeInTheDocument();
   });
 });
