@@ -13,8 +13,13 @@ interface ILightBox {
   active: number;
 }
 const Container = styled(Box)`
+  position: relative;
+  top: 0;
   display: flex;
   flex-direction: column;
+  background-color: rgb(12, 12, 12);
+  justify-content: center;
+  align-items: center;
   height: 100%;
   padding: 1rem;
 `;
@@ -23,26 +28,31 @@ const Header = styled(Box)`
   justify-content: flex-end;
 `;
 const BodyBox = styled(Box)`
-  diplay: flex;
-  align-items: center;
+  display: flex;
   justify-content: center;
+  align-items: center;
   height: 100%;
 `;
 const CloseButton = styled(IconButton)`
+  position: absolute;
+  right: 1vw;
   color: #ffffff;
-  padding-right: 1%;
+  justify-content: right;
+  width: 98vw;
 `;
 const ButtonLeft = styled(IconButton)`
   color: #ffffff;
   position: absolute;
   left: 1%;
   top: 50%;
+  z-index: 10;
 `;
 const ButtonRight = styled(IconButton)`
   color: #ffffff;
   position: absolute;
   right: 1%;
   top: 50%;
+  z-index: 10;
 `;
 function LightBox({
   open,
