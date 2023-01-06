@@ -1,3 +1,34 @@
+# [2.11.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.10.0...v2.11.0) (2023-01-06)
+
+
+### Bug Fixes
+
+* **fix test:** fix test ([1197ce9](https://gitlab.com/aa-dev/demiurgo/commit/1197ce915876da4b38031add49cde3add0ba6086))
+* headings in seo ([81030f9](https://gitlab.com/aa-dev/demiurgo/commit/81030f94a64fd1e8d61be41bce6bac8da6b6244d))
+* **render component:** change how render conditinal ([0f55dab](https://gitlab.com/aa-dev/demiurgo/commit/0f55dab7e4d8318ee4cec9a3221e4f3193738749))
+* **thermometer:** changes in the code ([f5a6672](https://gitlab.com/aa-dev/demiurgo/commit/f5a667237a33b88d1e3df8be650d1732285da2ee))
+* **thermometer:** reduce gap in rectangles ([297de8c](https://gitlab.com/aa-dev/demiurgo/commit/297de8c9ee21cbb5d50c8d4a89dd445c179a3d57))
+
+
+### Features
+
+* **add no render max capacity text case:** if typologyMaxCapacity is 0 then no render text ([1c7e9fb](https://gitlab.com/aa-dev/demiurgo/commit/1c7e9fbc6d2c648599cf9fc752a2351b944b9d9f))
+* **card:** card component added ([eccabaf](https://gitlab.com/aa-dev/demiurgo/commit/eccabafe6edfda4ab7fd2df672243a07d25ae39e))
+* **thermometer:** add css plugin to dist ([2fe15b7](https://gitlab.com/aa-dev/demiurgo/commit/2fe15b76d18b89f9b627e5cc447ec8386d0f547d))
+* **thermometer:** add rollup css plugin ([b0c6df6](https://gitlab.com/aa-dev/demiurgo/commit/b0c6df640f18a2636d9083b5372d0684459762dd))
+* **thermometer:** clean dependencies ([4c0b89d](https://gitlab.com/aa-dev/demiurgo/commit/4c0b89d14e992ceb303014dd6dc6956ff9d79ea8))
+* **thermometer:** created component, styles and storybook ([d7c63e5](https://gitlab.com/aa-dev/demiurgo/commit/d7c63e55c5fe3ff1e9d91e673c1190f21bcf9d4f))
+* **thermometer:** finished component and Styling. Still needs the test file ([54ba583](https://gitlab.com/aa-dev/demiurgo/commit/54ba583f959a9f09563ae383c3c1d00237667327))
+* **thermometer:** refactor thermometer ([5149b7e](https://gitlab.com/aa-dev/demiurgo/commit/5149b7ed8906134c18ee6315cb79c248da58fbe4))
+* **thermometer:** remove package-lock.json ([65e815c](https://gitlab.com/aa-dev/demiurgo/commit/65e815c3e6648a7c4e403dd624162ab9b1a6c7b8))
+* **thermometer:** restored rollup.congif ([a96a503](https://gitlab.com/aa-dev/demiurgo/commit/a96a503f08649075af8c945794a7cfecbc2f6756))
+* **thermometer:** test file included. Finalized component ([d358817](https://gitlab.com/aa-dev/demiurgo/commit/d3588176031c88b5b9aa49d6f7a1d429fe060528))
+
+
+### Performance Improvements
+
+* changes in display of lightbox ([371821f](https://gitlab.com/aa-dev/demiurgo/commit/371821f9a560faf71429ef9450b0cf33bad2736f))
+
 # [2.10.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.9.0...v2.10.0) (2022-12-14)
 
 
