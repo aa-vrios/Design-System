@@ -25,7 +25,6 @@ const Template: ComponentStory<typeof Calendar> = ({
       endDate={dateRange[1]}
       onChange={setDateRange}
       handleClose={console.log}
-      actions={['cancel', 'disabled', 'accept']}
     />
   );
 };

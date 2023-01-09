@@ -32,6 +32,8 @@ interface ICalendar {
 
 interface IActions extends PickersActionBarProps {
   handleClose: (value: boolean) => void;
+  startDate?: Dayjs | null;
+  endDate?: Dayjs | null;
 }
 
 const StyledContainer = styled(Paper)(
@@ -92,9 +94,15 @@ const CustomActionBar = ({
   onSetToday,
   handleClose,
   actions,
+  startDate,
+  endDate,
 }: IActions) => {
   const handleAccept = () => {
-    handleClose(false);
+    if (startDate === endDate) {
+      onClear;
+    } else {
+      handleClose(false);
+    }
   };
   const handleCancel = () => {
     onClear;
