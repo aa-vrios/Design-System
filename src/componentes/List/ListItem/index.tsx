@@ -19,7 +19,6 @@ export interface IItem extends ListItemProps {
 
 const StyledListItem = styled(ListItemMui)<IOutlined>(
   ({ outlined }) => `
-  padding: 0px 16px 8px 16px;
   ${
     outlined
       ? `padding-block: 24px;

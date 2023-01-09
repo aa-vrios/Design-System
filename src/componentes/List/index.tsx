@@ -1,29 +1,21 @@
 import React from 'react';
 import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
-import Typography from '../Typography';
 
-interface ILists extends ListProps {
+interface ILists extends Omit<ListProps, 'title'> {
   content?: IItem[];
   outlined?: boolean;
-}
-
-interface IListTitle {
-  title?: React.ReactNode;
+  title?: React.ReactNode | React.ReactElement;
 }
 
 export interface IOutlined {
   outlined?: 1 | 0;
 }
 
-export default function List({
-  title,
-  content,
-  outlined,
-}: ILists & IListTitle) {
+export default function List({ title, content }: ILists) {
   return (
     <ListMUI key={`k-${title}`}>
-      {title && <Typography>{title}</Typography>}
+      {title ? <ListItem>{title}</ListItem> : null}
       {content
         ? content.length > 0 &&
           content.map(
