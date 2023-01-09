@@ -1,36 +1,74 @@
-import React, { ReactNode } from 'react';
-import { styled } from '@mui/material';
+import React from 'react';
+import { AvatarProps, ListItemText, styled } from '@mui/material';
 import ListItemMui, { ListItemProps } from '@mui/material/ListItem';
-import Avatar, { AvatarProps } from '@mui/material/Avatar';
-import IconButton, { IconButtonProps } from '@mui/material/IconButton';
+import Avatar from '../../Avatar';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
+import themeAA from '../../../styles/theme';
+import Grid from '../../Grid';
+import { IOutlined } from '..';
 
 export interface IItem extends ListItemProps {
-  children?: ReactNode;
-  iconAvatar?: AvatarProps;
-  secondaryIcon?: IconButtonProps;
+  primaryContent?: React.ReactNode;
+  secondaryContent?: React.ReactNode;
+  avatar?: AvatarProps;
+  secondaryIcon?: React.ReactNode;
+  primaryIcon?: React.ReactNode;
+  outlined?: boolean;
 }
-const StyledListItem = styled(ListItemMui)`
+
+const StyledListItem = styled(ListItemMui)<IOutlined>(
+  ({ outlined }) => `
   padding: 0px 16px 8px 16px;
+  ${
+    outlined
+      ? `padding-block: 24px;
+  padding-inline: 16px;
+  box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
+  ${themeAA.breakpoints.up('sm')} {
+    padding-block: 28px;
+    padding-inline: 16px;
+  }`
+      : null
+  }
+`,
+);
+
+const StyledListItemText = styled(ListItemText)`
+  & * {
+    font-family: ${themeAA.typography.fontFamily};
+  }
 `;
+
+const StyledPrimaryIcon = styled(Grid)`
+  color: ${themeAA.palette.primary.main};
+  padding-inline-end: 16px;
+`;
+
 export default function ListItem({
-  children,
-  iconAvatar,
+  primaryContent,
+  secondaryContent,
+  avatar,
+  primaryIcon,
   secondaryIcon,
+  outlined,
 }: IItem) {
   return (
-    <StyledListItem>
-      {iconAvatar && (
+    <StyledListItem outlined={outlined ? 1 : 0}>
+      {avatar && (
         <ListItemAvatar>
-          <Avatar {...iconAvatar} />
+          <Avatar {...avatar} />
         </ListItemAvatar>
       )}
-      {children}
+      {primaryIcon && !avatar ? (
+        <StyledPrimaryIcon>{primaryIcon}</StyledPrimaryIcon>
+      ) : null}
+      <StyledListItemText
+        primary={primaryContent}
+        secondary={secondaryContent}
+      />
       {secondaryIcon && (
-        <ListItemSecondaryAction>
-          <IconButton {...secondaryIcon}></IconButton>
-        </ListItemSecondaryAction>
+        <ListItemSecondaryAction>{secondaryIcon}</ListItemSecondaryAction>
       )}
     </StyledListItem>
   );

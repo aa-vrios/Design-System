@@ -1,28 +1,55 @@
-import React, { ReactNode } from 'react';
-import ListMui from '@mui/material/List';
+import React from 'react';
+import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
+import Typography from '../Typography';
 
-interface ILists {
+interface ILists extends ListProps {
   content?: IItem[];
-  title?: ReactNode;
+  outlined?: boolean;
 }
 
-export default function List({ title, content }: ILists) {
+interface IListTitle {
+  title?: React.ReactNode;
+}
+
+export interface IOutlined {
+  outlined?: 1 | 0;
+}
+
+export default function List({
+  title,
+  content,
+  outlined,
+}: ILists & IListTitle) {
   return (
-    <ListMui key={`k-${title}`}>
-      {title && <ListItem>{title}</ListItem>}
+    <ListMUI key={`k-${title}`}>
+      {title && <Typography>{title}</Typography>}
       {content
         ? content.length > 0 &&
-          content?.map(({ iconAvatar, secondaryIcon, children }, index) => (
-            <ListItem
-              key={`k-${title}-${index}`}
-              iconAvatar={iconAvatar}
-              secondaryIcon={secondaryIcon}
-            >
-              {children}
-            </ListItem>
-          ))
+          content.map(
+            (
+              {
+                avatar,
+                secondaryIcon,
+                primaryContent,
+                secondaryContent,
+                primaryIcon,
+                outlined,
+              },
+              index,
+            ) => (
+              <ListItem
+                key={`k-${title}-${index}`}
+                avatar={avatar}
+                primaryIcon={primaryIcon}
+                secondaryIcon={secondaryIcon}
+                primaryContent={primaryContent}
+                secondaryContent={secondaryContent}
+                outlined={outlined}
+              />
+            ),
+          )
         : null}
-    </ListMui>
+    </ListMUI>
   );
 }
