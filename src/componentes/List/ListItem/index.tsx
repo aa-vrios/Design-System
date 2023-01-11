@@ -12,7 +12,7 @@ export interface IItem extends ListItemProps {
   primaryContent?: React.ReactNode;
   secondaryContent?: React.ReactNode;
   avatar?: AvatarProps;
-  secondaryIcon?: React.ReactNode;
+  secondaryAction?: React.ReactNode;
   primaryIcon?: React.ReactNode;
   outlined?: boolean;
 }
@@ -28,7 +28,7 @@ const StyledListItem = styled(ListItemMui)<IOutlined>(
     padding-block: 28px;
     padding-inline: 16px;
   }`
-      : null
+      : `padding: 0px;`
   }
 `,
 );
@@ -49,7 +49,7 @@ export default function ListItem({
   secondaryContent,
   avatar,
   primaryIcon,
-  secondaryIcon,
+  secondaryAction,
   outlined,
 }: IItem) {
   return (
@@ -66,8 +66,8 @@ export default function ListItem({
         primary={primaryContent}
         secondary={secondaryContent}
       />
-      {secondaryIcon && (
-        <ListItemSecondaryAction>{secondaryIcon}</ListItemSecondaryAction>
+      {secondaryAction && (
+        <ListItemSecondaryAction>{secondaryAction}</ListItemSecondaryAction>
       )}
     </StyledListItem>
   );

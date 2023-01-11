@@ -1,9 +1,10 @@
 import React from 'react';
 import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
+import { Grid, styled } from '@mui/material';
 
 interface ILists extends Omit<ListProps, 'title'> {
-  content?: IItem[];
+  content: IItem[];
   outlined?: boolean;
   title?: React.ReactNode | React.ReactElement;
 }
@@ -12,35 +13,26 @@ export interface IOutlined {
   outlined?: 1 | 0;
 }
 
-export default function List({ title, content }: ILists) {
+const StyledTitleWrapper = styled(Grid)`
+  padding-inline-start: 16px;
+`;
+
+export default function List({ title, content, outlined }: ILists) {
   return (
-    <ListMUI key={`k-${title}`}>
-      {title ? <ListItem>{title}</ListItem> : null}
-      {content
-        ? content.length > 0 &&
-          content.map(
-            (
-              {
-                avatar,
-                secondaryIcon,
-                primaryContent,
-                secondaryContent,
-                primaryIcon,
-                outlined,
-              },
-              index,
-            ) => (
-              <ListItem
-                key={`k-${title}-${index}`}
-                avatar={avatar}
-                primaryIcon={primaryIcon}
-                secondaryIcon={secondaryIcon}
-                primaryContent={primaryContent}
-                secondaryContent={secondaryContent}
-                outlined={outlined}
-              />
-            ),
-          )
+    <ListMUI>
+      {title ? <StyledTitleWrapper item>{title}</StyledTitleWrapper> : null}
+      {content && content.length > 0
+        ? content.map((item, index) => (
+            <ListItem
+              key={`k-${title}-${index}`}
+              avatar={item.avatar}
+              primaryIcon={item.primaryIcon}
+              secondaryAction={item.secondaryAction}
+              primaryContent={item.primaryContent}
+              secondaryContent={item.secondaryContent}
+              outlined={outlined}
+            />
+          ))
         : null}
     </ListMUI>
   );

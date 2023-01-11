@@ -2,7 +2,7 @@ import React from 'react';
 import Lists from '.';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import { IconButton } from '@mui/material';
+import { IconButton, Typography } from '@mui/material';
 import EmailIcon from '@mui/icons-material/Email';
 import ArrowForwardIosOutlinedIcon from '@mui/icons-material/ArrowForwardIosOutlined';
 
@@ -107,126 +107,142 @@ VariantPrimaryIcon.args = {
   ],
 };
 
-export const VariantSecondaryIcon = Template.bind({});
-VariantSecondaryIcon.args = {
+export const VariantSecondaryAction = Template.bind({});
+VariantSecondaryAction.args = {
   content: [
     {
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: <DeleteIcon />,
+      secondaryAction: (
+        <IconButton>
+          <DeleteIcon />
+        </IconButton>
+      ),
     },
     {
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: <DeleteIcon />,
+      secondaryAction: (
+        <IconButton>
+          <DeleteIcon />
+        </IconButton>
+      ),
     },
     {
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: <DeleteIcon />,
+      secondaryAction: (
+        <IconButton>
+          <DeleteIcon />
+        </IconButton>
+      ),
     },
     {
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: <DeleteIcon />,
+      secondaryAction: (
+        <IconButton>
+          <DeleteIcon />
+        </IconButton>
+      ),
     },
     {
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: <DeleteIcon />,
+      secondaryAction: (
+        <IconButton>
+          <DeleteIcon />
+        </IconButton>
+      ),
     },
   ],
 };
 
-export const VariantAvatarAndSecondaryIconAndOutlined = Template.bind({});
-VariantAvatarAndSecondaryIconAndOutlined.args = {
+export const VariantAvatarAndSecondaryActionAndOutlined = Template.bind({});
+VariantAvatarAndSecondaryActionAndOutlined.args = {
   content: [
     {
       avatar: { children: 'MO' },
       primaryContent: 'Lorem ipsum...',
       secondaryContent: 'Calle Falsa 123',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <ArrowForwardIosOutlinedIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       avatar: { children: 'MO' },
       primaryContent: 'Lorem ipsum...',
       secondaryContent: 'Calle Falsa 123',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <ArrowForwardIosOutlinedIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       avatar: { children: 'MO' },
       primaryContent: 'Lorem ipsum...',
       secondaryContent: 'Calle Falsa 123',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <ArrowForwardIosOutlinedIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       avatar: { children: 'MO' },
       primaryContent: 'Lorem ipsum...',
       secondaryContent: 'Calle Falsa 123',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <ArrowForwardIosOutlinedIcon />
         </IconButton>
       ),
-      outlined: true,
     },
   ],
+  outlined: true,
   title: 'Título',
 };
 
-export const VariantPrimaryIconAndSecondaryIconAndOutlined = Template.bind({});
-VariantPrimaryIconAndSecondaryIconAndOutlined.args = {
+export const VariantPrimaryIconAndSecondaryActionAndOutlined = Template.bind(
+  {},
+);
+VariantPrimaryIconAndSecondaryActionAndOutlined.args = {
   content: [
     {
       primaryIcon: <EmailIcon />,
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <DeleteIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       primaryIcon: <EmailIcon />,
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <DeleteIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       primaryIcon: <EmailIcon />,
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <DeleteIcon />
         </IconButton>
       ),
-      outlined: true,
     },
     {
       primaryIcon: <EmailIcon />,
       primaryContent: 'Lorem ipsum...',
-      secondaryIcon: (
+      secondaryAction: (
         <IconButton>
           <DeleteIcon />
         </IconButton>
       ),
-      outlined: true,
     },
   ],
-  title: 'Título',
+  outlined: true,
+  title: <Typography>Título</Typography>,
 };
