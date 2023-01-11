@@ -35,7 +35,7 @@ describe('content', () => {
   });
   test('Se renderiza el secondary icon', () => {
     const { container } = render(
-      <List content={[{ secondaryIcon: <DeleteIcon /> }]} />,
+      <List content={[{ secondaryAction: <DeleteIcon /> }]} />,
     );
     const item = container.querySelector('.MuiListItemSecondaryAction-root');
     expect(item?.classList.contains('MuiListItemSecondaryAction-root')).toBe(
@@ -48,7 +48,7 @@ describe('content', () => {
         content={[
           {
             avatar: { children: 'MO' },
-            secondaryIcon: <DeleteIcon />,
+            secondaryAction: <DeleteIcon />,
           },
         ]}
       />,
