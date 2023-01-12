@@ -48,11 +48,7 @@ const BodyBox = styled(Box)(
   }
 `,
 );
-const CloseButton = styled(IconButton)`
-  margin: 0;
-  padding-left: 8px;
-  color: #ffffff;
-  justify-content: right;
+const BaseStylesButton = styled(IconButton)`
   color: rgba(255, 255, 255, 0.6);
   background-color: transparent;
   transition: all 0.5s;
@@ -62,53 +58,31 @@ const CloseButton = styled(IconButton)`
     transform: scale(1.1);
   }
 `;
-const PlayButton = styled(IconButton)`
+const CloseButton = styled(BaseStylesButton)`
   margin: 0;
   padding-left: 8px;
-  color: #ffffff;
   justify-content: right;
-  color: rgba(255, 255, 255, 0.6);
-  background-color: transparent;
-  transition: all 0.5s;
-  &:hover {
-    color: white;
-    background-color: transparent;
-    transform: scale(1.1);
-  }
 `;
-const ButtonLeft = styled(IconButton)`
-  color: #ffffff;
+const PlayButton = styled(BaseStylesButton)`
+  margin: 0;
+  padding-left: 8px;
+  justify-content: right;
+`;
+const ButtonLeft = styled(BaseStylesButton)`
   position: absolute;
   left: 1%;
   top: 50%;
   z-index: 10;
-  color: rgba(255, 255, 255, 0.6);
-  background-color: transparent;
-  transition: all 0.5s;
   padding-left: 8px;
   margin: 0;
-  &:hover {
-    color: white;
-    background-color: transparent;
-    transform: scale(1.1);
-  }
 `;
-const ButtonRight = styled(IconButton)`
-  color: #ffffff;
+const ButtonRight = styled(BaseStylesButton)`
   position: absolute;
   right: 1%;
   top: 50%;
   z-index: 10;
-  color: rgba(255, 255, 255, 0.6);
-  background-color: transparent;
-  transition: all 0.5s;
   padding-right: 8px;
   margin: 0;
-  &:hover {
-    color: white;
-    background-color: transparent;
-    transform: scale(1.1);
-  }
 `;
 function LightBox({
   open,
@@ -131,6 +105,28 @@ function LightBox({
       }, 3000);
     }, 1);
   }
+  const handleKeyUp = (e: React.KeyboardEvent) => {
+    switch (e.code) {
+      case 'ArrowRight':
+        gotoNext();
+        break;
+      case 'ArrowLeft':
+        gotoPrevious();
+        break;
+      case 'Escape':
+        handleClose();
+        break;
+      case 'Space':
+        handlePlaying();
+        break;
+    }
+  };
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    setTouchEnd(e.changedTouches[0].clientX);
+  };
   useEffect(() => {
     if (touchEnd && touchStart) {
       if (touchEnd > touchStart) {
@@ -146,26 +142,9 @@ function LightBox({
   return (
     <Modal open={open}>
       <Container
-        onKeyUp={(e) => {
-          if (e.code === 'ArrowRight') {
-            gotoNext();
-          }
-          if (e.code === 'ArrowLeft') {
-            gotoPrevious();
-          }
-          if (e.code === 'Escape') {
-            handleClose();
-          }
-          if (e.code === 'Space') {
-            handlePlaying();
-          }
-        }}
-        onTouchStart={(e) => {
-          setTouchStart(e.targetTouches[0].clientX);
-        }}
-        onTouchEnd={(e) => {
-          setTouchEnd(e.changedTouches[0].clientX);
-        }}
+        onKeyUp={handleKeyUp}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
         <Header>
           <PlayButton onClick={handlePlaying}>
