@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { AvatarProps, ListItemText, styled } from '@mui/material';
 import ListItemMui, { ListItemProps } from '@mui/material/ListItem';
 import Avatar from '../../Avatar';
@@ -9,11 +9,11 @@ import Grid from '../../Grid';
 import { IOutlined } from '..';
 
 export interface IItem extends ListItemProps {
-  primaryContent?: React.ReactNode;
-  secondaryContent?: React.ReactNode;
+  primaryContent?: ReactNode;
+  secondaryContent?: ReactNode;
   avatar?: AvatarProps;
-  secondaryAction?: React.ReactNode;
-  primaryIcon?: React.ReactNode;
+  secondaryAction?: ReactNode;
+  primaryIcon?: ReactNode;
   outlined?: boolean;
 }
 

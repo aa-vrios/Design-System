@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement, ReactNode } from 'react';
 import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
 import { Grid, styled } from '@mui/material';
@@ -6,7 +6,7 @@ import { Grid, styled } from '@mui/material';
 interface ILists extends Omit<ListProps, 'title'> {
   content: IItem[];
   outlined?: boolean;
-  title?: React.ReactNode | React.ReactElement;
+  title?: ReactNode | ReactElement;
 }
 
 export interface IOutlined {
