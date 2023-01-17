@@ -1,28 +1,39 @@
-import React, { ReactNode } from 'react';
-import ListMui from '@mui/material/List';
+import React, { ReactElement, ReactNode } from 'react';
+import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
+import { Grid, styled } from '@mui/material';
 
-interface ILists {
-  content?: IItem[];
-  title?: ReactNode;
+interface ILists extends Omit<ListProps, 'title'> {
+  content: IItem[];
+  outlined?: boolean;
+  title?: ReactNode | ReactElement;
 }
 
-export default function List({ title, content }: ILists) {
+export interface IOutlined {
+  outlined?: 1 | 0;
+}
+
+const StyledTitleWrapper = styled(Grid)`
+  padding-inline-start: 16px;
+`;
+
+export default function List({ title, content, outlined }: ILists) {
   return (
-    <ListMui key={`k-${title}`}>
-      {title && <ListItem>{title}</ListItem>}
-      {content
-        ? content.length > 0 &&
-          content?.map(({ iconAvatar, secondaryIcon, children }, index) => (
+    <ListMUI>
+      {title ? <StyledTitleWrapper item>{title}</StyledTitleWrapper> : null}
+      {content && content.length > 0
+        ? content.map((item, index) => (
             <ListItem
               key={`k-${title}-${index}`}
-              iconAvatar={iconAvatar}
-              secondaryIcon={secondaryIcon}
-            >
-              {children}
-            </ListItem>
+              avatar={item.avatar}
+              primaryIcon={item.primaryIcon}
+              secondaryAction={item.secondaryAction}
+              primaryContent={item.primaryContent}
+              secondaryContent={item.secondaryContent}
+              outlined={outlined}
+            />
           ))
         : null}
-    </ListMui>
+    </ListMUI>
   );
 }
