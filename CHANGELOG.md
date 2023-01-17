@@ -1,3 +1,25 @@
+# [2.12.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.11.0...v2.12.0) (2023-01-17)
+
+
+### Bug Fixes
+
+* **calendar:** remove action buttons from base component ([ea96271](https://gitlab.com/aa-dev/demiurgo/commit/ea962712beafb9b0b1a71d01dbac910054d22506))
+* changes in stories ([f0a3532](https://gitlab.com/aa-dev/demiurgo/commit/f0a35325317599661a3a8c49d612b3aa369943df))
+* **list.test.tsx:** fix prop inside List test ([540bac8](https://gitlab.com/aa-dev/demiurgo/commit/540bac8ef399c1b0b564917de30d4ed651ff1dad))
+* **list:** re add title with ItemList ([6b357d6](https://gitlab.com/aa-dev/demiurgo/commit/6b357d6a5de49cf34f300186c13e761dc4b7244f))
+* **list:** remove React.type from List component ([394e86e](https://gitlab.com/aa-dev/demiurgo/commit/394e86e57fd2ca7ea7022be11e29937272fb3466))
+
+
+### Features
+
+* **list:** add prop outlined and necessary changes ([1b742e0](https://gitlab.com/aa-dev/demiurgo/commit/1b742e01f0046a0e431cfd73bb91e00ac787c724))
+
+
+### Performance Improvements
+
+* **changes in demiurgo lightbox, no package added:** changes in demiurgo lightbox, no package added ([1d45d48](https://gitlab.com/aa-dev/demiurgo/commit/1d45d48baadf8f84fa348fc145bbc66ed64594f4))
+* resolving some threads ([78aaff3](https://gitlab.com/aa-dev/demiurgo/commit/78aaff30dc2ca712c2f32c788d78c87d3cbf4f69))
+
 # [2.11.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.10.0...v2.11.0) (2023-01-06)
 
 
