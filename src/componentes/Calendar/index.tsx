@@ -100,9 +100,8 @@ const CustomActionBar = ({
   const handleAccept = () => {
     if (startDate === endDate) {
       onClear;
-    } else {
-      handleClose(false);
     }
+    handleClose(false);
   };
   const handleCancel = () => {
     onClear;
