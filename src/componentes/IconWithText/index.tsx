@@ -1,8 +1,8 @@
 import React, { ReactNode } from 'react';
 import { styled } from '@mui/material';
-import Box from '@mui/material/Box';
+import Box, { BoxProps } from '@mui/material/Box';
 
-export interface IIconWithTextProps {
+export interface IIconWithTextProps extends BoxProps {
   icon: ReactNode;
   children: string | ReactNode;
   anchor: 'left' | 'right' | 'bottom';

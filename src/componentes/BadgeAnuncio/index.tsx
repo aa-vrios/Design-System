@@ -1,0 +1,94 @@
+/* eslint-disable @typescript-eslint/indent */
+import React, { ReactNode } from 'react';
+import { styled } from '@mui/material';
+import {
+  WorkspacePremiumOutlined as WorkspacePremiumOutlinedIcon,
+  BookmarkBorderOutlined as BookmarkBorderOutlinedIcon,
+  InventoryOutlined as InventoryOutlinedIcon,
+  EventAvailableOutlined as EventAvailableOutlinedIcon,
+} from '@mui/icons-material';
+import IconWithText from '../IconWithText';
+import Grid from '../Grid';
+import Crown from '../Icon/Icons/Crown';
+import themeAA from '../../styles/theme';
+
+export enum BadgeTypes {
+  gold = 'gold',
+  featured = 'featured',
+  premium = 'premium',
+  municipalAuthorization = 'municipalAuthorization',
+  onlineBooking = 'onlineBooking',
+}
+interface IBadgeAnuncio {
+  badge: BadgeTypes;
+  text: string;
+}
+
+const StyledBadge = styled(Grid)(
+  ({ theme }) => `
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  padding: ${
+    theme.breakpoints.up('sm') ? '2px 8px 2px 6px;' : '1px 4px 1px 3px;'
+  };
+  border-radius: 4px;
+`,
+);
+
+const GoldIcon = styled(WorkspacePremiumOutlinedIcon)`
+  color: #fbc02d;
+`;
+
+const FeaturedIcon = styled(BookmarkBorderOutlinedIcon)`
+  color: #00acc1;
+`;
+
+const MunicipalAuthorizationIcon = styled(InventoryOutlinedIcon)`
+  color: #2e7d32;
+`;
+
+const OnlineBookingIcon = styled(EventAvailableOutlinedIcon)(
+  ({ theme }) => `
+  color: ${theme.palette.primary.main};
+`,
+);
+
+export default function BadgeAnuncio({ badge, text }: IBadgeAnuncio) {
+  let badgeIcon: ReactNode | null = null;
+
+  switch (badge) {
+    case 'gold':
+      badgeIcon = <GoldIcon />;
+      break;
+    case 'featured':
+      badgeIcon = <FeaturedIcon />;
+      break;
+    case 'premium':
+      badgeIcon = <Crown width={24} height={24} color="red" />;
+      break;
+    case 'municipalAuthorization':
+      badgeIcon = <MunicipalAuthorizationIcon />;
+      break;
+    case 'onlineBooking':
+      badgeIcon = <OnlineBookingIcon />;
+      break;
+  }
+
+  const isOnlineBooking = badge === 'onlineBooking';
+
+  return (
+    <StyledBadge
+      container
+      bgcolor={isOnlineBooking ? 'rgba(0, 172, 193, 0.08)' : '#fafafa'}
+    >
+      <IconWithText
+        icon={badgeIcon}
+        anchor="left"
+        color={isOnlineBooking ? themeAA.palette.primary.main : 'inherit'}
+      >
+        {text}
+      </IconWithText>
+    </StyledBadge>
+  );
+}
