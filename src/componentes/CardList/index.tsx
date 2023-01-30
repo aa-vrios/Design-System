@@ -45,6 +45,7 @@ const StyledCardContentTitle = styled(CardContent)(
   justify-content: space-between;
   padding-bottom: 0px;
   width: 309px;
+  margin-bottom: 1rem;
   ${theme.breakpoints.down('sm')} {
     width: auto;
   },
@@ -130,13 +131,9 @@ const StyledIconWithTextNew = styled(IconWithText)`
   font-size: 0.875rem;
   color: #151515;
   margin-right: 0.3rem;
-  margin-block-start: 1em;
-  margin-block-end: 1em;
 `;
 
 const StyledTextAmountGuests = styled(Typography)`
-  margin-block-start: 1em;
-  margin-block-end: 1em;
   font-weight: 400;
   font-size: 0.875rem;
   letter-spacing: 0.011rem;
@@ -144,8 +141,15 @@ const StyledTextAmountGuests = styled(Typography)`
 `;
 
 const StyledValoraciones = styled(Valoraciones)`
-  font-weight: 500;
+  font-weight: 700;
   margin-right: 5px;
+  p {
+    margin: 0;
+  }
+`;
+
+const StyledBoxTitles = styled(Box)`
+  margin-bottom: 0.5rem;
 `;
 
 const StyledBookmarkBorderIcon = styled(BookmarkBorderIcon)`
@@ -188,7 +192,7 @@ const StyledBoxCancelation = styled(Box)(
   ({ theme }) => `
   margin-top: 0px;
   ${theme.breakpoints.down('sm')} {
-    margin-top: 0.75rem;
+    margin-top: 0.15rem;
   },
 `,
 );
@@ -199,6 +203,16 @@ const StyledBoxMainContent = styled(Box)(
   flex-direction: row;
   ${theme.breakpoints.down('sm')} {
     flex-direction: column;
+  },
+`,
+);
+
+const StyleBoxPrice = styled(Box)(
+  ({ theme }) => `
+  ${theme.breakpoints.down('sm')} {
+    gap: 0.25rem;
+    display: flex;
+    align-items: baseline;
   },
 `,
 );
@@ -276,10 +290,10 @@ export default function CardList({
       </Box>
       <StyledBoxMainContent>
         <StyledCardContentTitle>
-          <Box>
+          <StyledBoxTitles>
             <StyledTitleFirst variant="subtitle1">{title}</StyledTitleFirst>
             <StyledTitleSecond variant="body2">{subtitle}</StyledTitleSecond>
-          </Box>
+          </StyledBoxTitles>
 
           <StyledBoxValoration>
             {isNew ? (
@@ -318,14 +332,16 @@ export default function CardList({
               </StyledBoxPriceOut>
             ) : null}
 
-            <StyledPrice variant="body2">
-              {price ? `$ ${price}` : 'Consultar precio'}
-            </StyledPrice>
-            {price ? (
-              <StyledPerNight variant="body2">
-                por noche, {guestsPerNight} personas
-              </StyledPerNight>
-            ) : null}
+            <StyleBoxPrice>
+              <StyledPrice variant="body2">
+                {price ? `$ ${price}` : 'Consultar precio'}
+              </StyledPrice>
+              {price ? (
+                <StyledPerNight variant="body2">
+                  por noche, {guestsPerNight} personas
+                </StyledPerNight>
+              ) : null}
+            </StyleBoxPrice>
           </Box>
 
           <StyledBoxCancelation>
