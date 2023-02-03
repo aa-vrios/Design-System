@@ -160,7 +160,7 @@ export default function SelectPeople({
   };
 
   // Adult state
-  const addCondition = total < typologyMaxCapacity;
+  const addCondition = total < typologyMaxCapacity || typologyMaxCapacity === 0;
   const IncNumAdults = () => {
     if (addCondition) {
       changeProps(PeopleOptions.ADULTS, adults + 1);
@@ -179,9 +179,8 @@ export default function SelectPeople({
   };
 
   // Children state
-
   const IncNumChildren = () => {
-    if (total < typologyMaxCapacity) {
+    if (total < typologyMaxCapacity || typologyMaxCapacity === 0) {
       changeProps(PeopleOptions.CHILDREN, children + 1);
     } else {
       return false;
