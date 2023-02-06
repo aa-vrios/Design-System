@@ -121,7 +121,7 @@ const StyledPerNight = styled(Typography)`
 
 const StyledIconWithText = styled(IconWithText)`
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: 0.775rem;
   letter-spacing: 0.019rem;
   color: #00acc1;
 `;
