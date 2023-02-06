@@ -1,3 +1,12 @@
+## [2.13.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.1...v2.13.2) (2023-02-06)
+
+
+### Bug Fixes
+
+* **function conditional when maxcapacity is 0:** if maxcapcity is 0 then it can be change ([163aef9](https://gitlab.com/aa-dev/demiurgo/commit/163aef9c68bbbba8e182eae25a074e1798531536))
+* **update css:** update css ([405402c](https://gitlab.com/aa-dev/demiurgo/commit/405402c19425f67f875c3814b1e8cb4e7bc27874))
+* **update export component:** update export component ([6014d1a](https://gitlab.com/aa-dev/demiurgo/commit/6014d1a1b3aa8d42866edbd030887258ae54acd6))
+
 ## [2.13.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.0...v2.13.1) (2023-01-30)
 
 
