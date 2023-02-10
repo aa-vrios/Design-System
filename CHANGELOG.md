@@ -1,3 +1,10 @@
+# [2.14.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.2...v2.14.0) (2023-02-10)
+
+
+### Features
+
+* **scoring:** add background prop + some refactoring ([263977a](https://gitlab.com/aa-dev/demiurgo/commit/263977aa88c82cba71494eeac4ba9db9901d56f6))
+
 ## [2.13.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.1...v2.13.2) (2023-02-06)
 
 
