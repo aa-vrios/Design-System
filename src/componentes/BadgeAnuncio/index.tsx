@@ -18,10 +18,15 @@ export enum BadgeTypes {
   premium = 'premium',
   municipalAuthorization = 'municipalAuthorization',
   onlineBooking = 'onlineBooking',
+  classic = 'classic',
+  basic = 'basic',
 }
+
 interface IBadgeAnuncio {
   badge: BadgeTypes;
   text: string;
+  background?: boolean;
+  size?: 'small';
 }
 
 const StyledBadge = styled(Grid)(
@@ -54,8 +59,13 @@ const OnlineBookingIcon = styled(EventAvailableOutlinedIcon)(
 `,
 );
 
-export default function BadgeAnuncio({ badge, text }: IBadgeAnuncio) {
-  let badgeIcon: ReactNode | null = null;
+export default function BadgeAnuncio({
+  badge,
+  text,
+  background,
+  size,
+}: IBadgeAnuncio) {
+  let badgeIcon: ReactNode;
 
   switch (badge) {
     case 'gold':
@@ -73,19 +83,34 @@ export default function BadgeAnuncio({ badge, text }: IBadgeAnuncio) {
     case 'onlineBooking':
       badgeIcon = <OnlineBookingIcon />;
       break;
+    default:
+      break;
   }
 
   const isOnlineBooking = badge === 'onlineBooking';
 
+  const getBackgroundColor = () => {
+    if (!background) {
+      return 'none';
+    }
+
+    if (isOnlineBooking) {
+      return 'rgba(0, 172, 193, 0.08)';
+    }
+
+    return '#fafafa';
+  };
+
+  const backgroundColor = getBackgroundColor();
+  const badgeSize = size === 'small' ? '12px' : 'initial';
+
   return (
-    <StyledBadge
-      container
-      bgcolor={isOnlineBooking ? 'rgba(0, 172, 193, 0.08)' : '#fafafa'}
-    >
+    <StyledBadge container bgcolor={backgroundColor}>
       <IconWithText
         icon={badgeIcon}
         anchor="left"
         color={isOnlineBooking ? themeAA.palette.primary.main : 'inherit'}
+        fontSize={badgeSize}
       >
         {text}
       </IconWithText>
