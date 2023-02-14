@@ -15,6 +15,7 @@ import Travelers from './IllustrationSvgs/Travelers';
 import Traveling from './IllustrationSvgs/Traveling';
 import Trip from './IllustrationSvgs/Trip';
 import NoResults from './IllustrationSvgs/NoResults';
+import PritingInvoice from './IllustrationSvgs/PrintingInvoice';
 
 export const illustrationsRenders = {
   Microsites,
@@ -34,6 +35,7 @@ export const illustrationsRenders = {
   Traveling,
   Trip,
   NoResults,
+  PritingInvoice,
 } as const;
 export interface ISvgProps {
   width?: number;
