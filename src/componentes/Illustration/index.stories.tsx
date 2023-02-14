@@ -31,9 +31,3 @@ FullCostum.args = {
   name: 'NoResults',
   size: 450,
 };
-export const PritingInvoiceCase = Template.bind({});
-PritingInvoiceCase.args = {
-  color: 'primary',
-  name: 'PritingInvoice',
-  size: 450,
-};
