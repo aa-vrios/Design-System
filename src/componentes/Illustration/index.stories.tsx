@@ -31,3 +31,10 @@ FullCostum.args = {
   name: 'NoResults',
   size: 450,
 };
+
+export const PrintingInvoiceCase = Template.bind({});
+PrintingInvoiceCase.args = {
+  color: 'primary',
+  name: 'PrintingInvoice',
+  size: 450,
+};
