@@ -1,3 +1,10 @@
+# [2.15.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.14.0...v2.15.0) (2023-02-15)
+
+
+### Features
+
+* **add new illustration called pritinginvoice:** a necessary illustration to pdc-lite ([0d40355](https://gitlab.com/aa-dev/demiurgo/commit/0d40355213f16de957a1c79f3e0db26a0110d838))
+
 # [2.14.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.2...v2.14.0) (2023-02-10)
 
 
