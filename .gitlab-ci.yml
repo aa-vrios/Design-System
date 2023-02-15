@@ -46,10 +46,6 @@ chromatic_publish:
     - build
   script:
     - npm run chromatic --project-token=$CHROMATIC_PROJECT_TOKEN
-  except:
-    - dev
-    - staging
-    - master
 
 publish:
   before_script:
