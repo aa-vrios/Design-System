@@ -15,8 +15,8 @@ describe('EmptyState component test suite', () => {
         body="Lorem ipsum dolor sit amet consectetur."
       />,
     );
-    const item = container.querySelector('.MuiGrid-root');
-    expect(item?.classList.contains('MuiGrid-container')).toBeTruthy();
+    const item = container.querySelector('.MuiBox-root');
+    expect(item?.classList.contains('MuiBox-root')).toBeTruthy();
   });
 
   test('It renders EmptyState with a button', () => {
