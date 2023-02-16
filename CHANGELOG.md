@@ -1,3 +1,10 @@
+# [2.17.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.16.0...v2.17.0) (2023-02-16)
+
+
+### Features
+
+* **add url for logic listado:** add url for logic listado ([d06f986](https://gitlab.com/aa-dev/demiurgo/commit/d06f986d144aca32170c3cf454416ecaf9634a78))
+
 # [2.16.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.15.0...v2.16.0) (2023-02-16)
 
 
