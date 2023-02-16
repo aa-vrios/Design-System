@@ -31,6 +31,7 @@ describe('Componente CardList', () => {
         capacity={3}
         guestsPerNight={2}
         isNew={false}
+        url="www.google.com"
       />,
     );
     const component = container.querySelector('.MuiCard-root');
