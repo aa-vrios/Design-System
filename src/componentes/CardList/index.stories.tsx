@@ -23,88 +23,53 @@ const imageFeatured = (
   />
 );
 
-export const CardTemplateTwoTypologyDiscount = Template.bind({});
-CardTemplateTwoTypologyDiscount.args = {
+const defaultProps = {
   image: imageFeatured,
   title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
   subtitle: 'San Antonio de Arredondo',
   isPremium: true,
   setFavorite: () => true,
   valoration: 4.9,
-  priceWithDiscount: 25500,
   price: 27500,
   flexibleCancellation: true,
   quantityTypologies: 4,
   capacity: 3,
   guestsPerNight: 2,
+  url: 'www.google.com',
+};
+
+export const CardTemplateTwoTypologyDiscount = Template.bind({});
+CardTemplateTwoTypologyDiscount.args = {
+  ...defaultProps,
+  priceWithDiscount: 25500,
 };
 
 export const CardTemplateTwoTypologyRegularPrice = Template.bind({});
 CardTemplateTwoTypologyRegularPrice.args = {
-  image: imageFeatured,
-  title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
-  subtitle: 'San Antonio de Arredondo',
-  isPremium: true,
-  setFavorite: () => true,
-  valoration: 4.9,
-  price: 27500,
-  flexibleCancellation: true,
-  quantityTypologies: 4,
-  capacity: 3,
-  guestsPerNight: 2,
+  ...defaultProps,
 };
 
 export const CardTemplateOneTypologyDiscount = Template.bind({});
 CardTemplateOneTypologyDiscount.args = {
-  image: imageFeatured,
-  title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
-  subtitle: 'San Antonio de Arredondo',
-  isPremium: true,
-  setFavorite: () => true,
-  valoration: 4.9,
-  priceWithDiscount: 22000,
-  price: 27500,
-  flexibleCancellation: true,
+  ...defaultProps,
+  priceWithDiscount: 25500,
   quantityTypologies: 1,
-  capacity: 3,
-  guestsPerNight: 2,
 };
 
 export const CardTemplateOneTypologyFlexibleCancellation = Template.bind({});
 CardTemplateOneTypologyFlexibleCancellation.args = {
-  image: imageFeatured,
-  title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
-  subtitle: 'San Antonio de Arredondo',
-  isPremium: true,
-  setFavorite: () => true,
-  valoration: 4.9,
-  price: 27500,
+  ...defaultProps,
   quantityTypologies: 1,
-  capacity: 3,
-  guestsPerNight: 2,
-  isNew: true,
 };
 
 export const CardTemplateOneTypologyNotValoration = Template.bind({});
 CardTemplateOneTypologyNotValoration.args = {
-  image: imageFeatured,
-  title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
-  subtitle: 'San Antonio de Arredondo',
-  isPremium: true,
-  setFavorite: () => true,
-  price: 27500,
-  quantityTypologies: 1,
-  capacity: 3,
-  guestsPerNight: 2,
+  ...defaultProps,
+  valoration: undefined,
 };
 export const CardTemplateOneTypologyConsultPrice = Template.bind({});
 CardTemplateOneTypologyConsultPrice.args = {
-  image: imageFeatured,
-  title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
-  subtitle: 'San Antonio de Arredondo',
-  isPremium: true,
-  setFavorite: () => true,
+  ...defaultProps,
   quantityTypologies: 1,
-  capacity: 3,
-  guestsPerNight: 2,
+  price: undefined,
 };

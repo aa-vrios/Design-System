@@ -232,6 +232,7 @@ interface ICardList {
   quantityTypologies: number;
   capacity: number;
   guestsPerNight: number;
+  url: string;
 }
 
 export default function CardList({
@@ -249,14 +250,17 @@ export default function CardList({
   capacity,
   guestsPerNight,
   isNew,
+  url,
 }: ICardList) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
+  const handleOpenAnuncio = () => {
+    window.open(url);
+  };
   return (
     <StyledCard>
       <Box position="relative">
-        <Box>{image}</Box>
+        <Box onClick={handleOpenAnuncio}>{image}</Box>
         <Box>
           <Box>
             {isFeatured ? (
@@ -288,7 +292,7 @@ export default function CardList({
           </StyledBoxFavorite>
         </Box>
       </Box>
-      <StyledBoxMainContent>
+      <StyledBoxMainContent onClick={handleOpenAnuncio}>
         <StyledCardContentTitle>
           <StyledBoxTitles>
             <StyledTitleFirst variant="subtitle1">{title}</StyledTitleFirst>
