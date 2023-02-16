@@ -1,3 +1,15 @@
+# [2.16.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.15.0...v2.16.0) (2023-02-16)
+
+
+### Bug Fixes
+
+* **calendar stories:** fix calendar stories by hardcode default days ([885e6fd](https://gitlab.com/aa-dev/demiurgo/commit/885e6fdb5f74dd3261b4ac7d4b9875e30e6de15b))
+
+
+### Features
+
+* **change align items of empty state component to center:** also refactoring code ([d509206](https://gitlab.com/aa-dev/demiurgo/commit/d509206d5066a7be1ae5fd17520843ea7bfa80cb))
+
 # [2.15.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.14.0...v2.15.0) (2023-02-15)
 
 
