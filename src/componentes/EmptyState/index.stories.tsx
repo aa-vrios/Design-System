@@ -1,6 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import EmptyState from './index';
+import { Typography } from '@mui/material';
 
 export default {
   title: 'EmptyState',
@@ -30,4 +31,19 @@ EmptyStateWithButton.args = {
       alert('Woohoo!');
     },
   },
+};
+export const EmptyStateWithReactNode = Template.bind({});
+EmptyStateWithReactNode.args = {
+  illustrationProps: { name: 'PrintingInvoice', color: 'primary' },
+  title: 'Title empty state',
+  body: (
+    <>
+      <Typography variant="body1" align="center">
+        Esto es una prueba asignando nodos
+      </Typography>
+      <Typography variant="body1" align="center">
+        Esto es una prueba asignando nodos
+      </Typography>
+    </>
+  ),
 };
