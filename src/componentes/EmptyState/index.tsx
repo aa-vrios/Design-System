@@ -1,6 +1,5 @@
-import React from 'react';
-import { useTheme, styled, ButtonProps } from '@mui/material';
-import Grid from '@mui/material/Grid';
+import React, { ReactNode } from 'react';
+import { useTheme, styled, ButtonProps, Box } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Typography from './../Typography';
 import Button from '../Button';
@@ -9,11 +8,15 @@ import Illustration, { IllustrationSvgProps } from '../Illustration';
 export interface IEmptyState {
   illustrationProps: IllustrationSvgProps;
   title: string;
-  body: string;
+  body: string | ReactNode[];
   buttonProps?: ButtonProps;
 }
 
-const StyledContainer = styled(Grid)`
+const StyledContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 1.5rem;
   max-width: 480px;
 `;
 
@@ -21,21 +24,36 @@ const StyledTypography = styled(Typography)`
   font-weight: 700;
 `;
 
-const StyledDiv = styled(`div`)(
+const StyledDiv = styled(Box)(
   ({ theme }) => `
-  width: ${theme.breakpoints.up('sm') ? '273px' : '220px'};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   margin: 0 auto;
   ${theme.breakpoints.up('sm')} {
     margin: initial;
   }
 `,
 );
-
+const StyledTextContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+`;
+const StyledBodyTextContainer = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+`;
 const StyledButton = styled(Button)(
   (buttonProps) => `
   background-color: ${buttonProps?.color};
-  padding: 1rem 1.5rem;
+  padding: .5rem 1.375rem;
   font-weight: 600;
+  text-transform: none;
 `,
 );
 
@@ -47,38 +65,29 @@ export default function EmptyState({
 }: IEmptyState) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('sm'));
-
   return (
-    <StyledContainer
-      container
-      justifyContent={isDesktop ? 'flex-start' : 'center'}
-      spacing={3}
-    >
-      <Grid item xs={12}>
+    <StyledContainer>
+      <Box component="div">
         <StyledDiv>
           <Illustration {...illustrationProps} size={isDesktop ? 273 : 220} />
         </StyledDiv>
-      </Grid>
-      <Grid item container spacing={1}>
-        <Grid item xs={12}>
-          <StyledTypography
-            variant="h5"
-            children={title}
-            align={isDesktop ? 'left' : 'center'}
-          />
-        </Grid>
-        <Grid item component="main">
-          <Typography
-            variant="body1"
-            children={body}
-            align={isDesktop ? 'left' : 'center'}
-          />
-        </Grid>
-      </Grid>
+      </Box>
+      <StyledTextContainer component="div">
+        <Box component="div">
+          <StyledTypography variant="h5" children={title} align="center" />
+        </Box>
+        <StyledBodyTextContainer>
+          {typeof body === 'string' ? (
+            <Typography variant="body1" children={body} align="center" />
+          ) : (
+            body
+          )}
+        </StyledBodyTextContainer>
+      </StyledTextContainer>
       {buttonProps && (
-        <Grid item>
+        <StyledDiv>
           <StyledButton {...buttonProps} />
-        </Grid>
+        </StyledDiv>
       )}
     </StyledContainer>
   );
