@@ -8,7 +8,7 @@ import Illustration, { IllustrationSvgProps } from '../Illustration';
 export interface IEmptyState {
   illustrationProps: IllustrationSvgProps;
   title: string;
-  body: string | ReactNode[];
+  body: string | ReactNode[] | ReactNode[];
   variant?: 'start' | 'center' | 'end';
   buttonProps?: ButtonProps;
 }
