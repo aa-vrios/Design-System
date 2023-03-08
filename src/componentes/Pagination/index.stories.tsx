@@ -14,6 +14,19 @@ const Template: ComponentStory<typeof Pagination> = (args) => (
 export const Default = Template.bind({});
 Default.args = {
   count: 10,
-  variant: 'outlined',
-  shape: 'rounded',
+};
+export const PrimaryColorVariant = Template.bind({});
+PrimaryColorVariant.args = {
+  count: 10,
+  color: 'primary',
+};
+export const SecondaryColorVariant = Template.bind({});
+SecondaryColorVariant.args = {
+  count: 10,
+  color: 'secondary',
+};
+export const DisableVariant = Template.bind({});
+DisableVariant.args = {
+  count: 10,
+  disabled: true,
 };
