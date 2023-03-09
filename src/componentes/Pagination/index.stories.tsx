@@ -64,5 +64,5 @@ export const DisableVariantLarge = Template.bind({});
 DisableVariantLarge.args = {
   count: 10,
   disabled: true,
-  size: 'small',
+  size: 'large',
 };
