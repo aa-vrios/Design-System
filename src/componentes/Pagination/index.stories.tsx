@@ -1,14 +1,17 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Pagination from './index';
-
+import { ThemeProvider } from '@mui/material';
+import themeAA from '../../styles/theme';
 export default {
   title: 'Pagination',
   component: Pagination,
 } as ComponentMeta<typeof Pagination>;
 
 const Template: ComponentStory<typeof Pagination> = (args) => (
-  <Pagination {...args} />
+  <ThemeProvider theme={themeAA}>
+    <Pagination {...args} />
+  </ThemeProvider>
 );
 
 export const Default = Template.bind({});
