@@ -11,19 +11,12 @@ export default {
 const Template: ComponentStory<typeof EmptyState> = (args) => (
   <EmptyState {...args} />
 );
-
-export const StandardEmptyState = Template.bind({});
-StandardEmptyState.args = {
-  illustrationProps: { name: 'FliyingKite', color: 'primary' },
+const defaultProps = {
   title: 'Title empty state',
   body: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam dolorum architecto debitis, delectus voluptatibus quos animi ad? Sapiente consequuntur, dolor quae, nam, minima hic exercitationem praesentium totam reiciendis recusandae debitis?',
 };
-
-export const EmptyStateWithButton = Template.bind({});
-EmptyStateWithButton.args = {
-  illustrationProps: { name: 'FliyingKite', color: 'secondary' },
-  title: 'Title empty state',
-  body: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam dolorum architecto debitis, delectus voluptatibus quos animi ad? Sapiente consequuntur, dolor quae, nam, minima hic exercitationem praesentium totam reiciendis recusandae debitis?',
+const defaultPropsWithButton = {
+  ...defaultProps,
   buttonProps: {
     variant: 'contained',
     children: 'Label',
