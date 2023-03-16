@@ -1,3 +1,11 @@
+# [2.18.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.17.0...v2.18.0) (2023-03-16)
+
+
+### Features
+
+* **add props in component:** add style rounded and outline in items ([ccf77f0](https://gitlab.com/aa-dev/demiurgo/commit/ccf77f04a213174a0f8c43fd3221e05c77584186))
+* **add variant prop to align items in container:** prop can align items to left, center or right ([492c870](https://gitlab.com/aa-dev/demiurgo/commit/492c870466963b1b0ff09a977addc5e619e02623))
+
 # [2.17.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.16.0...v2.17.0) (2023-02-16)
 
 
