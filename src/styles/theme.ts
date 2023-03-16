@@ -1,13 +1,13 @@
 import { createTheme } from '@mui/material';
 
 const themeAA = createTheme({
-  typography: {
-    fontFamily: 'Plus Jakarta Sans',
-  },
   palette: {
     primary: {
       main: '#00ACC1',
       contrastText: '#FFF',
+    },
+    secondary: {
+      main: '#FBC02D',
     },
   },
   breakpoints: {
