@@ -9,6 +9,7 @@ export interface IEmptyState {
   illustrationProps: IllustrationSvgProps;
   title: string;
   body: string | ReactNode[];
+  variant?: 'start' | 'center' | 'end';
   buttonProps?: ButtonProps;
 }
 
@@ -24,11 +25,10 @@ const StyledTypography = styled(Typography)`
   font-weight: 700;
 `;
 
-const StyledDiv = styled(Box)(
+const StyledBox = styled(Box)(
   ({ theme }) => `
   display: flex;
   align-items: center;
-  justify-content: center;
   width: 100%;
   margin: 0 auto;
   ${theme.breakpoints.up('sm')} {
@@ -36,6 +36,7 @@ const StyledDiv = styled(Box)(
   }
 `,
 );
+
 const StyledTextContainer = styled(Box)`
   display: flex;
   flex-direction: column;
@@ -62,33 +63,57 @@ export default function EmptyState({
   title,
   body,
   buttonProps,
+  variant,
 }: IEmptyState) {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('sm'));
+  const variantAlignText = () => {
+    if (!variant || variant === 'center') {
+      return 'center';
+    } else if (variant === 'start') {
+      return 'left';
+    } else if (variant === 'end') {
+      return 'right';
+    } else return 'center';
+  };
+  const VariantJustifyContent = () => {
+    if (!variant || variant === 'center') return 'center';
+    if (variant && (variant === 'start' || variant === 'end')) {
+      return `flex-${variant}`;
+    } else return 'center';
+  };
   return (
     <StyledContainer>
       <Box component="div">
-        <StyledDiv>
+        <StyledBox justifyContent={VariantJustifyContent()}>
           <Illustration {...illustrationProps} size={isDesktop ? 273 : 220} />
-        </StyledDiv>
+        </StyledBox>
       </Box>
       <StyledTextContainer component="div">
         <Box component="div">
-          <StyledTypography variant="h5" children={title} align="center" />
+          <StyledTypography
+            variant="h5"
+            children={title}
+            align={variantAlignText()}
+          />
         </Box>
         <StyledBodyTextContainer>
           {typeof body === 'string' ? (
-            <Typography variant="body1" children={body} align="center" />
+            <Typography
+              variant="body1"
+              children={body}
+              align={variantAlignText()}
+            />
           ) : (
             body
           )}
         </StyledBodyTextContainer>
       </StyledTextContainer>
-      {buttonProps && (
-        <StyledDiv>
+      {buttonProps ? (
+        <StyledBox justifyContent={VariantJustifyContent()}>
           <StyledButton {...buttonProps} />
-        </StyledDiv>
-      )}
+        </StyledBox>
+      ) : null}
     </StyledContainer>
   );
 }
