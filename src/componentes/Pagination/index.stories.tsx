@@ -1,7 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Pagination from './index';
-import { ThemeProvider } from '@mui/material';
+import { Box, ThemeProvider } from '@mui/material';
 import themeAA from '../../styles/theme';
 export default {
   title: 'Pagination',
@@ -10,7 +10,9 @@ export default {
 
 const Template: ComponentStory<typeof Pagination> = (args) => (
   <ThemeProvider theme={themeAA}>
-    <Pagination {...args} />
+    <Box display="flex" justifyContent="center">
+      <Pagination {...args} />
+    </Box>
   </ThemeProvider>
 );
 
@@ -62,10 +64,4 @@ DisableVariantSmall.args = {
   count: 10,
   disabled: true,
   size: 'small',
-};
-export const DisableVariantLarge = Template.bind({});
-DisableVariantLarge.args = {
-  count: 10,
-  disabled: true,
-  size: 'large',
 };
