@@ -2,6 +2,7 @@ import React from 'react';
 import { Meta } from '@storybook/react';
 import Tooltip from './index';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import Typography from '../Typography';
 
 export default {
   component: Tooltip,
@@ -9,15 +10,15 @@ export default {
 } as Meta;
 
 export const DefaultLeft = () => (
-  <Tooltip tooltipTitle="Soy un tooltip" tooltipPlacement="left">
-    Tooltip!
+  <Tooltip title="Soy un tooltip" placement="right">
+    <Typography display="inline">Tooltip!</Typography>
   </Tooltip>
 );
 
 export const TooltipBookingSummary = () => (
   <Tooltip
-    tooltipTitle="Elegí las fechas de llegada y de salida para ver el precio exacto"
-    tooltipPlacement="left"
+    title="Elegí las fechas de llegada y de salida para ver el precio exacto"
+    placement="left"
   >
     <InfoOutlinedIcon fontSize="small" color="inherit" />
   </Tooltip>
@@ -25,8 +26,8 @@ export const TooltipBookingSummary = () => (
 
 export const TooltipCardValueOffer = () => (
   <Tooltip
-    tooltipTitle="Elegí las fechas de llegada y de salida para ver el precio exacto"
-    tooltipPlacement="left"
+    title="Elegí las fechas de llegada y de salida para ver el precio exacto"
+    placement="left"
   >
     <InfoOutlinedIcon fontSize="small" color="inherit" />
   </Tooltip>

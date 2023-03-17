@@ -2,15 +2,16 @@ import React from 'react';
 import { Tooltip } from '..';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import Typography from '../componentes/Typography';
 
 describe('Tooltip', () => {
   test('Default: Tooltip', () => {
     render(
-      <Tooltip tooltipTitle={'Soy un tooltip'} tooltipPlacement="bottom">
-        Soy un tooltip
+      <Tooltip title="Soy un tooltip" placement="right">
+        <Typography display="inline">Tooltip!</Typography>
       </Tooltip>,
     );
-    const text = screen.getByText('Soy un tooltip');
+    const text = screen.getByText('Tooltip!');
     expect(text).toBeInTheDocument();
   });
 });

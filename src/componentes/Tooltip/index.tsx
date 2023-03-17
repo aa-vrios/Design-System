@@ -1,33 +1,15 @@
-import React, { ReactNode } from 'react';
-import TooltipMUI from '@mui/material/Tooltip';
+import React from 'react';
+import TooltipMUI, { TooltipProps } from '@mui/material/Tooltip';
 import { Box } from '@mui/material';
 
-interface TooltipProps {
-  tooltipTitle: string;
-  children: ReactNode;
-  tooltipPlacement:
-    | 'bottom-end'
-    | 'bottom-start'
-    | 'bottom'
-    | 'left-end'
-    | 'left-start'
-    | 'left'
-    | 'right-end'
-    | 'right-start'
-    | 'right'
-    | 'top-end'
-    | 'top-start'
-    | 'top';
-}
-
 export default function Tooltip({
-  tooltipTitle,
+  title,
   children,
-  tooltipPlacement,
-  ...rest
+  placement,
+  ...props
 }: TooltipProps) {
   return (
-    <TooltipMUI title={tooltipTitle} placement={tooltipPlacement} {...rest}>
+    <TooltipMUI title={title} placement={placement} {...props}>
       <Box display="initial">{children}</Box>
     </TooltipMUI>
   );
