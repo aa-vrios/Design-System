@@ -5,7 +5,6 @@ import Typography from '../Typography';
 import { Box, Divider, styled, useMediaQuery, useTheme } from '@mui/material';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import DateRangeIcon from '@mui/icons-material/DateRange';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import Crown from '../Icon/Icons/Crown';
@@ -259,7 +258,8 @@ const StyleBoxPrice = styled(Box)(
   }
 `,
 );
-
+const currencyFormattedArs = (amount: number) =>
+  new Intl.NumberFormat('es-ES').format(amount).replace(',', '.');
 export default function CardList({
   image,
   title,
@@ -284,11 +284,9 @@ export default function CardList({
 }: ICardList) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const priceFormatted = price
-    ? new Intl.NumberFormat('es-ES').format(price).replace(',', '.')
-    : undefined;
+  const priceFormatted = price ? currencyFormattedArs(price) : undefined;
   const priceWithDiscountFormatted = priceWithDiscount
-    ? new Intl.NumberFormat('es-ES').format(priceWithDiscount).replace(',', '.')
+    ? currencyFormattedArs(priceWithDiscount)
     : undefined;
   const propertyText =
     quantityTypologies > 1 ? `${propertyType}s` : propertyType;
