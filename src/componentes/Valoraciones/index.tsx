@@ -28,7 +28,9 @@ export default function Valoraciones(props: IValoraciones) {
     }
   };
 
-  const averageToShow = new Intl.NumberFormat().format(average);
+  const averageToShow = new Intl.NumberFormat('en-IN', {
+    maximumSignificantDigits: 3,
+  }).format(average);
 
   let numeroMostrar = '';
 
@@ -44,7 +46,7 @@ export default function Valoraciones(props: IValoraciones) {
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <p>{numeroMostrar}</p>;
+      selectedAnchorRender = <p>{numeroMostrar.replace('.', ',')}</p>;
       break;
     case 'valoracionTotal':
       selectedAnchorRender = (
