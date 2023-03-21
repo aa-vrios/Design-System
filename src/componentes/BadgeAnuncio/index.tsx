@@ -23,7 +23,7 @@ export enum BadgeTypes {
 
 interface IBadgeAnuncio {
   badge: BadgeTypes;
-  text: ReactNode[];
+  text: ReactNode;
   background?: boolean;
   size?: 'small';
 }
@@ -106,12 +106,12 @@ export default function BadgeAnuncio({
   return (
     <StyledBadge container bgcolor={backgroundColor}>
       <IconWithText
-        display={'flex'}
+        display="flex"
         icon={badgeIcon}
         anchor="left"
         color={isOnlineBooking ? 'primary' : 'inherit'}
         fontSize={badgeSize}
-        alignItems={'center'}
+        alignItems="center"
       >
         {text}
       </IconWithText>

@@ -26,12 +26,13 @@ describe('Componente CardList', () => {
         valoration={4.9}
         priceWithDiscount={3}
         price={27500}
-        flexibleCancellation={true}
+        isFlexibleCancellation={true}
+        isFreeCancellation={true}
         quantityTypologies={4}
         capacity={3}
         guestsPerNight={2}
         isNew={false}
-        url="www.google.com"
+        openUrl={() => console.log('hola')}
       />,
     );
     const component = container.querySelector('.MuiCard-root');

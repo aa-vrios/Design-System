@@ -1,4 +1,4 @@
-import React, { ReactElement } from 'react';
+import React, { ReactNode } from 'react';
 import Valoraciones from '../Valoraciones';
 import IconWithText from '../IconWithText';
 import Typography from '../Typography';
@@ -19,7 +19,7 @@ import Buttons from '../Button';
 import BadgeAnuncio, { BadgeTypes } from '../BadgeAnuncio';
 
 interface ICardList {
-  image: ReactElement;
+  image: ReactNode;
   title: string;
   subtitle: string;
   isGold?: boolean;
@@ -148,10 +148,10 @@ const StyledIconWithText = styled(IconWithText)(
   letter-spacing: 0.019rem;
   color: #00acc1;
   ${theme.breakpoints.up('md')} {
-    margin-left: 5px;
+    margin-left: 0.313rem;
   }
  ${theme.breakpoints.down(380)} {
-    margin-left: 5px;
+    margin-left: 0.313rem;
   }
 `,
 );
@@ -421,11 +421,11 @@ export default function CardList({
             {isSiro ? (
               <BadgeAnuncio
                 badge={BadgeTypes.onlineBooking}
-                text={[
+                text={
                   <Typography color={'primary'} fontSize={'0.775rem'}>
                     Reserva online
-                  </Typography>,
-                ]}
+                  </Typography>
+                }
                 background={true}
               />
             ) : null}

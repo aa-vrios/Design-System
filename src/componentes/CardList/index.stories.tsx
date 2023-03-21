@@ -19,8 +19,8 @@ const Template: ComponentStory<typeof CardList> = (args) => (
 
 const imageFeatured = (
   <img
-    height={'100%'}
-    width={'100%'}
+    height="100%"
+    width="100%"
     src="https://fotos.alquilerargentina.com/v7/propiedades/rw18/rw18-Cabana-6BNSBYP9.jpg?p=listado_md"
     alt="imagen"
     style={{ objectFit: 'cover' }}

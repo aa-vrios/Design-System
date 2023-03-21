@@ -2,6 +2,7 @@ import React from 'react';
 import StarIcon from '@mui/icons-material/Star';
 import Link from '../Link';
 import styles from './style';
+import Typography from '../Typography';
 import { styled } from '@mui/material';
 
 interface IValoraciones {
@@ -46,24 +47,26 @@ export default function Valoraciones(props: IValoraciones) {
   let selectedAnchorRender = null;
   switch (anchor) {
     case 'valoracionPromedio':
-      selectedAnchorRender = <p>{numeroMostrar.replace('.', ',')}</p>;
+      selectedAnchorRender = (
+        <Typography>{numeroMostrar.replace('.', ',')}</Typography>
+      );
       break;
     case 'valoracionTotal':
       selectedAnchorRender = (
-        <p>
+        <Typography>
           {numeroMostrar} · {children}
-        </p>
+        </Typography>
       );
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
-        <p>
+        <Typography>
           {`${numeroMostrar} · `}
           <Link
             underline="always"
             href={href}
           >{`${children} ${pluralOSingular()}`}</Link>
-        </p>
+        </Typography>
       );
       break;
   }
