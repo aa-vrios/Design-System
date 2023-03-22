@@ -1,3 +1,15 @@
+# [2.19.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.18.0...v2.19.0) (2023-03-22)
+
+
+### Bug Fixes
+
+* **input:** required props deleted ([41febf8](https://gitlab.com/aa-dev/demiurgo/commit/41febf814bf078fdb4d9560b95a95c66be42ee43))
+
+
+### Features
+
+* adding a new photo to emptystate ([bbd8cb9](https://gitlab.com/aa-dev/demiurgo/commit/bbd8cb93a770139161d40d572f67e85b22b054e9))
+
 # [2.18.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.17.0...v2.18.0) (2023-03-16)
 
 
