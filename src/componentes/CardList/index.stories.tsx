@@ -30,10 +30,10 @@ const defaultProps = {
   image: imageFeatured,
   title: 'Cabañas con acceso al río San Antonio con vistas a las sierras',
   subtitle: 'San Antonio de Arredondo',
-  isPremium: false,
+  isPremium: true,
   isSiro: false,
   isFlexibleCancellation: false,
-  isFreeCancellation: false,
+  isFreeCancellation: true,
   isNew: false,
   isFavorite: false,
   setFavorite: () => console.log('cambia el estado de isFavorite'),
@@ -43,7 +43,7 @@ const defaultProps = {
   capacity: 3,
   guestsPerNight: 2,
   openUrl: () => console.log('aqui redirije a una url'),
-  propertyType: 'casa',
+  propertyType: 'Casa',
 };
 
 export const CardTemplateTwoTypologyDiscount = Template.bind({});
@@ -67,6 +67,8 @@ CardTemplateOneTypologyDiscount.args = {
 export const CardTemplateOneTypologyFlexibleCancellation = Template.bind({});
 CardTemplateOneTypologyFlexibleCancellation.args = {
   ...defaultProps,
+  isFlexibleCancellation: true,
+  isFreeCancellation: false,
   quantityTypologies: 1,
 };
 export const CardTemplateOneTypologyIsNew = Template.bind({});

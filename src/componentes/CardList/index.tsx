@@ -258,6 +258,9 @@ const StyleBoxPrice = styled(Box)(
   }
 `,
 );
+const capitalizeFirstLetter = (string: string) => {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+};
 const currencyFormattedArs = (amount: number) =>
   new Intl.NumberFormat('es-ES').format(amount).replace(',', '.');
 export default function CardList({
@@ -288,8 +291,9 @@ export default function CardList({
   const priceWithDiscountFormatted = priceWithDiscount
     ? currencyFormattedArs(priceWithDiscount)
     : undefined;
+  const propertyCapitalize = capitalizeFirstLetter(propertyType || '');
   const propertyText =
-    quantityTypologies > 1 ? `${propertyType}s` : propertyType;
+    quantityTypologies > 1 ? `${propertyCapitalize}s` : propertyCapitalize;
   return (
     <StyledCard>
       <Box position="relative" maxWidth={isMobile ? '100%' : '254.8px'}>
@@ -357,7 +361,7 @@ export default function CardList({
             {isNew ? (
               <StyledIconWithTextNew
                 children="Nuevo"
-                icon={<NewReleasesOutlinedIcon color="warning" />}
+                icon={<NewReleasesOutlinedIcon color="secondary" />}
                 anchor="left"
               />
             ) : null}
@@ -370,8 +374,7 @@ export default function CardList({
             ) : null}
 
             <StyledTextAmountGuests variant="body2">
-              • {propertyType ? propertyText : ''} Capacidad hasta {capacity}
-              personas
+              • {propertyType ? propertyText : ''} Capacidad {capacity} personas
             </StyledTextAmountGuests>
           </StyledBoxValoration>
         </StyledCardContentTitle>
