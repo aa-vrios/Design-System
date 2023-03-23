@@ -1,3 +1,10 @@
+# [2.20.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.19.0...v2.20.0) (2023-03-23)
+
+
+### Features
+
+* **svgs:** change in props of some svg to avoid console errors ([c749184](https://gitlab.com/aa-dev/demiurgo/commit/c749184e49745a3394d1d6cb36eb71de957564f0))
+
 # [2.19.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.18.0...v2.19.0) (2023-03-22)
 
 
