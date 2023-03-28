@@ -129,6 +129,7 @@ const StyledSpanPriceOut = styled(Typography)`
   letter-spacing: 0.011rem;
   color: rgba(0, 0, 0, 0.6);
   text-decoration: line-through;
+  margin-left: 0.3rem;
 `;
 
 const StyledPrice = styled(Typography)`
@@ -256,6 +257,7 @@ const StyleBoxPrice = styled(Box)(
   display: flex;
   flex-direction: row;
   column-gap: 4px;
+  align-items: baseline;
   ${theme.breakpoints.up('md')} {
     flex-direction: column;
   }
