@@ -1,6 +1,9 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import BadgeAnuncio from '.';
+import { ThemeProvider } from '@emotion/react';
+import themeAA from '../../styles/theme';
+import { Typography } from '@mui/material';
 
 export default {
   title: 'BadgeAnuncio',
@@ -8,7 +11,9 @@ export default {
 } as ComponentMeta<typeof BadgeAnuncio>;
 
 const Template: ComponentStory<typeof BadgeAnuncio> = (args) => (
-  <BadgeAnuncio {...args} />
+  <ThemeProvider theme={themeAA}>
+    <BadgeAnuncio {...args} />
+  </ThemeProvider>
 );
 
 export const Gold = Template.bind({});
@@ -35,7 +40,7 @@ MunicipalAuthorization.args = {
 export const OnlineBooking = Template.bind({});
 OnlineBooking.args = {
   badge: 'onlineBooking',
-  text: 'Reserva online',
+  text: <Typography color={'primary'}>Reserva online </Typography>,
   background: true,
 };
 

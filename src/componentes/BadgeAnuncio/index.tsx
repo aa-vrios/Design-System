@@ -10,7 +10,6 @@ import {
 import IconWithText from '../IconWithText';
 import Grid from '../Grid';
 import Crown from '../Icon/Icons/Crown';
-import themeAA from '../../styles/theme';
 
 export enum BadgeTypes {
   gold = 'gold',
@@ -24,7 +23,7 @@ export enum BadgeTypes {
 
 interface IBadgeAnuncio {
   badge: BadgeTypes;
-  text: string;
+  text: ReactNode;
   background?: boolean;
   size?: 'small';
 }
@@ -81,7 +80,7 @@ export default function BadgeAnuncio({
       badgeIcon = <MunicipalAuthorizationIcon />;
       break;
     case 'onlineBooking':
-      badgeIcon = <OnlineBookingIcon />;
+      badgeIcon = <OnlineBookingIcon color="primary" />;
       break;
     default:
       break;
@@ -107,10 +106,12 @@ export default function BadgeAnuncio({
   return (
     <StyledBadge container bgcolor={backgroundColor}>
       <IconWithText
+        display="flex"
         icon={badgeIcon}
         anchor="left"
-        color={isOnlineBooking ? themeAA.palette.primary.main : 'inherit'}
+        color={isOnlineBooking ? 'primary' : 'inherit'}
         fontSize={badgeSize}
+        alignItems="center"
       >
         {text}
       </IconWithText>
