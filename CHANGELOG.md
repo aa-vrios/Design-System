@@ -1,3 +1,10 @@
+## [2.20.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.0...v2.20.1) (2023-03-28)
+
+
+### Bug Fixes
+
+* **cardlist:** add change also badgeAnuncio and valoraciones ([b141d10](https://gitlab.com/aa-dev/demiurgo/commit/b141d10a4ba2f6ec8eef3753f88992d524733bf9))
+
 # [2.20.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.19.0...v2.20.0) (2023-03-23)
 
 
