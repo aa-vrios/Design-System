@@ -11,6 +11,7 @@ import Crown from '../Icon/Icons/Crown';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import NewReleasesOutlinedIcon from '@mui/icons-material/NewReleasesOutlined';
 import {
+  DateRangeOutlined,
   EventAvailableOutlined,
   EventRepeatOutlined,
   FavoriteOutlined,
@@ -46,11 +47,17 @@ const StyledCard = styled(Card)(
     `
   display: flex;
   flex-direction: column;
+  flex-direction: column;
   border: 1px solid rgba(0, 0, 0, 0.23);
   border-radius: 8px;
   box-shadow: none;
   height: 100%;
+  height: 100%;
   width: fit-content;
+  ${theme.breakpoints.up('md')} {
+    flex-direction: row;
+    height: 195px;
+  }
   ${theme.breakpoints.up('md')} {
     flex-direction: row;
     height: 195px;
@@ -86,6 +93,7 @@ const StyledCardContentPrice = styled(CardContent)(
   flex-direction: column;
   justify-content: space-between;
   padding: 1rem;
+  
   ${theme.breakpoints.up('md')} {
     min-width: 242px;
   }
@@ -94,7 +102,6 @@ const StyledCardContentPrice = styled(CardContent)(
 
 const StyledBoxPriceOut = styled(Box)`
   display: flex;
-  gap: 0.25rem;
 `;
 
 const StyledTitleFirst = styled(Typography)`
@@ -115,14 +122,12 @@ const StyledPriceOut = styled(Typography)`
   font-size: 0.875rem;
   letter-spacing: 0.011rem;
   color: rgba(0, 0, 0, 0.6);
-  margin-bottom: 0.25rem;
 `;
 const StyledSpanPriceOut = styled(Typography)`
   font-weight: 400;
   font-size: 0.875rem;
   letter-spacing: 0.011rem;
   color: rgba(0, 0, 0, 0.6);
-  margin-bottom: 0.25rem;
   text-decoration: line-through;
 `;
 
@@ -148,10 +153,10 @@ const StyledIconWithText = styled(IconWithText)(
   letter-spacing: 0.019rem;
   color: #00acc1;
   ${theme.breakpoints.up('md')} {
-    margin-left: 0.313rem;
+    margin-left: 0.35rem;
   }
  ${theme.breakpoints.down(380)} {
-    margin-left: 0.313rem;
+    margin-left: 0.35rem;
   }
 `,
 );
@@ -221,7 +226,6 @@ const StyledBoxFavorite = styled(Buttons)(
 const StyledBoxCancelation = styled(Box)(
   ({ theme }) => `
   justify-content: space-between;
-  align-items:center
   margin-top: 12px;
   width: 100%;
   flex-wrap: nowrap;
@@ -250,16 +254,16 @@ const StyledBoxMainContent = styled(Box)(
 const StyleBoxPrice = styled(Box)(
   ({ theme }) => `
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  align-items: baseline;
+  flex-direction: row;
+  column-gap: 4px;
+  ${theme.breakpoints.up('md')} {
+    flex-direction: column;
+  }
   ${theme.breakpoints.down(340)} {
     flex-direction: column;
   }
 `,
 );
-const currencyFormattedArs = (amount: number) =>
-  new Intl.NumberFormat('es-ES').format(amount).replace(',', '.');
 export default function CardList({
   image,
   title,
@@ -284,9 +288,11 @@ export default function CardList({
 }: ICardList) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const priceFormatted = price ? currencyFormattedArs(price) : undefined;
+  const priceFormatted = price
+    ? new Intl.NumberFormat('es-ES').format(price).replace(',', '.')
+    : undefined;
   const priceWithDiscountFormatted = priceWithDiscount
-    ? currencyFormattedArs(priceWithDiscount)
+    ? new Intl.NumberFormat('es-ES').format(priceWithDiscount).replace(',', '.')
     : undefined;
   const propertyText =
     quantityTypologies > 1 ? `${propertyType}s` : propertyType;
@@ -370,13 +376,13 @@ export default function CardList({
             ) : null}
 
             <StyledTextAmountGuests variant="body2">
-              • {propertyType ? propertyText : ''} Capacidad {capacity} personas
+              • {propertyType ? propertyText : ''} hasta {capacity} personas
             </StyledTextAmountGuests>
           </StyledBoxValoration>
         </StyledCardContentTitle>
         <Divider orientation={isMobile ? 'horizontal' : 'vertical'} />
         <StyledCardContentPrice>
-          <Box>
+          <Box marginLeft={isMobile ? '0' : '0.35rem'}>
             {quantityTypologies ? (
               <StyledBoxPriceOut>
                 {quantityTypologies > 1 ? (
@@ -392,7 +398,7 @@ export default function CardList({
 
             <StyleBoxPrice>
               <StyledPrice variant="body2">
-                {price ? `$ ${priceFormatted}` : 'Consultar precio'}
+                {price ? `$ ${priceFormatted}` : 'Precio a consultar'}
               </StyledPrice>
               {price ? (
                 <StyledPerNight variant="body2">
@@ -413,18 +419,18 @@ export default function CardList({
             {isFreeCancellation ? (
               <StyledIconWithText
                 children="Cancelación gratuita"
-                icon={<EventAvailableOutlined />}
+                icon={<DateRangeOutlined />}
                 anchor="left"
               />
             ) : null}
             {isSiro ? (
               <BadgeAnuncio
                 badge={BadgeTypes.onlineBooking}
-                text={
+                text={[
                   <Typography color={'primary'} fontSize={'0.775rem'}>
                     Reserva online
-                  </Typography>
-                }
+                  </Typography>,
+                ]}
                 background={true}
               />
             ) : null}

@@ -62,6 +62,7 @@ CardTemplateOneTypologyDiscount.args = {
   ...defaultProps,
   priceWithDiscount: 25500,
   quantityTypologies: 1,
+  isSiro: true,
 };
 
 export const CardTemplateOneTypologyFlexibleCancellation = Template.bind({});

@@ -9,6 +9,9 @@ const themeAA = createTheme({
       main: '#00ACC1',
       contrastText: '#FFF',
     },
+    secondary: {
+      main: '#FBC02D',
+    },
   },
   breakpoints: {
     values: {
