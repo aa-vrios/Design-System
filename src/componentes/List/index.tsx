@@ -9,17 +9,21 @@ interface ILists extends Omit<ListProps, 'title'> {
   title?: ReactNode | ReactElement;
 }
 
-export interface IOutlined {
-  outlined?: 1 | 0;
-}
-
 const StyledTitleWrapper = styled(Grid)`
   padding-inline-start: 16px;
 `;
 
+const outlinedStyle = {
+  paddingTop: '0',
+  paddingBottom: '0',
+  boxShadow:
+    '0px 3px 3px -2px rgba(0, 0, 0, 0.2), 0px 3px 4px rgba(0, 0, 0, 0.14), 0px 1px 8px rgba(0, 0, 0, 0.12)',
+  borderRadius: '8px',
+};
+
 export default function List({ title, content, outlined }: ILists) {
   return (
-    <ListMUI>
+    <ListMUI sx={outlined ? outlinedStyle : null}>
       {title ? <StyledTitleWrapper item>{title}</StyledTitleWrapper> : null}
       {content && content.length > 0
         ? content.map((item, index) => (

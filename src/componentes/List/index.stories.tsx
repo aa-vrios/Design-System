@@ -2,7 +2,7 @@ import React from 'react';
 import Lists from '.';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import { IconButton, Typography } from '@mui/material';
+import { IconButton } from '@mui/material';
 import EmailIcon from '@mui/icons-material/Email';
 import ArrowForwardIosOutlinedIcon from '@mui/icons-material/ArrowForwardIosOutlined';
 
@@ -244,5 +244,4 @@ VariantPrimaryIconAndSecondaryActionAndOutlined.args = {
     },
   ],
   outlined: true,
-  title: <Typography>Título</Typography>,
 };
