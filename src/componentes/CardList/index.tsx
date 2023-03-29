@@ -305,7 +305,7 @@ export default function CardList({
           display="flex"
           width="100%"
           height="100%"
-          onClick={() => openUrl}
+          onClick={openUrl}
           position="relative"
           top="0"
         >
@@ -342,7 +342,7 @@ export default function CardList({
               />
             ) : null}
           </Box>
-          <StyledBoxFavorite onClick={() => setFavorite}>
+          <StyledBoxFavorite onClick={setFavorite}>
             {isFavorite ? (
               <FavoriteOutlined fontSize="small" color={'primary'} />
             ) : (
@@ -354,7 +354,7 @@ export default function CardList({
           </StyledBoxFavorite>
         </Box>
       </Box>
-      <StyledBoxMainContent onClick={() => openUrl}>
+      <StyledBoxMainContent onClick={openUrl}>
         <StyledCardContentTitle>
           <StyledBoxTitles>
             <StyledTitleFirst variant="subtitle1">{title}</StyledTitleFirst>
