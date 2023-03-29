@@ -1,3 +1,15 @@
+# [2.21.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.1...v2.21.0) (2023-03-29)
+
+
+### Bug Fixes
+
+* **small fix for listado:** small fix for listado ([3c8ce09](https://gitlab.com/aa-dev/demiurgo/commit/3c8ce09c01a0ba072e048fa4c215482262cc963f))
+
+
+### Features
+
+* **outlinedlist:** mification in outlined list styles ([5b49d54](https://gitlab.com/aa-dev/demiurgo/commit/5b49d54dad16d7060be8749b998a9854d935050f))
+
 ## [2.20.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.0...v2.20.1) (2023-03-28)
 
 
