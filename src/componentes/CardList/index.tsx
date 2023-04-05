@@ -54,6 +54,7 @@ const StyledCard = styled(Card)(
   height: 100%;
   height: 100%;
   width: fit-content;
+  cursor: pointer;
   ${theme.breakpoints.up('md')} {
     flex-direction: row;
     height: 195px;
