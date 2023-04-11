@@ -12,7 +12,6 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import NewReleasesOutlinedIcon from '@mui/icons-material/NewReleasesOutlined';
 import {
   DateRangeOutlined,
-  EventAvailableOutlined,
   EventRepeatOutlined,
   FavoriteOutlined,
 } from '@mui/icons-material';
@@ -214,6 +213,7 @@ const StyledBoxFavorite = styled(Buttons)(
   min-width: 28px;
   width: 28px;
   height: 28px;
+  display: none;
   &:hover {
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
       rgba(255, 255, 255, 0.8);
