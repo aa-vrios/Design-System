@@ -1,3 +1,10 @@
+# [2.22.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.21.0...v2.22.0) (2023-04-11)
+
+
+### Features
+
+* **cardlist:** remove favorite bottom momentaly ([4b4fdb4](https://gitlab.com/aa-dev/demiurgo/commit/4b4fdb48244ece1e1798c436cc8512f5ba99eaea))
+
 # [2.21.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.1...v2.21.0) (2023-03-29)
 
 
