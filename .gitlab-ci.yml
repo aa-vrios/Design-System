@@ -40,12 +40,12 @@ test:
   script:
     - npm run test:ci
 
-#chromatic_publish:
-#  stage: test
-#  dependencies:
-#    - build
-#  script:
-#    - npm run chromatic --project-token=$CHROMATIC_PROJECT_TOKEN
+chromatic_publish:
+  stage: test
+  dependencies:
+    - build
+  script:
+    - npm run chromatic --project-token=$CHROMATIC_PROJECT_TOKEN
 
 publish:
   before_script:
