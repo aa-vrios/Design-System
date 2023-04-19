@@ -1,3 +1,11 @@
+# [2.23.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.22.0...v2.23.0) (2023-04-19)
+
+
+### Features
+
+* **badge anuncio:** export badge types ([b53f744](https://gitlab.com/aa-dev/demiurgo/commit/b53f7445483fb4a8d5870215ab5652f722da1a7f))
+* **create carditem:** add one story and test ([90e7860](https://gitlab.com/aa-dev/demiurgo/commit/90e7860e0ad987924bbe97fe4783e903af549091))
+
 # [2.22.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.21.0...v2.22.0) (2023-04-11)
 
 
