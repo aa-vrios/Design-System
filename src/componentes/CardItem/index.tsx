@@ -2,9 +2,10 @@ import { BoxProps, styled, Box } from '@mui/material';
 import React, { ReactNode, memo } from 'react';
 import Divider, { ORIENTATION } from '../Divider';
 
-type LayoutProps =
-  | Record<'headerProps' | 'bodyProps' | 'footerProps', BoxProps>
-  | undefined;
+type LayoutProps = Record<
+  'headerProps' | 'bodyProps' | 'footerProps',
+  BoxProps
+>;
 
 type Components = Record<'firstComponent' | 'secondComponent', ReactNode>;
 interface ICardItem extends Components, BoxProps {
