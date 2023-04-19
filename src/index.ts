@@ -51,4 +51,4 @@ export {
   default as BadgeAnuncio,
   BadgeTypes as BADGE_TYPES,
 } from './componentes/BadgeAnuncio';
-export { default as CardList } from './componentes/CardList';
+export { default as CardItem } from './componentes/CardItem';
