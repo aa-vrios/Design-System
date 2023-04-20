@@ -47,6 +47,9 @@ export { default as Switch } from './componentes/Switch';
 export { default as ButtonGroup } from './componentes/ButtonGroup';
 export { default as MediaPlaceholderImage } from './componentes/MediaPlaceholderImage';
 export { default as Thermometer } from './componentes/Thermometer';
-export { default as BadgeAnuncio } from './componentes/BadgeAnuncio';
-export { default as CardList } from './componentes/CardList';
 export { default as Tooltip } from './componentes/Tooltip';
+export {
+  default as BadgeAnuncio,
+  BadgeTypes as BADGE_TYPES,
+} from './componentes/BadgeAnuncio';
+export { default as CardItem } from './componentes/CardItem';
