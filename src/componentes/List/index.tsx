@@ -35,6 +35,7 @@ export default function List({ title, content, outlined }: ILists) {
               primaryContent={item.primaryContent}
               secondaryContent={item.secondaryContent}
               outlined={outlined}
+              lastItem={index === content.length - 1}
             />
           ))
         : null}
