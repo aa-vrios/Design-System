@@ -1,3 +1,11 @@
+# [2.24.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.23.0...v2.24.0) (2023-05-05)
+
+
+### Features
+
+* **badge anuncio:** export badge types ([e3c4a5b](https://gitlab.com/aa-dev/demiurgo/commit/e3c4a5b58a58e86837cf2427a805de6ff6978733))
+* **outlined-list:** modification in outlined list ([d160338](https://gitlab.com/aa-dev/demiurgo/commit/d16033883d04838549ae751a35a19a6276b1237f))
+
 # [2.23.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.22.0...v2.23.0) (2023-04-19)
 
 
