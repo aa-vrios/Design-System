@@ -20,6 +20,7 @@ export interface IItem extends ListItemProps {
   secondaryAction?: ReactNode;
   primaryIcon?: ReactNode;
   outlined?: boolean;
+  lastItem?: boolean;
 }
 
 const StyledListItemText = styled(ListItemText)`
@@ -30,19 +31,25 @@ const StyledListItemText = styled(ListItemText)`
 
 const StyledPrimaryIcon = styled(Grid)`
   display: flex;
-  padding-inline-end: 16px;
+  padding-inline-end: 1rem;
   color: ${themeAA.palette.primary.main};
 `;
 
-const rightMobile = { right: '8px' };
-const isOutlined = {
-  paddingBlock: '24px',
-  paddingInline: '16px',
-  boxShadow: 'inset 0px -1px 0px rgba(0, 0, 0, 0.12)',
-};
-const notOutlined = {
-  padding: '0px',
-};
+const ListItemMuiOutlined = styled(ListItemMui)(
+  ({ theme }) => `
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+  box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
+  padding-right: 1.5rem;
+  ${theme.breakpoints.up('sm')}{
+    padding-right: 2rem;
+    &:hover{
+      cursor: pointer;
+      background-color: rgba(0, 172, 193, 0.05);
+    }
+  }
+`,
+);
 
 export default function ListItem({
   primaryContent,
@@ -51,28 +58,51 @@ export default function ListItem({
   primaryIcon,
   secondaryAction,
   outlined,
+  lastItem,
 }: IItem) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   return (
-    <ListItemMui sx={outlined ? isOutlined : notOutlined}>
-      {avatar && (
-        <ListItemAvatar>
-          <Avatar {...avatar} />
-        </ListItemAvatar>
+    <>
+      {outlined ? (
+        <ListItemMuiOutlined sx={lastItem ? { boxShadow: 'none' } : null}>
+          {avatar && (
+            <ListItemAvatar>
+              <Avatar {...avatar} />
+            </ListItemAvatar>
+          )}
+          {primaryIcon && !avatar ? (
+            <StyledPrimaryIcon>{primaryIcon}</StyledPrimaryIcon>
+          ) : null}
+          <StyledListItemText
+            primary={primaryContent}
+            secondary={secondaryContent}
+          />
+          {secondaryAction && (
+            <ListItemSecondaryAction sx={isMobile ? { right: '8px' } : null}>
+              {secondaryAction}
+            </ListItemSecondaryAction>
+          )}
+        </ListItemMuiOutlined>
+      ) : (
+        <ListItemMui>
+          {avatar && (
+            <ListItemAvatar>
+              <Avatar {...avatar} />
+            </ListItemAvatar>
+          )}
+          {primaryIcon && !avatar ? (
+            <StyledPrimaryIcon>{primaryIcon}</StyledPrimaryIcon>
+          ) : null}
+          <StyledListItemText
+            primary={primaryContent}
+            secondary={secondaryContent}
+          />
+          {secondaryAction && (
+            <ListItemSecondaryAction>{secondaryAction}</ListItemSecondaryAction>
+          )}
+        </ListItemMui>
       )}
-      {primaryIcon && !avatar ? (
-        <StyledPrimaryIcon>{primaryIcon}</StyledPrimaryIcon>
-      ) : null}
-      <StyledListItemText
-        primary={primaryContent}
-        secondary={secondaryContent}
-      />
-      {secondaryAction && (
-        <ListItemSecondaryAction sx={outlined && isMobile ? rightMobile : null}>
-          {secondaryAction}
-        </ListItemSecondaryAction>
-      )}
-    </ListItemMui>
+    </>
   );
 }
