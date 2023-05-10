@@ -1,17 +1,22 @@
-import React from 'react';
-import Button, { ButtonProps } from '@mui/material/Button';
+import React, { ForwardedRef, forwardRef } from 'react';
+import ButtonMui, { ButtonProps } from '@mui/material/Button';
 import { styled } from '@mui/material';
 
-const StyledButton = styled(Button)(() => ({
+const StyledButton = styled(ButtonMui)(() => ({
   '&.MuiButton-outlined': {
     border: '2px solid',
   },
 }));
 
-export default function Buttons(props: ButtonProps) {
-  const propsDefault: ButtonProps = {
-    color: 'primary',
-    ...props,
-  };
-  return <StyledButton {...propsDefault} />;
-}
+const Button = forwardRef(
+  (
+    { children, ...props }: ButtonProps,
+    ref: ForwardedRef<HTMLButtonElement>,
+  ) => (
+    <StyledButton ref={ref} {...props}>
+      {children}
+    </StyledButton>
+  ),
+);
+
+export default Button;
