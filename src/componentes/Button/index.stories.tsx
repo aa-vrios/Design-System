@@ -1,15 +1,13 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
-import Buttons from './index';
+import Button from './index';
 
 export default {
-  title: 'Buttons',
-  component: Buttons,
-} as ComponentMeta<typeof Buttons>;
+  title: 'Button',
+  component: Button,
+} as ComponentMeta<typeof Button>;
 
-const Template: ComponentStory<typeof Buttons> = (args) => (
-  <Buttons {...args} />
-);
+const Template: ComponentStory<typeof Button> = (args) => <Button {...args} />;
 
 export const VariantContained = Template.bind({});
 VariantContained.args = {
