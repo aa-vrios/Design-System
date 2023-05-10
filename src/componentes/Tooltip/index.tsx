@@ -21,6 +21,8 @@ const StyledTooltip = styled(({ className, ...props }: ITooltipProps) => (
         backgroundColor: theme.palette.secondary.main,
         color: theme.palette.text.primary,
         fontSize: theme.typography.pxToRem(10),
+        maxWidth: '165px',
+        padding: '.5rem',
       },
     };
   }
