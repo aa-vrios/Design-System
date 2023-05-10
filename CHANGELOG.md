@@ -1,3 +1,16 @@
+# [2.25.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.24.0...v2.25.0) (2023-05-10)
+
+
+### Bug Fixes
+
+* **button:** fix button to receive hrefs ([6a1d8b2](https://gitlab.com/aa-dev/demiurgo/commit/6a1d8b2076c0284e48e0f4f602da8b5ed2bf7972))
+* **tooltip:** style changes ([ee962bb](https://gitlab.com/aa-dev/demiurgo/commit/ee962bbfb6065dfc7bb08f22e37ee70f253e2011))
+
+
+### Features
+
+* **tooltip:** story, component and test ([2d20ce5](https://gitlab.com/aa-dev/demiurgo/commit/2d20ce5d84ad09aa07b4420fd0d70e38f1b9f3f9))
+
 # [2.24.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.23.0...v2.24.0) (2023-05-05)
 
 
