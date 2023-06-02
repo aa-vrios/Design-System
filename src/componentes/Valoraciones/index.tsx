@@ -60,8 +60,8 @@ export default function Valoraciones(props: IValoraciones) {
       break;
     case 'valoracionLink':
       selectedAnchorRender = (
-        <Typography>
-          {`${numeroMostrar} · `}
+        <Typography fontWeight={600}>
+          {`${numeroMostrar.replace('.', ',')} · `}
           <Link
             underline="always"
             href={href}
