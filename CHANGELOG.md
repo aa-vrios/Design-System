@@ -1,3 +1,10 @@
+## [2.25.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.0...v2.25.1) (2023-06-02)
+
+
+### Bug Fixes
+
+* **valorations:** style change ([bafbf87](https://gitlab.com/aa-dev/demiurgo/commit/bafbf875580497297937dda90865c8c735a627cc))
+
 # [2.25.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.24.0...v2.25.0) (2023-05-10)
 
 
