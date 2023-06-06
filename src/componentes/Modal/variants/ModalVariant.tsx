@@ -26,7 +26,7 @@ export interface IModal extends IStyleModal {
 const StyledModal = styled(DialogMUI)<IStyleModal>`
   & .MuiDialog-paper {
     ${({ fullScreen }) =>
-      `  border-radius: ${fullScreen ? '0;' : '8px;'};
+      `  border-radius: ${fullScreen ? '0' : '8px'};
   `}
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
