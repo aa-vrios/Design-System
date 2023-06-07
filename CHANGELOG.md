@@ -1,3 +1,10 @@
+## [2.25.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.1...v2.25.2) (2023-06-07)
+
+
+### Bug Fixes
+
+* **modal:** fix modal full screen ([9ee6b98](https://gitlab.com/aa-dev/demiurgo/commit/9ee6b98436e738f2f78f9d26edd2249d8a7dff39))
+
 ## [2.25.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.0...v2.25.1) (2023-06-02)
 
 
