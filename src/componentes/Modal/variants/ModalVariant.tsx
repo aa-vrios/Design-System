@@ -25,7 +25,9 @@ export interface IModal extends IStyleModal {
 }
 const StyledModal = styled(DialogMUI)<IStyleModal>`
   & .MuiDialog-paper {
-    border-radius: 8px;
+    ${({ fullScreen }) =>
+      `  border-radius: ${fullScreen ? '0' : '8px'};
+  `}
     background-color: #ffffff;
     color: rgba(0, 0, 0, 0.54);
     ${({ width, height }) =>
@@ -47,9 +49,6 @@ const StyledCloseIcon = styled(CloseIcon)`
   fill: rgba(0, 0, 0, 0.54);
 `;
 
-interface IStyledHead {
-  paddingHead: IStyleModal['paddingHead'];
-}
 interface IStyledContent {
   paddingContent: IStyleModal['paddingContent'];
 }
@@ -79,7 +78,6 @@ export default function ModalVariant({
   open,
   width,
   height,
-  paddingHead,
   paddingContent,
   fullScreen,
 }: IModal) {
