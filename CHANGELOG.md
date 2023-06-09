@@ -1,3 +1,10 @@
+# [2.26.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.2...v2.26.0) (2023-06-09)
+
+
+### Features
+
+* **carditem:** remove Components al pedo ([607bc9e](https://gitlab.com/aa-dev/demiurgo/commit/607bc9ec57ffb3ee710221f9f3219a343ac3844a))
+
 ## [2.25.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.1...v2.25.2) (2023-06-07)
 
 
