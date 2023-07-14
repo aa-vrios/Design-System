@@ -35,7 +35,11 @@ export default function Thermometer({ number }: IThermometerProps) {
   return (
     <RectangleContainer data-testid="thermometer">
       {thermometerColors?.map((color, index) => (
-        <Rectangle highlated={color} disabled={number !== index + 1} />
+        <Rectangle
+          highlated={color}
+          disabled={number !== index + 1}
+          key={index}
+        />
       ))}
     </RectangleContainer>
   );
