@@ -66,15 +66,14 @@ const StyledDiv = styled('div')`
 `;
 
 const StyledDividerFooter = styled('div')`
-  padding-top: 0px;
+  padding-top: 40px;
 `;
 
 const StyledTypographyHeader = styled(Typography)`
+  font-family: 'Plus Jakarta Sans';
   font-size: 14px;
   font-weight: 500;
   line-height: 21.98px;
-  width: 207px;
-  height: 22px;
 `;
 
 const StyledTypographyCategory = styled(Typography)`
@@ -409,8 +408,8 @@ export default function SelectPeople({
         <StyledContentMobile>
           <CardHeader
             title={
-              <StyledTypographyHeader variant="subtitle2">
-                Elegí la cantidad de huéspedes
+              <StyledTypographyHeader color="rgba(0, 0, 0, 0.87)">
+                Seleccioná la cantidad de huéspedes
               </StyledTypographyHeader>
             }
             action={
