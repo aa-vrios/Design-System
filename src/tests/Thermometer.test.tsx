@@ -9,4 +9,11 @@ describe('ThermomeTest', () => {
     const element = getByTestId('thermometer');
     expect(element).toBeInTheDocument();
   });
+  test('Debería renderizar el componente ThermometerDissabled en el documento', () => {
+    const { getByTestId } = render(
+      <Thermometer number={1} variant="dissabled" />,
+    );
+    const element = getByTestId('thermometer-dissabled');
+    expect(element).toBeInTheDocument();
+  });
 });
