@@ -1,3 +1,11 @@
+# [2.28.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.27.0...v2.28.0) (2023-09-14)
+
+
+### Features
+
+* change title of Select people and styles ([77bfe86](https://gitlab.com/aa-dev/demiurgo/commit/77bfe8660539b54e8a7f581450b3a35d289ba16e))
+* thermometer dissabled variant ([d5a5ad1](https://gitlab.com/aa-dev/demiurgo/commit/d5a5ad1a7bcd13847a5c68ba36edd61d549c50ac))
+
 # [2.26.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.2...v2.26.0) (2023-06-09)
 
 
