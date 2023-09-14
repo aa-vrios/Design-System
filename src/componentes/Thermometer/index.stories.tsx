@@ -1,17 +1,23 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { ComponentMeta, ComponentStory, Meta, Story } from '@storybook/react';
 import React from 'react';
 import Thermometer from './index';
+
+type ThermometerProps = React.ComponentProps<typeof Thermometer>;
 
 export default {
   title: 'Thermometer',
   component: Thermometer,
-} as ComponentMeta<typeof Thermometer>;
+} as Meta<ThermometerProps>;
 
-const Template: ComponentStory<typeof Thermometer> = (args) => (
-  <Thermometer {...args} />
-);
+const Template: Story<ThermometerProps> = (args) => <Thermometer {...args} />;
 
-export const ThermometerTemplate = Template.bind({});
-ThermometerTemplate.args = {
+export const ThermometerDissabled = Template.bind({});
+ThermometerDissabled.args = {
+  number: 1,
+  variant: 'dissabled',
+};
+
+export const Termometer = Template.bind({});
+Termometer.args = {
   number: 1,
 };
