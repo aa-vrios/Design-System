@@ -14,7 +14,7 @@
     "clean": "rimraf dist",
     "tscBuild": "tsc",
     "rollup": "rollup -c rollup.config.js",
-    "build": "npm run clean && npm run tscBuild && npm run rollup",
+    "build": "npm run clean && webpack",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
     "prepack": "npm run build",
@@ -54,7 +54,9 @@
     "styled-components": "^5.3.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.18.5",
+    "@babel/core": "^7.23.3",
+    "@babel/preset-env": "^7.23.3",
+    "@babel/preset-react": "^7.23.3",
     "@commitlint/cli": "^17.0.3",
     "@commitlint/config-conventional": "^17.0.3",
     "@open-wc/building-rollup": "^2.0.1",
@@ -78,7 +80,7 @@
     "@types/react-dom": "^18.0.5",
     "@typescript-eslint/eslint-plugin": "^5.28.0",
     "@typescript-eslint/parser": "^5.28.0",
-    "babel-loader": "^8.2.5",
+    "babel-loader": "^8.3.0",
     "chromatic": "^6.7.2",
     "commitizen": "^4.2.5",
     "csstype": "^3.1.0",
@@ -101,8 +103,12 @@
     "rollup-plugin-dts": "^4.2.2",
     "rollup-plugin-svg": "^2.0.0",
     "semantic-release": "^19.0.3",
+    "svg-loader": "^0.0.2",
     "ts-jest": "^28.0.5",
-    "typescript": "^4.7.4"
+    "ts-loader": "^9.5.0",
+    "typescript": "^4.7.4",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
   },
   "readme": "ERROR: No README data found!",
   "_id": "@alquiler-argentina/demiurgo@1.0.0"
