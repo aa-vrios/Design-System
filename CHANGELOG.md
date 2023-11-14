@@ -1,3 +1,10 @@
+## [2.28.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.0...v2.28.1) (2023-11-14)
+
+
+### Performance Improvements
+
+* **perfomance bundle size:** preserve modules in building ([ecf4817](https://gitlab.com/aa-dev/demiurgo/commit/ecf4817201661e941c2a7a1ee129125b166a8397))
+
 # [2.28.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.27.0...v2.28.0) (2023-09-14)
 
 
