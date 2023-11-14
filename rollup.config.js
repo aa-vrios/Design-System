@@ -10,6 +10,7 @@ export default [
       sourcemap: true,
       dir: './dist',
       format: 'cjs',
+      preserveModules: true,
     },
     external: [
       '@mui/material',
@@ -31,7 +32,7 @@ export default [
   },
   {
     input: './dist/dts/index.d.ts',
-    output: [{ file: 'dist/index.d.ts', format: 'es' }],
+    output: [{ file: 'dist/src/index.d.ts', format: 'es' }],
     plugins: [dts()],
   },
 ];

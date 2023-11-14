@@ -2,8 +2,8 @@
   "name": "@alquiler-argentina/demiurgo",
   "version": "2.28.0",
   "description": "Colección de componentes de React siguiendo la guía de estilos de Alquiler Argentina",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "files": [
     "dist"
   ],
@@ -37,7 +37,7 @@
     "url": "https://gitlab.com/aa-dev/demiurgo/issues"
   },
   "homepage": "https://gitlab.com/aa-dev/demiurgo#readme",
-  "dependencies": {
+  "peerDependencies": {
     "@emotion/react": "^11.9.3",
     "@emotion/styled": "^11.9.3",
     "@mui/icons-material": "^5.6.2",
