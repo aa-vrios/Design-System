@@ -14,6 +14,16 @@ export default [
       format: 'cjs',
       preserveModules: true,
     },
+    external: [
+      '@emotion/react',
+      '@emotion/styled',
+      '@mui/icons-material',
+      '@mui/lab',
+      '@mui/material',
+      'dayjs',
+      'styled-components',
+      'date-fns',
+    ],
     plugins: [
       svg(),
       typescript({ tsconfig: './tsconfig.json' }, resolve(), commonjs()),
