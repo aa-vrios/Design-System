@@ -4,7 +4,7 @@ import svg from 'rollup-plugin-svg';
 import dts from 'rollup-plugin-dts';
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
-
+import terser from '@rollup/plugin-terser';
 export default [
   {
     input: './src/index.ts',
@@ -25,6 +25,7 @@ export default [
       'date-fns',
     ],
     plugins: [
+      terser(),
       svg(),
       typescript({ tsconfig: './tsconfig.json' }, resolve(), commonjs()),
     ],
