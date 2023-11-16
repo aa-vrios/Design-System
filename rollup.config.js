@@ -2,7 +2,9 @@
 import typescript from '@rollup/plugin-typescript';
 import svg from 'rollup-plugin-svg';
 import dts from 'rollup-plugin-dts';
-
+import resolve from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import terser from '@rollup/plugin-terser';
 export default [
   {
     input: './src/index.ts',
@@ -13,22 +15,20 @@ export default [
       preserveModules: true,
     },
     external: [
-      '@mui/material',
       '@emotion/react',
       '@emotion/styled',
       '@mui/icons-material',
       '@mui/lab',
       '@mui/material',
-      '@mui/x-date-pickers-pro',
-      '@mui/x-date-pickers',
-      'react',
-      'react-dom',
-      'react-input-verification-code',
+      'dayjs',
       'styled-components',
-      'prop-types',
-      'calendar-style-overrides.css',
+      'date-fns',
     ],
-    plugins: [svg(), typescript({ tsconfig: './tsconfig.json' })],
+    plugins: [
+      terser(),
+      svg(),
+      typescript({ tsconfig: './tsconfig.json' }, resolve(), commonjs()),
+    ],
   },
   {
     input: './dist/dts/index.d.ts',
