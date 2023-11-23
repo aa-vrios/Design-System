@@ -53,3 +53,5 @@ export {
   BadgeTypes as BADGE_TYPES,
 } from './componentes/BadgeAnuncio';
 export { default as CardItem } from './componentes/CardItem';
+
+// Demiurgo exports
