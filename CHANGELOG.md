@@ -1,3 +1,10 @@
+## [2.28.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.1...v2.28.2) (2023-11-23)
+
+
+### Bug Fixes
+
+* fix peer dependencies ([0031e58](https://gitlab.com/aa-dev/demiurgo/commit/0031e580db3b1ad96160ab103633444ddb519ed7))
+
 ## [2.28.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.0...v2.28.1) (2023-11-14)
 
 
