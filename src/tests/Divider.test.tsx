@@ -1,5 +1,5 @@
 import React from 'react';
-import { Divider, SIZE_DIVIDER, ORIENTARION_DIVIDER } from '..';
+import { Divider, SIZE_DIVIDER, ORIENTARION_DIVIDER } from '../componentes';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

@@ -8,7 +8,7 @@ node_modules
 .jest.config.js
 
 # don't lint build output
-dist
+components
 build
 lib
 # don't lint unit-test coverage

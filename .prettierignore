@@ -2,9 +2,10 @@
 node_modules
 
 # Ignore build output
-dist
+components
 build
 lib
+building
 
 # Ignore coverage
 coverage

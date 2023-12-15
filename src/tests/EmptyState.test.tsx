@@ -1,5 +1,5 @@
 import React from 'react';
-import { EmptyState } from '..';
+import { EmptyState } from '../componentes';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Thermometer } from '..';
+import { Thermometer } from '../componentes';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
