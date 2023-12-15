@@ -1,6 +1,6 @@
 import React from 'react';
-import { Drawer } from '..';
-import { Button } from '..';
+import { Drawer } from '../componentes';
+import { Button } from '../componentes';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

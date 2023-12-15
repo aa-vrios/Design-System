@@ -7,7 +7,7 @@ npm-debug.log*
 # Editor settings
 .vscode
 #production
-/dist
+/components
 /storybook-static
 #packs
 alquiler-argentina-demiurgo-*.tgz

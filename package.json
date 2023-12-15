@@ -2,22 +2,22 @@
   "name": "@alquiler-argentina/demiurgo",
   "version": "1.0.1",
   "description": "Colección de componentes de React siguiendo la guía de estilos de Alquiler Argentina",
-  "main": "./dist/src/index.js",
-  "types": "./dist/src/index.d.ts",
+  "main": "./components/index.js",
+  "types": "./components/index.d.ts",
   "files": [
-    "dist"
+    "components"
   ],
   "scripts": {
     "lint": "eslint 'src/**/*.{js,ts,jsx,tsx}' --quiet --fix",
     "test": "jest --coverage",
     "test:ci": "jest --config ./jest.config.ts --collectCoverage --coverageDirectory=\"./coverage\" --ci --reporters=default --reporters=jest-junit --watchAll=false",
-    "clean": "rimraf dist",
+    "clean": "rimraf components",
     "tscBuild": "tsc",
     "rollup": "rollup -c rollup.config.js",
     "build": "npm run clean && npm run tscBuild && npm run rollup",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
-    "prepack": "npm run build",
+    "prepack": "npm run build && rimraf components/dts",
     "prepare": "husky install",
     "semantic-release": "semantic-release",
     "chromatic": "chromatic --exit-zero-on-changes --exit-once-uploaded"
@@ -43,12 +43,10 @@
     "@mui/icons-material": "^5.6.2",
     "@mui/lab": "^5.0.0-alpha.80",
     "@mui/material": "^5.10.8",
-    "date-fns": "^2.29.2",
-    "dayjs": "^1.11.5"
-  },
-  "dependencies": {
     "@mui/x-date-pickers": "^5.0.3",
     "@mui/x-date-pickers-pro": "^5.0.3",
+    "date-fns": "^2.29.2",
+    "dayjs": "^1.11.5",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-input-verification-code": "^1.0.1",
@@ -105,7 +103,9 @@
     "prettier": "^2.7.1",
     "rimraf": "^3.0.2",
     "rollup": "^2.77.0",
+    "rollup-plugin-alias": "^2.2.0",
     "rollup-plugin-dts": "^4.2.2",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
     "rollup-plugin-svg": "^2.0.0",
     "semantic-release": "^19.0.3",
     "ts-jest": "^28.0.5",

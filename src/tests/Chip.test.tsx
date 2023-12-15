@@ -1,5 +1,5 @@
 import React from 'react';
-import { Chip } from '..';
+import { Chip } from '../componentes';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import FaceIcon from '@mui/icons-material/Face';
