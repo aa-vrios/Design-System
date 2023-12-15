@@ -1,5 +1,5 @@
 import React from 'react';
-import { LightBox } from '..';
+import { LightBox } from '../componentes';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

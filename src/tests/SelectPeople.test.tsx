@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import React from 'react';
-import { SelectPeople } from '..';
+import { SelectPeople } from '../componentes';
 import { render, queryByTestId } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

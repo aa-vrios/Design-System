@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pagination } from '..';
+import { Pagination } from '../componentes';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

@@ -5,11 +5,11 @@
     "target": "es5",
     "module": "esnext",
     "moduleResolution": "node",
-    "declaration": true, // add and output type defs file in the dist folder
-    "declarationDir": "dist/dts",
+    "declaration": true, // add and output type defs file in the components folder
+    "declarationDir": "components/dts",
     "emitDeclarationOnly": true,
     "sourceMap": true,
-    "outDir": "./dist",
+    "outDir": "./components",
     "strict": true,
     "rootDir": "./src"
   },
@@ -19,6 +19,7 @@
     "**/*.stories.ts",
     "**/*.stories.tsx",
     "**/*.test.ts",
-    "**/*.test.tsx"
+    "**/*.test.tsx",
+    "building"
   ]
 }

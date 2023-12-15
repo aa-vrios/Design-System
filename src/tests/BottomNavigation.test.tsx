@@ -1,5 +1,5 @@
 import React from 'react';
-import { BottomNavigation } from '..';
+import { BottomNavigation } from '../componentes';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 

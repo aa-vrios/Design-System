@@ -1,5 +1,5 @@
 import React from 'react';
-import { Breadcrums } from '..';
+import { Breadcrums } from '../componentes';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { LinkProps } from '@mui/material/Link';

@@ -5,34 +5,41 @@ import dts from 'rollup-plugin-dts';
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
 import terser from '@rollup/plugin-terser';
+import PeerDepsExternalPlugin from 'rollup-plugin-peer-deps-external';
+import generateInputsComponents from './building/generateInputsComponents';
+import generateOutputDts from './building/generateOutputDts';
+
 export default [
   {
-    input: './src/index.ts',
+    input: { index: './src/componentes/index.ts', ...generateInputsComponents },
     output: {
-      sourcemap: true,
-      dir: './dist',
       format: 'cjs',
-      preserveModules: true,
+      dir: 'components',
+      sorceMap: true,
     },
+    preserveModule: true,
+    plugins: [
+      terser(),
+      svg(),
+      resolve(),
+      PeerDepsExternalPlugin(),
+      commonjs(),
+      typescript({ tsconfig: './tsconfig.json' }),
+    ],
     external: [
       '@emotion/react',
       '@emotion/styled',
       '@mui/icons-material',
       '@mui/lab',
-      '@mui/material',
       'dayjs',
       'styled-components',
       'date-fns',
     ],
-    plugins: [
-      terser(),
-      svg(),
-      typescript({ tsconfig: './tsconfig.json' }, resolve(), commonjs()),
-    ],
   },
   {
-    input: './dist/dts/index.d.ts',
-    output: [{ file: 'dist/src/index.d.ts', format: 'es' }],
+    input: './components/dts/componentes/index.d.ts',
+    output: [{ file: 'components/index.d.ts', format: 'es' }],
     plugins: [dts()],
   },
+  ...generateOutputDts(dts()),
 ];
