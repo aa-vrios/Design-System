@@ -1,3 +1,10 @@
+# [2.29.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.2...v2.29.0) (2023-12-15)
+
+
+### Features
+
+* **add imports components logic:** import for module/component ([bac9b99](https://gitlab.com/aa-dev/demiurgo/commit/bac9b99c4d639ec7182daeec4809a146550d1fa5))
+
 ## [2.28.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.1...v2.28.2) (2023-11-23)
 
 
