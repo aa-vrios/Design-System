@@ -12,7 +12,7 @@ interface IAccordionProps {
   subtitle: string;
   body: string | React.ReactNode;
 }
-interface IAccordion {
+export interface IAccordion {
   accordionProps: IAccordionProps[];
 }
 

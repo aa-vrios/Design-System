@@ -1,5 +1,5 @@
 import React from 'react';
-import { Ratings } from '..';
+import { Ratings } from '../componentes';
 import { render } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
