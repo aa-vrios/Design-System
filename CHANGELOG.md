@@ -1,3 +1,10 @@
+# [2.30.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.29.0...v2.30.0) (2024-03-13)
+
+
+### Features
+
+* **remove illustration:** perfomance change ([dc76b04](https://gitlab.com/aa-dev/demiurgo/commit/dc76b049fd4d514fe002e8e1086007772c4522b2))
+
 # [2.29.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.2...v2.29.0) (2023-12-15)
 
 
