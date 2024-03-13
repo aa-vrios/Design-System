@@ -1,12 +1,11 @@
 /* eslint-disable @typescript-eslint/indent */
 import React, { ReactNode } from 'react';
 import { styled } from '@mui/material';
-import {
-  WorkspacePremiumOutlined as WorkspacePremiumOutlinedIcon,
-  BookmarkBorderOutlined as BookmarkBorderOutlinedIcon,
-  InventoryOutlined as InventoryOutlinedIcon,
-  EventAvailableOutlined as EventAvailableOutlinedIcon,
-} from '@mui/icons-material';
+import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
+import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
+import InventoryOutlinedIcon from '@mui/icons-material/InventoryOutlined';
+import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
+
 import IconWithText from '../IconWithText';
 import Grid from '../Grid';
 import Crown from '../Icon/Icons/Crown';
