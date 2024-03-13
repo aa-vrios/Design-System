@@ -1,3 +1,10 @@
+# [2.31.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.30.0...v2.31.0) (2024-03-13)
+
+
+### Features
+
+* **mui icons:** three shaking ([bcde3db](https://gitlab.com/aa-dev/demiurgo/commit/bcde3dbc6ea64e8955590dc0e06291a932bb4890))
+
 # [2.30.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.29.0...v2.30.0) (2024-03-13)
 
 
