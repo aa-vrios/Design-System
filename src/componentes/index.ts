@@ -30,7 +30,6 @@ export {
   ORIENTATION as ORIENTARION_DIVIDER,
 } from './Divider';
 export { default as BottomNavigation } from './BottomNavigation';
-export { default as Illustration } from './Illustration';
 export { default as EmptyState } from './EmptyState';
 export { default as Accordion } from './Accordion';
 export { default as Calendar } from './Calendar';

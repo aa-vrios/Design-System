@@ -1,17 +1,12 @@
-import React, { ReactNode } from 'react';
-import { useTheme, styled, ButtonProps, Box } from '@mui/material';
-import useMediaQuery from '@mui/material/useMediaQuery';
+import React from 'react';
+import { styled, Box } from '@mui/material';
 import Typography from './../Typography';
 import Button from '../Button';
-import Illustration, { IllustrationSvgProps } from '../Illustration';
-
-export interface IEmptyState {
-  illustrationProps: IllustrationSvgProps;
-  title: string;
-  body: string | ReactNode[];
-  variant?: 'start' | 'center' | 'end';
-  buttonProps?: ButtonProps;
-}
+import { EmptyStateProps } from './index.type';
+import {
+  VariantJustifyContent,
+  variantAlignText,
+} from './utils/transformVariants';
 
 const StyledContainer = styled(Box)`
   display: flex;
@@ -59,34 +54,17 @@ const StyledButton = styled(Button)(
 );
 
 export default function EmptyState({
-  illustrationProps,
+  illustration,
   title,
   body,
   buttonProps,
   variant,
-}: IEmptyState) {
-  const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up('sm'));
-  const variantAlignText = () => {
-    if (!variant || variant === 'center') {
-      return 'center';
-    } else if (variant === 'start') {
-      return 'left';
-    } else if (variant === 'end') {
-      return 'right';
-    } else return 'center';
-  };
-  const VariantJustifyContent = () => {
-    if (!variant || variant === 'center') return 'center';
-    if (variant && (variant === 'start' || variant === 'end')) {
-      return `flex-${variant}`;
-    } else return 'center';
-  };
+}: EmptyStateProps) {
   return (
     <StyledContainer>
       <Box component="div">
-        <StyledBox justifyContent={VariantJustifyContent()}>
-          <Illustration {...illustrationProps} size={isDesktop ? 273 : 220} />
+        <StyledBox justifyContent={VariantJustifyContent(variant)}>
+          {illustration}
         </StyledBox>
       </Box>
       <StyledTextContainer component="div">
@@ -94,7 +72,7 @@ export default function EmptyState({
           <StyledTypography
             variant="h5"
             children={title}
-            align={variantAlignText()}
+            align={variantAlignText(variant)}
           />
         </Box>
         <StyledBodyTextContainer>
@@ -102,18 +80,18 @@ export default function EmptyState({
             <Typography
               variant="body1"
               children={body}
-              align={variantAlignText()}
+              align={variantAlignText(variant)}
             />
           ) : (
             body
           )}
         </StyledBodyTextContainer>
       </StyledTextContainer>
-      {buttonProps ? (
-        <StyledBox justifyContent={VariantJustifyContent()}>
+      {!!buttonProps && (
+        <StyledBox justifyContent={VariantJustifyContent(variant)}>
           <StyledButton {...buttonProps} />
         </StyledBox>
-      ) : null}
+      )}
     </StyledContainer>
   );
 }

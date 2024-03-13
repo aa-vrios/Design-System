@@ -7,10 +7,7 @@ describe('EmptyState component test suite', () => {
   test('It renders EmptyState', () => {
     const { container } = render(
       <EmptyState
-        illustrationProps={{
-          name: 'FliyingKite',
-          color: 'primary',
-        }}
+        illustration={<div />}
         title="Title empty state"
         body="Lorem ipsum dolor sit amet consectetur."
       />,
@@ -22,10 +19,7 @@ describe('EmptyState component test suite', () => {
   test('It renders EmptyState with a button', () => {
     const { container } = render(
       <EmptyState
-        illustrationProps={{
-          name: 'FliyingKite',
-          color: 'primary',
-        }}
+        illustration={<div />}
         title="Title empty state"
         body="Lorem ipsum dolor sit amet consectetur."
         buttonProps={{ variant: 'contained', children: 'Label' }}
@@ -38,10 +32,7 @@ describe('EmptyState component test suite', () => {
     const func = jest.fn(() => console.log('Whoohoo!'));
     render(
       <EmptyState
-        illustrationProps={{
-          name: 'FliyingKite',
-          color: 'primary',
-        }}
+        illustration={<div />}
         title="Title empty state"
         body="Lorem ipsum dolor sit amet consectetur."
         buttonProps={{
