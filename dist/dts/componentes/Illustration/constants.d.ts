@@ -1,0 +1,46 @@
+import Microsites from './IllustrationSvgs/Microsites';
+import Confirmed from './IllustrationSvgs/Confirmed';
+import FliyingKite from './IllustrationSvgs/FlyingKite';
+import Globalization from './IllustrationSvgs/Globalization';
+import HotelBooking from './IllustrationSvgs/HotelBooking';
+import Journey from './IllustrationSvgs/Journey';
+import Nootebok from './IllustrationSvgs/Notebook';
+import OnlinePage from './IllustrationSvgs/OnlinePage';
+import Photo from './IllustrationSvgs/Photo';
+import Relaxation from './IllustrationSvgs/Relaxation';
+import RoadTrip from './IllustrationSvgs/RoadTrip';
+import SeeYouSoon from './IllustrationSvgs/SeeYouSoon';
+import SetUpWizard from './IllustrationSvgs/SetUpWizard';
+import Travelers from './IllustrationSvgs/Travelers';
+import Traveling from './IllustrationSvgs/Traveling';
+import Trip from './IllustrationSvgs/Trip';
+import NoResults from './IllustrationSvgs/NoResults';
+import PrintingInvoice from './IllustrationSvgs/PrintingInvoice';
+import Error500 from './IllustrationSvgs/Error500';
+export declare const illustrationsRenders: {
+  readonly Microsites: typeof Microsites;
+  readonly Confirmed: typeof Confirmed;
+  readonly FliyingKite: typeof FliyingKite;
+  readonly Globalization: typeof Globalization;
+  readonly HotelBooking: typeof HotelBooking;
+  readonly Journey: typeof Journey;
+  readonly Nootebok: typeof Nootebok;
+  readonly OnlinePage: typeof OnlinePage;
+  readonly Photo: typeof Photo;
+  readonly Relaxation: typeof Relaxation;
+  readonly RoadTrip: typeof RoadTrip;
+  readonly SeeYouSoon: typeof SeeYouSoon;
+  readonly SetUpWizard: typeof SetUpWizard;
+  readonly Travelers: typeof Travelers;
+  readonly Traveling: typeof Traveling;
+  readonly Trip: typeof Trip;
+  readonly NoResults: typeof NoResults;
+  readonly PrintingInvoice: typeof PrintingInvoice;
+  readonly Error500: typeof Error500;
+};
+export interface ISvgProps {
+  width?: number;
+  height?: number;
+  color?: string | 'primary' | 'secondary';
+}
+export declare type IllustrationsNames = keyof typeof illustrationsRenders;

@@ -5,13 +5,14 @@
     "target": "es5",
     "module": "esnext",
     "moduleResolution": "node",
-    "declaration": true, // add and output type defs file in the components folder
+    "declaration": true,
     "declarationDir": "components/dts",
     "emitDeclarationOnly": true,
     "sourceMap": true,
     "outDir": "./components",
     "strict": true,
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "skipLibCheck": true // Añadir esta opción para omitir la verificación de tipos en los archivos de declaración
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "index.d.ts"],
   "exclude": [
