@@ -1,0 +1,90 @@
+import React from 'react';
+import { styled } from '@mui/material';
+import { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
+import isBetween from 'dayjs/plugin/isBetween';
+import {
+  DateRangePickerDay,
+  DateRangePickerDayProps,
+} from '@mui/x-date-pickers-pro';
+import Tooltip from '../../../Tooltip';
+require('dayjs/locale/es');
+
+dayjs.extend(isBetween);
+
+interface PickersDayProps {
+  selectedDates: [Dayjs | null, Dayjs | null] | undefined,
+  pickersDayProps: DateRangePickerDayProps<Dayjs>,
+  blockedDays?: string[],
+}
+
+const StyledDateRangePickerDay = styled(DateRangePickerDay)(
+  ({
+    theme,
+    isHighlighting,
+    isStartOfHighlighting,
+    isEndOfHighlighting,
+    outsideCurrentMonth,
+  }) => ({
+    ...(!outsideCurrentMonth &&
+      isHighlighting && {
+        borderRadius: 0,
+        backgroundColor: 'rgba(0, 172, 193, 0.12)',
+        color: theme.palette.common.white,
+      }),
+    ...(isStartOfHighlighting && {
+      borderTopLeftRadius: '50%',
+      borderBottomLeftRadius: '50%',
+    }),
+    ...(isEndOfHighlighting && {
+      borderTopRightRadius: '50%',
+      borderBottomRightRadius: '50%',
+    }),
+  })
+) as React.ComponentType<DateRangePickerDayProps<Dayjs>>;
+
+const PickersDay = ({
+  selectedDates,
+  pickersDayProps,
+  blockedDays,
+}: PickersDayProps) => {
+  const { day, outsideCurrentMonth } = pickersDayProps;
+
+  const isInRange =
+    selectedDates &&
+    selectedDates[0] &&
+    selectedDates[1] &&
+    day.isBetween(selectedDates[0], selectedDates[1], 'day', '[]');
+
+  const stringifiedDate = day.toISOString().slice(0, 10);
+  const isBlocked = blockedDays?.includes(stringifiedDate);
+
+  if (!outsideCurrentMonth && isInRange) {
+    const nights = selectedDates[1]?.diff(selectedDates[0]!, 'day');
+    const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+
+    return (
+      <Tooltip
+        title={tooltipTitle}
+        arrow
+        placement="top"
+        sx={{
+          '& .MuiTooltip-tooltip': {
+            backgroundColor: 'rgba(251, 192, 45, 1)',
+            color: 'rgba(0, 0, 0, 0.87)',
+            padding: '0.5rem 1rem',
+          },
+          '& .MuiTooltip-arrow': {
+            color: 'rgba(251, 192, 45, 1)',
+          },
+        }}
+      >
+        <StyledDateRangePickerDay {...pickersDayProps} />
+      </Tooltip>
+    );
+  }
+
+  return <StyledDateRangePickerDay {...pickersDayProps} disabled={isBlocked} />;
+};
+
+export default PickersDay;
