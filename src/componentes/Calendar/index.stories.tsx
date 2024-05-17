@@ -18,6 +18,7 @@ const Template: ComponentStory<typeof Calendar> = ({
     startDate ? dayjs(startDate) : null,
     endDate ? dayjs(endDate) : null,
   ]);
+
   return (
     <Calendar
       {...args}
@@ -32,8 +33,8 @@ const Template: ComponentStory<typeof Calendar> = ({
 export const StandardCalendar = Template.bind({});
 StandardCalendar.args = {
   actions: ['clear', 'disabled', 'accept'],
-  startDate: dayjs('2022-09-25'),
-  endDate: dayjs('2022-09-30'),
+  startDate: null,
+  endDate: null,
 };
 
 export const CalendarWithSelectedDates = Template.bind({});
@@ -41,6 +42,7 @@ CalendarWithSelectedDates.args = {
   actions: ['clear', 'accept'],
   startDate: dayjs('2022-09-25'),
   endDate: dayjs('2022-09-30'),
+  dateRange: [dayjs('2022-09-25'), dayjs('2022-09-30')],
 };
 
 export const CalendarWithoutButtons = Template.bind({});

@@ -3,7 +3,7 @@ import ListMUI, { ListProps } from '@mui/material/List';
 import ListItem, { IItem } from './ListItem';
 import { Grid, styled } from '@mui/material';
 
-interface ILists extends Omit<ListProps, 'title'> {
+interface ILists extends Omit<ListProps, 'title' | 'content'> {
   content: IItem[];
   outlined?: boolean;
   title?: ReactNode | ReactElement;
