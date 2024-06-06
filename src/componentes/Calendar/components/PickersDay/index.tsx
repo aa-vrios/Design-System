@@ -19,29 +19,15 @@ interface PickersDayProps {
 }
 
 const StyledDateRangePickerDay = styled(DateRangePickerDay)(
-  ({
-    theme,
-    isHighlighting,
-    isStartOfHighlighting,
-    isEndOfHighlighting,
-    outsideCurrentMonth,
-  }) => ({
-    ...(!outsideCurrentMonth &&
-      isHighlighting && {
-        borderRadius: 0,
-        backgroundColor: 'rgba(0, 172, 193, 0.12)',
-        color: theme.palette.common.white,
-      }),
-    ...(isStartOfHighlighting && {
-      borderTopLeftRadius: '50%',
-      borderBottomLeftRadius: '50%',
-    }),
-    ...(isEndOfHighlighting && {
-      borderTopRightRadius: '50%',
-      borderBottomRightRadius: '50%',
-    }),
-  })
-) as React.ComponentType<DateRangePickerDayProps<Dayjs>>;
+  {
+    '& .MuiPickersDay-root.Mui-selected': {
+      backgroundColor: '#00ACC1',
+      color: '#ffffff',
+    },
+    '& .MuiPickersDay-root.Mui-selected:hover': {
+      backgroundColor: '#00ACC1',
+    },
+  }) as React.ComponentType<DateRangePickerDayProps<Dayjs>>;
 
 const PickersDay = ({
   selectedDates,
