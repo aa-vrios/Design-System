@@ -1,17 +1,49 @@
 import React from 'react';
-import { Ratings } from '../componentes';
-import { render } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
+import Ratings from '../componentes/Rating';
 
-describe('Rating', () => {
-  test('Stars rendering', () => {
-    const { container } = render(<Ratings value={5} />);
-    const item = container.querySelector('.MuiRating-root');
-    expect(item?.classList.contains('MuiRating-root')).toBe(true);
+describe('Ratings', () => {
+  it('renders correctly', () => {
+    render(<Ratings />);
+
+    expect(screen.getByLabelText('1 Star')).toBeInTheDocument();
   });
-  test('Read only rendering', () => {
-    const { container } = render(<Ratings value={5} readOnly />);
-    const item = container.querySelector('.MuiRating-readyOnly');
-    expect(item?.classList.contains('MuiRating-readyOnly')).toBe(true);
+
+  it('renders with default value', () => {
+    render(<Ratings defaultValue={2} />);
+
+    const ratingElement = screen.getByLabelText('2 Stars');
+    expect(ratingElement).toBeChecked();
+  });
+
+  it('calls onChange when a rating is selected', () => {
+    const handleChange = jest.fn();
+    render(<Ratings onChange={handleChange} />);
+
+    const ratingElement = screen.getByLabelText('3 Stars');
+    fireEvent.click(ratingElement);
+
+    expect(handleChange).toHaveBeenCalledTimes(1);
+    expect(handleChange).toHaveBeenCalledWith(expect.anything(), 3);
+  });
+
+  it('displays the correct rating value after a change', () => {
+    let value = 2;
+    const handleChange = jest.fn((event, newValue) => {
+      value = newValue;
+    });
+
+    const { rerender } = render(
+      <Ratings value={value} onChange={handleChange} />,
+    );
+
+    const ratingElement = screen.getByLabelText('4 Stars');
+    fireEvent.click(ratingElement);
+
+    rerender(<Ratings value={value} onChange={handleChange} />);
+
+    const updatedRatingElement = screen.getByLabelText('4 Stars');
+    expect(updatedRatingElement).toBeChecked();
   });
 });
