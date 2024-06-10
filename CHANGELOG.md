@@ -1,3 +1,16 @@
+# [2.32.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.31.2...v2.32.0) (2024-06-10)
+
+
+### Bug Fixes
+
+* **readme:** adding comment in readme ([dd4ec57](https://gitlab.com/aa-dev/demiurgo/commit/dd4ec57eea0c4d6f202a55c5444937c30bd65fc0))
+
+
+### Features
+
+* **calendar:** adding colors to pickers day ([0e35e8e](https://gitlab.com/aa-dev/demiurgo/commit/0e35e8e178cc579a5eedaaf2e68c276431422da7))
+* **calendar:** new calendar component version ([843927a](https://gitlab.com/aa-dev/demiurgo/commit/843927a06cbed6b6fc1fa714cf7359e2d424b4fc))
+
 # [2.31.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.30.0...v2.31.0) (2024-03-13)
 
 
