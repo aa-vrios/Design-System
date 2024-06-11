@@ -3,10 +3,7 @@ import { styled } from '@mui/material';
 import { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
-import {
-  DateRangePickerDay,
-  DateRangePickerDayProps,
-} from '@mui/x-date-pickers-pro';
+import { DateRangePickerDay, DateRangePickerDayProps } from '@mui/x-date-pickers-pro';
 import Tooltip from '../../../Tooltip';
 require('dayjs/locale/es');
 
@@ -45,10 +42,16 @@ const PickersDay = ({
   const stringifiedDate = day.toISOString().slice(0, 10);
   const isBlocked = blockedDays?.includes(stringifiedDate);
 
-  if (!outsideCurrentMonth && isInRange) {
-    const nights = selectedDates[1]?.diff(selectedDates[0]!, 'day');
-    const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+  const isFinalRangeSelected = selectedDates && selectedDates[0] && selectedDates[1];
+  const nights = isFinalRangeSelected
+    ? (selectedDates[1]?.diff(selectedDates[0], 'day') ?? 0)
+    : selectedDates && selectedDates[0]
+    ? day.diff(selectedDates[0], 'day')
+    : 0;
 
+  const tooltipTitle = nights > 0 ? `${nights} ${nights === 1 ? 'noche' : 'noches'}` : '';
+
+  if (!outsideCurrentMonth && (isInRange || (selectedDates && selectedDates[0] && !selectedDates[1] && day.isAfter(selectedDates[0], 'day')))) {
     return (
       <Tooltip
         title={tooltipTitle}
