@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 
-describe('Calendar Component', () => {
+describe('Calendar', () => {
   const renderCalendar = (props = {}) => {
     return render(
       <LocalizationProvider dateAdapter={AdapterDayjs}>
