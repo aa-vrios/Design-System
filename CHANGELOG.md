@@ -1,3 +1,11 @@
+## [2.32.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.0...v2.32.1) (2024-06-12)
+
+
+### Bug Fixes
+
+* **calendar:** some changes, improves and fixes ([591a1ae](https://gitlab.com/aa-dev/demiurgo/commit/591a1ae50e277ab2d7b2bbc93174f9bb6718ddc6))
+* **calendar:** some changes, improves and fixes ([3f262b7](https://gitlab.com/aa-dev/demiurgo/commit/3f262b7a2ff3d2af150c051b409c789b867c9990))
+
 # [2.32.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.31.2...v2.32.0) (2024-06-10)
 
 
