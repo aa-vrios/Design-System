@@ -17,10 +17,10 @@ import 'dayjs/locale/es';
 
 dayjs.extend(isBetween);
 
-LicenseInfo.setLicenseKey(process?.env?.REACT_APP_MUI_LICENSE_KEY || '');
+LicenseInfo.setLicenseKey(process?.env?.REACT_APP_CALENDAR_KEY || '');
 
 interface ICalendar {
-  actions?: Array<'clear' | 'accept' | 'cancel' | 'today'>;
+  actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
   startDate?: Dayjs | null;
   endDate?: Dayjs | null;
   blockedDays?: string[];

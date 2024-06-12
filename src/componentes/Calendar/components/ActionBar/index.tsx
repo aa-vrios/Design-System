@@ -7,7 +7,7 @@ import Typography from '../../../Typography';
 import Button from '../../../Button';
 
 interface IActions {
-  actions?: Array<'clear' | 'accept' | 'cancel' | 'today'>;
+  actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
   handleClose: (value: boolean) => void;
   startDate?: Dayjs | null;
   endDate?: Dayjs | null;
@@ -103,7 +103,8 @@ const ActionBar = ({
     clear: { label: 'Borrar', func: onClear },
     cancel: { label: 'Cancelar', func: handleCancel },
     accept: { label: 'Aplicar', func: handleAccept, name: 'accept' },
-    today: { label: 'Hoy', func: onSetToday }
+    today: { label: 'Hoy', func: onSetToday },
+    disabled: null,
   };
 
   const actionsArray = actions || [];
@@ -116,7 +117,7 @@ const ActionBar = ({
   return (
     <StyledGrid container>
       <Grid item md={9} lg={9} sm={9} xs={12}  alignItems="center">
-        {startDate !== null && endDate !== null && (
+        {startDate !== null && endDate !== null && !Number.isNaN(nights) && (
           <StyledDate>
             <Typography variant="subtitle1" fontSize="1rem" fontWeight={600}>
               {nights} {nights === 1 ? 'noche' : 'noches'}
