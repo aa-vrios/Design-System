@@ -30,7 +30,6 @@ interface ICalendar {
 
 const StyledContainer = styled(Paper)(
   ({ theme }) => `
-  width: 39rem;
   justify-content: center;
   border-radius: .5rem;
   box-shadow: ${theme.shadows[4]};
