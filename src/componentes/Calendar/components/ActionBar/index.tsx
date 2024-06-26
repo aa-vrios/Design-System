@@ -117,7 +117,7 @@ const ActionBar = ({
   return (
     <StyledGrid container>
       <Grid item md={9} lg={9} sm={9} xs={12}  alignItems="center">
-        {startDate !== null && endDate !== null && !Number.isNaN(nights) && (
+        {((startDate !== null && endDate !== null) && (!Number.isNaN(nights) && nights > 0 )) && (
           <StyledDate>
             <Typography variant="subtitle1" fontSize="1rem" fontWeight={600}>
               {nights} {nights === 1 ? 'noche' : 'noches'}
@@ -140,9 +140,9 @@ const ActionBar = ({
         lg={3} 
         sm={3} 
         xs={12} 
-        textAlign="end" 
         display="flex" 
         flexDirection={isMobile ? 'column' : 'row'}
+        justifyContent="flex-end"
         >
         {actionItems.map((action: any) => {
           if (action.name === 'accept') {
