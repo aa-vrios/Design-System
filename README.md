@@ -9,7 +9,7 @@ Librería de componentes de Alquiler Argentina para uso de otros repositorios.
 Así como el Demiurgo tomo pedasos de materia y armo lo que imaginaba, nosotros vamos a seguir su camino.
 La librería cuenta con diversos atomos y moleculas (Atomic design: https://bradfrost.com/blog/post/atomic-web-design/) reutilizables para los repositorios de Alquiler Argentina.
 
-### Components
+### Components list
 
 - Select
 - Alert
