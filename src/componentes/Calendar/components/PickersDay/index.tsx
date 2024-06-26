@@ -43,28 +43,31 @@ const PickersDay = ({
   const isBlocked = blockedDays?.includes(stringifiedDate);
 
   if (!outsideCurrentMonth && isInRange) {
-    const nights = selectedDates[1]?.diff(selectedDates[0]!, 'day');
-    const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+    const nights = selectedDates[1]?.diff(selectedDates[0], 'day');
+    
+    if (typeof nights === 'number' && !isNaN(nights) && nights > 0) {
+      const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
 
-    return (
-      <Tooltip
-        title={tooltipTitle}
-        arrow
-        placement="top"
-        sx={{
-          '& .MuiTooltip-tooltip': {
-            backgroundColor: 'rgba(251, 192, 45, 1)',
-            color: 'rgba(0, 0, 0, 0.87)',
-            padding: '0.5rem 1rem',
-          },
-          '& .MuiTooltip-arrow': {
-            color: 'rgba(251, 192, 45, 1)',
-          },
-        }}
-      >
-        <StyledDateRangePickerDay {...pickersDayProps} />
-      </Tooltip>
-    );
+      return (
+        <Tooltip
+          title={tooltipTitle}
+          arrow
+          placement="top"
+          sx={{
+            '& .MuiTooltip-tooltip': {
+              backgroundColor: 'rgba(251, 192, 45, 1)',
+              color: 'rgba(0, 0, 0, 0.87)',
+              padding: '0.5rem 1rem',
+            },
+            '& .MuiTooltip-arrow': {
+              color: 'rgba(251, 192, 45, 1)',
+            },
+          }}
+        >
+          <StyledDateRangePickerDay {...pickersDayProps} />
+        </Tooltip>
+      );
+    }
   }
 
   return <StyledDateRangePickerDay {...pickersDayProps} disabled={isBlocked} />;
