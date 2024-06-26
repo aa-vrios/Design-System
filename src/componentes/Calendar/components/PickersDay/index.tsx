@@ -42,16 +42,10 @@ const PickersDay = ({
   const stringifiedDate = day.toISOString().slice(0, 10);
   const isBlocked = blockedDays?.includes(stringifiedDate);
 
-  const isFinalRangeSelected = selectedDates && selectedDates[0] && selectedDates[1];
-  const nights = isFinalRangeSelected
-    ? (selectedDates[1]?.diff(selectedDates[0], 'day') ?? 0)
-    : selectedDates && selectedDates[0]
-    ? day.diff(selectedDates[0], 'day')
-    : 0;
+  if (!outsideCurrentMonth && isInRange) {
+    const nights = selectedDates[1]?.diff(selectedDates[0]!, 'day');
+    const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
 
-  const tooltipTitle = nights > 0 ? `${nights} ${nights === 1 ? 'noche' : 'noches'}` : '';
-
-  if (!outsideCurrentMonth && (isInRange || (selectedDates && selectedDates[0] && !selectedDates[1] && day.isAfter(selectedDates[0], 'day')))) {
     return (
       <Tooltip
         title={tooltipTitle}
