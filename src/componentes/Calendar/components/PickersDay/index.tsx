@@ -33,6 +33,8 @@ const PickersDay = ({
 }: PickersDayProps) => {
   const { day, outsideCurrentMonth } = pickersDayProps;
 
+  const isPast = day.isBefore(dayjs(), 'day');
+
   const isInRange =
     selectedDates &&
     selectedDates[0] &&
@@ -70,7 +72,7 @@ const PickersDay = ({
     }
   }
 
-  return <StyledDateRangePickerDay {...pickersDayProps} disabled={isBlocked} />;
+  return <StyledDateRangePickerDay {...pickersDayProps} disabled={isBlocked || isPast} />;
 };
 
 export default PickersDay;
