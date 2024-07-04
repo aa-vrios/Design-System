@@ -1,3 +1,10 @@
+# [2.33.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.5...v2.33.0) (2024-07-04)
+
+
+### Features
+
+* **snackbar:** snackbar component and story ([ac59851](https://gitlab.com/aa-dev/demiurgo/commit/ac5985178030154d44c288bc949aa6dfb8bc8c40))
+
 ## [2.32.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.4...v2.32.5) (2024-06-28)
 
 
