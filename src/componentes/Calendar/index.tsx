@@ -8,7 +8,6 @@ import {
   DateRange,
   DateRangeCalendar,
   DateRangePickerDayProps,
-  LicenseInfo,
 } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 import PickersDay from './components/PickersDay/index';
@@ -16,8 +15,6 @@ import ActionBar from './components/ActionBar/index';
 import 'dayjs/locale/es';
 
 dayjs.extend(isBetween);
-
-LicenseInfo.setLicenseKey(process?.env?.REACT_APP_CALENDAR_KEY || '');
 
 interface ICalendar {
   actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
