@@ -13,6 +13,7 @@ interface PickersDayProps {
   selectedDates: [Dayjs | null, Dayjs | null] | undefined,
   pickersDayProps: DateRangePickerDayProps<Dayjs>,
   blockedDays?: string[],
+  notDisablePast?: boolean,
 }
 
 const StyledDateRangePickerDay = styled(DateRangePickerDay)(
@@ -30,6 +31,7 @@ const PickersDay = ({
   selectedDates,
   pickersDayProps,
   blockedDays,
+  notDisablePast,
 }: PickersDayProps) => {
   const { day, outsideCurrentMonth } = pickersDayProps;
 
@@ -72,7 +74,7 @@ const PickersDay = ({
     }
   }
 
-  return <StyledDateRangePickerDay {...pickersDayProps} disabled={isBlocked || isPast} />;
+  return <StyledDateRangePickerDay {...pickersDayProps} disabled={notDisablePast ? false : isBlocked || isPast} />;
 };
 
 export default PickersDay;
