@@ -23,6 +23,7 @@ interface ICalendar {
   blockedDays?: string[];
   onChange?: (e: DateRange<Dayjs>) => void;
   handleClose: (value: boolean) => void;
+  notDisablePast?: boolean;
 }
 
 const StyledContainer = styled(Paper)(
@@ -41,6 +42,7 @@ export default function Calendar({
   endDate = null,
   onChange,
   handleClose,
+  notDisablePast,
 }: ICalendar) {
   const [currentMonth, setCurrentMonth] = useState(dayjs());
   const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null]>([
@@ -78,7 +80,6 @@ export default function Calendar({
             `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
           }
           disableHighlightToday
-          disablePast
           onChange={(newRange) => {
             setDateRange(newRange);
             onChange?.(newRange);
@@ -90,6 +91,7 @@ export default function Calendar({
                 selectedDates={dateRange}
                 pickersDayProps={dateRangeCalendarProps}
                 blockedDays={blockedDays}
+                notDisablePast={notDisablePast}
               />
             ),
             leftArrowIcon: () => (
