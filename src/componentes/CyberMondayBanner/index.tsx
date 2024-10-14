@@ -10,9 +10,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-//@ts-ignore
-import CyberMondayLogo from '../../images/cybermonday.svg';
+import CyberMondayLogo from './components/CyberMondayLogo';
 import Countdown from './components/Countdown';
 import { getBannerStyles } from '../../utils/getBannerStyles';
 
@@ -21,7 +19,7 @@ interface CyberMondayBannerProps {
   title: string;
   subtitle: string;
   date: Date;
-  subtitleCta: string;
+  subtitleCta?: string;
   cta: string;
   handleClose: () => void;
   handleCta: () => void;
@@ -55,7 +53,6 @@ const StyledSubtitle = styled(Typography)(`
 `);
 const StyledButton = styled(Button)(`
   font-family: 'Plus Jakarta Sans';
-  margin-top: 0.5rem;
   text-transform: none;
   color: rgba(0, 0, 0, 0.9);
   box-shadow: 0px 2px 1px 0px rgba(0,0,0,0.2);
@@ -72,11 +69,11 @@ const StyledCountContainer = styled(Box)(`
 const StyledClose = styled(IconButton)(
   ({ theme }) => `
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 0;
+  right: 0;
   z-index: 1;
   ${theme.breakpoints.down('sm')} {
-    right: -1rem;  
+    right: -2rem;  
   }
 `,
 );
@@ -98,7 +95,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
   return (
     <>
       {isMobile ? (
-        <Box>
+        <Box sx={{ position: 'relative' }}>
           <StyledContainer sx={{ background: colorBg, color: textColor }}>
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
@@ -124,12 +121,16 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
           </StyledContainer>
         </Box>
       ) : (
-        <Box sx={{ display: 'flex' }}>
+        <Box
+          sx={{ display: 'flex', width: 'fit-content', position: 'relative' }}
+        >
           <StyledContainer sx={{ background: colorBg, color: textColor }}>
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
             </StyledClose>
-            <img src={CyberMondayLogo} alt="cybermonday" />
+            <Box>
+              <CyberMondayLogo />
+            </Box>
             <Box sx={{ maxWidth: '36.8rem' }}>
               <StyledTitle>{title}</StyledTitle>
               <StyledSubtitle>{subtitle}</StyledSubtitle>
@@ -139,7 +140,11 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                 {subtitleCta}
               </StyledSubtitle>
               <StyledButton
-                sx={{ background: ctaBg, color: ctaColor }}
+                sx={{
+                  background: ctaBg,
+                  color: ctaColor,
+                  marginTop: subtitleCta ? '0.5rem' : '0',
+                }}
                 onClick={handleCta}
               >
                 {cta}
