@@ -1,3 +1,15 @@
+# [2.34.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.33.2...v2.34.0) (2024-10-14)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([a7d6eb3](https://gitlab.com/aa-dev/demiurgo/commit/a7d6eb391cc2877a87c7798ad14ac2d3e76ddd29))
+
+
+### Features
+
+* **banner:** new cybermonday banner ([dc24b0c](https://gitlab.com/aa-dev/demiurgo/commit/dc24b0c7a68658ce8086e9baef5c85754677a1ec))
+
 ## [2.33.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.33.1...v2.33.2) (2024-09-03)
 
 
