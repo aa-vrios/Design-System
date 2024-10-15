@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, styled, useMediaQuery, useTheme } from '@mui/material';
 import { getBannerStyles } from '../../../utils/getBannerStyles';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-//@ts-ignore
-import CyberMondayLogo from '../../../images/cybermonday.svg';
+import CyberMondayLogo from './CyberMondayLogo';
 import useCountdown from './useCountdown';
 
 interface CountdownProps {
@@ -70,7 +68,7 @@ const StyledText = styled(Box)`
   font-size: 0.75rem;
   font-weight: 400;
 `;
-const StyledImg = styled('img')(`
+const StyledImg = styled(Box)(`
     position: absolute;
     top: -0.7rem;
     left: -0.5rem;
@@ -84,7 +82,7 @@ const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
 
   return (
     <StyledContainer sx={{ backgroundColor: !isMobile ? countdownInherited : 'none', color: countdownColor }}>
-        { isMobile && <StyledImg src={CyberMondayLogo} alt="cybermonday" /> }
+        { isMobile && <StyledImg><CyberMondayLogo /></StyledImg> }
         <CountdownContainer sx={{ backgroundColor: countdownBg }}>
             <StyledColumn>
                 <StyledNumber>{timeLeft.days}</StyledNumber>
