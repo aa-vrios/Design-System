@@ -22,12 +22,12 @@ const CountdownContainer = styled(Box)(
     justify-content: center;
     gap: 0.25rem;
     height: 100%;
-    min-width: 21.25rem;
+    max-width: 21.25rem;
     border-radius: 0.5rem 0 0 0.5rem;
     ${theme.breakpoints.down('sm')} {
       border-radius: 0.5rem;
-      padding: 0.5rem 1rem 0.8rem 0;
-      margin: 0.5rem;
+      padding: 0.5rem 0.5rem 0.8rem 0;
+      margin: 1rem 0.5rem;
       justify-content: flex-end;
       gap: 0;
     }
@@ -64,14 +64,14 @@ const StyledDots = styled(Box)(
     }
 `,
 );
-const StyledText = styled(Box)`
+const StyledText = styled(Box)(`
   font-size: 0.75rem;
   font-weight: 400;
-`;
+`);
 const StyledImg = styled(Box)(`
-    position: absolute;
-    top: -0.7rem;
-    left: -0.5rem;
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
 `);
 
 const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
@@ -82,7 +82,7 @@ const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
 
   return (
     <StyledContainer sx={{ backgroundColor: !isMobile ? countdownInherited : 'none', color: countdownColor }}>
-        { isMobile && <StyledImg><CyberMondayLogo /></StyledImg> }
+        { isMobile && <StyledImg><CyberMondayLogo imgWidth="90" /></StyledImg> }
         <CountdownContainer sx={{ backgroundColor: countdownBg }}>
             <StyledColumn>
                 <StyledNumber>{timeLeft.days}</StyledNumber>

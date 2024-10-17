@@ -32,14 +32,16 @@ const StyledContainer = styled(Box)(
     flex-direction: row;
     align-items: center;
     gap: 1rem;
-    justify-content: flex-start;
+    justify-content: space-between;
     padding: 0.5rem 2rem;
-    min-height: 8.125rem;
+    height: 8.125rem;
+    width: fill-available;
+    overflow: hidden;
     ${theme.breakpoints.down('sm')} {
         flex-direction: column;
         justify-content: center;
         padding: 1rem;
-        width: 100%
+        height: 16.6rem;
     }
 `,
 );
@@ -56,7 +58,8 @@ const StyledButton = styled(Button)(`
   text-transform: none;
   color: rgba(0, 0, 0, 0.9);
   box-shadow: 0px 2px 1px 0px rgba(0,0,0,0.2);
-  min-width: 15rem;
+  min-width: 10rem;
+  width: 100%;
   min-height: 2.625rem;
   &:hover {
     background-color: #FDD835;
@@ -66,17 +69,19 @@ const StyledCountContainer = styled(Box)(`
   display: flex;
   width: 100%;
 `);
-const StyledClose = styled(IconButton)(
-  ({ theme }) => `
+const ButtonContainer = styled(Box)(`
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  max-width: 16rem;
+  text-align: right;
+`);
+const StyledClose = styled(IconButton)(`
   position: absolute;
   top: 0;
   right: 0;
   z-index: 1;
-  ${theme.breakpoints.down('sm')} {
-    right: -2rem;  
-  }
-`,
-);
+`);
 
 const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
   mode,
@@ -97,33 +102,33 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
       {isMobile ? (
         <Box sx={{ position: 'relative' }}>
           <StyledContainer sx={{ background: colorBg, color: textColor }}>
-            <StyledClose data-testid="close-button" onClick={handleClose}>
-              <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
-            </StyledClose>
-            <Box sx={{ maxWidth: '36.8rem' }}>
-              <StyledTitle>{title}</StyledTitle>
-              <StyledSubtitle>{subtitle}</StyledSubtitle>
-            </Box>
-            <StyledCountContainer>
-              <Countdown targetDate={date} mode={mode} />
-            </StyledCountContainer>
-            <Box textAlign={'center'}>
-              <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
-                {subtitleCta}
-              </StyledSubtitle>
-              <StyledButton
-                sx={{ background: ctaBg, color: ctaColor }}
-                onClick={handleCta}
-              >
-                {cta}
-              </StyledButton>
+            <Box sx={{ maxWidth: '19rem' }}>
+              <StyledClose data-testid="close-button" onClick={handleClose}>
+                <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
+              </StyledClose>
+              <Box sx={{ maxWidth: '36.8rem' }}>
+                <StyledTitle>{title}</StyledTitle>
+                <StyledSubtitle>{subtitle}</StyledSubtitle>
+              </Box>
+              <StyledCountContainer>
+                <Countdown targetDate={date} mode={mode} />
+              </StyledCountContainer>
+              <Box textAlign={'center'}>
+                <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
+                  {subtitleCta}
+                </StyledSubtitle>
+                <StyledButton
+                  sx={{ background: ctaBg, color: ctaColor }}
+                  onClick={handleCta}
+                >
+                  {cta}
+                </StyledButton>
+              </Box>
             </Box>
           </StyledContainer>
         </Box>
       ) : (
-        <Box
-          sx={{ display: 'flex', width: 'fit-content', position: 'relative' }}
-        >
+        <Box sx={{ display: 'flex', position: 'relative' }}>
           <StyledContainer sx={{ background: colorBg, color: textColor }}>
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
@@ -135,23 +140,23 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
               <StyledTitle>{title}</StyledTitle>
               <StyledSubtitle>{subtitle}</StyledSubtitle>
             </Box>
-            <Box textAlign={'right'}>
-              <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
-                {subtitleCta}
-              </StyledSubtitle>
-              <StyledButton
-                sx={{
-                  background: ctaBg,
-                  color: ctaColor,
-                  marginTop: subtitleCta ? '0.5rem' : '0',
-                }}
-                onClick={handleCta}
-              >
-                {cta}
-              </StyledButton>
-            </Box>
+            <ButtonContainer>
+              <StyledSubtitle>{subtitleCta}</StyledSubtitle>
+              <Box sx={{ maxWidth: '15rem', width: 'fill-available' }}>
+                <StyledButton
+                  sx={{
+                    background: ctaBg,
+                    color: ctaColor,
+                    marginTop: subtitleCta ? '0.5rem' : '0',
+                  }}
+                  onClick={handleCta}
+                >
+                  {cta}
+                </StyledButton>
+              </Box>
+            </ButtonContainer>
           </StyledContainer>
-          <Box>
+          <Box sx={{ maxWidth: '21.25rem', width: 'fill-available' }}>
             <Countdown targetDate={date} mode={mode} />
           </Box>
         </Box>
