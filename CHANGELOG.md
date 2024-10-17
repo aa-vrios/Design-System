@@ -1,3 +1,10 @@
+# [2.36.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.35.0...v2.36.0) (2024-10-17)
+
+
+### Features
+
+* **banner:** cybermonday banner ([101c770](https://gitlab.com/aa-dev/demiurgo/commit/101c77053fe78cf83a3810f1f27502e891f2f88f))
+
 # [2.35.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.34.0...v2.35.0) (2024-10-15)
 
 
