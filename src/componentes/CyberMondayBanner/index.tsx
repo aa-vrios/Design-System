@@ -20,9 +20,9 @@ interface CyberMondayBannerProps {
   subtitle: string;
   date: Date;
   subtitleCta?: string;
-  cta: string;
+  cta?: string;
   handleClose: () => void;
-  handleCta: () => void;
+  handleCta?: () => void;
 }
 
 const StyledContainer = styled(Box)(
@@ -117,12 +117,14 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                 <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
                   {subtitleCta}
                 </StyledSubtitle>
-                <StyledButton
-                  sx={{ background: ctaBg, color: ctaColor }}
-                  onClick={handleCta}
-                >
-                  {cta}
-                </StyledButton>
+                {cta && handleCta && (
+                  <StyledButton
+                    sx={{ background: ctaBg, color: ctaColor }}
+                    onClick={handleCta}
+                  >
+                    {cta}
+                  </StyledButton>
+                )}
               </Box>
             </Box>
           </StyledContainer>
@@ -142,18 +144,20 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             </Box>
             <ButtonContainer>
               <StyledSubtitle>{subtitleCta}</StyledSubtitle>
-              <Box sx={{ maxWidth: '15rem', width: 'fill-available' }}>
-                <StyledButton
-                  sx={{
-                    background: ctaBg,
-                    color: ctaColor,
-                    marginTop: subtitleCta ? '0.5rem' : '0',
-                  }}
-                  onClick={handleCta}
-                >
-                  {cta}
-                </StyledButton>
-              </Box>
+              {cta && handleCta && (
+                <Box sx={{ maxWidth: '15rem', width: 'fill-available' }}>
+                  <StyledButton
+                    sx={{
+                      background: ctaBg,
+                      color: ctaColor,
+                      marginTop: subtitleCta ? '0.5rem' : '0',
+                    }}
+                    onClick={handleCta}
+                  >
+                    {cta}
+                  </StyledButton>
+                </Box>
+              )}
             </ButtonContainer>
           </StyledContainer>
           <Box sx={{ maxWidth: '21.25rem', width: 'fill-available' }}>
