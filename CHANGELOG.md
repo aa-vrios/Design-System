@@ -1,3 +1,10 @@
+# [2.37.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.36.0...v2.37.0) (2024-10-24)
+
+
+### Features
+
+* **cybermondaybanner:** optional banner cta ([06f23e2](https://gitlab.com/aa-dev/demiurgo/commit/06f23e2e4551dbe702328fb76211ce9f56678292))
+
 # [2.36.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.35.0...v2.36.0) (2024-10-17)
 
 
