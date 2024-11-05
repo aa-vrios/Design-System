@@ -23,6 +23,7 @@ interface CyberMondayBannerProps {
   cta?: string;
   handleClose: () => void;
   handleCta?: () => void;
+  htmlAttributes?: React.ComponentPropsWithoutRef<typeof Button>;
 }
 
 const StyledContainer = styled(Box)(
@@ -92,6 +93,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
   cta,
   handleClose,
   handleCta,
+  htmlAttributes = {},
 }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -153,6 +155,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                       marginTop: subtitleCta ? '0.5rem' : '0',
                     }}
                     onClick={handleCta}
+                    {...htmlAttributes}
                   >
                     {cta}
                   </StyledButton>
