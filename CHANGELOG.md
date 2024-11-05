@@ -1,3 +1,10 @@
+# [2.38.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.37.0...v2.38.0) (2024-11-05)
+
+
+### Features
+
+* **cybermondaybanner:** add html attributes for gtm ([48f6644](https://gitlab.com/aa-dev/demiurgo/commit/48f66448bf24ebd868f2eb1a8fa4dfe4968a8362))
+
 # [2.37.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.36.0...v2.37.0) (2024-10-24)
 
 
