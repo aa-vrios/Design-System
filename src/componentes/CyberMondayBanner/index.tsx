@@ -123,6 +123,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                   <StyledButton
                     sx={{ background: ctaBg, color: ctaColor }}
                     onClick={handleCta}
+                    {...htmlAttributes}
                   >
                     {cta}
                   </StyledButton>
