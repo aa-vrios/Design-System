@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
-import { Paper, useTheme, styled, useMediaQuery } from '@mui/material';
+import {
+  Paper,
+  useTheme,
+  styled,
+  useMediaQuery,
+  Box,
+  Typography,
+} from '@mui/material';
 import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
 import {
   LocalizationProvider,
@@ -16,11 +23,17 @@ import 'dayjs/locale/es';
 
 dayjs.extend(isBetween);
 
+interface IDemandDay {
+  date: string;
+  status: 'high_demand' | 'medium_demand' | 'low_demand';
+}
+
 interface ICalendar {
   actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
   startDate?: Dayjs | null;
   endDate?: Dayjs | null;
   blockedDays?: string[];
+  demandDays?: IDemandDay[];
   onChange?: (e: DateRange<Dayjs>) => void;
   handleClose: (value: boolean) => void;
   notDisablePast?: boolean;
@@ -35,11 +48,50 @@ const StyledContainer = styled(Paper)(
 `,
 );
 
+const LegendContainer = styled(Box)`
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem;
+  gap: 0.4rem;
+`;
+
+const LegendItem = styled(Box)`
+  position: relative;
+  display: flex;
+  align-items: center;
+`;
+
+const LegendColor = styled(Box)(
+  ({ color }) => `
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.3rem;
+  background-color: ${color};
+`,
+);
+const StyledLegendText = styled(Typography)`
+  padding: 0.1rem 0.3rem;
+  font-size: 0.75rem;
+`;
+const StyledNote = styled(Typography)`
+  color: rgba(0, 0, 0, 0.6);
+`;
+
+const DEMAND_COLORS = {
+  high_demand: 'rgba(211, 47, 47, 0.12)',
+  medium_demand: 'rgba(237, 108, 2, 0.12)',
+  low_demand: 'rgba(46, 125, 50, 0.12)',
+};
+
 export default function Calendar({
   actions,
   blockedDays,
   startDate = null,
   endDate = null,
+  demandDays,
   onChange,
   handleClose,
   notDisablePast,
@@ -86,14 +138,23 @@ export default function Calendar({
           }}
           onMonthChange={handleMonthChange}
           slots={{
-            day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => (
-              <PickersDay
-                selectedDates={dateRange}
-                pickersDayProps={dateRangeCalendarProps}
-                blockedDays={blockedDays}
-                notDisablePast={notDisablePast}
-              />
-            ),
+            day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
+              const demandDay = demandDays?.find((day) =>
+                dayjs(day.date).isSame(dateRangeCalendarProps.day, 'date'),
+              );
+              const backgroundColor = demandDay
+                ? DEMAND_COLORS[demandDay.status]
+                : undefined;
+              return (
+                <PickersDay
+                  selectedDates={dateRange}
+                  pickersDayProps={dateRangeCalendarProps}
+                  blockedDays={blockedDays}
+                  notDisablePast={notDisablePast}
+                  demandColor={backgroundColor}
+                />
+              );
+            },
             leftArrowIcon: () => (
               <KeyboardArrowLeft
                 sx={{
@@ -110,6 +171,31 @@ export default function Calendar({
           sx={{ textTransform: 'capitalize' }}
           value={dateRange}
         />
+        {demandDays && (
+          <LegendContainer sx={{ flexDirection: isMobile ? 'column' : 'row' }}>
+            <Box display="flex" gap={0.5}>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.low_demand} />
+                <StyledLegendText variant="body2">
+                  Poco solicitado
+                </StyledLegendText>
+              </LegendItem>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.medium_demand} />
+                <StyledLegendText variant="body2">Normal</StyledLegendText>
+              </LegendItem>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.high_demand} />
+                <StyledLegendText variant="body2">
+                  Muy solicitado
+                </StyledLegendText>
+              </LegendItem>
+            </Box>
+            <StyledNote variant="caption">
+              Según la demanda de alojamientos
+            </StyledNote>
+          </LegendContainer>
+        )}
         <ActionBar
           startDate={dateRange[0]}
           endDate={dateRange[1]}
