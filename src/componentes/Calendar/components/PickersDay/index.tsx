@@ -14,10 +14,14 @@ interface PickersDayProps {
   pickersDayProps: DateRangePickerDayProps<Dayjs>,
   blockedDays?: string[],
   notDisablePast?: boolean,
+  demandColor?: string,
 }
 
-const StyledDateRangePickerDay = styled(DateRangePickerDay)(
-  {
+const StyledDateRangePickerDay = styled(DateRangePickerDay)<{ bgColor?: string }>(
+  ({ bgColor }) => ({
+    '& .MuiPickersDay-root.MuiDateRangePickerDay-dayOutsideRangeInterval': {
+      backgroundColor: bgColor || 'inherit',
+    },
     '& .MuiPickersDay-root.Mui-selected': {
       backgroundColor: '#00ACC1',
       color: '#ffffff',
@@ -25,13 +29,15 @@ const StyledDateRangePickerDay = styled(DateRangePickerDay)(
     '& .MuiPickersDay-root.Mui-selected:hover': {
       backgroundColor: '#00ACC1',
     },
-  }) as React.ComponentType<DateRangePickerDayProps<Dayjs>>;
+  }),
+  ) as React.ComponentType<DateRangePickerDayProps<Dayjs> & { bgColor?: string }>;
 
 const PickersDay = ({
   selectedDates,
   pickersDayProps,
   blockedDays,
   notDisablePast,
+  demandColor,
 }: PickersDayProps) => {
   const { day, outsideCurrentMonth } = pickersDayProps;
 
@@ -74,7 +80,7 @@ const PickersDay = ({
     }
   }
 
-  return <StyledDateRangePickerDay {...pickersDayProps} disabled={notDisablePast ? false : isBlocked || isPast} />;
+  return <StyledDateRangePickerDay {...pickersDayProps} bgColor={demandColor} disabled={notDisablePast ? false : isBlocked || isPast} />;
 };
 
 export default PickersDay;
