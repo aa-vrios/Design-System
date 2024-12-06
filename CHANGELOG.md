@@ -1,3 +1,11 @@
+# [2.39.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.38.0...v2.39.0) (2024-12-06)
+
+
+### Features
+
+* **banner:** set margin to listado page ([bfec2ee](https://gitlab.com/aa-dev/demiurgo/commit/bfec2eebf20e0cce76351f69197e79c51d3c4054))
+* **calendar:** demand calendar variant ([d2cac84](https://gitlab.com/aa-dev/demiurgo/commit/d2cac8422200d32c9727f0a1fa4a6d1ca7ee586d))
+
 # [2.38.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.37.0...v2.38.0) (2024-11-05)
 
 
