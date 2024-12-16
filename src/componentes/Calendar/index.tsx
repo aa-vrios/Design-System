@@ -37,6 +37,7 @@ interface ICalendar {
   onChange?: (e: DateRange<Dayjs>) => void;
   handleClose: (value: boolean) => void;
   notDisablePast?: boolean;
+  onMonthChange?: (newMonth: Dayjs) => void;
 }
 
 const StyledContainer = styled(Paper)(
@@ -81,9 +82,9 @@ const StyledNote = styled(Typography)`
 `;
 
 const DEMAND_COLORS = {
-  high_demand: 'rgba(211, 47, 47, 0.12)',
-  medium_demand: 'rgba(237, 108, 2, 0.12)',
-  low_demand: 'rgba(46, 125, 50, 0.12)',
+  high_demand: 'rgba(211, 47, 47, 0.3)',
+  medium_demand: 'rgba(237, 108, 2, 0.3)',
+  low_demand: 'rgba(46, 125, 50, 0.3)',
 };
 
 export default function Calendar({
@@ -95,6 +96,7 @@ export default function Calendar({
   onChange,
   handleClose,
   notDisablePast,
+  onMonthChange,
 }: ICalendar) {
   const [currentMonth, setCurrentMonth] = useState(dayjs());
   const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null]>([
@@ -105,6 +107,7 @@ export default function Calendar({
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleMonthChange = (newMonth: Dayjs) => {
+    onMonthChange?.(newMonth);
     setCurrentMonth(newMonth);
   };
 
