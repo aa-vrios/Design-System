@@ -1,3 +1,10 @@
+# [2.40.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.39.0...v2.40.0) (2024-12-17)
+
+
+### Features
+
+* **calendar:** add contrast + monthchange prop ([0e20016](https://gitlab.com/aa-dev/demiurgo/commit/0e200162f3faf96b06253547a23abb4fc7a354b7))
+
 # [2.39.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.38.0...v2.39.0) (2024-12-06)
 
 
