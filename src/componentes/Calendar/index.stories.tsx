@@ -1,5 +1,6 @@
 import { DateRange } from '@mui/x-date-pickers-pro';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { action } from '@storybook/addon-actions';
 import dayjs, { Dayjs } from 'dayjs';
 import React from 'react';
 import Calendar from '.';
@@ -105,4 +106,5 @@ CalendarWithDemandDays.args = {
   startDate: null,
   endDate: null,
   demandDays: mockDemandDays,
+  onMonthChange: action('onMonthChange'),
 };
