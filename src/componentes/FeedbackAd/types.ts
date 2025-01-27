@@ -11,6 +11,7 @@ export interface ISurveyData {
   version: string;
   free_text: string;
   listing_id: string;
+  listing_type?: string;
 }
 export interface IFeedback {
   score: number;
