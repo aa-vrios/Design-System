@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="131" failures="0" errors="0" time="131.548">
+  <testsuite name="ActionBar" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:07" time="18.502" tests="5">
+    <testcase classname="ActionBar should render the correct number of nights" name="ActionBar should render the correct number of nights" time="0.352">
+    </testcase>
+    <testcase classname="ActionBar should call onClear and handleClose when cancel is clicked" name="ActionBar should call onClear and handleClose when cancel is clicked" time="0.034">
+    </testcase>
+    <testcase classname="ActionBar should call onClear and handleClose when accept is clicked with the same start and end date" name="ActionBar should call onClear and handleClose when accept is clicked with the same start and end date" time="0.018">
+    </testcase>
+    <testcase classname="ActionBar should call handleClose when accept is clicked with different start and end dates" name="ActionBar should call handleClose when accept is clicked with different start and end dates" time="0.018">
+    </testcase>
+    <testcase classname="ActionBar should call onSetToday when &quot;Hoy&quot; button is clicked" name="ActionBar should call onSetToday when &quot;Hoy&quot; button is clicked" time="0.016">
+    </testcase>
+  </testsuite>
+  <testsuite name="PickersDay" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:07" time="18.76" tests="2">
+    <testcase classname="PickersDay should render a day within the selected range with tooltip" name="PickersDay should render a day within the selected range with tooltip" time="0.255">
+    </testcase>
+    <testcase classname="PickersDay should render a day outside the selected range without tooltip" name="PickersDay should render a day outside the selected range without tooltip" time="0.041">
+    </testcase>
+  </testsuite>
+  <testsuite name="CyberMondayBanner Component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:26" time="7.348" tests="3">
+    <testcase classname="CyberMondayBanner Component Displays the banner correctly with &quot;default&quot; mode" name="CyberMondayBanner Component Displays the banner correctly with &quot;default&quot; mode" time="0.391">
+    </testcase>
+    <testcase classname="CyberMondayBanner Component Displays the banner correctly with &quot;urgent&quot; mode" name="CyberMondayBanner Component Displays the banner correctly with &quot;urgent&quot; mode" time="0.108">
+    </testcase>
+    <testcase classname="CyberMondayBanner Component Calls the close function when the close button is clicked" name="CyberMondayBanner Component Calls the close function when the close button is clicked" time="0.041">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente IconWithText" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:26" time="15.241" tests="6">
+    <testcase classname="testeo de componente IconWithText el componente debería existir en el documento" name="testeo de componente IconWithText el componente debería existir en el documento" time="0.035">
+    </testcase>
+    <testcase classname="testeo de componente IconWithText el componente debería tener un icono" name="testeo de componente IconWithText el componente debería tener un icono" time="0.007">
+    </testcase>
+    <testcase classname="testeo de componente IconWithText el componente debería tener un elemento" name="testeo de componente IconWithText el componente debería tener un elemento" time="0.007">
+    </testcase>
+    <testcase classname="testeo de componente IconWithText el componente debería renderizar con el texto a la derecha del icono" name="testeo de componente IconWithText el componente debería renderizar con el texto a la derecha del icono" time="0.019">
+    </testcase>
+    <testcase classname="testeo de componente IconWithText el componente debería renderizar con el texto a la izquierda del icono" name="testeo de componente IconWithText el componente debería renderizar con el texto a la izquierda del icono" time="0.007">
+    </testcase>
+    <testcase classname="testeo de componente IconWithText el componente debería renderizar con el texto abajo del icono" name="testeo de componente IconWithText el componente debería renderizar con el texto abajo del icono" time="0.01">
+    </testcase>
+  </testsuite>
+  <testsuite name="content" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:07" time="34.408" tests="9">
+    <testcase classname="content Se renderiza el texto primary" name="content Se renderiza el texto primary" time="0.069">
+    </testcase>
+    <testcase classname="content Se renderiza el texto primary y secondary" name="content Se renderiza el texto primary y secondary" time="0.017">
+    </testcase>
+    <testcase classname="content Se renderiza el avatar" name="content Se renderiza el avatar" time="0.025">
+    </testcase>
+    <testcase classname="content Se renderiza el secondary icon" name="content Se renderiza el secondary icon" time="0.026">
+    </testcase>
+    <testcase classname="content Se renderiza el avatar y el secondary icon" name="content Se renderiza el avatar y el secondary icon" time="0.012">
+    </testcase>
+    <testcase classname="content it should render titulo" name="content it should render titulo" time="0.009">
+    </testcase>
+    <testcase classname="content it should only render avatar when primaryIcon and avatar are both passed as props" name="content it should only render avatar when primaryIcon and avatar are both passed as props" time="0.008">
+    </testcase>
+    <testcase classname="content it should render image avatar" name="content it should render image avatar" time="0.015">
+    </testcase>
+    <testcase classname="content it should render with prop outlined" name="content it should render with prop outlined" time="0.023">
+    </testcase>
+  </testsuite>
+  <testsuite name="Calendar" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:33" time="14.497" tests="4">
+    <testcase classname="Calendar renders Calendar component" name="Calendar renders Calendar component" time="1.116">
+    </testcase>
+    <testcase classname="Calendar handles date selection" name="Calendar handles date selection" time="1.046">
+    </testcase>
+    <testcase classname="Calendar clears date selection" name="Calendar clears date selection" time="1.129">
+    </testcase>
+    <testcase classname="Calendar handles month change" name="Calendar handles month change" time="1.45">
+    </testcase>
+  </testsuite>
+  <testsuite name="Link" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:41" time="7.771" tests="6">
+    <testcase classname="Link variantPrimaryUnderlineAlways" name="Link variantPrimaryUnderlineAlways" time="0.098">
+    </testcase>
+    <testcase classname="Link variantPrimaryUnderlineHover" name="Link variantPrimaryUnderlineHover" time="0.036">
+    </testcase>
+    <testcase classname="Link variantPrimaryUnderlineNone" name="Link variantPrimaryUnderlineNone" time="0.036">
+    </testcase>
+    <testcase classname="Link variantInheritUnderlineAlways" name="Link variantInheritUnderlineAlways" time="0.021">
+    </testcase>
+    <testcase classname="Link variantInheritUnderlineHover" name="Link variantInheritUnderlineHover" time="0.018">
+    </testcase>
+    <testcase classname="Link variantInheritUnderlineNone" name="Link variantInheritUnderlineNone" time="0.015">
+    </testcase>
+  </testsuite>
+  <testsuite name="Modal component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:41" time="8.827" tests="5">
+    <testcase classname="Modal component Modal standard" name="Modal component Modal standard" time="0.422">
+    </testcase>
+    <testcase classname="Dialog Extra Small Dialog" name="Dialog Extra Small Dialog" time="0.151">
+    </testcase>
+    <testcase classname="Dialog Small modal" name="Dialog Small modal" time="0.089">
+    </testcase>
+    <testcase classname="Dialog Medium modal" name="Dialog Medium modal" time="0.099">
+    </testcase>
+    <testcase classname="Dialog Large modal" name="Dialog Large modal" time="0.06">
+    </testcase>
+  </testsuite>
+  <testsuite name="Input component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:49" time="8.432" tests="6">
+    <testcase classname="Input component Todos los inputs son Outlined" name="Input component Todos los inputs son Outlined" time="0.466">
+    </testcase>
+    <testcase classname="Input component Se pone en rojo cuando hay error" name="Input component Se pone en rojo cuando hay error" time="0.058">
+    </testcase>
+    <testcase classname="Input component Muestra el Helper Text cuando hay error" name="Input component Muestra el Helper Text cuando hay error" time="0.045">
+    </testcase>
+    <testcase classname="Input component Label disabled" name="Input component Label disabled" time="0.101">
+    </testcase>
+    <testcase classname="Input component Value incorporado" name="Input component Value incorporado" time="0.035">
+    </testcase>
+    <testcase classname="Input component Muestra helper text cuando no hay error" name="Input component Muestra helper text cuando no hay error" time="0.044">
+    </testcase>
+  </testsuite>
+  <testsuite name="Breadcrums" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:48" time="10.715" tests="4">
+    <testcase classname="Breadcrums links separator &apos;-&apos;" name="Breadcrums links separator &apos;-&apos;" time="0.432">
+    </testcase>
+    <testcase classname="Breadcrums color Inherit" name="Breadcrums color Inherit" time="0.126">
+    </testcase>
+    <testcase classname="Breadcrums Link target _blank" name="Breadcrums Link target _blank" time="0.078">
+    </testcase>
+    <testcase classname="Breadcrums Link underline none" name="Breadcrums Link underline none" time="0.054">
+    </testcase>
+  </testsuite>
+  <testsuite name="Input de Codigo de Verificacion" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:50" time="8.905" tests="4">
+    <testcase classname="Input de Codigo de Verificacion El componente se renderiza sin values" name="Input de Codigo de Verificacion El componente se renderiza sin values" time="0.163">
+    </testcase>
+    <testcase classname="Input de Codigo de Verificacion Se renderiza con todos los values" name="Input de Codigo de Verificacion Se renderiza con todos los values" time="0.016">
+    </testcase>
+    <testcase classname="Input de Codigo de Verificacion Se renderiza con Error" name="Input de Codigo de Verificacion Se renderiza con Error" time="0.088">
+    </testcase>
+    <testcase classname="Input de Codigo de Verificacion Se renderiza disabled" name="Input de Codigo de Verificacion Se renderiza disabled" time="0.064">
+    </testcase>
+  </testsuite>
+  <testsuite name="EmptyState component test suite" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:58" time="7.248" tests="3">
+    <testcase classname="EmptyState component test suite It renders EmptyState" name="EmptyState component test suite It renders EmptyState" time="0.064">
+    </testcase>
+    <testcase classname="EmptyState component test suite It renders EmptyState with a button" name="EmptyState component test suite It renders EmptyState with a button" time="0.052">
+    </testcase>
+    <testcase classname="EmptyState component test suite It renders EmptyState with a button that has a callback" name="EmptyState component test suite It renders EmptyState with a button that has a callback" time="0.056">
+    </testcase>
+  </testsuite>
+  <testsuite name="ChipTest" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:58" time="8.078" tests="5">
+    <testcase classname="ChipTest Primary Color" name="ChipTest Primary Color" time="0.039">
+    </testcase>
+    <testcase classname="ChipTest Outlined variante" name="ChipTest Outlined variante" time="0.021">
+    </testcase>
+    <testcase classname="ChipTest Icon variante" name="ChipTest Icon variante" time="0.012">
+    </testcase>
+    <testcase classname="ChipTest Clickeable variante" name="ChipTest Clickeable variante" time="0.069">
+    </testcase>
+    <testcase classname="ChipTest Delete variante" name="ChipTest Delete variante" time="0.038">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente InputPassword" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:10:59" time="7.933" tests="3">
+    <testcase classname="testeo de componente InputPassword debería renderizar el componente InputPassword en el documento" name="testeo de componente InputPassword debería renderizar el componente InputPassword en el documento" time="0.172">
+    </testcase>
+    <testcase classname="testeo de componente InputPassword el componente InputPassword debería dar error" name="testeo de componente InputPassword el componente InputPassword debería dar error" time="0.026">
+    </testcase>
+    <testcase classname="testeo de componente InputPassword no debería renderizar el valor ingresado en InputPassword como type text, sino como password" name="testeo de componente InputPassword no debería renderizar el valor ingresado en InputPassword como type text, sino como password" time="0.029">
+    </testcase>
+  </testsuite>
+  <testsuite name="Ratings" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:06" time="1.411" tests="4">
+    <testcase classname="Ratings renders correctly" name="Ratings renders correctly" time="0.104">
+    </testcase>
+    <testcase classname="Ratings renders with default value" name="Ratings renders with default value" time="0.031">
+    </testcase>
+    <testcase classname="Ratings calls onChange when a rating is selected" name="Ratings calls onChange when a rating is selected" time="0.063">
+    </testcase>
+    <testcase classname="Ratings displays the correct rating value after a change" name="Ratings displays the correct rating value after a change" time="0.05">
+    </testcase>
+  </testsuite>
+  <testsuite name="Select Component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:06" time="2.161" tests="3">
+    <testcase classname="Select Component renders correctly" name="Select Component renders correctly" time="0.283">
+    </testcase>
+    <testcase classname="Select Component displays error message when error prop is true" name="Select Component displays error message when error prop is true" time="0.033">
+    </testcase>
+    <testcase classname="Select Component displays helper text" name="Select Component displays helper text" time="0.031">
+    </testcase>
+  </testsuite>
+  <testsuite name="BadgeAnuncio" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:07" time="1.517" tests="4">
+    <testcase classname="BadgeAnuncio renders BadgeAnuncio text" name="BadgeAnuncio renders BadgeAnuncio text" time="0.038">
+    </testcase>
+    <testcase classname="BadgeAnuncio render icon BadgeAnuncio" name="BadgeAnuncio render icon BadgeAnuncio" time="0.006">
+    </testcase>
+    <testcase classname="BadgeAnuncio render background BadgeAnuncio" name="BadgeAnuncio render background BadgeAnuncio" time="0.017">
+    </testcase>
+    <testcase classname="BadgeAnuncio render a small BadgeAnuncio" name="BadgeAnuncio render a small BadgeAnuncio" time="0.007">
+    </testcase>
+  </testsuite>
+  <testsuite name="InputButtonTest" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:07" time="7.536" tests="4">
+    <testcase classname="InputButtonTest Se muestra el boton contenido" name="InputButtonTest Se muestra el boton contenido" time="0.179">
+    </testcase>
+    <testcase classname="InputButtonTest Se muestra el boton outlined" name="InputButtonTest Se muestra el boton outlined" time="0.117">
+    </testcase>
+    <testcase classname="InputButtonTest Se muestra el boton contained disabled" name="InputButtonTest Se muestra el boton contained disabled" time="0.025">
+    </testcase>
+    <testcase classname="InputButtonTest Se muestra el boton outlined disabled" name="InputButtonTest Se muestra el boton outlined disabled" time="0.026">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo del componente Avatar" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:09" time="7.486" tests="4">
+    <testcase classname="testeo del componente Avatar debería renderizar el componente en el documento" name="testeo del componente Avatar debería renderizar el componente en el documento" time="0.222">
+    </testcase>
+    <testcase classname="testeo del componente Avatar el componente debería tener una variante" name="testeo del componente Avatar el componente debería tener una variante" time="0.03">
+    </testcase>
+    <testcase classname="testeo del componente Avatar el componente debería tener una imagen" name="testeo del componente Avatar el componente debería tener una imagen" time="0.016">
+    </testcase>
+    <testcase classname="testeo del componente Avatar el componente debería ser de un tamaño más pequeño" name="testeo del componente Avatar el componente debería ser de un tamaño más pequeño" time="0.022">
+    </testcase>
+  </testsuite>
+  <testsuite name="Divider" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:08" time="8.058" tests="3">
+    <testcase classname="Divider Se renderiza el componente vertical y fullWidth" name="Divider Se renderiza el componente vertical y fullWidth" time="0.046">
+    </testcase>
+    <testcase classname="Divider Se renderiza el componente horizontal y middle size" name="Divider Se renderiza el componente horizontal y middle size" time="0.008">
+    </testcase>
+    <testcase classname="Divider Se renderiza el componente horizontal e inset size" name="Divider Se renderiza el componente horizontal e inset size" time="0.007">
+    </testcase>
+  </testsuite>
+  <testsuite name="ButtonTest" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:16" time="9.115" tests="4">
+    <testcase classname="ButtonTest Contained Button" name="ButtonTest Contained Button" time="0.124">
+    </testcase>
+    <testcase classname="ButtonTest Outlined button" name="ButtonTest Outlined button" time="0.062">
+    </testcase>
+    <testcase classname="ButtonTest Contained Disabled button" name="ButtonTest Contained Disabled button" time="0.023">
+    </testcase>
+    <testcase classname="ButtonTest Outlained Disabled button" name="ButtonTest Outlained Disabled button" time="0.024">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Icon" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:16" time="9.609" tests="1">
+    <testcase classname="testeo de componente Icon Modal standard" name="testeo de componente Icon Modal standard" time="0.147">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente IconWithAnimatedText" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:15" time="11.094" tests="2">
+    <testcase classname="testeo de componente IconWithAnimatedText componente se renderiza" name="testeo de componente IconWithAnimatedText componente se renderiza" time="0.157">
+    </testcase>
+    <testcase classname="testeo de componente IconWithAnimatedText El texto aparece cuando se clickea una vez" name="testeo de componente IconWithAnimatedText El texto aparece cuando se clickea una vez" time="0.06">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo del componente BottonNavigation" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:26" time="6.734" tests="2">
+    <testcase classname="testeo del componente BottonNavigation debería renderizar el componente en el documento" name="testeo del componente BottonNavigation debería renderizar el componente en el documento" time="0.062">
+    </testcase>
+    <testcase classname="testeo del componente BottonNavigation debería mostrar la misma cantidad de hijos" name="testeo del componente BottonNavigation debería mostrar la misma cantidad de hijos" time="0.015">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente SelectPeople" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:26" time="7.963" tests="2">
+    <testcase classname="testeo de componente SelectPeople debería renderizar el componente SelectPeople en el documento" name="testeo de componente SelectPeople debería renderizar el componente SelectPeople en el documento" time="0.282">
+    </testcase>
+    <testcase classname="Testing typology text no render deberia no aparcer el texto de capacidad de personas" name="Testing typology text no render deberia no aparcer el texto de capacidad de personas" time="0.074">
+    </testcase>
+  </testsuite>
+  <testsuite name="Componente Snackbar" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:26" time="8.736" tests="2">
+    <testcase classname="Componente Snackbar Muestra snackbar Success" name="Componente Snackbar Muestra snackbar Success" time="0.079">
+    </testcase>
+    <testcase classname="Componente Snackbar Muestra snackbar Error" name="Componente Snackbar Muestra snackbar Error" time="0.025">
+    </testcase>
+  </testsuite>
+  <testsuite name="Componente Alert" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:33" time="6.997" tests="4">
+    <testcase classname="Componente Alert Alerta con severity Error" name="Componente Alert Alerta con severity Error" time="0.076">
+    </testcase>
+    <testcase classname="Componente Alert Alerta con severity Success" name="Componente Alert Alerta con severity Success" time="0.028">
+    </testcase>
+    <testcase classname="Componente Alert Alerta con variante Outlined" name="Componente Alert Alerta con variante Outlined" time="0.026">
+    </testcase>
+    <testcase classname="Componente Alert Alerta con variante Filled" name="Componente Alert Alerta con variante Filled" time="0.051">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Logo" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:34" time="8.102" tests="4">
+    <testcase classname="testeo de componente Logo debería renderizar el componente logo en el documento" name="testeo de componente Logo debería renderizar el componente logo en el documento" time="0.341">
+    </testcase>
+    <testcase classname="testeo de componente Logo debería renderizar el logo sin texto" name="testeo de componente Logo debería renderizar el logo sin texto" time="0.015">
+    </testcase>
+    <testcase classname="testeo de componente Logo debería renderizar el logo con el texto a la derecha" name="testeo de componente Logo debería renderizar el logo con el texto a la derecha" time="0.017">
+    </testcase>
+    <testcase classname="testeo de componente Logo debería renderizar el logo con el texto por debajo" name="testeo de componente Logo debería renderizar el logo con el texto por debajo" time="0.023">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Icon" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:34" time="7.809" tests="3">
+    <testcase classname="testeo de componente Icon debería renderizar el Icon con el tamaño default" name="testeo de componente Icon debería renderizar el Icon con el tamaño default" time="0.018">
+    </testcase>
+    <testcase classname="testeo de componente Icon debería renderizar el Icon large" name="testeo de componente Icon debería renderizar el Icon large" time="0.003">
+    </testcase>
+    <testcase classname="testeo de componente Icon debería renderizar el componente con color primary" name="testeo de componente Icon debería renderizar el componente con color primary" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite name="Typography" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:40" time="9.59" tests="3">
+    <testcase classname="Typography Default: Text appears" name="Typography Default: Text appears" time="0.044">
+    </testcase>
+    <testcase classname="Typography Variant h1" name="Typography Variant h1" time="0.045">
+    </testcase>
+    <testcase classname="Typography Align left" name="Typography Align left" time="0.012">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo del componente Accordion" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:42" time="7.628" tests="1">
+    <testcase classname="testeo del componente Accordion debería renderizar el componente en el documento" name="testeo del componente Accordion debería renderizar el componente en el documento" time="0.165">
+    </testcase>
+  </testsuite>
+  <testsuite name="Valoraciones Test" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:42" time="8.658" tests="2">
+    <testcase classname="Valoraciones Test Valoracion Promedio" name="Valoraciones Test Valoracion Promedio" time="0.169">
+    </testcase>
+    <testcase classname="Valoraciones Test Valoracion Link" name="Valoraciones Test Valoracion Link" time="0.057">
+    </testcase>
+  </testsuite>
+  <testsuite name="Tooltip component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:50" time="1.948" tests="1">
+    <testcase classname="Tooltip component should show the tooltip when hovering over the child element" name="Tooltip component should show the tooltip when hovering over the child element" time="0.102">
+    </testcase>
+  </testsuite>
+  <testsuite name="Componente CardList" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:51" time="2.212" tests="1">
+    <testcase classname="Componente CardList Renderizar CardList" name="Componente CardList Renderizar CardList" time="0.058">
+    </testcase>
+  </testsuite>
+  <testsuite name="Progress component test" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:53" time="1.035" tests="2">
+    <testcase classname="Progress component test Component renderizes" name="Progress component test Component renderizes" time="0.083">
+    </testcase>
+    <testcase classname="Progress component test Selecting shape prop &quot;linear&quot;" name="Progress component test Selecting shape prop &quot;linear&quot;" time="0.031">
+    </testcase>
+  </testsuite>
+  <testsuite name="ThermomeTest" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:49" time="7.262" tests="2">
+    <testcase classname="ThermomeTest Debería renderizar el componente Thermometer en el documento" name="ThermomeTest Debería renderizar el componente Thermometer en el documento" time="0.096">
+    </testcase>
+    <testcase classname="ThermomeTest Debería renderizar el componente ThermometerDissabled en el documento" name="ThermomeTest Debería renderizar el componente ThermometerDissabled en el documento" time="0.031">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Drawer" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:52" time="9.05" tests="1">
+    <testcase classname="testeo de componente Drawer el componente debería existir en el documento y recibir children" name="testeo de componente Drawer el componente debería existir en el documento y recibir children" time="0.124">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente ButtonGroup" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:54" time="8.825" tests="1">
+    <testcase classname="testeo de componente ButtonGroup debería renderizar el componente grid en el documento" name="testeo de componente ButtonGroup debería renderizar el componente grid en el documento" time="0.079">
+    </testcase>
+  </testsuite>
+  <testsuite name="Modal component" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:11:57" time="9.174" tests="1">
+    <testcase classname="Modal component Modal standard" name="Modal component Modal standard" time="0.064">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Switch" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:12:01" time="7.591" tests="1">
+    <testcase classname="testeo de componente Switch debería renderizar el componente Switch en el documento" name="testeo de componente Switch debería renderizar el componente Switch en el documento" time="0.105">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Slider" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:12:03" time="6.566" tests="1">
+    <testcase classname="testeo de componente Slider debería renderizar el componente Slider en el documento" name="testeo de componente Slider debería renderizar el componente Slider en el documento" time="0.069">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo del componente Pagination" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:12:06" time="6.737" tests="1">
+    <testcase classname="testeo del componente Pagination debería renderizar el componente en el documento" name="testeo del componente Pagination debería renderizar el componente en el documento" time="0.132">
+    </testcase>
+  </testsuite>
+  <testsuite name="MediaPlaceholderImage component test" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:12:08" time="6.55" tests="1">
+    <testcase classname="MediaPlaceholderImage component test Component renderizes" name="MediaPlaceholderImage component test Component renderizes" time="0.087">
+    </testcase>
+  </testsuite>
+  <testsuite name="testeo de componente Grid" errors="0" failures="0" skipped="0" timestamp="2024-12-12T03:12:10" time="7.307" tests="1">
+    <testcase classname="testeo de componente Grid debería renderizar el componente grid en el documento" name="testeo de componente Grid debería renderizar el componente grid en el documento" time="0.025">
+    </testcase>
+  </testsuite>
+</testsuites>
