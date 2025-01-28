@@ -49,3 +49,4 @@ export {
   BadgeTypes as BADGE_TYPES,
 } from './BadgeAnuncio';
 export { default as CardItem } from './CardItem';
+export { default as NumberPoll } from './NumberPoll';

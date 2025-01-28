@@ -1,5 +1,5 @@
 import React from 'react';
-import NumberPoll from './NumberPoll';
+import NumberPoll from '.';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 
 export default {
