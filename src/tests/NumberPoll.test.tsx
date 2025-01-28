@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import NumberPoll from '../componentes/NumberPoll/NumberPoll';
+import NumberPoll from '../componentes/NumberPoll';
 
 describe('NumberPoll', () => {
   const mockHandleScore = jest.fn();
