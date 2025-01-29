@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { IFeedbackData, ISurveyData } from '../types';
+import { IFeedbackData, ISurveyData, IUser, IUserSurveyData } from '../types';
 
 type UserId = {
   gid: string;
@@ -24,7 +24,7 @@ function isFeedbackModalClosed() {
 
 const useFeedbackAd = (
   reference: string,
-  submitSurvey: (data: ISurveyData) => Promise<void>,
+  userSurveyData: IUserSurveyData,
   updateFeedback?: (data: IFeedbackData) => Promise<void>,
 ) => {
   const [visible, setVisible] = useState(false);
@@ -36,21 +36,16 @@ const useFeedbackAd = (
   const cookieName = `isModalFeedbackAdClosed_${reference}`;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const storedUserId =
-    typeof window !== 'undefined' ? localStorage.getItem('userId') : null;
-  const userId = storedUserId ? (JSON.parse(storedUserId) as UserId) : null;
-
+  const { urlSurvey, type, version, listing_id, listing_type, user } =
+    userSurveyData;
   const surveyData: ISurveyData = {
-    type: 'listing_details',
+    type,
     score: selected,
-    user: {
-      id: userId?.gid || '',
-      email: userId?.email || '',
-      type: userId?.type as 'tourist' | 'partner' | 'lead' | 'admin',
-    },
-    version: process.env.NEXT_PUBLIC_DEPLOY_VERSION || '',
+    user,
+    version,
     free_text: messageValue,
-    listing_id: reference,
+    listing_id,
+    ...(listing_type && { listing_type }),
   };
 
   useEffect(() => {
@@ -92,6 +87,20 @@ const useFeedbackAd = (
       setError(true);
     } else {
       setNextScreen(true);
+    }
+  };
+
+  const submitSurvey = async (data: ISurveyData) => {
+    try {
+      await fetch(urlSurvey, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+    } catch (error) {
+      console.error('Error submitting survey:', error);
     }
   };
 
