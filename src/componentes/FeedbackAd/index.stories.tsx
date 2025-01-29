@@ -1,11 +1,21 @@
 import React from 'react';
 import { Meta, ComponentStory } from '@storybook/react';
 import FeedbackAd from './index';
-import { IFeedbackData, ISurveyData } from './types';
+import { IFeedbackData, IUser, IUserSurveyData } from './types';
 
-const mockSubmitSurvey = async (data: ISurveyData) => {
-  console.log('Mock submitSurvey called with data:', data);
-  return Promise.resolve();
+const mockUser: IUser = {
+  id: 'GA1.1.286405047.17344525680',
+  email: 'pablo@gmail.com',
+  type: 'partner',
+};
+
+const mockUserSurveyData: IUserSurveyData = {
+  urlSurvey: '/api/survey',
+  type: 'new_property',
+  user: mockUser,
+  version: 'V.19 V4',
+  listing_id: 'ls22',
+  listing_type: 'SIC',
 };
 
 const mockUpdateFeedback = async (data: IFeedbackData) => {
@@ -31,6 +41,6 @@ Default.args = {
   cta: 'Siguiente',
   ctaBg: 'rgba(0, 172, 193, 1)',
   reference: '93939',
-  submitSurvey: mockSubmitSurvey,
+  userSurveyData: mockUserSurveyData,
   updateFeedback: mockUpdateFeedback,
 };

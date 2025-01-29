@@ -4,6 +4,14 @@ export interface IUser {
   email?: string;
   type: UserType;
 }
+export interface IUserSurveyData {
+  urlSurvey: string;
+  type: string;
+  user: IUser;
+  version: string;
+  listing_id: string;
+  listing_type?: string;
+}
 export interface ISurveyData {
   type: string;
   score: number;

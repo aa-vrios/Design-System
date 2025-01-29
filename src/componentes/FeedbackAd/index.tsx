@@ -11,7 +11,7 @@ import useFeedbackAd from './hook/useFeedbackAd';
 import FeedbackAdHeader from './components/FeedbackAdHeader';
 import FeedbackAdContent from './components/FeedbackAdContent';
 import FeedbackAdFooter from './components/FeedbackAdFooter';
-import { IFeedbackData, ISurveyData } from './types';
+import { IFeedbackData, IUserSurveyData } from './types';
 
 const StyledContainer = styled(Box)`
   display: flex;
@@ -37,7 +37,7 @@ interface IFeedbackAd {
   copy: string;
   cta: string;
   ctaBg?: string;
-  submitSurvey: (data: ISurveyData) => Promise<void>;
+  userSurveyData: IUserSurveyData;
   updateFeedback?: (data: IFeedbackData) => Promise<void>;
 }
 
@@ -46,7 +46,7 @@ const FeedbackAd = ({
   copy,
   cta,
   ctaBg,
-  submitSurvey,
+  userSurveyData,
   updateFeedback,
 }: IFeedbackAd) => {
   const theme = useTheme();
@@ -64,15 +64,15 @@ const FeedbackAd = ({
     handleChange,
     handleClose,
     isSubmitting,
-  } = useFeedbackAd(reference || '', submitSurvey, updateFeedback);
+  } = useFeedbackAd(reference || '', userSurveyData, updateFeedback);
 
   if (!visible) return null;
 
   if (finish)
     return (
       <StyledContainer
-        width={isMobile ? 'calc(100vw - 2rem)' : '18.5rem'}
-        height={'1.5rem'}
+        width={isMobile ? 'calc(100vw - 3rem)' : '20.5rem'}
+        height={'3.6rem'}
       >
         <FeedbackAdHeader
           title="¡Gracias por tu respuesta!"
@@ -83,8 +83,8 @@ const FeedbackAd = ({
 
   return (
     <StyledContainer
-      width={isMobile ? 'calc(100vw - 2rem)' : '18.5rem'}
-      height={!nextScreen ? '12.34rem' : '13.375rem'}
+      width={isMobile ? 'calc(100vw - 3rem)' : '20.5rem'}
+      height={!nextScreen ? '14.34rem' : '15.375rem'}
     >
       <FeedbackAdHeader
         title={nextScreen ? 'Comentario adicional' : copy}

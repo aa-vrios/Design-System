@@ -6,6 +6,7 @@ const StyledButton = styled(Button)`
   text-transform: capitalize;
   font-size: 0.8125rem;
   font-weight: 600;
+  color: white;
 `;
 
 const FeedbackAdFooter = ({

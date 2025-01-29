@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import FeedbackAd from '../componentes/FeedbackAd';
 import useFeedbackAd from '../componentes/FeedbackAd/hook/useFeedbackAd';
+import { IUser, IUserSurveyData } from '../componentes/FeedbackAd/types';
 
 jest.mock('../componentes/FeedbackAd/hook/useFeedbackAd', () => ({
   __esModule: true,
@@ -23,7 +24,19 @@ jest.mock('../componentes/FeedbackAd/hook/useFeedbackAd', () => ({
 }));
 
 describe('FeedbackAd', () => {
-  const mockSubmitSurvey = jest.fn();
+  const mockUser: IUser = {
+    id: 'GA1.1.286405047.17344525680',
+    email: 'pablo@gmail.com',
+    type: 'partner',
+  };
+  const mockUserSurveyData: IUserSurveyData = {
+    urlSurvey: '/api/survey',
+    type: 'new_property',
+    user: mockUser,
+    version: 'V.19 V4',
+    listing_id: 'ls22',
+    listing_type: 'SIC',
+  };
   const mockUpdateFeedback = jest.fn();
 
   const defaultProps = {
@@ -31,7 +44,7 @@ describe('FeedbackAd', () => {
     copy: '¿Qué te pareció?',
     cta: 'Enviar',
     ctaBg: '#00ACC1',
-    submitSurvey: mockSubmitSurvey,
+    userSurveyData: mockUserSurveyData,
     updateFeedback: mockUpdateFeedback,
   };
 
