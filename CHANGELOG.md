@@ -1,3 +1,11 @@
+# [2.43.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.42.0...v2.43.0) (2025-01-29)
+
+
+### Features
+
+* **feedbackad:** feedbackad component ([2166f3f](https://gitlab.com/aa-dev/demiurgo/commit/2166f3fd7c2736b1552f91950e97acefa2c59e9e))
+* **feedbackad:** feedbackad component ([b4f3126](https://gitlab.com/aa-dev/demiurgo/commit/b4f31267a76ee2be4b9d29b079978653d48241d0))
+
 # [2.42.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.41.0...v2.42.0) (2025-01-28)
 
 
