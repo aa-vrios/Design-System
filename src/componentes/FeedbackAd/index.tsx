@@ -71,8 +71,8 @@ const FeedbackAd = ({
   if (finish)
     return (
       <StyledContainer
-        width={isMobile ? 'calc(100vw - 2rem)' : '18.5rem'}
-        height={'1.5rem'}
+        width={isMobile ? 'calc(100vw - 3rem)' : '20.5rem'}
+        height={'3.6rem'}
       >
         <FeedbackAdHeader
           title="¡Gracias por tu respuesta!"
@@ -83,8 +83,8 @@ const FeedbackAd = ({
 
   return (
     <StyledContainer
-      width={isMobile ? 'calc(100vw - 2rem)' : '18.5rem'}
-      height={!nextScreen ? '12.34rem' : '13.375rem'}
+      width={isMobile ? 'calc(100vw - 3rem)' : '20.5rem'}
+      height={!nextScreen ? '14.34rem' : '15.375rem'}
     >
       <FeedbackAdHeader
         title={nextScreen ? 'Comentario adicional' : copy}
