@@ -9,7 +9,7 @@ describe('NumberPoll', () => {
   it('renders the component correctly', () => {
     render(
       <NumberPoll
-        text="Puntuá del 1 al 10"
+        text="Puntuá del 0 al 10"
         score={null}
         handleScore={mockHandleScore}
       />,
@@ -17,9 +17,9 @@ describe('NumberPoll', () => {
 
     expect(screen.getByTestId('number-poll-container')).toBeInTheDocument();
     expect(screen.getByTestId('number-poll-title')).toHaveTextContent(
-      'Puntuá del 1 al 10',
+      'Puntuá del 0 al 10',
     );
-    expect(screen.getAllByRole('button')).toHaveLength(10);
+    expect(screen.getAllByRole('button')).toHaveLength(11);
     expect(screen.getByTestId('number-poll-low-label')).toHaveTextContent(
       'Poco probable',
     );
@@ -31,7 +31,7 @@ describe('NumberPoll', () => {
   it('calls handleScore when a button is clicked', () => {
     render(
       <NumberPoll
-        text="Puntuá del 1 al 10"
+        text="Puntuá del 0 al 10"
         score={null}
         handleScore={mockHandleScore}
       />,
@@ -46,7 +46,7 @@ describe('NumberPoll', () => {
   it('highlights the selected button', () => {
     render(
       <NumberPoll
-        text="Puntuá del 1 al 10"
+        text="Puntuá del 0 al 10"
         score={5}
         handleScore={mockHandleScore}
       />,
@@ -59,7 +59,7 @@ describe('NumberPoll', () => {
   it('displays an error message when error is true and no score is selected', () => {
     render(
       <NumberPoll
-        text="Puntuá del 1 al 10"
+        text="Puntuá del 0 al 10"
         score={null}
         error={true}
         handleScore={mockHandleScore}
@@ -74,7 +74,7 @@ describe('NumberPoll', () => {
   it('does not display an error message when a score is selected', () => {
     render(
       <NumberPoll
-        text="Puntuá del 1 al 10"
+        text="Puntuá del 0 al 10"
         score={5}
         error={true}
         handleScore={mockHandleScore}
