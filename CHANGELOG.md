@@ -1,3 +1,10 @@
+## [2.44.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.0...v2.44.1) (2025-01-30)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([63ba501](https://gitlab.com/aa-dev/demiurgo/commit/63ba501d68baad688fc9fd8859ca2b2647021b39))
+
 # [2.44.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.43.0...v2.44.0) (2025-01-30)
 
 
