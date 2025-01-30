@@ -1,3 +1,16 @@
+# [2.44.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.43.0...v2.44.0) (2025-01-30)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([b2487bb](https://gitlab.com/aa-dev/demiurgo/commit/b2487bbfc952ce609b215fba47c3cf55a3faafe1))
+* **calendar:** fixing bugs in action bar ([2cb0b3f](https://gitlab.com/aa-dev/demiurgo/commit/2cb0b3f64e71ea9d72040a714495f989d52d966f))
+
+
+### Features
+
+* **survey:** suvey data type ([b1e3675](https://gitlab.com/aa-dev/demiurgo/commit/b1e3675701a69e2bfe9998c31b778fc66459bb9d))
+
 # [2.43.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.42.0...v2.43.0) (2025-01-29)
 
 
