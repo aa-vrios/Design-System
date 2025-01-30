@@ -92,18 +92,18 @@ const NumberPoll = ({
         role="radiogroup"
         aria-label="Calificación del 1 al 10"
       >
-        {Array.from({ length: 10 }, (_, index) => (
+        {Array.from({ length: 11 }, (_, index) => (
           <StyledRoundedButton
-            key={index + 1}
+            key={index}
             onClick={() => {
-              handleScore(index + 1);
+              handleScore(index);
             }}
-            selected={score === index + 1}
-            aria-pressed={score === index + 1}
-            aria-label={`Selecciona ${index + 1}`}
-            data-testid={`number-poll-button-${index + 1}`}
+            selected={score === index}
+            aria-pressed={score === index}
+            aria-label={`Selecciona ${index}`}
+            data-testid={`number-poll-button-${index}`}
           >
-            <StyledButtonNumber>{index + 1}</StyledButtonNumber>
+            <StyledButtonNumber>{index}</StyledButtonNumber>
           </StyledRoundedButton>
         ))}
       </Box>
@@ -119,11 +119,13 @@ const NumberPoll = ({
           {isMobile ? '10 - Muy probable' : 'Muy probable'}
         </StyledProbability>
       </Box>
-      {hasError && (
-        <StyledError role="alert" data-testid="number-poll-error">
-          Selecciona una opción
-        </StyledError>
-      )}
+      <Box minHeight="1.5rem">
+        {hasError && (
+          <StyledError role="alert" data-testid="number-poll-error">
+            Selecciona una opción
+          </StyledError>
+        )}
+      </Box>
     </StyledNumberPollContainer>
   );
 };
