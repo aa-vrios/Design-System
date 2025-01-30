@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import { Box, Typography, styled } from '@mui/material';
 import Button from '../Button';
 import useIsMobile from '../../hooks/useIsMobile';
@@ -25,6 +25,7 @@ const StyledTitle = styled(Typography)`
   font-weight: 700;
   line-height: 2rem;
   text-align: center;
+  margin-bottom: 1.5rem;
 `;
 
 const StyledRoundedButton = styled(Button)<{ selected: boolean }>`
@@ -37,9 +38,7 @@ const StyledRoundedButton = styled(Button)<{ selected: boolean }>`
   min-width: 0;
   width: 2.75rem;
   &:hover {
-    background-color: #00acc1;
-    color: #ffffff;
-    border: none;
+    background-color: ${(props) => (props.selected ? '#00acc1' : ' #0000001f')};
   }
 `;
 
