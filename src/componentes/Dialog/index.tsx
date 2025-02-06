@@ -39,7 +39,7 @@ const StyledDialog = styled(DialogMUI)<IStyledDialog>(
 
 const StyledTitle = styled(DialogTitle)(
   ({ theme }) => `
-    font-family: 'Plus Jakarta Sans';
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.25rem;
