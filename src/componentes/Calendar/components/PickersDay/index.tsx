@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { styled } from '@mui/material';
 import { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
@@ -30,7 +30,7 @@ const StyledDateRangePickerDay = styled(DateRangePickerDay)<{ bgColor?: string }
       backgroundColor: '#00ACC1',
     },
   }),
-  ) as React.ComponentType<DateRangePickerDayProps<Dayjs> & { bgColor?: string }>;
+) as React.ComponentType<DateRangePickerDayProps<Dayjs> & { bgColor?: string }>;
 
 const PickersDay = ({
   selectedDates,
@@ -42,45 +42,51 @@ const PickersDay = ({
   const { day, outsideCurrentMonth } = pickersDayProps;
 
   const isPast = day.isBefore(dayjs(), 'day');
-
-  const isInRange =
-    selectedDates &&
-    selectedDates[0] &&
-    selectedDates[1] &&
-    day.isBetween(selectedDates[0], selectedDates[1], 'day', '[]');
-
   const stringifiedDate = day.toISOString().slice(0, 10);
   const isBlocked = blockedDays?.includes(stringifiedDate);
 
-  if (!outsideCurrentMonth && isInRange) {
-    const nights = selectedDates[1]?.diff(selectedDates[0], 'day');
-    
-    if (typeof nights === 'number' && !isNaN(nights) && nights > 0) {
-      const tooltipTitle = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+  const tooltipTitle = useMemo(() => {
+    if (!selectedDates || selectedDates[0] === null || selectedDates[1] === null) return null;
 
-      return (
-        <Tooltip
-          title={tooltipTitle}
-          arrow
-          placement="top"
-          sx={{
-            '& .MuiTooltip-tooltip': {
-              backgroundColor: 'rgba(251, 192, 45, 1)',
-              color: 'rgba(0, 0, 0, 0.87)',
-              padding: '0.5rem 1rem',
-            },
-            '& .MuiTooltip-arrow': {
-              color: 'rgba(251, 192, 45, 1)',
-            },
-          }}
-        >
-          <StyledDateRangePickerDay {...pickersDayProps} />
-        </Tooltip>
-      );
+    const isInRange = day.isBetween(selectedDates[0], selectedDates[1], 'day', '[]');
+    if (outsideCurrentMonth || !isInRange) return null;
+
+    const nights = selectedDates[1]?.diff(selectedDates[0], 'day');
+    if (typeof nights === 'number' && !isNaN(nights) && nights > 0) {
+      return `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
     }
+    return null;
+  }, [selectedDates, day, outsideCurrentMonth]);
+  
+  if (tooltipTitle) {
+    return (
+      <Tooltip
+        title={tooltipTitle}
+        arrow
+        placement="top"
+        sx={{
+          '& .MuiTooltip-tooltip': {
+            backgroundColor: 'rgba(251, 192, 45, 1)',
+            color: 'rgba(0, 0, 0, 0.87)',
+            padding: '0.5rem 1rem',
+          },
+          '& .MuiTooltip-arrow': {
+            color: 'rgba(251, 192, 45, 1)',
+          },
+        }}
+      >
+        <StyledDateRangePickerDay {...pickersDayProps} />
+      </Tooltip>
+    );
   }
 
-  return <StyledDateRangePickerDay {...pickersDayProps} bgColor={demandColor} disabled={notDisablePast ? false : isBlocked || isPast} />;
+  return (
+    <StyledDateRangePickerDay
+      {...pickersDayProps}
+      bgColor={demandColor}
+      disabled={notDisablePast ? false : isBlocked || isPast}
+    />
+  );
 };
 
-export default PickersDay;
+export default React.memo(PickersDay);

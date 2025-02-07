@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
 import {
@@ -106,10 +106,14 @@ export default function Calendar({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const handleMonthChange = (newMonth: Dayjs) => {
-    onMonthChange?.(newMonth);
-    setCurrentMonth(newMonth);
-  };
+  const handleMonthChange = useCallback(
+    (newMonth: Dayjs) => {
+      if (newMonth.isSame(currentMonth, 'month')) return;
+      onMonthChange?.(newMonth);
+      setCurrentMonth(newMonth);
+    },
+    [currentMonth, onMonthChange],
+  );
 
   const onClear = () => {
     setDateRange([null, null]);
@@ -121,6 +125,14 @@ export default function Calendar({
   };
 
   const CalendarContainer = isMobile ? 'div' : StyledContainer;
+
+  const handleDateChange = useCallback(
+    (newRange: DateRange<Dayjs>) => {
+      setDateRange(newRange);
+      onChange?.(newRange);
+    },
+    [dateRange, onChange],
+  );
 
   return (
     <LocalizationProvider
@@ -135,10 +147,7 @@ export default function Calendar({
             `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
           }
           disableHighlightToday
-          onChange={(newRange) => {
-            setDateRange(newRange);
-            onChange?.(newRange);
-          }}
+          onChange={handleDateChange}
           onMonthChange={handleMonthChange}
           slots={{
             day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
