@@ -1,3 +1,15 @@
+## [2.44.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.1...v2.44.2) (2025-02-10)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([2a19af5](https://gitlab.com/aa-dev/demiurgo/commit/2a19af54cfb6e879819cf47d1cbdb0b74b2a50f4))
+
+
+### Performance Improvements
+
+* **calendar:** day picker INP optimization ([3561f8e](https://gitlab.com/aa-dev/demiurgo/commit/3561f8e17e94f1239c25b067feb5ce3240dba8a2))
+
 ## [2.44.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.0...v2.44.1) (2025-01-30)
 
 
