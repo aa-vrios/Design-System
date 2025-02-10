@@ -50,3 +50,4 @@ export {
 } from './BadgeAnuncio';
 export { default as CardItem } from './CardItem';
 export { default as NumberPoll } from './NumberPoll';
+export { default as Dialog } from './Dialog';
