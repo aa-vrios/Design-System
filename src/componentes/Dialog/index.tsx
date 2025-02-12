@@ -82,7 +82,7 @@ const Dialog = ({
       <StyledCloseButton aria-label="Cerrar diálogo" onClick={onClose}>
         <Close />
       </StyledCloseButton>
-      <DialogContent dividers id="dialog-content">
+      <DialogContent dividers id="dialog-content" sx={{ overflowX: 'hidden' }}>
         {children}
       </DialogContent>
       <DialogActions sx={{ padding: '1rem 1.5rem' }}>
