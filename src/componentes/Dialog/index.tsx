@@ -52,10 +52,10 @@ const StyledTitle = styled(DialogTitle)(
 );
 
 const StyledCloseButton = styled(IconButton)`
-  color: #0000008a;
+  color: rgba(0, 0, 0, 0.541);
   padding: 0;
   position: absolute;
-  right: 0;
+  right: 1.5rem;
   top: 1rem;
 `;
 
@@ -82,10 +82,10 @@ const Dialog = ({
       <StyledCloseButton aria-label="Cerrar diálogo" onClick={onClose}>
         <Close />
       </StyledCloseButton>
-      <DialogContent dividers id="dialog-content">
+      <DialogContent dividers id="dialog-content" sx={{ overflowX: 'hidden' }}>
         {children}
       </DialogContent>
-      <DialogActions>
+      <DialogActions sx={{ padding: '1rem 1.5rem' }}>
         {actions?.map((action, index) => (
           <div key={index}>{action}</div>
         ))}
