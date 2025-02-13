@@ -40,7 +40,7 @@ const FeedbackAdContent = ({
         </Box>
       ) : (
         <>
-          <Box display="flex" justifyContent="start" gap="1.875rem">
+          <Box display="flex" gap="1rem" justifyContent="space-around">
           {icons.map(({ Component, score }, index) => (
             <FeedbackAdIcon
               key={index}
