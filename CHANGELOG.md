@@ -1,3 +1,10 @@
+## [2.44.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.3...v2.44.4) (2025-02-13)
+
+
+### Bug Fixes
+
+* readme change ([88924b2](https://gitlab.com/aa-dev/demiurgo/commit/88924b21d1098e968d4653dc3c3bb43d032a5496))
+
 ## [2.44.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.2...v2.44.3) (2025-02-12)
 
 
