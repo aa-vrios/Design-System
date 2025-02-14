@@ -36,6 +36,7 @@ La librería cuenta con diversos atomos y moleculas (Atomic design: https://brad
 - CyberMondayBanner
 - NumberPoll
 - Dialog
+- Survey
 
 ## Storybook
 
