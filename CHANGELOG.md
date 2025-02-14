@@ -1,3 +1,13 @@
+## [2.44.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.4...v2.44.5) (2025-02-14)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([17023db](https://gitlab.com/aa-dev/demiurgo/commit/17023db428563e4fd23c36f518db33687cf7f919))
+* **feedbackad:** icon aligment fix ([5ffa7c1](https://gitlab.com/aa-dev/demiurgo/commit/5ffa7c1b9f2cde7cd5694b59be24f356477ae06d))
+* **feedbackad:** tab change ([be0d2cf](https://gitlab.com/aa-dev/demiurgo/commit/be0d2cfe987f1f1506adf85458a808bddb7dcee2))
+* readme change ([2f19291](https://gitlab.com/aa-dev/demiurgo/commit/2f19291517a23556a5f9d49fa11494c3b45e8dff))
+
 ## [2.44.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.3...v2.44.4) (2025-02-13)
 
 
