@@ -41,7 +41,7 @@ const FeedbackAdContent = ({
       ) : (
         <>
           <Box display="flex" gap="1rem" justifyContent="space-around">
-          {icons.map(({ Component, score }, index) => (
+            {icons.map(({ Component, score }, index) => (
             <FeedbackAdIcon
               key={index}
               testid={`select-icon-${index}`}
