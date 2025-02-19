@@ -29,6 +29,7 @@ export default {
   parameters: {
     layout: 'centered',
   },
+  tags: ['autodocs'],
 } as Meta<typeof FeedbackAd>;
 
 const Template: ComponentStory<typeof FeedbackAd> = (args) => (
