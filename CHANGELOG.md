@@ -1,3 +1,10 @@
+# [2.45.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.5...v2.45.0) (2025-02-20)
+
+
+### Features
+
+* **suveymodal:** add surveymodal on demiurgo ([efe449e](https://gitlab.com/aa-dev/demiurgo/commit/efe449ed727e2d438036d3034d0bc53233d724d3))
+
 ## [2.44.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.4...v2.44.5) (2025-02-14)
 
 

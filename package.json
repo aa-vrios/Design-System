@@ -1,6 +1,6 @@
 {
   "name": "@alquiler-argentina/demiurgo",
-  "version": "2.44.5",
+  "version": "2.45.0",
   "description": "Colección de componentes de React siguiendo la guía de estilos de Alquiler Argentina",
   "main": "./components/index.js",
   "types": "./components/index.d.ts",
