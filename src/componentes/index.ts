@@ -51,4 +51,5 @@ export {
 export { default as CardItem } from './CardItem';
 export { default as NumberPoll } from './NumberPoll';
 export { default as Dialog } from './Dialog';
+export { default as SurveyModal } from './SurveyModal';
 export { default as SnackBar } from './Snackbar';
