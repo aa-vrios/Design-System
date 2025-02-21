@@ -182,7 +182,14 @@ const SurveyModal = ({
               ':hover': { backgroundColor: '#00ACC1' },
             }}
           >
-            {nextScreen ? 'Enviar' : 'Siguiente'}
+            <Typography
+              fontWeight={600}
+              fontSize="0.813rem"
+              textTransform="capitalize"
+              fontFamily="Plus Jakarta Sans"
+            >
+              {buttonText}
+            </Typography>
           </Button>
         </Box>
       ) : (
