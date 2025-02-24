@@ -52,3 +52,10 @@ MobileDialog.args = {
   ...props,
   size: 'mobile',
 };
+
+export const LoaindgDialog = Template.bind({});
+LoaindgDialog.args = {
+  ...props,
+  size: 'medium',
+  loading: true,
+};

@@ -44,4 +44,11 @@ describe('Dialog', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  test('renders Spinner when loading is true', () => {
+    render(<Dialog {...defaultProps} loading />);
+
+    expect(screen.queryByRole('status')).toBeInTheDocument();
+    expect(screen.getByLabelText('Cargando...')).toBeInTheDocument();
+  });
 });

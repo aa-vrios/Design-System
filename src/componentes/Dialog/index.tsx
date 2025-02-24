@@ -1,4 +1,10 @@
-import React, { ReactElement, ReactNode } from 'react';
+import React, {
+  ReactElement,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   Dialog as DialogMUI,
   DialogActions,
@@ -6,12 +12,15 @@ import {
   DialogTitle,
   IconButton,
   styled,
+  CircularProgress,
+  Box,
 } from '@mui/material';
 import Close from '@mui/icons-material/Close';
 
 interface IDialog {
   actions?: ReactElement[];
   children: ReactNode;
+  loading?: boolean;
   size?: 'mobile' | 'small' | 'medium' | 'large';
   open: boolean;
   onClose: VoidFunction;
@@ -62,11 +71,23 @@ const StyledCloseButton = styled(IconButton)`
 const Dialog = ({
   actions,
   children,
+  loading,
   open = true,
   size = 'medium',
   title,
   onClose,
 }: IDialog) => {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [contentHeight, setContentHeight] = useState<number | undefined>(
+    undefined,
+  );
+
+  useEffect(() => {
+    if (contentRef.current && !loading) {
+      setContentHeight(contentRef.current.clientHeight);
+    }
+  }, [loading, open, children]);
+
   return (
     <StyledDialog
       aria-labelledby="dialog-title"
@@ -76,20 +97,44 @@ const Dialog = ({
       role="dialog"
       size={size}
     >
-      <StyledTitle id="dialog-title" p="1.5rem">
-        {title}
-      </StyledTitle>
-      <StyledCloseButton aria-label="Cerrar diálogo" onClick={onClose}>
-        <Close />
-      </StyledCloseButton>
-      <DialogContent dividers id="dialog-content" sx={{ overflowX: 'hidden' }}>
-        {children}
-      </DialogContent>
-      <DialogActions sx={{ padding: '1rem 1.5rem' }}>
-        {actions?.map((action, index) => (
-          <div key={index}>{action}</div>
-        ))}
-      </DialogActions>
+      {loading ? (
+        <Box
+          aria-busy="true"
+          aria-live="polite"
+          alignItems="center"
+          display="flex"
+          height={contentHeight ? `${contentHeight}px` : '26.25rem'}
+          justifyContent="center"
+          role="status"
+        >
+          <CircularProgress
+            sx={{ color: '#00ACC1' }}
+            aria-label="Cargando..."
+          />
+        </Box>
+      ) : (
+        <>
+          <StyledTitle id="dialog-title" p="1.5rem">
+            {title}
+          </StyledTitle>
+          <StyledCloseButton aria-label="Cerrar diálogo" onClick={onClose}>
+            <Close />
+          </StyledCloseButton>
+          <DialogContent
+            dividers
+            id="dialog-content"
+            sx={{ overflowX: 'hidden' }}
+            ref={contentRef}
+          >
+            {children}
+          </DialogContent>
+          <DialogActions sx={{ padding: '1rem 1.5rem' }}>
+            {actions?.map((action, index) => (
+              <div key={index}>{action}</div>
+            ))}
+          </DialogActions>
+        </>
+      )}
     </StyledDialog>
   );
 };
