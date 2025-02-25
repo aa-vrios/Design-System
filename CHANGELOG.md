@@ -1,3 +1,10 @@
+# [2.46.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.2...v2.46.0) (2025-02-25)
+
+
+### Features
+
+* **fileupload:** new component file uploader ([95c9481](https://gitlab.com/aa-dev/demiurgo/commit/95c9481459d1524f8b458683c199b86f809c88b8))
+
 ## [2.45.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.1...v2.45.2) (2025-02-24)
 
 
