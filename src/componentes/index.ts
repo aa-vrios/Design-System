@@ -24,6 +24,7 @@ export { default as Ratings } from './Rating';
 export { default as Progress } from './Progress';
 export { default as Icon } from './Icon';
 export { default as Grid } from './Grid';
+export { default as FileUpload } from './FileUpload';
 export {
   default as Divider,
   SIZE as SIZE_DIVIDER,
