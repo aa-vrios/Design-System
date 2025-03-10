@@ -1,3 +1,10 @@
+## [2.46.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.1...v2.46.2) (2025-03-10)
+
+
+### Bug Fixes
+
+* **fileuplod:** css style change ([7922936](https://gitlab.com/aa-dev/demiurgo/commit/79229362b683676b499a4283a25c9604ee99c030))
+
 # [2.46.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.2...v2.46.0) (2025-02-25)
 
 
