@@ -64,7 +64,7 @@ const FileCard = styled(Card)(({ theme }) => ({
   alignItems: 'center',
   marginBottom: '0.75rem',
   padding: '1rem',
-  boxShadow: theme.shadows[2],
+  boxShadow: theme.shadows[1],
 }));
 
 const FileUpload = ({
