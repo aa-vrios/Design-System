@@ -187,6 +187,7 @@ const SurveyModal = ({
               fontSize="0.813rem"
               textTransform="capitalize"
               fontFamily="Plus Jakarta Sans"
+              color="#FFFFFF"
             >
               {buttonText}
             </Typography>
@@ -212,6 +213,7 @@ const SurveyModal = ({
               fontSize="0.813rem"
               textTransform="capitalize"
               fontFamily="Plus Jakarta Sans"
+              color="#FFFFFF"
             >
               {buttonText}
             </Typography>
