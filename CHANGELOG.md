@@ -1,3 +1,11 @@
+## [2.46.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.2...v2.46.3) (2025-03-12)
+
+
+### Bug Fixes
+
+* **survey-modal:** fix survey-modal color ([388413a](https://gitlab.com/aa-dev/demiurgo/commit/388413ab73b51470a941497c6754d00b61b8eec8))
+* **survey:** survey modal fix ([75dec95](https://gitlab.com/aa-dev/demiurgo/commit/75dec953978591d6c71d0e068f679404e40a3938))
+
 ## [2.46.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.1...v2.46.2) (2025-03-10)
 
 
