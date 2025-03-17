@@ -1,3 +1,10 @@
+## [2.46.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.3...v2.46.4) (2025-03-17)
+
+
+### Bug Fixes
+
+* **fileupload:** duplicated uploaded file fix ([e39f9f1](https://gitlab.com/aa-dev/demiurgo/commit/e39f9f1753a26887f2255d2e214fd2152e2753fe))
+
 ## [2.46.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.2...v2.46.3) (2025-03-12)
 
 
