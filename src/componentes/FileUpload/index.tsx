@@ -7,15 +7,14 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import CircularProgressWithLabel from './components/CircularProgressWithLabel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
-interface IFileData {
+export interface IFileData {
   file: File;
   name: string;
   size: number;
   progress: number;
   error?: string;
 }
-
-interface IFileUploadProps {
+export interface IFileUploadProps {
   files: IFileData[];
   setFiles: React.Dispatch<React.SetStateAction<IFileData[]>>;
   maxSize?: number;
@@ -99,9 +98,13 @@ const FileUpload = ({
           file,
           error: 'Comprobante no válido',
         });
+        return false;
+      }
+      if (alreadyExists) {
+        return false;
       }
 
-      return isValidType && isValidSize && !alreadyExists;
+      return true;
     });
 
     const formattedFiles = validFiles.map((file) => ({
@@ -111,27 +114,22 @@ const FileUpload = ({
       progress: 0,
     }));
 
-    if (invalidFiles.length > 0) {
-      setFiles((prev) => {
-        const updatedFiles = [
-          ...prev,
-          ...formattedFiles,
-          ...invalidFiles.map(({ file, error }) => ({
-            file,
-            name: file.name,
-            size: file.size,
-            progress: 0,
-            error,
-          })),
-        ];
-
-        if (onFileChange) onFileChange(updatedFiles);
-        return updatedFiles;
-      });
-    }
-
     setFiles((prev) => {
-      const updatedFiles = [...prev, ...formattedFiles];
+      const updatedFiles = [
+        ...prev,
+        ...formattedFiles.filter(
+          (file) =>
+            !prev.some((existingFile) => existingFile.name === file.name),
+        ),
+        ...invalidFiles.map(({ file, error }) => ({
+          file,
+          name: file.name,
+          size: file.size,
+          progress: 0,
+          error,
+        })),
+      ];
+
       if (onFileChange) onFileChange(updatedFiles);
       return updatedFiles;
     });
@@ -210,7 +208,7 @@ const FileUpload = ({
             )}
             {showFileSize && !error && (
               <Typography variant="body2" color="rgba(0, 0, 0, 0.6)">
-                {!error && progress !== 100
+                {progress !== 100
                   ? `${Math.round(size / 1024)} kb • Adjuntando`
                   : `${Math.round(size / 1024)} kb • Completado`}
               </Typography>
