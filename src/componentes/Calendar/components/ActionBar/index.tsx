@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Dayjs } from 'dayjs';
 import { Box, useTheme, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -85,7 +85,12 @@ const ActionBar = ({
 }: IActions) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const nights = startDate && endDate ? endDate.diff(startDate, 'day') : 0;
+  const nights = useMemo(
+    () => startDate && endDate ? endDate.diff(startDate, 'day') : 0, 
+    [startDate, endDate]
+  );
+
+  const [debouncedNights, setDebouncedNights] = useState(nights);
 
   const handleAccept = () => {
     if (startDate === endDate) {
@@ -114,13 +119,23 @@ const ActionBar = ({
     return action ? action : null;
   }).filter(Boolean);
 
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedNights(nights);
+    }, 300);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [nights]);
+
   return (
     <StyledGrid container>
       <Grid item md={9} lg={9} sm={9} xs={12}  alignItems="center">
-        {((startDate !== null && endDate !== null) && (!Number.isNaN(nights) && nights > 0 )) && (
+        {((startDate !== null && endDate !== null) && (!Number.isNaN(debouncedNights) && debouncedNights > 0 )) && (
           <StyledDate>
             <Typography variant="subtitle1" fontSize="1rem" fontWeight={600}>
-              {nights} {nights === 1 ? 'noche' : 'noches'}
+              {debouncedNights} {debouncedNights === 1 ? 'noche' : 'noches'}
             </Typography>
             <Typography
               variant="body1"
