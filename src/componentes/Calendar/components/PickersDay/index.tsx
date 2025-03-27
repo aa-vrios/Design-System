@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { styled } from '@mui/material';
 import { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
@@ -9,35 +8,42 @@ require('dayjs/locale/es');
 
 dayjs.extend(isBetween);
 
+interface IDemandDay {
+  date: string;
+  status: 'high_demand' | 'medium_demand' | 'low_demand';
+}
+
 interface PickersDayProps {
   selectedDates: [Dayjs | null, Dayjs | null] | undefined,
   pickersDayProps: DateRangePickerDayProps<Dayjs>,
   blockedDays?: string[],
   notDisablePast?: boolean,
-  demandColor?: string,
+  demandDays?: IDemandDay[],
 }
 
-const StyledDateRangePickerDay = styled(DateRangePickerDay)<{ bgColor?: string }>(
-  ({ bgColor }) => ({
-    '& .MuiPickersDay-root.MuiDateRangePickerDay-dayOutsideRangeInterval': {
-      backgroundColor: bgColor || 'inherit',
-    },
-    '& .MuiPickersDay-root.Mui-selected': {
-      backgroundColor: '#00ACC1',
-      color: '#ffffff',
-    },
-    '& .MuiPickersDay-root.Mui-selected:hover': {
-      backgroundColor: '#00ACC1',
-    },
-  }),
-) as React.ComponentType<DateRangePickerDayProps<Dayjs> & { bgColor?: string }>;
+const DEMAND_COLORS = {
+  high_demand: 'rgba(211, 47, 47, 0.3)',
+  medium_demand: 'rgba(237, 108, 2, 0.3)',
+  low_demand: 'rgba(46, 125, 50, 0.3)',
+};
+
+const tooltipStyles = {
+  '& .MuiTooltip-tooltip': {
+    backgroundColor: 'rgba(251, 192, 45, 1)',
+    color: 'rgba(0, 0, 0, 0.87)',
+    padding: '0.5rem 1rem',
+  },
+  '& .MuiTooltip-arrow': {
+    color: 'rgba(251, 192, 45, 1)',
+  },
+};
 
 const PickersDay = ({
   selectedDates,
   pickersDayProps,
   blockedDays,
   notDisablePast,
-  demandColor,
+  demandDays,
 }: PickersDayProps) => {
   const { day, outsideCurrentMonth } = pickersDayProps;
 
@@ -57,6 +63,13 @@ const PickersDay = ({
     }
     return null;
   }, [selectedDates, day, outsideCurrentMonth]);
+
+  const backgroundColor = useMemo(() => {
+    const demandDay = demandDays?.find((d) =>
+      dayjs(d.date).isSame(day, 'date')
+    );
+    return demandDay ? DEMAND_COLORS[demandDay.status] : undefined;
+  }, [demandDays, day]);
   
   if (tooltipTitle) {
     return (
@@ -64,26 +77,29 @@ const PickersDay = ({
         title={tooltipTitle}
         arrow
         placement="top"
-        sx={{
-          '& .MuiTooltip-tooltip': {
-            backgroundColor: 'rgba(251, 192, 45, 1)',
-            color: 'rgba(0, 0, 0, 0.87)',
-            padding: '0.5rem 1rem',
-          },
-          '& .MuiTooltip-arrow': {
-            color: 'rgba(251, 192, 45, 1)',
-          },
-        }}
+        sx={tooltipStyles}
       >
-        <StyledDateRangePickerDay {...pickersDayProps} />
+        <DateRangePickerDay {...pickersDayProps} />
       </Tooltip>
     );
   }
 
-  return (
-    <StyledDateRangePickerDay
+  if (!outsideCurrentMonth) {
+    return (
+      <DateRangePickerDay
       {...pickersDayProps}
-      bgColor={demandColor}
+      disabled={notDisablePast ? false : isBlocked || isPast}
+      sx={{
+        bgcolor: backgroundColor || 'inherit',
+        borderRadius: backgroundColor ? '50%' : '0',
+      }}
+    />
+    )
+  }
+
+  return (
+    <DateRangePickerDay
+      {...pickersDayProps}
       disabled={notDisablePast ? false : isBlocked || isPast}
     />
   );
