@@ -7,6 +7,7 @@ interface ICountdown {
   icon?: JSX.Element;
   limitTime: string;
   text?: string;
+  onComplete?: () => void;
 }
 
 const StyledCountdownText = styled(Typography)`
@@ -17,8 +18,8 @@ const StyledCountdownText = styled(Typography)`
   line-height: 1.5rem;
 `;
 
-const Countdown = ({ icon, limitTime, text }: ICountdown) => {
-  const time = useCountdown(limitTime);
+const Countdown = ({ icon, limitTime, text, onComplete }: ICountdown) => {
+  const time = useCountdown(limitTime, onComplete);
   return (
     <Alert
       icon={icon || <TimerOutlined fontSize="medium" />}

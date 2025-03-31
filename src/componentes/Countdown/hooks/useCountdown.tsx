@@ -6,20 +6,21 @@ import 'dayjs/locale/es';
 dayjs.locale('es');
 dayjs.extend(duration);
 
-const useCountdown = (createdAt: string) => {
+const useCountdown = (targetTime: string, onComplete?: () => void) => {
   const [time, setTime] = useState('0 seg');
   const timerRef = useRef<number | null>(null);
+  const calledRef = useRef(false);
 
   useEffect(() => {
-    if (!createdAt) return;
+    if (!targetTime) return;
 
     let event: dayjs.Dayjs;
-    if (createdAt.includes(':') && createdAt.length <= 8) {
+    if (targetTime.includes(':') && targetTime.length <= 8) {
       event = dayjs()
         .startOf('day')
-        .add(dayjs(createdAt, 'HH:mm:ss').diff(dayjs().startOf('day')));
+        .add(dayjs(targetTime, 'HH:mm:ss').diff(dayjs().startOf('day')));
     } else {
-      event = dayjs(createdAt);
+      event = dayjs(targetTime);
     }
 
     const updateCountdown = () => {
@@ -29,6 +30,10 @@ const useCountdown = (createdAt: string) => {
       if (diff.asMilliseconds() <= 0) {
         setTime('0 seg');
         clearInterval(timerRef.current!);
+        if (onComplete && !calledRef.current) {
+          onComplete();
+          calledRef.current = true;
+        }
       } else {
         const hours = diff.hours();
         const minutes = diff.minutes();
@@ -48,7 +53,7 @@ const useCountdown = (createdAt: string) => {
     timerRef.current = window.setInterval(updateCountdown, 1000);
 
     return () => clearInterval(timerRef.current!);
-  }, [createdAt]);
+  }, [targetTime, onComplete]);
 
   return time;
 };
