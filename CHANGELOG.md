@@ -1,3 +1,10 @@
+# [2.47.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.5...v2.47.0) (2025-04-01)
+
+
+### Features
+
+* **countdown:** onComplete callback included on contdown component ([7f07d56](https://gitlab.com/aa-dev/demiurgo/commit/7f07d56faa908f042c59530a1d0d6621dd94c648))
+
 ## [2.46.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.4...v2.46.5) (2025-03-27)
 
 
