@@ -1,3 +1,10 @@
+## [2.48.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.0...v2.48.1) (2025-04-03)
+
+
+### Bug Fixes
+
+* **fileupload:** uploader error callback ([1e58855](https://gitlab.com/aa-dev/demiurgo/commit/1e588554e9af557b43243fb0b392072ba0814421))
+
 # [2.48.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.47.0...v2.48.0) (2025-04-03)
 
 
