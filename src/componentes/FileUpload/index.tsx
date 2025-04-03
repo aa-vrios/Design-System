@@ -22,6 +22,7 @@ export interface IFileUploadProps {
   acceptedTypes?: string[];
   onFileChange?: (files: IFileData[]) => void;
   onRemoveFile?: (fileName: string) => void;
+  onUploadError?: (errorType: string, error: string | number) => void;
   showFileSize?: boolean;
   uploadFile?: (file: File, onProgress: (progress: number) => void) => void;
 }
@@ -75,6 +76,7 @@ const FileUpload = ({
   maxFiles = 5,
   onFileChange,
   onRemoveFile,
+  onUploadError,
   showFileSize = true,
   uploadFile,
 }: IFileUploadProps) => {
@@ -113,6 +115,8 @@ const FileUpload = ({
           progress: 0,
           error: `El comprobante no tiene el formato correcto (${formatosTexto}).`,
         });
+        if (onUploadError)
+          onUploadError('Unsupported file extension', file.type);
         return false;
       }
       if (!isValidSize) {
@@ -125,6 +129,7 @@ const FileUpload = ({
             maxSize / (1024 * 1024)
           }MB.`,
         });
+        if (onUploadError) onUploadError('File size exceeded', file.size);
         return false;
       }
       if (alreadyExists) return false;

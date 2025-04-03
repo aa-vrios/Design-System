@@ -54,5 +54,7 @@ Default.args = {
     console.log('Archivos seleccionados', newFiles), // Callback to handle selected files
   onRemoveFile: (fileName: string) =>
     console.log('Archivo eliminado', fileName), // Callback for file deletion
+  onUploadError: (errorType: string, fileError: string | number) =>
+    console.log('Error', errorType, fileError),
   showFileSize: true,
 };
