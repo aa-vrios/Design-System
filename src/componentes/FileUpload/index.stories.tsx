@@ -48,10 +48,13 @@ const Template: ComponentStory<typeof FileUpload> = (args) => {
 export const Default = Template.bind({});
 Default.args = {
   maxSize: 3 * 1024 * 1024, // Max file size (Default: 3MB)
+  maxFiles: 5,
   acceptedTypes: ['application/pdf', 'image/png', 'image/jpeg'], // Accepted file types
   onFileChange: (newFiles: IFileData[]) =>
     console.log('Archivos seleccionados', newFiles), // Callback to handle selected files
   onRemoveFile: (fileName: string) =>
     console.log('Archivo eliminado', fileName), // Callback for file deletion
+  onUploadError: (errorType: string, fileError: string | number) =>
+    console.log('Error', errorType, fileError),
   showFileSize: true,
 };

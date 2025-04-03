@@ -151,19 +151,13 @@ export default function Calendar({
           onMonthChange={handleMonthChange}
           slots={{
             day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
-              const demandDay = demandDays?.find((day) =>
-                dayjs(day.date).isSame(dateRangeCalendarProps.day, 'date'),
-              );
-              const backgroundColor = demandDay
-                ? DEMAND_COLORS[demandDay.status]
-                : undefined;
               return (
                 <PickersDay
                   selectedDates={dateRange}
                   pickersDayProps={dateRangeCalendarProps}
                   blockedDays={blockedDays}
                   notDisablePast={notDisablePast}
-                  demandColor={backgroundColor}
+                  demandDays={demandDays}
                 />
               );
             },
