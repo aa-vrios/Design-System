@@ -1,3 +1,10 @@
+# [2.48.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.47.0...v2.48.0) (2025-04-03)
+
+
+### Features
+
+* **fileupload:** file upload new functions ([5fcdc99](https://gitlab.com/aa-dev/demiurgo/commit/5fcdc99add2edfda0f5d54a57e3102289ab26e57))
+
 # [2.47.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.5...v2.47.0) (2025-04-01)
 
 
