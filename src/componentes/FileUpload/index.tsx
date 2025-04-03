@@ -18,6 +18,7 @@ export interface IFileUploadProps {
   files: IFileData[];
   setFiles: React.Dispatch<React.SetStateAction<IFileData[]>>;
   maxSize?: number;
+  maxFiles?: number;
   acceptedTypes?: string[];
   onFileChange?: (files: IFileData[]) => void;
   onRemoveFile?: (fileName: string) => void;
@@ -71,20 +72,31 @@ const FileUpload = ({
   setFiles,
   maxSize = 3 * 1024 * 1024,
   acceptedTypes = ['application/pdf', 'image/png', 'image/jpeg'],
+  maxFiles = 5,
   onFileChange,
   onRemoveFile,
   showFileSize = true,
   uploadFile,
 }: IFileUploadProps) => {
+  const isMaxFilesReached =
+    files.filter((file) => !file.error).length >= maxFiles;
+
+  const formatos = acceptedTypes.map((type) => {
+    const subtype = type.split('/')[1].toUpperCase();
+    return subtype === 'JPEG' ? 'JPG/JPEG' : subtype;
+  });
+  const formatosTexto = formatos.join(', ').replace(/, ([^,]*)$/, ' o $1');
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    const newFiles = Array.from(event.dataTransfer.files);
-    handleFiles(newFiles);
+    if (!isMaxFilesReached) {
+      const newFiles = Array.from(event.dataTransfer.files);
+      handleFiles(newFiles);
+    }
   };
 
   const handleFiles = (selectedFiles: File[]) => {
-    const invalidFiles: { file: File; error: string }[] = [];
+    const invalidFiles: IFileData[] = [];
 
     const validFiles = selectedFiles.filter((file) => {
       const isValidType = acceptedTypes.includes(file.type);
@@ -93,53 +105,55 @@ const FileUpload = ({
         (existingFile) => existingFile.name === file.name,
       );
 
-      if (!isValidSize || !isValidType) {
+      if (!isValidType) {
         invalidFiles.push({
           file,
-          error: 'Comprobante no válido',
+          name: file.name,
+          size: file.size,
+          progress: 0,
+          error: `El comprobante no tiene el formato correcto (${formatosTexto}).`,
         });
         return false;
       }
-      if (alreadyExists) {
+      if (!isValidSize) {
+        invalidFiles.push({
+          file,
+          name: file.name,
+          size: file.size,
+          progress: 0,
+          error: `El comprobante supera el tamaño máximo de ${
+            maxSize / (1024 * 1024)
+          }MB.`,
+        });
         return false;
       }
+      if (alreadyExists) return false;
 
       return true;
     });
+    const currentValidFiles = files.filter((file) => !file.error).length;
+    const availableSlots = maxFiles - currentValidFiles;
+    const validFilesLimited = validFiles.slice(0, availableSlots);
 
-    const formattedFiles = validFiles.map((file) => ({
-      file: file,
+    const formattedValidFiles = validFilesLimited.map((file) => ({
+      file,
       name: file.name,
       size: file.size,
       progress: 0,
     }));
 
     setFiles((prev) => {
-      const updatedFiles = [
-        ...prev,
-        ...formattedFiles.filter(
-          (file) =>
-            !prev.some((existingFile) => existingFile.name === file.name),
-        ),
-        ...invalidFiles.map(({ file, error }) => ({
-          file,
-          name: file.name,
-          size: file.size,
-          progress: 0,
-          error,
-        })),
-      ];
-
+      const updatedFiles = [...prev, ...formattedValidFiles, ...invalidFiles];
       if (onFileChange) onFileChange(updatedFiles);
       return updatedFiles;
     });
 
-    formattedFiles.forEach((file) => {
+    formattedValidFiles.forEach((fileData) => {
       if (uploadFile) {
-        uploadFile(file.file, (progress) => {
+        uploadFile(fileData.file, (progress) => {
           setFiles((prevFiles) =>
             prevFiles.map((f) =>
-              f.name === file.name ? { ...f, progress } : f,
+              f.name === fileData.name ? { ...f, progress } : f,
             ),
           );
         });
@@ -148,16 +162,16 @@ const FileUpload = ({
   };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFiles = Array.from(event.target.files || []);
-    handleFiles(selectedFiles);
+    if (!isMaxFilesReached) {
+      const selectedFiles = Array.from(event.target.files || []);
+      handleFiles(selectedFiles);
+    }
   };
 
   const removeFile = (fileName: string) => {
     setFiles((prev) => {
       const updatedFiles = prev.filter((file) => file.name !== fileName);
-      if (onRemoveFile && prev.some((file) => file.name === fileName)) {
-        onRemoveFile(fileName);
-      }
+      if (onRemoveFile) onRemoveFile(fileName);
       return updatedFiles;
     });
   };
@@ -167,16 +181,24 @@ const FileUpload = ({
       <DropzoneContainer
         onDragOver={(e) => e.preventDefault()}
         onDrop={handleDrop}
+        sx={{
+          opacity: isMaxFilesReached ? 0.5 : 1,
+        }}
       >
         <FileInput
           type="file"
           multiple
           onChange={handleFileSelect}
           data-testid="file-input"
+          disabled={isMaxFilesReached}
         />
         <UploadFileOutlinedIcon color="primary" />
         <Box>
-          <SelectFile underline="always" onClick={(e) => e.preventDefault()}>
+          <SelectFile
+            underline="always"
+            onClick={(e) => e.preventDefault()}
+            sx={{ pointerEvents: isMaxFilesReached ? 'none' : 'auto' }}
+          >
             Seleccioná un archivo
           </SelectFile>{' '}
           <DropHere>o arrastralo acá</DropHere>
@@ -214,17 +236,15 @@ const FileUpload = ({
               </Typography>
             )}
           </CardContent>
-          {progress === 100 || error ? (
+          {progress === 100 && !error ? (
             <>
               <IconButton onClick={() => removeFile(name)}>
                 <DeleteIcon />
               </IconButton>
-              {!error && (
-                <CheckCircleIcon
-                  color="success"
-                  sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
-                />
-              )}
+              <CheckCircleIcon
+                color="success"
+                sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+              />
             </>
           ) : (
             <CircularProgressWithLabel value={progress} />
