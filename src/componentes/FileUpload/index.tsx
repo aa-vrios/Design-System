@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Link, styled } from '@mui/material';
 import { Card, CardContent, IconButton } from '@mui/material';
 import Typography from '../Typography';
@@ -25,11 +25,11 @@ export interface IFileUploadProps {
   onUploadError?: (errorType: string, error: string | number) => void;
   showFileSize?: boolean;
   uploadFile?: (file: File, onProgress: (progress: number) => void) => void;
-  validatorIA?: boolean;
+  validatorIA?: boolean | ((file: File) => boolean | Promise<boolean>);
 }
 
 const DropzoneContainer = styled('div')({
-  border: '2px dashed rgba(0, 0, 0, 0.15);',
+  border: '2px dashed rgba(0, 0, 0, 0.15)',
   borderRadius: '0.5rem',
   padding: '2rem',
   textAlign: 'center',
@@ -109,18 +109,6 @@ const FileUpload = ({
         (existingFile) => existingFile.name === file.name,
       );
 
-      if (validatorIA) {
-        invalidFiles.push({
-          file,
-          name: file.name,
-          size: file.size,
-          progress: 0,
-          error:
-            'El comprobante no paso la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentin.com',
-        });
-        if (onUploadError) onUploadError('IA error', file.name);
-        return false;
-      }
       if (!isValidType) {
         invalidFiles.push({
           file,
@@ -194,6 +182,36 @@ const FileUpload = ({
       return updatedFiles;
     });
   };
+
+  useEffect(() => {
+    const revalidateFiles = async () => {
+      if (!validatorIA) return;
+
+      const updatedFiles = await Promise.all(
+        files.map(async (fileData) => {
+          if (fileData.error) return fileData;
+
+          if (onUploadError) onUploadError('IA error', fileData.name);
+          return {
+            ...fileData,
+            error:
+              'El comprobante no pasó la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentin.com',
+          };
+        }),
+      );
+
+      const hasChanges = updatedFiles.some(
+        (f, i) => f.error !== files[i].error,
+      );
+
+      if (hasChanges) {
+        setFiles(updatedFiles);
+        if (onFileChange) onFileChange(updatedFiles);
+      }
+    };
+
+    revalidateFiles();
+  }, [files, validatorIA]);
 
   return (
     <Box>
