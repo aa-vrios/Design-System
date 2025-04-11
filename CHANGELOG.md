@@ -1,3 +1,10 @@
+# [2.49.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.3...v2.49.0) (2025-04-11)
+
+
+### Features
+
+* **uploader:** ia error handle ([26c0d9f](https://gitlab.com/aa-dev/demiurgo/commit/26c0d9fe04c8b74c3aadae629ceade0c75bb25dd))
+
 ## [2.48.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.2...v2.48.3) (2025-04-07)
 
 
