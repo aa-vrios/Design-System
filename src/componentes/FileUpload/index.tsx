@@ -195,7 +195,7 @@ const FileUpload = ({
           return {
             ...fileData,
             error:
-              'El comprobante no pasó la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentin.com',
+              'El comprobante no pasó la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentina.com',
           };
         }),
       );
