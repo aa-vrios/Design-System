@@ -1,3 +1,10 @@
+## [2.49.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.0...v2.49.1) (2025-04-14)
+
+
+### Bug Fixes
+
+* **fileupload:** typo fix ([339f028](https://gitlab.com/aa-dev/demiurgo/commit/339f028b5df34242b953383795d34aba20b7d155))
+
 # [2.49.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.3...v2.49.0) (2025-04-11)
 
 
