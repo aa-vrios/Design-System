@@ -1,3 +1,10 @@
+## [2.49.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.1...v2.49.2) (2025-04-25)
+
+
+### Bug Fixes
+
+* **fileupload:** dl term fix ([e53076e](https://gitlab.com/aa-dev/demiurgo/commit/e53076ea50af91f25eb487411981554312ae3278))
+
 ## [2.49.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.0...v2.49.1) (2025-04-14)
 
 
