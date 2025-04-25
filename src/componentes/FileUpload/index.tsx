@@ -191,7 +191,8 @@ const FileUpload = ({
         files.map(async (fileData) => {
           if (fileData.error) return fileData;
 
-          if (onUploadError) onUploadError('IA error', fileData.name);
+          if (onUploadError)
+            onUploadError('IA_processing_error', fileData.name);
           return {
             ...fileData,
             error:
