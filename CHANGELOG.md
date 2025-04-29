@@ -1,3 +1,10 @@
+## [2.49.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.2...v2.49.3) (2025-04-29)
+
+
+### Bug Fixes
+
+* **fileupload:** font size ([10993da](https://gitlab.com/aa-dev/demiurgo/commit/10993daa318524d7a0286bf33bbef5aa22608469))
+
 ## [2.49.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.1...v2.49.2) (2025-04-25)
 
 
