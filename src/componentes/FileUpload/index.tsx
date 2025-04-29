@@ -262,7 +262,12 @@ const FileUpload = ({
               {name}
             </Typography>
             {error && (
-              <Typography variant="body2" color="error" display="block">
+              <Typography
+                variant="body2"
+                color="error"
+                display="block"
+                fontSize="0.75rem"
+              >
                 {error}
               </Typography>
             )}
