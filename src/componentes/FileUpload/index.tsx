@@ -172,6 +172,7 @@ const FileUpload = ({
     if (!isMaxFilesReached) {
       const selectedFiles = Array.from(event.target.files || []);
       handleFiles(selectedFiles);
+      event.target.value = '';
     }
   };
 
