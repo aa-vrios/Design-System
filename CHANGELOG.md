@@ -1,3 +1,10 @@
+## [2.49.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.3...v2.49.4) (2025-05-08)
+
+
+### Bug Fixes
+
+* **fileupload:** allow re-uploading files ([5f230ae](https://gitlab.com/aa-dev/demiurgo/commit/5f230ae4427672c9d56bee176c2dbff56825123c))
+
 ## [2.49.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.2...v2.49.3) (2025-04-29)
 
 
