@@ -1,3 +1,12 @@
+## [2.49.6](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.5...v2.49.6) (2025-05-09)
+
+
+### Bug Fixes
+
+* **fileupload:** delete icon on error ([4d59eef](https://gitlab.com/aa-dev/demiurgo/commit/4d59eef96d667810cf23806e9b04aea236e2e125))
+* **fileupload:** delete icon on error ([3d4ac6c](https://gitlab.com/aa-dev/demiurgo/commit/3d4ac6c2e9ba490ba816dbb2655b722e8f073eed))
+* fix uploader ([c33c294](https://gitlab.com/aa-dev/demiurgo/commit/c33c2947dcb44aa9819532af17b5a8753f514746))
+
 ## [2.49.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.4...v2.49.5) (2025-05-09)
 
 
