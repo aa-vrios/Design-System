@@ -275,24 +275,26 @@ const FileUpload = ({
               </Typography>
             )}
           </CardContent>
-          <IconButton onClick={() => removeFile(name)}>
-            <DeleteIcon />
-          </IconButton>
-          {error && (
+          {progress === 100 || error ? (
+            <IconButton onClick={() => removeFile(name)}>
+              <DeleteIcon />
+            </IconButton>
+          ) : (
+            <></>
+          )}
+
+          {error ? (
             <CancelIcon
               color="error"
               sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
             />
-          )}
-          {progress === 100 && !error ? (
-            <>
-              <CheckCircleIcon
-                color="success"
-                sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
-              />
-            </>
+          ) : progress === 100 ? (
+            <CheckCircleIcon
+              color="success"
+              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+            />
           ) : (
-            !error && <CircularProgressWithLabel value={progress} />
+            <CircularProgressWithLabel value={progress} />
           )}
         </FileCard>
       ))}
