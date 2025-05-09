@@ -25,6 +25,7 @@ La librería cuenta con diversos atomos y moleculas (Atomic design: https://brad
 - List
 - Logo
 - Drawer
+- EmptyState
 - Avatar
 - Dialog
 - IconWithText
