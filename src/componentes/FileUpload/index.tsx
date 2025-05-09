@@ -6,7 +6,7 @@ import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CircularProgressWithLabel from './components/CircularProgressWithLabel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-
+import CancelIcon from '@mui/icons-material/Cancel';
 export interface IFileData {
   file: File;
   name: string;
@@ -275,18 +275,24 @@ const FileUpload = ({
               </Typography>
             )}
           </CardContent>
+          <IconButton onClick={() => removeFile(name)}>
+            <DeleteIcon />
+          </IconButton>
+          {error && (
+            <CancelIcon
+              color="error"
+              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+            />
+          )}
           {progress === 100 && !error ? (
             <>
-              <IconButton onClick={() => removeFile(name)}>
-                <DeleteIcon />
-              </IconButton>
               <CheckCircleIcon
                 color="success"
                 sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
               />
             </>
           ) : (
-            <CircularProgressWithLabel value={progress} />
+            !error && <CircularProgressWithLabel value={progress} />
           )}
         </FileCard>
       ))}
