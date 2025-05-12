@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Link, styled } from '@mui/material';
 import { Card, CardContent, IconButton } from '@mui/material';
 import Typography from '../Typography';
@@ -6,7 +6,7 @@ import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CircularProgressWithLabel from './components/CircularProgressWithLabel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-
+import CancelIcon from '@mui/icons-material/Cancel';
 export interface IFileData {
   file: File;
   name: string;
@@ -25,11 +25,11 @@ export interface IFileUploadProps {
   onUploadError?: (errorType: string, error: string | number) => void;
   showFileSize?: boolean;
   uploadFile?: (file: File, onProgress: (progress: number) => void) => void;
-  validatorIA?: boolean;
+  validatorIA?: boolean | ((file: File) => boolean | Promise<boolean>);
 }
 
 const DropzoneContainer = styled('div')({
-  border: '2px dashed rgba(0, 0, 0, 0.15);',
+  border: '2px dashed rgba(0, 0, 0, 0.15)',
   borderRadius: '0.5rem',
   padding: '2rem',
   textAlign: 'center',
@@ -109,18 +109,6 @@ const FileUpload = ({
         (existingFile) => existingFile.name === file.name,
       );
 
-      if (validatorIA) {
-        invalidFiles.push({
-          file,
-          name: file.name,
-          size: file.size,
-          progress: 0,
-          error:
-            'El comprobante no paso la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentin.com',
-        });
-        if (onUploadError) onUploadError('IA error', file.name);
-        return false;
-      }
       if (!isValidType) {
         invalidFiles.push({
           file,
@@ -184,6 +172,7 @@ const FileUpload = ({
     if (!isMaxFilesReached) {
       const selectedFiles = Array.from(event.target.files || []);
       handleFiles(selectedFiles);
+      event.target.value = '';
     }
   };
 
@@ -194,6 +183,37 @@ const FileUpload = ({
       return updatedFiles;
     });
   };
+
+  useEffect(() => {
+    const revalidateFiles = async () => {
+      if (!validatorIA) return;
+
+      const updatedFiles = await Promise.all(
+        files.map(async (fileData) => {
+          if (fileData.error) return fileData;
+
+          if (onUploadError)
+            onUploadError('IA_processing_error', fileData.name);
+          return {
+            ...fileData,
+            error:
+              'El comprobante no pasó la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentina.com',
+          };
+        }),
+      );
+
+      const hasChanges = updatedFiles.some(
+        (f, i) => f.error !== files[i].error,
+      );
+
+      if (hasChanges) {
+        setFiles(updatedFiles);
+        if (onFileChange) onFileChange(updatedFiles);
+      }
+    };
+
+    revalidateFiles();
+  }, [files, validatorIA]);
 
   return (
     <Box>
@@ -234,16 +254,29 @@ const FileUpload = ({
       {files.map(({ name, size, progress, error }) => (
         <FileCard key={name} variant="outlined">
           <UploadFileOutlinedIcon color={error ? 'error' : 'primary'} />
-          <CardContent sx={{ flexGrow: 1, padding: '0 0 0 1rem' }}>
+          <CardContent
+            sx={{
+              flexGrow: 1,
+              padding: '0 0 0 1rem',
+              maxWidth: 'calc(100% - 4rem)',
+            }}
+          >
             <Typography
               variant="body2"
               fontWeight="600"
               color={error ? 'error' : 'inherit'}
+              textOverflow="ellipsis"
+              overflow="hidden"
             >
               {name}
             </Typography>
             {error && (
-              <Typography variant="body2" color="error" display="block">
+              <Typography
+                variant="body2"
+                color="error"
+                display="block"
+                fontSize="0.75rem"
+              >
                 {error}
               </Typography>
             )}
@@ -255,16 +288,24 @@ const FileUpload = ({
               </Typography>
             )}
           </CardContent>
-          {progress === 100 && !error ? (
-            <>
-              <IconButton onClick={() => removeFile(name)}>
-                <DeleteIcon />
-              </IconButton>
-              <CheckCircleIcon
-                color="success"
-                sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
-              />
-            </>
+          {progress === 100 || error ? (
+            <IconButton onClick={() => removeFile(name)}>
+              <DeleteIcon />
+            </IconButton>
+          ) : (
+            <></>
+          )}
+
+          {error ? (
+            <CancelIcon
+              color="error"
+              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+            />
+          ) : progress === 100 ? (
+            <CheckCircleIcon
+              color="success"
+              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+            />
           ) : (
             <CircularProgressWithLabel value={progress} />
           )}

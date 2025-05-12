@@ -5,6 +5,7 @@ import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOu
 import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
 import InventoryOutlinedIcon from '@mui/icons-material/InventoryOutlined';
 import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 
 import IconWithText from '../IconWithText';
 import Grid from '../Grid';
@@ -17,7 +18,7 @@ export enum BadgeTypes {
   municipalAuthorization = 'municipalAuthorization',
   onlineBooking = 'onlineBooking',
   classic = 'classic',
-  basic = 'basic',
+  inmediateBooking = 'inmediateBooking',
 }
 
 interface IBadgeAnuncio {
@@ -57,6 +58,10 @@ const OnlineBookingIcon = styled(EventAvailableOutlinedIcon)(
 `,
 );
 
+const InmediateBookingIcon = styled(EventAvailableIcon)`
+  color: #2e7d32;
+`;
+
 export default function BadgeAnuncio({
   badge,
   text,
@@ -80,6 +85,9 @@ export default function BadgeAnuncio({
       break;
     case 'onlineBooking':
       badgeIcon = <OnlineBookingIcon color="primary" />;
+      break;
+    case 'inmediateBooking':
+      badgeIcon = <InmediateBookingIcon />;
       break;
     default:
       break;

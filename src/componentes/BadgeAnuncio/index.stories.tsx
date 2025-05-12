@@ -61,3 +61,9 @@ Basic.args = {
   badge: 'basic',
   text: 'Básico',
 };
+
+export const InmediateBooking = Template.bind({});
+InmediateBooking.args = {
+  badge: 'inmediateBooking',
+  text: 'Reserva Inmediata',
+};
