@@ -1,3 +1,10 @@
+## [2.49.8](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.7...v2.49.8) (2025-05-12)
+
+
+### Bug Fixes
+
+* **fileupload:** trash icon display fix ([9adfc5f](https://gitlab.com/aa-dev/demiurgo/commit/9adfc5f92bdcdad65042b3081da73259a9e20bf8))
+
 ## [2.49.7](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.6...v2.49.7) (2025-05-09)
 
 
