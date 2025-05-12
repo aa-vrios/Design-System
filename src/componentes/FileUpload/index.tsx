@@ -7,6 +7,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import CircularProgressWithLabel from './components/CircularProgressWithLabel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
+import theme from '../../styles/theme';
 export interface IFileData {
   file: File;
   name: string;
@@ -65,7 +66,7 @@ const FileCard = styled(Card)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   marginBottom: '0.75rem',
-  padding: '1rem',
+  padding: '0.25rem',
   boxShadow: theme.shadows[1],
 }));
 
@@ -252,12 +253,20 @@ const FileUpload = ({
       </DropzoneContainer>
 
       {files.map(({ name, size, progress, error }) => (
-        <FileCard key={name} variant="outlined">
+        <FileCard
+          key={name}
+          variant="outlined"
+          sx={{
+            [theme.breakpoints.up('sm')]: {
+              padding: '0.75rem',
+            },
+          }}
+        >
           <UploadFileOutlinedIcon color={error ? 'error' : 'primary'} />
           <CardContent
             sx={{
               flexGrow: 1,
-              padding: '0 0 0 1rem',
+              padding: '0 0 0 0.25rem',
               maxWidth: 'calc(100% - 4rem)',
             }}
           >
@@ -299,12 +308,24 @@ const FileUpload = ({
           {error ? (
             <CancelIcon
               color="error"
-              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+              sx={{
+                marginLeft: {
+                  xs: '0.25rem',
+                  sm: '0.5rem',
+                },
+                fontSize: '2rem',
+              }}
             />
           ) : progress === 100 ? (
             <CheckCircleIcon
               color="success"
-              sx={{ marginLeft: '0.5rem', fontSize: '2rem' }}
+              sx={{
+                marginLeft: {
+                  xs: '0.25rem',
+                  sm: '0.5rem',
+                },
+                fontSize: '2rem',
+              }}
             />
           ) : (
             <CircularProgressWithLabel value={progress} />
