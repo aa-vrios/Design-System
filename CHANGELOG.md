@@ -1,3 +1,10 @@
+## [2.49.10](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.9...v2.49.10) (2025-05-12)
+
+
+### Bug Fixes
+
+* **fileupload:** padding reducc ([135b34c](https://gitlab.com/aa-dev/demiurgo/commit/135b34c40a248035cc26e531ce4e7d58bee98847))
+
 ## [2.49.9](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.8...v2.49.9) (2025-05-12)
 
 
