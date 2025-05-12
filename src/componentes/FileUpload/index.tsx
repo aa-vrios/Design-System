@@ -254,11 +254,19 @@ const FileUpload = ({
       {files.map(({ name, size, progress, error }) => (
         <FileCard key={name} variant="outlined">
           <UploadFileOutlinedIcon color={error ? 'error' : 'primary'} />
-          <CardContent sx={{ flexGrow: 1, padding: '0 0 0 1rem' }}>
+          <CardContent
+            sx={{
+              flexGrow: 1,
+              padding: '0 0 0 1rem',
+              maxWidth: 'calc(100% - 4rem)',
+            }}
+          >
             <Typography
               variant="body2"
               fontWeight="600"
               color={error ? 'error' : 'inherit'}
+              textOverflow="ellipsis"
+              overflow="hidden"
             >
               {name}
             </Typography>
