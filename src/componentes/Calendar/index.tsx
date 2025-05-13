@@ -79,10 +79,12 @@ const LegendColor = styled(Box)(
   background-color: ${color};
 `,
 );
+
 const StyledLegendText = styled(Typography)`
   padding: 0.1rem 0.3rem;
   font-size: 0.75rem;
 `;
+
 const StyledNote = styled(Typography)`
   color: rgba(0, 0, 0, 0.6);
 `;
