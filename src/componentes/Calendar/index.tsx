@@ -40,12 +40,6 @@ interface ICalendar {
   onMonthChange?: (newMonth: Dayjs) => void;
 }
 
-const CalendarWrapper = styled('div')(() => ({
-  '& .MuiDateRangeCalendar-root > div:first-of-type': {
-    opacity: '0 !important',
-  },
-}));
-
 const StyledContainer = styled(Paper)(
   ({ theme }) => `
   justify-content: center;
@@ -146,81 +140,77 @@ export default function Calendar({
       dateAdapter={AdapterDayjs}
       localeText={{ start: 'Entrada', end: 'Salida' }}
     >
-      <CalendarWrapper>
-        <CalendarContainer>
-          <DateRangeCalendar
-            calendars={isMobile ? 1 : 2}
-            dayOfWeekFormatter={(day: string) =>
-              `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
-            }
-            disableHighlightToday
-            onChange={handleDateChange}
-            onMonthChange={handleMonthChange}
-            slots={{
-              day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
-                return (
-                  <PickersDay
-                    selectedDates={dateRange}
-                    pickersDayProps={dateRangeCalendarProps}
-                    blockedDays={blockedDays}
-                    notDisablePast={notDisablePast}
-                    demandDays={demandDays}
-                  />
-                );
-              },
-              leftArrowIcon: () => (
-                <KeyboardArrowLeft
-                  sx={{
-                    color: currentMonth.isSame(dayjs(), 'month')
-                      ? '#BDBDBD'
-                      : '#00ACC1',
-                  }}
+      <CalendarContainer>
+        <DateRangeCalendar
+          calendars={isMobile ? 1 : 2}
+          dayOfWeekFormatter={(day: string) =>
+            `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
+          }
+          disableHighlightToday
+          onChange={handleDateChange}
+          onMonthChange={handleMonthChange}
+          slots={{
+            day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
+              return (
+                <PickersDay
+                  selectedDates={dateRange}
+                  pickersDayProps={dateRangeCalendarProps}
+                  blockedDays={blockedDays}
+                  notDisablePast={notDisablePast}
+                  demandDays={demandDays}
                 />
-              ),
-              rightArrowIcon: () => (
-                <KeyboardArrowRight sx={{ color: '#00ACC1' }} />
-              ),
-            }}
-            sx={{ textTransform: 'capitalize' }}
-            value={dateRange}
-          />
-          {demandDays && (
-            <LegendContainer
-              sx={{ flexDirection: isMobile ? 'column' : 'row' }}
-            >
-              <Box display="flex" gap={0.5}>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.low_demand} />
-                  <StyledLegendText variant="body2">
-                    Poco solicitado
-                  </StyledLegendText>
-                </LegendItem>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.medium_demand} />
-                  <StyledLegendText variant="body2">Normal</StyledLegendText>
-                </LegendItem>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.high_demand} />
-                  <StyledLegendText variant="body2">
-                    Muy solicitado
-                  </StyledLegendText>
-                </LegendItem>
-              </Box>
-              <StyledNote variant="caption">
-                Según la demanda de alojamientos
-              </StyledNote>
-            </LegendContainer>
-          )}
-          <ActionBar
-            startDate={dateRange[0]}
-            endDate={dateRange[1]}
-            handleClose={handleClose}
-            actions={actions}
-            onClear={onClear}
-            onSetToday={onSetToday}
-          />
-        </CalendarContainer>
-      </CalendarWrapper>
+              );
+            },
+            leftArrowIcon: () => (
+              <KeyboardArrowLeft
+                sx={{
+                  color: currentMonth.isSame(dayjs(), 'month')
+                    ? '#BDBDBD'
+                    : '#00ACC1',
+                }}
+              />
+            ),
+            rightArrowIcon: () => (
+              <KeyboardArrowRight sx={{ color: '#00ACC1' }} />
+            ),
+          }}
+          sx={{ textTransform: 'capitalize' }}
+          value={dateRange}
+        />
+        {demandDays && (
+          <LegendContainer sx={{ flexDirection: isMobile ? 'column' : 'row' }}>
+            <Box display="flex" gap={0.5}>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.low_demand} />
+                <StyledLegendText variant="body2">
+                  Poco solicitado
+                </StyledLegendText>
+              </LegendItem>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.medium_demand} />
+                <StyledLegendText variant="body2">Normal</StyledLegendText>
+              </LegendItem>
+              <LegendItem>
+                <LegendColor color={DEMAND_COLORS.high_demand} />
+                <StyledLegendText variant="body2">
+                  Muy solicitado
+                </StyledLegendText>
+              </LegendItem>
+            </Box>
+            <StyledNote variant="caption">
+              Según la demanda de alojamientos
+            </StyledNote>
+          </LegendContainer>
+        )}
+        <ActionBar
+          startDate={dateRange[0]}
+          endDate={dateRange[1]}
+          handleClose={handleClose}
+          actions={actions}
+          onClear={onClear}
+          onSetToday={onSetToday}
+        />
+      </CalendarContainer>
     </LocalizationProvider>
   );
 }
