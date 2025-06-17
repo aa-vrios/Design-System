@@ -3,10 +3,10 @@ import { DayPicker, DateRange } from 'react-day-picker';
 import {
   addDays,
   differenceInCalendarDays,
-  isBefore,
   isSameDay,
   parseISO,
   isValid as isValidDate,
+  format,
 } from 'date-fns';
 import { es } from 'date-fns/locale';
 import {
@@ -287,14 +287,14 @@ export default function Calendar({
         gap={isMobile ? 1 : 0}
       >
         {range.from && range.to && (
-          <Typography variant="body2" mb={2}>
+          <Typography variant="body2">
             {range.diff && (
               <Typography display="inline-block" fontWeight={600} mr={2}>
                 {range.diff} noche{range.diff > 1 ? 's' : ''}
               </Typography>
             )}
-            {range.from.toLocaleDateString()} {' - '}
-            {range.to.toLocaleDateString()}
+            {format(range.from, "d 'de' MMM.", { locale: es })} {' - '}
+            {format(range.to, "d 'de' MMM.", { locale: es })}
           </Typography>
         )}
         {range.from && range.to && (
@@ -302,6 +302,10 @@ export default function Calendar({
             display="flex"
             gap={1}
             flexDirection={isMobile ? 'column' : 'row'}
+            width={isMobile ? '100%' : 'auto'}
+            borderTop={isMobile ? '1px solid #ccc' : 'none'}
+            pt={isMobile ? 2 : 0}
+            mt={isMobile ? 2 : 0}
           >
             {actions.includes('clear') && (
               <Button onClick={clear}>Borrar</Button>
