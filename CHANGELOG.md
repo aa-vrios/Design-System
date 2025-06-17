@@ -1,3 +1,19 @@
+# [4.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v3.0.0...v4.0.0) (2025-06-17)
+
+
+### Code Refactoring
+
+* **calendar:** new calendar implementation with react daypicker ([729f9f7](https://gitlab.com/aa-dev/demiurgo/commit/729f9f73b0693837d3afc6244c4abf2433f21dc7))
+* **calendar:** new calendar implementation with react daypicker ([a389644](https://gitlab.com/aa-dev/demiurgo/commit/a389644fe73e2aa549b2b37e6995abdbfb5f7fc0))
+* **calendar:** new calendar implementation with react daypicker ([929cf26](https://gitlab.com/aa-dev/demiurgo/commit/929cf2618fb80ed8a837b885083da12d37968fe3))
+
+
+### BREAKING CHANGES
+
+* **calendar:** requiere changes in calendar implementations
+* **calendar:** requiere changes in calendar implementations
+* **calendar:** requiere changes in calendar implementations
+
 # [3.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.10...v3.0.0) (2025-06-17)
 
 
