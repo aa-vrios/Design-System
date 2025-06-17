@@ -1,5 +1,5 @@
 import React from 'react';
-import { GlobalStyles, useTheme } from '@mui/material';
+import { alpha, GlobalStyles, useTheme } from '@mui/material';
 
 export const CalendarStyles = () => {
   const theme = useTheme();
@@ -13,7 +13,10 @@ export const CalendarStyles = () => {
         '.rdp-root': {
           '--rdp-accent-color': theme.palette.primary.main,
           '--rdp-font-size': '0.75rem',
-          '--rdp-accent-background-color': '#f0f0ff',
+          '--rdp-accent-background-color': alpha(
+            theme.palette.primary.main,
+            0.2,
+          ),
           '--rdp-day-height': '2.75rem',
           '--rdp-day-width': '2.75rem',
           '--rdp-day_button-border-radius': '100%',
@@ -78,6 +81,7 @@ export const CalendarStyles = () => {
           height: 'var(--rdp-day-height)',
           textAlign: 'center',
           fontSize: 'var(--rdp-font-size)',
+          borderTop: '2px solid white',
         },
         '.rdp-day_button': {
           background: 'none',
@@ -205,6 +209,11 @@ export const CalendarStyles = () => {
           height: 'var(--rdp-nav-height)',
           fontWeight: 'normal',
           textTransform: 'capitalize',
+          marginLeft: '0.75rem',
+          '@media (min-width:600px)': {
+            justifyContent: 'center',
+            marginLeft: '0',
+          },
         },
 
         /* 
@@ -236,7 +245,7 @@ export const CalendarStyles = () => {
           color: 'var(--rdp-today-color)',
         },
         '.rdp-selected': {
-          fontWeight: 'bold',
+          fontWeight: 'normal',
           fontSize: 'var(--rdp-font-size)',
         },
         '.rdp-selected:last-of-type': {
@@ -261,6 +270,7 @@ export const CalendarStyles = () => {
         '.rdp-range_start': {
           background: 'var(--rdp-range_start-background)',
           opacity: '.80',
+          fontWeight: 'bold',
         },
         '.rdp-range_start .rdp-day_button': {
           backgroundColor: 'var(--rdp-range_start-date-background-color)',
@@ -277,6 +287,7 @@ export const CalendarStyles = () => {
         '.rdp-range_end': {
           background: 'var(--rdp-range_end-background)',
           color: 'var(--rdp-range_end-color)',
+          fontWeight: 'bold',
         },
         '.rdp-range_end .rdp-day_button': {
           backgroundColor: 'var(--rdp-range_end-date-background-color)',
@@ -288,7 +299,13 @@ export const CalendarStyles = () => {
         '.rdp-focusable': {
           cursor: 'pointer',
         },
-
+        '.rdp-selected:not(.rdp-range_middle):not(.rdp-range_end):not(.rdp-range_start) .rdp-day_button':
+          {
+            backgroundColor: 'var(--rdp-accent-color)',
+            color: 'white',
+            border: 'var(--rdp-selected-border)',
+            fontWeight: 'bold',
+          },
         /* 
          Animaciones
        */
