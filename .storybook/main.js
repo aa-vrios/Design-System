@@ -1,3 +1,5 @@
+const path = require('path');
+
 module.exports = {
   stories: ['../src/**/*.stories.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],
   addons: [
@@ -8,7 +10,6 @@ module.exports = {
   framework: '@storybook/react',
   typescript: {
     check: false,
-    checkOptions: {},
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {
       shouldExtractLiteralValuesFromEnum: true,
@@ -19,5 +20,27 @@ module.exports = {
         esModuleInterop: false,
       },
     },
+  },
+  webpackFinal: async (config) => {
+    config.module.rules.push({
+      test: /\.[jt]sx?$/,
+      include: [
+        path.resolve(__dirname, '../node_modules/react-day-picker'),
+        path.resolve(__dirname, '../node_modules/date-fns'),
+        path.resolve(__dirname, '../node_modules/@date-fns'),
+      ],
+      use: {
+        loader: 'babel-loader',
+        options: {
+          presets: [
+            '@babel/preset-env',
+            '@babel/preset-react',
+            '@babel/preset-typescript',
+          ],
+        },
+      },
+    });
+
+    return config;
   },
 };

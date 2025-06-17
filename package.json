@@ -45,7 +45,7 @@
     "@mui/material": "^5.10.8",
     "@mui/x-date-pickers": "^6.19.5",
     "@mui/x-date-pickers-pro": "^6.20.2",
-    "date-fns": "^2.29.2",
+    "date-fns": "^2.30.0",
     "dayjs": "^1.11.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -113,5 +113,8 @@
     "semantic-release": "^19.0.3",
     "ts-jest": "^28.0.5",
     "typescript": "^4.7.4"
+  },
+  "dependencies": {
+    "react-day-picker": "^9.7.0"
   }
 }

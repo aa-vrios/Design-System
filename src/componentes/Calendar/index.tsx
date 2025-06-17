@@ -1,59 +1,55 @@
-import React, { useState, useCallback } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
-import isBetween from 'dayjs/plugin/isBetween';
+import React, { useState, useCallback, useMemo } from 'react';
+import { DayPicker, DateRange } from 'react-day-picker';
+import {
+  addDays,
+  differenceInCalendarDays,
+  isBefore,
+  isSameDay,
+  parseISO,
+  isValid as isValidDate,
+} from 'date-fns';
+import { es } from 'date-fns/locale';
 import {
   Paper,
   useTheme,
   styled,
   useMediaQuery,
   Box,
+  Button,
   Typography,
 } from '@mui/material';
-import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
-import {
-  LocalizationProvider,
-  DateRange,
-  DateRangeCalendar,
-  DateRangePickerDayProps,
-} from '@mui/x-date-pickers-pro';
-import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
-import PickersDay from './components/PickersDay/index';
-import ActionBar from './components/ActionBar/index';
-import 'dayjs/locale/es';
-
-dayjs.extend(isBetween);
-
+import { CalendarStyles } from './styles/CalendarStyles';
+type DemandStatus = 'high_demand' | 'medium_demand' | 'low_demand';
 interface IDemandDay {
   date: string;
-  status: 'high_demand' | 'medium_demand' | 'low_demand';
+  status: DemandStatus;
 }
 
 interface ICalendar {
-  actions?: Array<'clear' | 'accept' | 'cancel' | 'today' | 'disabled'>;
-  startDate?: Dayjs | null;
-  endDate?: Dayjs | null;
+  actions?: Array<'clear' | 'accept' | 'cancel' | 'today'>;
+  startDate?: Date | null;
+  endDate?: Date | null;
   blockedDays?: string[];
   demandDays?: IDemandDay[];
-  onChange?: (e: DateRange<Dayjs>) => void;
-  handleClose: (value: boolean) => void;
+  disableFollowingDays?: number;
+  onChange?: (range: DateRange) => void;
+  handleClose: (open: boolean) => void;
   notDisablePast?: boolean;
-  onMonthChange?: (newMonth: Dayjs) => void;
+  onMonthChange?: (month: Date) => void;
 }
 
-const CalendarWrapper = styled('div')(() => ({
-  '& .MuiDateRangeCalendar-root > div:first-of-type': {
-    opacity: '0 !important',
-  },
-}));
+interface IDateRange extends Omit<DateRange, 'to'> {
+  from: Date | undefined;
+  to: Date | undefined;
+  diff?: number;
+}
 
-const StyledContainer = styled(Paper)(
-  ({ theme }) => `
-  justify-content: center;
-  border-radius: .5rem;
-  box-shadow: ${theme.shadows[4]};
-  padding: 1.5rem;
-`,
-);
+const StyledContainer = styled(Paper)(({ theme }) => ({
+  justifyContent: 'center',
+  borderRadius: theme.shape.borderRadius,
+  boxShadow: theme.shadows[4],
+  padding: '1.5rem',
+}));
 
 const LegendContainer = styled(Box)`
   position: relative;
@@ -95,134 +91,244 @@ const DEMAND_COLORS = {
   low_demand: 'rgba(46, 125, 50, 0.3)',
 };
 
+const modifiersStyles = {
+  blocked: { color: '#ccc' },
+  high_demand: {
+    backgroundColor: DEMAND_COLORS.high_demand,
+    borderRadius: '50%',
+  },
+  medium_demand: {
+    backgroundColor: DEMAND_COLORS.medium_demand,
+    borderRadius: '50%',
+  },
+  low_demand: {
+    backgroundColor: DEMAND_COLORS.low_demand,
+    borderRadius: '50%',
+  },
+};
+
 export default function Calendar({
-  actions,
-  blockedDays,
   startDate = null,
   endDate = null,
-  demandDays,
+  blockedDays = [],
+  demandDays = [],
+  disableFollowingDays = 0,
   onChange,
   handleClose,
-  notDisablePast,
+  notDisablePast = false,
   onMonthChange,
+  actions = ['clear', 'accept', 'cancel', 'today'],
 }: ICalendar) {
-  const [currentMonth, setCurrentMonth] = useState(dayjs());
-  const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null]>([
-    startDate,
-    endDate,
-  ]);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const handleMonthChange = useCallback(
-    (newMonth: Dayjs) => {
-      if (newMonth.isSame(currentMonth, 'month')) return;
-      onMonthChange?.(newMonth);
-      setCurrentMonth(newMonth);
+  const [range, setRange] = useState<IDateRange>({
+    from: undefined,
+    to: undefined,
+    diff: undefined,
+  });
+
+  const pickerKey = useMemo(() => {
+    const fromDate = range.from
+      ? range.from.toISOString().split('T')[0]
+      : 'nofrom';
+    const toDate = range.to ? range.to.toISOString().split('T')[0] : 'noto';
+    return `${fromDate}_${toDate}`;
+  }, [range.from, range.to]);
+
+  const handleDatesChange = useCallback(
+    (day: Date) => {
+      if (modifiers.blocked.some((date) => isSameDay(date, day))) return;
+
+      if (!range.from || (range.from && range.to)) {
+        setRange({ from: day, to: undefined });
+        onChange?.({ from: day, to: undefined });
+      } else if (day < range.from) {
+        setRange({ from: day, to: undefined });
+        onChange?.({ from: day, to: undefined });
+      } else {
+        const minTo = addDays(range.from, disableFollowingDays + 1);
+        const actualTo = day < minTo ? minTo : day;
+        const diff = differenceInCalendarDays(actualTo, range.from);
+        const newRange = { from: range.from, to: actualTo, diff };
+        setRange(newRange);
+        onChange?.(newRange);
+      }
     },
-    [currentMonth, onMonthChange],
+    [range, onChange],
   );
 
-  const onClear = () => {
-    setDateRange([null, null]);
+  const followingDisabledDates: Date[] = useMemo(() => {
+    if (!range.from || disableFollowingDays <= 0) return [];
+    const arr: Date[] = [];
+    for (let i = 1; i <= disableFollowingDays; i++) {
+      arr.push(addDays(range.from, i));
+    }
+    return arr;
+  }, [range.from, disableFollowingDays]);
+
+  const modifiers = useMemo(() => {
+    const mods: Record<string, Date[]> = {
+      blocked: blockedDays.map((d) => new Date(d)),
+    };
+    demandDays.forEach(({ date, status }) => {
+      mods[status] = [...(mods[status] || []), new Date(date)];
+    });
+    return mods;
+  }, [blockedDays, demandDays]);
+
+  const clear = () => {
+    const emptyRange: IDateRange = { from: undefined, to: undefined };
+    setRange(emptyRange);
+    onChange?.(emptyRange);
+    handleClose(false);
   };
 
-  const onSetToday = () => {
-    const today = dayjs();
-    setDateRange([today, today]);
+  const accept = () => {
+    onChange?.({ from: range.from, to: range.to });
+    handleClose(false);
   };
 
-  const CalendarContainer = isMobile ? 'div' : StyledContainer;
+  const handleMonthChangeInternal = (month: Date) => {
+    if (isValidDate(month)) {
+      onMonthChange?.(month);
+    }
+  };
 
-  const handleDateChange = useCallback(
-    (newRange: DateRange<Dayjs>) => {
-      setDateRange(newRange);
-      onChange?.(newRange);
-    },
-    [dateRange, onChange],
-  );
+  const Container = isMobile ? 'div' : StyledContainer;
+
+  React.useEffect(() => {
+    const fromDate = startDate
+      ? startDate instanceof Date
+        ? startDate
+        : parseISO(startDate)
+      : undefined;
+
+    const toDate = endDate
+      ? endDate instanceof Date
+        ? endDate
+        : parseISO(endDate)
+      : undefined;
+
+    const fromOK = fromDate && isValidDate(fromDate);
+    const toOK = toDate && isValidDate(toDate);
+
+    if (fromOK && toOK) {
+      setRange({
+        from: fromDate,
+        to: toDate,
+        diff: differenceInCalendarDays(toDate, fromDate),
+      });
+    } else if (fromOK) {
+      setRange({ from: fromDate, to: undefined });
+    } else {
+      setRange({ from: undefined, to: undefined });
+    }
+  }, [startDate, endDate]);
 
   return (
-    <LocalizationProvider
-      adapterLocale="es"
-      dateAdapter={AdapterDayjs}
-      localeText={{ start: 'Entrada', end: 'Salida' }}
-    >
-      <CalendarWrapper>
-        <CalendarContainer>
-          <DateRangeCalendar
-            calendars={isMobile ? 1 : 2}
-            dayOfWeekFormatter={(day: string) =>
-              `${day.charAt(0).toUpperCase()}${day.charAt(1)}`
-            }
-            disableHighlightToday
-            onChange={handleDateChange}
-            onMonthChange={handleMonthChange}
-            slots={{
-              day: (dateRangeCalendarProps: DateRangePickerDayProps<Dayjs>) => {
-                return (
-                  <PickersDay
-                    selectedDates={dateRange}
-                    pickersDayProps={dateRangeCalendarProps}
-                    blockedDays={blockedDays}
-                    notDisablePast={notDisablePast}
-                    demandDays={demandDays}
-                  />
-                );
-              },
-              leftArrowIcon: () => (
-                <KeyboardArrowLeft
-                  sx={{
-                    color: currentMonth.isSame(dayjs(), 'month')
-                      ? '#BDBDBD'
-                      : '#00ACC1',
-                  }}
-                />
-              ),
-              rightArrowIcon: () => (
-                <KeyboardArrowRight sx={{ color: '#00ACC1' }} />
-              ),
-            }}
-            sx={{ textTransform: 'capitalize' }}
-            value={dateRange}
-          />
-          {demandDays && (
-            <LegendContainer
-              sx={{ flexDirection: isMobile ? 'column' : 'row' }}
-            >
-              <Box display="flex" gap={0.5}>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.low_demand} />
-                  <StyledLegendText variant="body2">
-                    Poco solicitado
-                  </StyledLegendText>
-                </LegendItem>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.medium_demand} />
-                  <StyledLegendText variant="body2">Normal</StyledLegendText>
-                </LegendItem>
-                <LegendItem>
-                  <LegendColor color={DEMAND_COLORS.high_demand} />
-                  <StyledLegendText variant="body2">
-                    Muy solicitado
-                  </StyledLegendText>
-                </LegendItem>
-              </Box>
-              <StyledNote variant="caption">
-                Según la demanda de alojamientos
-              </StyledNote>
-            </LegendContainer>
-          )}
-          <ActionBar
-            startDate={dateRange[0]}
-            endDate={dateRange[1]}
-            handleClose={handleClose}
-            actions={actions}
-            onClear={onClear}
-            onSetToday={onSetToday}
-          />
-        </CalendarContainer>
-      </CalendarWrapper>
-    </LocalizationProvider>
+    <Container>
+      <CalendarStyles />
+      <DayPicker
+        key={pickerKey}
+        required={false}
+        locale={es}
+        mode="range"
+        numberOfMonths={isMobile ? 1 : 2}
+        selected={range}
+        onDayClick={handleDatesChange}
+        disabled={
+          notDisablePast
+            ? [...modifiers.blocked, ...followingDisabledDates]
+            : [
+                ...modifiers.blocked,
+                { before: new Date() },
+                ...followingDisabledDates,
+              ]
+        }
+        modifiers={modifiers}
+        modifiersStyles={modifiersStyles}
+        onMonthChange={handleMonthChangeInternal}
+        pagedNavigation
+      />
+
+      {demandDays.length > 0 && (
+        <LegendContainer sx={{ flexDirection: isMobile ? 'column' : 'row' }}>
+          <Box display="flex" gap={0.5}>
+            <LegendItem>
+              <LegendColor color={DEMAND_COLORS.low_demand} />
+              <StyledLegendText variant="body2">
+                Poco solicitado
+              </StyledLegendText>
+            </LegendItem>
+            <LegendItem>
+              <LegendColor color={DEMAND_COLORS.medium_demand} />
+              <StyledLegendText variant="body2">Normal</StyledLegendText>
+            </LegendItem>
+            <LegendItem>
+              <LegendColor color={DEMAND_COLORS.high_demand} />
+              <StyledLegendText variant="body2">
+                Muy solicitado
+              </StyledLegendText>
+            </LegendItem>
+          </Box>
+          <StyledNote variant="caption">
+            Según la demanda de alojamientos
+          </StyledNote>
+        </LegendContainer>
+      )}
+
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        flexDirection={isMobile ? 'column' : 'row'}
+        mt={2}
+        gap={isMobile ? 1 : 0}
+      >
+        {range.from && range.to && (
+          <Typography variant="body2" mb={2}>
+            {range.diff && (
+              <Typography display="inline-block" fontWeight={600} mr={2}>
+                {range.diff} noche{range.diff > 1 ? 's' : ''}
+              </Typography>
+            )}
+            {range.from.toLocaleDateString()} {' - '}
+            {range.to.toLocaleDateString()}
+          </Typography>
+        )}
+        {range.from && range.to && (
+          <Box
+            display="flex"
+            gap={1}
+            flexDirection={isMobile ? 'column' : 'row'}
+          >
+            {actions.includes('clear') && (
+              <Button onClick={clear}>Borrar</Button>
+            )}
+            {actions.includes('accept') && (
+              <Button variant="contained" onClick={accept}>
+                Aplicar
+              </Button>
+            )}
+            {actions.includes('today') && (
+              <Button
+                onClick={() => {
+                  const today = new Date();
+                  setRange({ from: today, to: undefined });
+                  onChange?.({ from: today, to: undefined });
+                }}
+              >
+                Hoy
+              </Button>
+            )}
+
+            {actions.includes('cancel') && (
+              <Button onClick={() => handleClose(false)}>Cancelar</Button>
+            )}
+          </Box>
+        )}
+      </Box>
+    </Container>
   );
 }
