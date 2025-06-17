@@ -1,3 +1,210 @@
+# [3.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.10...v3.0.0) (2025-06-17)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([ac0972a](https://gitlab.com/aa-dev/demiurgo/commit/ac0972a98dc097ffe505becab697d05bc1996694))
+
+
+### Code Refactoring
+
+* **calendar:** new calendar implementation with react daypicker ([a54a357](https://gitlab.com/aa-dev/demiurgo/commit/a54a3570720e95c3e719667e5c1064f1e0201378))
+
+
+### BREAKING CHANGES
+
+* **calendar:** requiere changes in calendar implementations
+
+## [2.49.11](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.10...v2.49.11) (2025-05-13)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([ac0972a](https://gitlab.com/aa-dev/demiurgo/commit/ac0972a98dc097ffe505becab697d05bc1996694))
+
+## [2.49.10](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.9...v2.49.10) (2025-05-12)
+
+
+### Bug Fixes
+
+* **fileupload:** padding reducc ([135b34c](https://gitlab.com/aa-dev/demiurgo/commit/135b34c40a248035cc26e531ce4e7d58bee98847))
+
+## [2.49.9](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.8...v2.49.9) (2025-05-12)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([8b11e61](https://gitlab.com/aa-dev/demiurgo/commit/8b11e61dc8de5b2124178e3ebb94235f4517a774))
+
+## [2.49.8](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.7...v2.49.8) (2025-05-12)
+
+
+### Bug Fixes
+
+* **fileupload:** trash icon display fix ([9adfc5f](https://gitlab.com/aa-dev/demiurgo/commit/9adfc5f92bdcdad65042b3081da73259a9e20bf8))
+
+## [2.49.7](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.6...v2.49.7) (2025-05-09)
+
+
+### Bug Fixes
+
+* **fileupload:** delete icon fix ([57f5ab4](https://gitlab.com/aa-dev/demiurgo/commit/57f5ab45914fcdbbfceaa662097da22c8a9f4c83))
+
+## [2.49.6](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.5...v2.49.6) (2025-05-09)
+
+
+### Bug Fixes
+
+* **fileupload:** delete icon on error ([4d59eef](https://gitlab.com/aa-dev/demiurgo/commit/4d59eef96d667810cf23806e9b04aea236e2e125))
+* **fileupload:** delete icon on error ([3d4ac6c](https://gitlab.com/aa-dev/demiurgo/commit/3d4ac6c2e9ba490ba816dbb2655b722e8f073eed))
+* fix uploader ([c33c294](https://gitlab.com/aa-dev/demiurgo/commit/c33c2947dcb44aa9819532af17b5a8753f514746))
+
+## [2.49.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.4...v2.49.5) (2025-05-09)
+
+
+### Bug Fixes
+
+* **fileupload:** delete icon on error ([c3943d6](https://gitlab.com/aa-dev/demiurgo/commit/c3943d69d073eb08f1f08d866e981fd7077a4220))
+
+## [2.49.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.3...v2.49.4) (2025-05-08)
+
+
+### Bug Fixes
+
+* **fileupload:** allow re-uploading files ([5f230ae](https://gitlab.com/aa-dev/demiurgo/commit/5f230ae4427672c9d56bee176c2dbff56825123c))
+
+## [2.49.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.2...v2.49.3) (2025-04-29)
+
+
+### Bug Fixes
+
+* **fileupload:** font size ([10993da](https://gitlab.com/aa-dev/demiurgo/commit/10993daa318524d7a0286bf33bbef5aa22608469))
+
+## [2.49.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.1...v2.49.2) (2025-04-25)
+
+
+### Bug Fixes
+
+* **fileupload:** dl term fix ([e53076e](https://gitlab.com/aa-dev/demiurgo/commit/e53076ea50af91f25eb487411981554312ae3278))
+
+## [2.49.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.0...v2.49.1) (2025-04-14)
+
+
+### Bug Fixes
+
+* **fileupload:** typo fix ([339f028](https://gitlab.com/aa-dev/demiurgo/commit/339f028b5df34242b953383795d34aba20b7d155))
+
+# [2.49.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.3...v2.49.0) (2025-04-11)
+
+
+### Features
+
+* **uploader:** ia error handle ([26c0d9f](https://gitlab.com/aa-dev/demiurgo/commit/26c0d9fe04c8b74c3aadae629ceade0c75bb25dd))
+
+## [2.48.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.2...v2.48.3) (2025-04-07)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([b461f68](https://gitlab.com/aa-dev/demiurgo/commit/b461f681decb2ce982009749f58548987a5f8608))
+* **calendar:** fixing bugs in action bar ([7cabee5](https://gitlab.com/aa-dev/demiurgo/commit/7cabee5f0d781825b81b41421fb0b78b0c741d33))
+
+## [2.48.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.1...v2.48.2) (2025-04-03)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([d530acc](https://gitlab.com/aa-dev/demiurgo/commit/d530acc8ffddef3c2dfc0a381eff3dc5636b7a1f))
+
+## [2.48.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.48.0...v2.48.1) (2025-04-03)
+
+
+### Bug Fixes
+
+* **fileupload:** uploader error callback ([1e58855](https://gitlab.com/aa-dev/demiurgo/commit/1e588554e9af557b43243fb0b392072ba0814421))
+
+# [2.48.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.47.0...v2.48.0) (2025-04-03)
+
+
+### Features
+
+* **fileupload:** file upload new functions ([5fcdc99](https://gitlab.com/aa-dev/demiurgo/commit/5fcdc99add2edfda0f5d54a57e3102289ab26e57))
+
+# [2.47.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.5...v2.47.0) (2025-04-01)
+
+
+### Features
+
+* **countdown:** onComplete callback included on contdown component ([7f07d56](https://gitlab.com/aa-dev/demiurgo/commit/7f07d56faa908f042c59530a1d0d6621dd94c648))
+
+## [2.46.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.4...v2.46.5) (2025-03-27)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([0a1f191](https://gitlab.com/aa-dev/demiurgo/commit/0a1f1918d29d7da26663db800f70febc92801ff7))
+
+## [2.46.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.3...v2.46.4) (2025-03-17)
+
+
+### Bug Fixes
+
+* **fileupload:** duplicated uploaded file fix ([e39f9f1](https://gitlab.com/aa-dev/demiurgo/commit/e39f9f1753a26887f2255d2e214fd2152e2753fe))
+
+## [2.46.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.2...v2.46.3) (2025-03-12)
+
+
+### Bug Fixes
+
+* **survey-modal:** fix survey-modal color ([388413a](https://gitlab.com/aa-dev/demiurgo/commit/388413ab73b51470a941497c6754d00b61b8eec8))
+* **survey:** survey modal fix ([75dec95](https://gitlab.com/aa-dev/demiurgo/commit/75dec953978591d6c71d0e068f679404e40a3938))
+
+## [2.46.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.46.1...v2.46.2) (2025-03-10)
+
+
+### Bug Fixes
+
+* **fileuplod:** css style change ([7922936](https://gitlab.com/aa-dev/demiurgo/commit/79229362b683676b499a4283a25c9604ee99c030))
+
+# [2.46.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.2...v2.46.0) (2025-02-25)
+
+
+### Features
+
+* **fileupload:** new component file uploader ([95c9481](https://gitlab.com/aa-dev/demiurgo/commit/95c9481459d1524f8b458683c199b86f809c88b8))
+
+## [2.45.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.1...v2.45.2) (2025-02-24)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([9171d53](https://gitlab.com/aa-dev/demiurgo/commit/9171d5353d416ea8fb3d90d8a98f9cb89ad5e7d9))
+
+## [2.45.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.45.0...v2.45.1) (2025-02-21)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([ea3c6a1](https://gitlab.com/aa-dev/demiurgo/commit/ea3c6a117822b031a8d1d95debf34b8dff894d7e))
+* **small fix:** button mobile ([63a785f](https://gitlab.com/aa-dev/demiurgo/commit/63a785fd4c5fa9da3f0968ba28c6e1f6446dfb75))
+
+# [2.45.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.5...v2.45.0) (2025-02-20)
+
+
+### Features
+
+* **suveymodal:** add surveymodal on demiurgo ([efe449e](https://gitlab.com/aa-dev/demiurgo/commit/efe449ed727e2d438036d3034d0bc53233d724d3))
+
+## [2.44.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.4...v2.44.5) (2025-02-14)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([17023db](https://gitlab.com/aa-dev/demiurgo/commit/17023db428563e4fd23c36f518db33687cf7f919))
+* **feedbackad:** icon aligment fix ([5ffa7c1](https://gitlab.com/aa-dev/demiurgo/commit/5ffa7c1b9f2cde7cd5694b59be24f356477ae06d))
+* **feedbackad:** tab change ([be0d2cf](https://gitlab.com/aa-dev/demiurgo/commit/be0d2cfe987f1f1506adf85458a808bddb7dcee2))
+* readme change ([2f19291](https://gitlab.com/aa-dev/demiurgo/commit/2f19291517a23556a5f9d49fa11494c3b45e8dff))
+
 ## [2.44.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.3...v2.44.4) (2025-02-13)
 
 
