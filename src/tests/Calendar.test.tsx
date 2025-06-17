@@ -1,8 +1,8 @@
+/* eslint-disable jest/no-conditional-expect */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Calendar from '../componentes/Calendar';
-import dayjs from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers-pro';
 import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 
@@ -15,58 +15,79 @@ describe('Calendar', () => {
     );
   };
 
-  it('renders Calendar component', () => {
+  it('renderiza correctamente el componente', () => {
     renderCalendar();
 
-    const prevMonthButtons = screen.queryAllByLabelText('Previous month');
-    expect(prevMonthButtons.length).toBeGreaterThan(0);
-    prevMonthButtons.forEach((button) => {
-      expect(button).toBeInTheDocument();
-    });
-
-    const nextMonthButtons = screen.queryAllByLabelText('Next month');
-    expect(nextMonthButtons.length).toBeGreaterThan(0);
-    nextMonthButtons.forEach((button) => {
-      expect(button).toBeInTheDocument();
-    });
+    const days = screen.getAllByRole('gridcell');
+    expect(days.length).toBeGreaterThan(0);
   });
 
-  it('handles date selection', () => {
+  it('permite seleccionar una fecha', () => {
     const handleChange = jest.fn();
-    renderCalendar({ onChange: handleChange });
+    renderCalendar({
+      onChange: handleChange,
+      notDisablePast: true,
+      blockedDays: [],
+      startDate: undefined,
+      endDate: undefined,
+    });
 
-    const today = dayjs().format('D');
-    const dayButtons = screen.getAllByText(today);
+    const todayButton = screen.getByRole('button', {
+      name: /^Today,/i,
+    });
 
-    const visibleButton = dayButtons.find(
-      (button) => button.getAttribute('aria-selected') === 'false',
-    );
-    if (visibleButton) {
-      fireEvent.click(visibleButton);
-    }
+    expect(todayButton).toBeEnabled();
 
+    fireEvent.click(todayButton);
     expect(handleChange).toHaveBeenCalled();
   });
 
-  it('clears date selection', () => {
-    renderCalendar({ actions: ['clear'] });
+  it('permite limpiar la selección con el botón Borrar', () => {
+    const handleChange = jest.fn();
+    renderCalendar({
+      actions: ['clear'],
+      startDate: new Date(),
+      endDate: new Date(),
+      onChange: handleChange,
+    });
 
     const clearButton = screen.getByText('Borrar');
     fireEvent.click(clearButton);
 
-    const startDate = screen.queryByLabelText('start date');
-    const endDate = screen.queryByLabelText('end date');
-    expect(startDate).toBeNull();
-    expect(endDate).toBeNull();
+    expect(handleChange).toHaveBeenCalledWith({
+      from: undefined,
+      to: undefined,
+    });
   });
 
-  it('handles month change', () => {
-    renderCalendar();
+  it('muestra correctamente la leyenda si hay demandDays', () => {
+    renderCalendar({
+      demandDays: [{ date: new Date().toISOString(), status: 'high_demand' }],
+    });
 
-    const nextMonthButtons = screen.queryAllByLabelText('Next month');
-    fireEvent.click(nextMonthButtons[0]);
+    expect(screen.getByText(/Muy solicitado/i)).toBeInTheDocument();
+    expect(screen.getByText(/Según la demanda/i)).toBeInTheDocument();
+  });
 
-    const prevMonthButtons = screen.queryAllByLabelText('Previous month');
-    expect(prevMonthButtons.length).toBeGreaterThan(0);
+  it('permite cambiar de mes', () => {
+    const handleMonthChange = jest.fn();
+    renderCalendar({ onMonthChange: handleMonthChange });
+
+    const buttons = screen.getAllByRole('button');
+
+    const nextButton = buttons.find(
+      (btn) =>
+        btn.getAttribute('aria-label')?.toLowerCase().includes('next') ||
+        btn.textContent?.includes('›') ||
+        btn.getAttribute('title')?.toLowerCase().includes('next'),
+    );
+
+    if (nextButton) {
+      fireEvent.click(nextButton);
+      expect(handleMonthChange).toHaveBeenCalled();
+    } else {
+      console.log(buttons.map((b) => b.outerHTML));
+      throw new Error('No se encontró botón para avanzar mes');
+    }
   });
 });

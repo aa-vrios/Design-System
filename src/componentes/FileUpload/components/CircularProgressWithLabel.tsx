@@ -27,11 +27,11 @@ const CircularProgressWithLabel: React.FC<ICircularProgressWithLabelProps> = ({ 
   return (
     <>
       {value !== 100 && (
-        <Box sx={{ position: 'relative', display: 'inline-flex' }}>
+        <Box sx={{ position: 'relative', display: 'inline-flex'}}>
           <CircularProgress variant="determinate" value={value} />
           <ProgressText>
             <Typography variant="caption" component="div" color="textSecondary">
-              {/*isCompleted ? '100%' : `${Math.round(value)}%`*/}
+              {isCompleted ? '100%' : `${Math.round(value)}%`}
             </Typography>
           </ProgressText>
         </Box>
