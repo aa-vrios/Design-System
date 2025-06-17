@@ -1,3 +1,20 @@
+# [3.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.10...v3.0.0) (2025-06-17)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([ac0972a](https://gitlab.com/aa-dev/demiurgo/commit/ac0972a98dc097ffe505becab697d05bc1996694))
+
+
+### Code Refactoring
+
+* **calendar:** new calendar implementation with react daypicker ([a54a357](https://gitlab.com/aa-dev/demiurgo/commit/a54a3570720e95c3e719667e5c1064f1e0201378))
+
+
+### BREAKING CHANGES
+
+* **calendar:** requiere changes in calendar implementations
+
 ## [2.49.11](https://gitlab.com/aa-dev/demiurgo/compare/v2.49.10...v2.49.11) (2025-05-13)
 
 
