@@ -1,3 +1,10 @@
+# [4.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.0.0...v4.1.0) (2025-06-26)
+
+
+### Features
+
+* **calendar:** merge dev into staging: resolve conflicts ([0156452](https://gitlab.com/aa-dev/demiurgo/commit/0156452c5cfec9dd94501908a9b96f697404bbd4))
+
 # [4.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v3.0.0...v4.0.0) (2025-06-17)
 
 
