@@ -7,6 +7,8 @@ import {
   parseISO,
   isValid as isValidDate,
   format,
+  isSameMonth,
+  addMonths,
 } from 'date-fns';
 import { es } from 'date-fns/locale';
 import {
@@ -33,12 +35,13 @@ interface ICalendar {
   demandDays?: IDemandDay[];
   disableFollowingDays?: number;
   onChange?: (range: DateRange) => void;
+
   handleClose: (open: boolean) => void;
   notDisablePast?: boolean;
   onMonthChange?: (month: Date) => void;
 }
 
-interface IDateRange extends Omit<DateRange, 'to'> {
+interface IDateRange {
   from: Date | undefined;
   to: Date | undefined;
   diff?: number;
@@ -127,6 +130,8 @@ export default function Calendar({
     to: undefined,
     diff: undefined,
   });
+  
+  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
 
   const pickerKey = useMemo(() => {
     const fromDate = range.from
@@ -139,23 +144,27 @@ export default function Calendar({
   const handleDatesChange = useCallback(
     (day: Date) => {
       if (modifiers.blocked.some((date) => isSameDay(date, day))) return;
+      if (!range.from || (range.from && range.to) || day < range.from) {
+        setRange({ from: day, to: undefined });
+        const secondMonth = addMonths(currentMonth, 1);
+        const dayIsVisible =
+          isSameMonth(day, currentMonth) || isSameMonth(day, secondMonth);
 
-      if (!range.from || (range.from && range.to)) {
-        setRange({ from: day, to: undefined });
+        if (!dayIsVisible) {
+          setCurrentMonth(day);
+        }
         onChange?.({ from: day, to: undefined });
-      } else if (day < range.from) {
-        setRange({ from: day, to: undefined });
-        onChange?.({ from: day, to: undefined });
-      } else {
-        const minTo = addDays(range.from, disableFollowingDays + 1);
-        const actualTo = day < minTo ? minTo : day;
-        const diff = differenceInCalendarDays(actualTo, range.from);
-        const newRange = { from: range.from, to: actualTo, diff };
-        setRange(newRange);
-        onChange?.(newRange);
+        return;
       }
+
+      const minTo = addDays(range.from, disableFollowingDays + 1);
+      const actualTo = day < minTo ? minTo : day;
+      const diff = differenceInCalendarDays(actualTo, range.from);
+      const newRange = { from: range.from, to: actualTo, diff };
+      setRange(newRange);
+      onChange?.(newRange);
     },
-    [range, onChange],
+    [range, onChange, currentMonth],
   );
 
   const followingDisabledDates: Date[] = useMemo(() => {
@@ -234,6 +243,7 @@ export default function Calendar({
         required={false}
         locale={es}
         mode="range"
+        month={currentMonth}
         numberOfMonths={isMobile ? 1 : 2}
         selected={range}
         onDayClick={handleDatesChange}
@@ -248,7 +258,10 @@ export default function Calendar({
         }
         modifiers={modifiers}
         modifiersStyles={modifiersStyles}
-        onMonthChange={handleMonthChangeInternal}
+        onMonthChange={(month) => {
+          handleMonthChangeInternal(month);
+          setCurrentMonth(month);
+        }}
         pagedNavigation
       />
 
@@ -278,60 +291,65 @@ export default function Calendar({
         </LegendContainer>
       )}
 
-      <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        flexDirection={isMobile ? 'column' : 'row'}
-        mt={2}
-        gap={isMobile ? 1 : 0}
-      >
-        {range.from && range.to && (
-          <Typography variant="body2">
-            {range.diff && (
-              <Typography display="inline-block" fontWeight={600} mr={2}>
-                {range.diff} noche{range.diff > 1 ? 's' : ''}
-              </Typography>
-            )}
-            {format(range.from, "d 'de' MMM.", { locale: es })} {' - '}
-            {format(range.to, "d 'de' MMM.", { locale: es })}
-          </Typography>
-        )}
-        {range.from && range.to && (
-          <Box
-            display="flex"
-            gap={1}
-            flexDirection={isMobile ? 'column' : 'row'}
-            width={isMobile ? '100%' : 'auto'}
-            borderTop={isMobile ? '1px solid #ccc' : 'none'}
-            pt={isMobile ? 2 : 0}
-            mt={isMobile ? 2 : 0}
-          >
-            {actions.includes('clear') && (
-              <Button onClick={clear}>Borrar</Button>
-            )}
-            {actions.includes('accept') && (
-              <Button variant="contained" onClick={accept}>
-                Aplicar
-              </Button>
-            )}
-            {actions.includes('today') && (
-              <Button
-                onClick={() => {
-                  const today = new Date();
-                  setRange({ from: today, to: undefined });
-                  onChange?.({ from: today, to: undefined });
-                }}
-              >
-                Hoy
-              </Button>
-            )}
-
-            {actions.includes('cancel') && (
-              <Button onClick={() => handleClose(false)}>Cancelar</Button>
-            )}
-          </Box>
-        )}
+      <Box display="flex" mt={2} gap={isMobile ? 1 : 0}>
+        <Box
+          display={isMobile ? 'block' : 'flex'}
+          flexDirection="row"
+          justifyContent="space-between"
+          gap={isMobile ? 1 : 0}
+          minHeight={isMobile ? '6.5rem' : '2.3rem'}
+          width="100%"
+          alignItems="center"
+        >
+          {range.from && range.to && (
+            <Typography
+              variant="body2"
+              textAlign={isMobile ? 'center' : 'left'}
+            >
+              {range.diff && (
+                <Typography display="inline-block" fontWeight={600} mr={2}>
+                  {range.diff} noche{range.diff > 1 ? 's' : ''}
+                </Typography>
+              )}
+              {format(range.from, "d 'de' MMM.", { locale: es })} {' - '}
+              {format(range.to, "d 'de' MMM.", { locale: es })}
+            </Typography>
+          )}
+          {range.from && range.to && (
+            <Box
+              display="flex"
+              gap={1}
+              flexDirection={isMobile ? 'column' : 'row'}
+              width={isMobile ? '100%' : 'auto'}
+              borderTop={isMobile ? '1px solid #ccc' : 'none'}
+              pt={isMobile ? 2 : 0}
+              mt={isMobile ? 2 : 0}
+            >
+              {actions.includes('clear') && (
+                <Button onClick={clear}>Borrar</Button>
+              )}
+              {actions.includes('accept') && (
+                <Button variant="contained" onClick={accept}>
+                  Aplicar
+                </Button>
+              )}
+              {actions.includes('today') && (
+                <Button
+                  onClick={() => {
+                    const today = new Date();
+                    setRange({ from: today, to: undefined });
+                    onChange?.({ from: today, to: undefined });
+                  }}
+                >
+                  Hoy
+                </Button>
+              )}
+              {actions.includes('cancel') && (
+                <Button onClick={() => handleClose(false)}>Cancelar</Button>
+              )}
+            </Box>
+          )}
+        </Box>
       </Box>
     </Container>
   );
