@@ -1,390 +1,334 @@
 ## [2.44.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.3...v2.44.4) (2025-02-13)
 
-
 ### Bug Fixes
 
-* readme change ([88924b2](https://gitlab.com/aa-dev/demiurgo/commit/88924b21d1098e968d4653dc3c3bb43d032a5496))
+- readme change ([88924b2](https://gitlab.com/aa-dev/demiurgo/commit/88924b21d1098e968d4653dc3c3bb43d032a5496))
 
 ## [2.44.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.2...v2.44.3) (2025-02-12)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([198427b](https://gitlab.com/aa-dev/demiurgo/commit/198427b7a6397a3919955804de8bc8e5649cf54a))
-* **calendar:** fixing bugs in action bar ([dd1f7b5](https://gitlab.com/aa-dev/demiurgo/commit/dd1f7b5bd1ea0c40a2deca61ee5bd76591433f94))
+- **calendar:** fixing bugs in action bar ([198427b](https://gitlab.com/aa-dev/demiurgo/commit/198427b7a6397a3919955804de8bc8e5649cf54a))
+- **calendar:** fixing bugs in action bar ([dd1f7b5](https://gitlab.com/aa-dev/demiurgo/commit/dd1f7b5bd1ea0c40a2deca61ee5bd76591433f94))
 
 ## [2.44.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.1...v2.44.2) (2025-02-10)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([2a19af5](https://gitlab.com/aa-dev/demiurgo/commit/2a19af54cfb6e879819cf47d1cbdb0b74b2a50f4))
-
+- **calendar:** fixing bugs in action bar ([2a19af5](https://gitlab.com/aa-dev/demiurgo/commit/2a19af54cfb6e879819cf47d1cbdb0b74b2a50f4))
 
 ### Performance Improvements
 
-* **calendar:** day picker INP optimization ([3561f8e](https://gitlab.com/aa-dev/demiurgo/commit/3561f8e17e94f1239c25b067feb5ce3240dba8a2))
+- **calendar:** day picker INP optimization ([3561f8e](https://gitlab.com/aa-dev/demiurgo/commit/3561f8e17e94f1239c25b067feb5ce3240dba8a2))
 
 ## [2.44.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.44.0...v2.44.1) (2025-01-30)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([63ba501](https://gitlab.com/aa-dev/demiurgo/commit/63ba501d68baad688fc9fd8859ca2b2647021b39))
+- **calendar:** fixing bugs in action bar ([63ba501](https://gitlab.com/aa-dev/demiurgo/commit/63ba501d68baad688fc9fd8859ca2b2647021b39))
 
 # [2.44.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.43.0...v2.44.0) (2025-01-30)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([b2487bb](https://gitlab.com/aa-dev/demiurgo/commit/b2487bbfc952ce609b215fba47c3cf55a3faafe1))
-* **calendar:** fixing bugs in action bar ([2cb0b3f](https://gitlab.com/aa-dev/demiurgo/commit/2cb0b3f64e71ea9d72040a714495f989d52d966f))
-
+- **calendar:** fixing bugs in action bar ([b2487bb](https://gitlab.com/aa-dev/demiurgo/commit/b2487bbfc952ce609b215fba47c3cf55a3faafe1))
+- **calendar:** fixing bugs in action bar ([2cb0b3f](https://gitlab.com/aa-dev/demiurgo/commit/2cb0b3f64e71ea9d72040a714495f989d52d966f))
 
 ### Features
 
-* **survey:** suvey data type ([b1e3675](https://gitlab.com/aa-dev/demiurgo/commit/b1e3675701a69e2bfe9998c31b778fc66459bb9d))
+- **survey:** suvey data type ([b1e3675](https://gitlab.com/aa-dev/demiurgo/commit/b1e3675701a69e2bfe9998c31b778fc66459bb9d))
 
 # [2.43.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.42.0...v2.43.0) (2025-01-29)
 
-
 ### Features
 
-* **feedbackad:** feedbackad component ([2166f3f](https://gitlab.com/aa-dev/demiurgo/commit/2166f3fd7c2736b1552f91950e97acefa2c59e9e))
-* **feedbackad:** feedbackad component ([b4f3126](https://gitlab.com/aa-dev/demiurgo/commit/b4f31267a76ee2be4b9d29b079978653d48241d0))
+- **feedbackad:** feedbackad component ([2166f3f](https://gitlab.com/aa-dev/demiurgo/commit/2166f3fd7c2736b1552f91950e97acefa2c59e9e))
+- **feedbackad:** feedbackad component ([b4f3126](https://gitlab.com/aa-dev/demiurgo/commit/b4f31267a76ee2be4b9d29b079978653d48241d0))
 
 # [2.42.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.41.0...v2.42.0) (2025-01-28)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([5699cac](https://gitlab.com/aa-dev/demiurgo/commit/5699cac20a5c04941a641d9a43d8a72553918900))
-* **calendar:** fixing bugs in action bar ([f0b4360](https://gitlab.com/aa-dev/demiurgo/commit/f0b43601784dab921b3a240096cbdd5de76be582))
-
+- **calendar:** fixing bugs in action bar ([5699cac](https://gitlab.com/aa-dev/demiurgo/commit/5699cac20a5c04941a641d9a43d8a72553918900))
+- **calendar:** fixing bugs in action bar ([f0b4360](https://gitlab.com/aa-dev/demiurgo/commit/f0b43601784dab921b3a240096cbdd5de76be582))
 
 ### Features
 
-* **survey:** suvey data type ([45c63c9](https://gitlab.com/aa-dev/demiurgo/commit/45c63c9408067e80c68c454db6f8fa016d58f247))
+- **survey:** suvey data type ([45c63c9](https://gitlab.com/aa-dev/demiurgo/commit/45c63c9408067e80c68c454db6f8fa016d58f247))
 
 # [2.40.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.39.0...v2.40.0) (2024-12-17)
 
-
 ### Features
 
-* **calendar:** add contrast + monthchange prop ([0e20016](https://gitlab.com/aa-dev/demiurgo/commit/0e200162f3faf96b06253547a23abb4fc7a354b7))
+- **calendar:** add contrast + monthchange prop ([0e20016](https://gitlab.com/aa-dev/demiurgo/commit/0e200162f3faf96b06253547a23abb4fc7a354b7))
 
 # [2.39.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.38.0...v2.39.0) (2024-12-06)
 
-
 ### Features
 
-* **banner:** set margin to listado page ([bfec2ee](https://gitlab.com/aa-dev/demiurgo/commit/bfec2eebf20e0cce76351f69197e79c51d3c4054))
-* **calendar:** demand calendar variant ([d2cac84](https://gitlab.com/aa-dev/demiurgo/commit/d2cac8422200d32c9727f0a1fa4a6d1ca7ee586d))
+- **banner:** set margin to listado page ([bfec2ee](https://gitlab.com/aa-dev/demiurgo/commit/bfec2eebf20e0cce76351f69197e79c51d3c4054))
+- **calendar:** demand calendar variant ([d2cac84](https://gitlab.com/aa-dev/demiurgo/commit/d2cac8422200d32c9727f0a1fa4a6d1ca7ee586d))
 
 # [2.38.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.37.0...v2.38.0) (2024-11-05)
 
-
 ### Features
 
-* **cybermondaybanner:** add html attributes for gtm ([48f6644](https://gitlab.com/aa-dev/demiurgo/commit/48f66448bf24ebd868f2eb1a8fa4dfe4968a8362))
+- **cybermondaybanner:** add html attributes for gtm ([48f6644](https://gitlab.com/aa-dev/demiurgo/commit/48f66448bf24ebd868f2eb1a8fa4dfe4968a8362))
 
 # [2.37.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.36.0...v2.37.0) (2024-10-24)
 
-
 ### Features
 
-* **cybermondaybanner:** optional banner cta ([06f23e2](https://gitlab.com/aa-dev/demiurgo/commit/06f23e2e4551dbe702328fb76211ce9f56678292))
+- **cybermondaybanner:** optional banner cta ([06f23e2](https://gitlab.com/aa-dev/demiurgo/commit/06f23e2e4551dbe702328fb76211ce9f56678292))
 
 # [2.36.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.35.0...v2.36.0) (2024-10-17)
 
-
 ### Features
 
-* **banner:** cybermonday banner ([101c770](https://gitlab.com/aa-dev/demiurgo/commit/101c77053fe78cf83a3810f1f27502e891f2f88f))
+- **banner:** cybermonday banner ([101c770](https://gitlab.com/aa-dev/demiurgo/commit/101c77053fe78cf83a3810f1f27502e891f2f88f))
 
 # [2.35.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.34.0...v2.35.0) (2024-10-15)
 
-
 ### Features
 
-* **banner:** new cybermonday banner ([897d9e3](https://gitlab.com/aa-dev/demiurgo/commit/897d9e37288abca4b2685c658b25932e7e94ed2f))
+- **banner:** new cybermonday banner ([897d9e3](https://gitlab.com/aa-dev/demiurgo/commit/897d9e37288abca4b2685c658b25932e7e94ed2f))
 
 # [2.34.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.33.2...v2.34.0) (2024-10-14)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([a7d6eb3](https://gitlab.com/aa-dev/demiurgo/commit/a7d6eb391cc2877a87c7798ad14ac2d3e76ddd29))
-
+- **calendar:** fixing bugs in action bar ([a7d6eb3](https://gitlab.com/aa-dev/demiurgo/commit/a7d6eb391cc2877a87c7798ad14ac2d3e76ddd29))
 
 ### Features
 
-* **banner:** new cybermonday banner ([dc24b0c](https://gitlab.com/aa-dev/demiurgo/commit/dc24b0c7a68658ce8086e9baef5c85754677a1ec))
+- **banner:** new cybermonday banner ([dc24b0c](https://gitlab.com/aa-dev/demiurgo/commit/dc24b0c7a68658ce8086e9baef5c85754677a1ec))
 
 ## [2.33.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.33.1...v2.33.2) (2024-09-03)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([01ade77](https://gitlab.com/aa-dev/demiurgo/commit/01ade77493bae863451e7fa73effb79d6678d783))
+- **calendar:** fixing bugs in action bar ([01ade77](https://gitlab.com/aa-dev/demiurgo/commit/01ade77493bae863451e7fa73effb79d6678d783))
 
 ## [2.33.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.33.0...v2.33.1) (2024-08-23)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([bd6cd1f](https://gitlab.com/aa-dev/demiurgo/commit/bd6cd1fd218fe6a101bf823d105196590d461e9e))
-* **calendar:** fixing bugs in action bar ([0c33ead](https://gitlab.com/aa-dev/demiurgo/commit/0c33eada1fa6bfb9b34fb33ad384ad7d55494cc3))
+- **calendar:** fixing bugs in action bar ([bd6cd1f](https://gitlab.com/aa-dev/demiurgo/commit/bd6cd1fd218fe6a101bf823d105196590d461e9e))
+- **calendar:** fixing bugs in action bar ([0c33ead](https://gitlab.com/aa-dev/demiurgo/commit/0c33eada1fa6bfb9b34fb33ad384ad7d55494cc3))
 
 # [2.33.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.5...v2.33.0) (2024-07-04)
 
-
 ### Features
 
-* **snackbar:** snackbar component and story ([ac59851](https://gitlab.com/aa-dev/demiurgo/commit/ac5985178030154d44c288bc949aa6dfb8bc8c40))
+- **snackbar:** snackbar component and story ([ac59851](https://gitlab.com/aa-dev/demiurgo/commit/ac5985178030154d44c288bc949aa6dfb8bc8c40))
 
 ## [2.32.5](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.4...v2.32.5) (2024-06-28)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([0baba26](https://gitlab.com/aa-dev/demiurgo/commit/0baba269cbd55cca7a60359b6dcfc3d29b7b21ae))
+- **calendar:** fixing bugs in action bar ([0baba26](https://gitlab.com/aa-dev/demiurgo/commit/0baba269cbd55cca7a60359b6dcfc3d29b7b21ae))
 
 ## [2.32.4](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.3...v2.32.4) (2024-06-26)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([b4d17c7](https://gitlab.com/aa-dev/demiurgo/commit/b4d17c76a52936be84437ab2ab1085f440849b5e))
+- **calendar:** fixing bugs in action bar ([b4d17c7](https://gitlab.com/aa-dev/demiurgo/commit/b4d17c76a52936be84437ab2ab1085f440849b5e))
 
 ## [2.32.3](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.2...v2.32.3) (2024-06-26)
 
-
 ### Bug Fixes
 
-* **calendar:** fixing bugs in action bar ([50f23e9](https://gitlab.com/aa-dev/demiurgo/commit/50f23e9f3bf0a338bff38d1d16957e3f9c02272f))
-* **calendar:** fixing bugs in action bar ([084b004](https://gitlab.com/aa-dev/demiurgo/commit/084b00435054d3b6efecbce2305663f6c1b48f70))
+- **calendar:** fixing bugs in action bar ([50f23e9](https://gitlab.com/aa-dev/demiurgo/commit/50f23e9f3bf0a338bff38d1d16957e3f9c02272f))
+- **calendar:** fixing bugs in action bar ([084b004](https://gitlab.com/aa-dev/demiurgo/commit/084b00435054d3b6efecbce2305663f6c1b48f70))
 
 ## [2.32.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.32.0...v2.32.1) (2024-06-12)
 
-
 ### Bug Fixes
 
-* **calendar:** some changes, improves and fixes ([591a1ae](https://gitlab.com/aa-dev/demiurgo/commit/591a1ae50e277ab2d7b2bbc93174f9bb6718ddc6))
-* **calendar:** some changes, improves and fixes ([3f262b7](https://gitlab.com/aa-dev/demiurgo/commit/3f262b7a2ff3d2af150c051b409c789b867c9990))
+- **calendar:** some changes, improves and fixes ([591a1ae](https://gitlab.com/aa-dev/demiurgo/commit/591a1ae50e277ab2d7b2bbc93174f9bb6718ddc6))
+- **calendar:** some changes, improves and fixes ([3f262b7](https://gitlab.com/aa-dev/demiurgo/commit/3f262b7a2ff3d2af150c051b409c789b867c9990))
 
 # [2.32.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.31.2...v2.32.0) (2024-06-10)
 
-
 ### Bug Fixes
 
-* **readme:** adding comment in readme ([dd4ec57](https://gitlab.com/aa-dev/demiurgo/commit/dd4ec57eea0c4d6f202a55c5444937c30bd65fc0))
-
+- **readme:** adding comment in readme ([dd4ec57](https://gitlab.com/aa-dev/demiurgo/commit/dd4ec57eea0c4d6f202a55c5444937c30bd65fc0))
 
 ### Features
 
-* **calendar:** adding colors to pickers day ([0e35e8e](https://gitlab.com/aa-dev/demiurgo/commit/0e35e8e178cc579a5eedaaf2e68c276431422da7))
-* **calendar:** new calendar component version ([843927a](https://gitlab.com/aa-dev/demiurgo/commit/843927a06cbed6b6fc1fa714cf7359e2d424b4fc))
+- **calendar:** adding colors to pickers day ([0e35e8e](https://gitlab.com/aa-dev/demiurgo/commit/0e35e8e178cc579a5eedaaf2e68c276431422da7))
+- **calendar:** new calendar component version ([843927a](https://gitlab.com/aa-dev/demiurgo/commit/843927a06cbed6b6fc1fa714cf7359e2d424b4fc))
 
 # [2.31.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.30.0...v2.31.0) (2024-03-13)
 
-
 ### Features
 
-* **mui icons:** three shaking ([bcde3db](https://gitlab.com/aa-dev/demiurgo/commit/bcde3dbc6ea64e8955590dc0e06291a932bb4890))
+- **mui icons:** three shaking ([bcde3db](https://gitlab.com/aa-dev/demiurgo/commit/bcde3dbc6ea64e8955590dc0e06291a932bb4890))
 
 # [2.30.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.29.0...v2.30.0) (2024-03-13)
 
-
 ### Features
 
-* **remove illustration:** perfomance change ([dc76b04](https://gitlab.com/aa-dev/demiurgo/commit/dc76b049fd4d514fe002e8e1086007772c4522b2))
+- **remove illustration:** perfomance change ([dc76b04](https://gitlab.com/aa-dev/demiurgo/commit/dc76b049fd4d514fe002e8e1086007772c4522b2))
 
 # [2.29.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.2...v2.29.0) (2023-12-15)
 
-
 ### Features
 
-* **add imports components logic:** import for module/component ([bac9b99](https://gitlab.com/aa-dev/demiurgo/commit/bac9b99c4d639ec7182daeec4809a146550d1fa5))
+- **add imports components logic:** import for module/component ([bac9b99](https://gitlab.com/aa-dev/demiurgo/commit/bac9b99c4d639ec7182daeec4809a146550d1fa5))
 
 ## [2.28.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.1...v2.28.2) (2023-11-23)
 
-
 ### Bug Fixes
 
-* fix peer dependencies ([0031e58](https://gitlab.com/aa-dev/demiurgo/commit/0031e580db3b1ad96160ab103633444ddb519ed7))
+- fix peer dependencies ([0031e58](https://gitlab.com/aa-dev/demiurgo/commit/0031e580db3b1ad96160ab103633444ddb519ed7))
 
 ## [2.28.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.28.0...v2.28.1) (2023-11-14)
 
-
 ### Performance Improvements
 
-* **perfomance bundle size:** preserve modules in building ([ecf4817](https://gitlab.com/aa-dev/demiurgo/commit/ecf4817201661e941c2a7a1ee129125b166a8397))
+- **perfomance bundle size:** preserve modules in building ([ecf4817](https://gitlab.com/aa-dev/demiurgo/commit/ecf4817201661e941c2a7a1ee129125b166a8397))
 
 # [2.28.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.27.0...v2.28.0) (2023-09-14)
 
-
 ### Features
 
-* change title of Select people and styles ([77bfe86](https://gitlab.com/aa-dev/demiurgo/commit/77bfe8660539b54e8a7f581450b3a35d289ba16e))
-* thermometer dissabled variant ([d5a5ad1](https://gitlab.com/aa-dev/demiurgo/commit/d5a5ad1a7bcd13847a5c68ba36edd61d549c50ac))
+- change title of Select people and styles ([77bfe86](https://gitlab.com/aa-dev/demiurgo/commit/77bfe8660539b54e8a7f581450b3a35d289ba16e))
+- thermometer dissabled variant ([d5a5ad1](https://gitlab.com/aa-dev/demiurgo/commit/d5a5ad1a7bcd13847a5c68ba36edd61d549c50ac))
 
 # [2.26.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.2...v2.26.0) (2023-06-09)
 
-
 ### Features
 
-* **carditem:** remove Components al pedo ([607bc9e](https://gitlab.com/aa-dev/demiurgo/commit/607bc9ec57ffb3ee710221f9f3219a343ac3844a))
+- **carditem:** remove Components al pedo ([607bc9e](https://gitlab.com/aa-dev/demiurgo/commit/607bc9ec57ffb3ee710221f9f3219a343ac3844a))
 
 ## [2.25.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.1...v2.25.2) (2023-06-07)
 
-
 ### Bug Fixes
 
-* **modal:** fix modal full screen ([9ee6b98](https://gitlab.com/aa-dev/demiurgo/commit/9ee6b98436e738f2f78f9d26edd2249d8a7dff39))
+- **modal:** fix modal full screen ([9ee6b98](https://gitlab.com/aa-dev/demiurgo/commit/9ee6b98436e738f2f78f9d26edd2249d8a7dff39))
 
 ## [2.25.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.25.0...v2.25.1) (2023-06-02)
 
-
 ### Bug Fixes
 
-* **valorations:** style change ([bafbf87](https://gitlab.com/aa-dev/demiurgo/commit/bafbf875580497297937dda90865c8c735a627cc))
+- **valorations:** style change ([bafbf87](https://gitlab.com/aa-dev/demiurgo/commit/bafbf875580497297937dda90865c8c735a627cc))
 
 # [2.25.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.24.0...v2.25.0) (2023-05-10)
 
-
 ### Bug Fixes
 
-* **button:** fix button to receive hrefs ([6a1d8b2](https://gitlab.com/aa-dev/demiurgo/commit/6a1d8b2076c0284e48e0f4f602da8b5ed2bf7972))
-* **tooltip:** style changes ([ee962bb](https://gitlab.com/aa-dev/demiurgo/commit/ee962bbfb6065dfc7bb08f22e37ee70f253e2011))
-
+- **button:** fix button to receive hrefs ([6a1d8b2](https://gitlab.com/aa-dev/demiurgo/commit/6a1d8b2076c0284e48e0f4f602da8b5ed2bf7972))
+- **tooltip:** style changes ([ee962bb](https://gitlab.com/aa-dev/demiurgo/commit/ee962bbfb6065dfc7bb08f22e37ee70f253e2011))
 
 ### Features
 
-* **tooltip:** story, component and test ([2d20ce5](https://gitlab.com/aa-dev/demiurgo/commit/2d20ce5d84ad09aa07b4420fd0d70e38f1b9f3f9))
+- **tooltip:** story, component and test ([2d20ce5](https://gitlab.com/aa-dev/demiurgo/commit/2d20ce5d84ad09aa07b4420fd0d70e38f1b9f3f9))
 
 # [2.24.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.23.0...v2.24.0) (2023-05-05)
 
-
 ### Features
 
-* **badge anuncio:** export badge types ([e3c4a5b](https://gitlab.com/aa-dev/demiurgo/commit/e3c4a5b58a58e86837cf2427a805de6ff6978733))
-* **outlined-list:** modification in outlined list ([d160338](https://gitlab.com/aa-dev/demiurgo/commit/d16033883d04838549ae751a35a19a6276b1237f))
+- **badge anuncio:** export badge types ([e3c4a5b](https://gitlab.com/aa-dev/demiurgo/commit/e3c4a5b58a58e86837cf2427a805de6ff6978733))
+- **outlined-list:** modification in outlined list ([d160338](https://gitlab.com/aa-dev/demiurgo/commit/d16033883d04838549ae751a35a19a6276b1237f))
 
 # [2.23.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.22.0...v2.23.0) (2023-04-19)
 
-
 ### Features
 
-* **badge anuncio:** export badge types ([b53f744](https://gitlab.com/aa-dev/demiurgo/commit/b53f7445483fb4a8d5870215ab5652f722da1a7f))
-* **create carditem:** add one story and test ([90e7860](https://gitlab.com/aa-dev/demiurgo/commit/90e7860e0ad987924bbe97fe4783e903af549091))
+- **badge anuncio:** export badge types ([b53f744](https://gitlab.com/aa-dev/demiurgo/commit/b53f7445483fb4a8d5870215ab5652f722da1a7f))
+- **create carditem:** add one story and test ([90e7860](https://gitlab.com/aa-dev/demiurgo/commit/90e7860e0ad987924bbe97fe4783e903af549091))
 
 # [2.22.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.21.0...v2.22.0) (2023-04-11)
 
-
 ### Features
 
-* **cardlist:** remove favorite bottom momentaly ([4b4fdb4](https://gitlab.com/aa-dev/demiurgo/commit/4b4fdb48244ece1e1798c436cc8512f5ba99eaea))
+- **cardlist:** remove favorite bottom momentaly ([4b4fdb4](https://gitlab.com/aa-dev/demiurgo/commit/4b4fdb48244ece1e1798c436cc8512f5ba99eaea))
 
 # [2.21.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.1...v2.21.0) (2023-03-29)
 
-
 ### Bug Fixes
 
-* **small fix for listado:** small fix for listado ([3c8ce09](https://gitlab.com/aa-dev/demiurgo/commit/3c8ce09c01a0ba072e048fa4c215482262cc963f))
-
+- **small fix for listado:** small fix for listado ([3c8ce09](https://gitlab.com/aa-dev/demiurgo/commit/3c8ce09c01a0ba072e048fa4c215482262cc963f))
 
 ### Features
 
-* **outlinedlist:** mification in outlined list styles ([5b49d54](https://gitlab.com/aa-dev/demiurgo/commit/5b49d54dad16d7060be8749b998a9854d935050f))
+- **outlinedlist:** mification in outlined list styles ([5b49d54](https://gitlab.com/aa-dev/demiurgo/commit/5b49d54dad16d7060be8749b998a9854d935050f))
 
 ## [2.20.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.20.0...v2.20.1) (2023-03-28)
 
-
 ### Bug Fixes
 
-* **cardlist:** add change also badgeAnuncio and valoraciones ([b141d10](https://gitlab.com/aa-dev/demiurgo/commit/b141d10a4ba2f6ec8eef3753f88992d524733bf9))
+- **cardlist:** add change also badgeAnuncio and valoraciones ([b141d10](https://gitlab.com/aa-dev/demiurgo/commit/b141d10a4ba2f6ec8eef3753f88992d524733bf9))
 
 # [2.20.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.19.0...v2.20.0) (2023-03-23)
 
-
 ### Features
 
-* **svgs:** change in props of some svg to avoid console errors ([c749184](https://gitlab.com/aa-dev/demiurgo/commit/c749184e49745a3394d1d6cb36eb71de957564f0))
+- **svgs:** change in props of some svg to avoid console errors ([c749184](https://gitlab.com/aa-dev/demiurgo/commit/c749184e49745a3394d1d6cb36eb71de957564f0))
 
 # [2.19.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.18.0...v2.19.0) (2023-03-22)
 
-
 ### Bug Fixes
 
-* **input:** required props deleted ([41febf8](https://gitlab.com/aa-dev/demiurgo/commit/41febf814bf078fdb4d9560b95a95c66be42ee43))
-
+- **input:** required props deleted ([41febf8](https://gitlab.com/aa-dev/demiurgo/commit/41febf814bf078fdb4d9560b95a95c66be42ee43))
 
 ### Features
 
-* adding a new photo to emptystate ([bbd8cb9](https://gitlab.com/aa-dev/demiurgo/commit/bbd8cb93a770139161d40d572f67e85b22b054e9))
+- adding a new photo to emptystate ([bbd8cb9](https://gitlab.com/aa-dev/demiurgo/commit/bbd8cb93a770139161d40d572f67e85b22b054e9))
 
 # [2.18.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.17.0...v2.18.0) (2023-03-16)
 
-
 ### Features
 
-* **add props in component:** add style rounded and outline in items ([ccf77f0](https://gitlab.com/aa-dev/demiurgo/commit/ccf77f04a213174a0f8c43fd3221e05c77584186))
-* **add variant prop to align items in container:** prop can align items to left, center or right ([492c870](https://gitlab.com/aa-dev/demiurgo/commit/492c870466963b1b0ff09a977addc5e619e02623))
+- **add props in component:** add style rounded and outline in items ([ccf77f0](https://gitlab.com/aa-dev/demiurgo/commit/ccf77f04a213174a0f8c43fd3221e05c77584186))
+- **add variant prop to align items in container:** prop can align items to left, center or right ([492c870](https://gitlab.com/aa-dev/demiurgo/commit/492c870466963b1b0ff09a977addc5e619e02623))
 
 # [2.17.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.16.0...v2.17.0) (2023-02-16)
 
-
 ### Features
 
-* **add url for logic listado:** add url for logic listado ([d06f986](https://gitlab.com/aa-dev/demiurgo/commit/d06f986d144aca32170c3cf454416ecaf9634a78))
+- **add url for logic listado:** add url for logic listado ([d06f986](https://gitlab.com/aa-dev/demiurgo/commit/d06f986d144aca32170c3cf454416ecaf9634a78))
 
 # [2.16.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.15.0...v2.16.0) (2023-02-16)
 
-
 ### Bug Fixes
 
-* **calendar stories:** fix calendar stories by hardcode default days ([885e6fd](https://gitlab.com/aa-dev/demiurgo/commit/885e6fdb5f74dd3261b4ac7d4b9875e30e6de15b))
-
+- **calendar stories:** fix calendar stories by hardcode default days ([885e6fd](https://gitlab.com/aa-dev/demiurgo/commit/885e6fdb5f74dd3261b4ac7d4b9875e30e6de15b))
 
 ### Features
 
-* **change align items of empty state component to center:** also refactoring code ([d509206](https://gitlab.com/aa-dev/demiurgo/commit/d509206d5066a7be1ae5fd17520843ea7bfa80cb))
+- **change align items of empty state component to center:** also refactoring code ([d509206](https://gitlab.com/aa-dev/demiurgo/commit/d509206d5066a7be1ae5fd17520843ea7bfa80cb))
 
 # [2.15.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.14.0...v2.15.0) (2023-02-15)
 
-
 ### Features
 
-* **add new illustration called pritinginvoice:** a necessary illustration to pdc-lite ([0d40355](https://gitlab.com/aa-dev/demiurgo/commit/0d40355213f16de957a1c79f3e0db26a0110d838))
+- **add new illustration called pritinginvoice:** a necessary illustration to pdc-lite ([0d40355](https://gitlab.com/aa-dev/demiurgo/commit/0d40355213f16de957a1c79f3e0db26a0110d838))
 
 # [2.14.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.2...v2.14.0) (2023-02-10)
 
-
 ### Features
 
-* **scoring:** add background prop + some refactoring ([263977a](https://gitlab.com/aa-dev/demiurgo/commit/263977aa88c82cba71494eeac4ba9db9901d56f6))
+- **scoring:** add background prop + some refactoring ([263977a](https://gitlab.com/aa-dev/demiurgo/commit/263977aa88c82cba71494eeac4ba9db9901d56f6))
 
 ## [2.13.2](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.1...v2.13.2) (2023-02-06)
 
-
 ### Bug Fixes
 
-* **function conditional when maxcapacity is 0:** if maxcapcity is 0 then it can be change ([163aef9](https://gitlab.com/aa-dev/demiurgo/commit/163aef9c68bbbba8e182eae25a074e1798531536))
-* **update css:** update css ([405402c](https://gitlab.com/aa-dev/demiurgo/commit/405402c19425f67f875c3814b1e8cb4e7bc27874))
-* **update export component:** update export component ([6014d1a](https://gitlab.com/aa-dev/demiurgo/commit/6014d1a1b3aa8d42866edbd030887258ae54acd6))
+- **function conditional when maxcapacity is 0:** if maxcapcity is 0 then it can be change ([163aef9](https://gitlab.com/aa-dev/demiurgo/commit/163aef9c68bbbba8e182eae25a074e1798531536))
+- **update css:** update css ([405402c](https://gitlab.com/aa-dev/demiurgo/commit/405402c19425f67f875c3814b1e8cb4e7bc27874))
+- **update export component:** update export component ([6014d1a](https://gitlab.com/aa-dev/demiurgo/commit/6014d1a1b3aa8d42866edbd030887258ae54acd6))
 
 ## [2.13.1](https://gitlab.com/aa-dev/demiurgo/compare/v2.13.0...v2.13.1) (2023-01-30)
 
-
 ### Bug Fixes
 
-* **rebase dev:** rebase dev ([8ee6138](https://gitlab.com/aa-dev/demiurgo/commit/8ee613855f632054ec45977c27b08f60e9be9e3d))
+- **rebase dev:** rebase dev ([8ee6138](https://gitlab.com/aa-dev/demiurgo/commit/8ee613855f632054ec45977c27b08f60e9be9e3d))
 
 # [2.13.0](https://gitlab.com/aa-dev/demiurgo/compare/v2.12.0...v2.13.0) (2023-01-24)
 
-
 ### Features
 
-* **scoring:** add BadgeAnuncio component ([bdbacc6](https://gitlab.com/aa-dev/demiurgo/commit/bdbacc6294d2ed2320b3930488315e15df46909f))
-* **scoring:** add BadgeAnuncio component ([a3d4ed7](https://gitlab.com/aa-dev/demiurgo/commit/a3d4ed764508751b9726bea738d4de35e561bb05))
+- **scoring:** add BadgeAnuncio component ([bdbacc6](https://gitlab.com/aa-dev/demiurgo/commit/bdbacc6294d2ed2320b3930488315e15df46909f))
+- **scoring:** add BadgeAnuncio component ([a3d4ed7](https://gitlab.com/aa-dev/demiurgo/commit/a3d4ed764508751b9726bea738d4de35e561bb05))
