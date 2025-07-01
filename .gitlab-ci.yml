@@ -19,6 +19,7 @@ build:
     - npm run build
   only:
     - main
+    - dev
 
 test:
   image: node:latest
@@ -62,4 +63,4 @@ publish:
     - curl -X POST -H "Content-Type:application/json" $WEBHOOK_URL -d "{\"text\":\"¡El deploy de *$CI_COMMIT_TAG* ha sido realizado exitosamente en *\`producción\`* de *$CI_PROJECT_NAME* por *$GITLAB_USER_NAME*!\"}"
   only:
     - main
-
+    - dev
