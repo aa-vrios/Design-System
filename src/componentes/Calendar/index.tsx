@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import {
   addDays,
@@ -35,10 +35,10 @@ interface ICalendar {
   demandDays?: IDemandDay[];
   disableFollowingDays?: number;
   onChange?: (range: DateRange) => void;
-
   handleClose: (open: boolean) => void;
   notDisablePast?: boolean;
   onMonthChange?: (month: Date) => void;
+  focusOnStartMonth?: boolean;
 }
 
 interface IDateRange {
@@ -121,6 +121,7 @@ export default function Calendar({
   notDisablePast = false,
   onMonthChange,
   actions = ['clear', 'accept', 'cancel', 'today'],
+  focusOnStartMonth = false,
 }: ICalendar) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -130,8 +131,21 @@ export default function Calendar({
     to: undefined,
     diff: undefined,
   });
-  
-  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
+  const initialMonth =
+    focusOnStartMonth && startDate
+      ? startDate instanceof Date
+        ? startDate
+        : parseISO(startDate)
+      : new Date();
+  const [currentMonth, setCurrentMonth] = useState<Date>(initialMonth);
+
+  // Si existe focusOnStartMonth, al cambiar startDate actualiza currentMonth
+  useEffect(() => {
+    if (focusOnStartMonth && startDate) {
+      const m = startDate instanceof Date ? startDate : parseISO(startDate);
+      setCurrentMonth(m);
+    }
+  }, [focusOnStartMonth, startDate]);
 
   const pickerKey = useMemo(() => {
     const fromDate = range.from
