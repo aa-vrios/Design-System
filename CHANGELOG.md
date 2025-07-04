@@ -1,3 +1,11 @@
+## [4.1.1](https://gitlab.com/aa-dev/demiurgo/compare/v4.1.0...v4.1.1) (2025-07-04)
+
+
+### Bug Fixes
+
+* **calendar:** fix month selection ([b79b353](https://gitlab.com/aa-dev/demiurgo/commit/b79b35360e5b3981497da438b0bb883b8eeae918))
+* **calendar:** fixing bugs in action bar ([93eba7a](https://gitlab.com/aa-dev/demiurgo/commit/93eba7a0c87eeee0803c866eef560c64c1ca5d23))
+
 # [4.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.0.0...v4.1.0) (2025-06-26)
 
 
