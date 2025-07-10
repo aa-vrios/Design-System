@@ -1,3 +1,10 @@
+# [4.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.1.1...v4.2.0) (2025-07-10)
+
+
+### Features
+
+* **fileupload:** add webp to fileupload ([8948d7c](https://gitlab.com/aa-dev/demiurgo/commit/8948d7c6f4faadc95fdd9d962f464b07677eb4c2))
+
 ## [4.1.1](https://gitlab.com/aa-dev/demiurgo/compare/v4.1.0...v4.1.1) (2025-07-04)
 
 
