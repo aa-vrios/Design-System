@@ -49,7 +49,7 @@ export const Default = Template.bind({});
 Default.args = {
   maxSize: 3 * 1024 * 1024, // Max file size (Default: 3MB)
   maxFiles: 5,
-  acceptedTypes: ['application/pdf', 'image/png', 'image/jpeg'], // Accepted file types
+  acceptedTypes: ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'], // Accepted file types
   onFileChange: (newFiles: IFileData[]) =>
     console.log('Archivos seleccionados', newFiles), // Callback to handle selected files
   onRemoveFile: (fileName: string) =>

@@ -90,7 +90,8 @@ const FileUpload = ({
     const subtype = type.split('/')[1].toUpperCase();
     return subtype === 'JPEG' ? 'JPG/JPEG' : subtype;
   });
-  const formatosTexto = formatos.join(', ').replace(/, ([^,]*)$/, ' o $1');
+  const formatsTextInput = formatos.join(', ');
+  const formatosTexto = formatsTextInput.replace(/, ([^,]*)$/, ' o $1');
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -248,7 +249,7 @@ const FileUpload = ({
           color="rgba(0, 0, 0, 0.6)"
           display="block"
         >
-          PDF, PNG, JPG (max. {maxSize / (1024 * 1024)}MB)
+          {formatsTextInput} (max. {maxSize / (1024 * 1024)}MB)
         </Typography>
       </DropzoneContainer>
 
