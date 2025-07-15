@@ -1,3 +1,21 @@
+# [5.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.2.2...v5.0.0) (2025-07-15)
+
+
+### Bug Fixes
+
+* **calendar:** fixing bugs in action bar ([d530acc](https://gitlab.com/aa-dev/demiurgo/commit/d530acc8ffddef3c2dfc0a381eff3dc5636b7a1f))
+* **fileupload:** delete icon on error ([c3943d6](https://gitlab.com/aa-dev/demiurgo/commit/c3943d69d073eb08f1f08d866e981fd7077a4220))
+
+
+### Code Refactoring
+
+* **calendar:** new calendar implementation with react daypicker ([a54a357](https://gitlab.com/aa-dev/demiurgo/commit/a54a3570720e95c3e719667e5c1064f1e0201378))
+
+
+### BREAKING CHANGES
+
+* **calendar:** requiere changes in calendar implementations
+
 # [4.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.1.1...v4.2.0) (2025-07-10)
 
 
