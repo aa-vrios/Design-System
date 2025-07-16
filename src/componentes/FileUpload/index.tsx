@@ -26,7 +26,7 @@ export interface IFileUploadProps {
   onUploadError?: (errorType: string, error: string | number) => void;
   showFileSize?: boolean;
   uploadFile?: (file: File, onProgress: (progress: number) => void) => void;
-  validatorIA?: boolean | ((file: File) => boolean | Promise<boolean>);
+  validatorIA?: string | null;
 }
 
 const DropzoneContainer = styled('div')({
@@ -187,34 +187,22 @@ const FileUpload = ({
   };
 
   useEffect(() => {
-    const revalidateFiles = async () => {
-      if (!validatorIA) return;
+    if (!validatorIA) return;
 
-      const updatedFiles = await Promise.all(
-        files.map(async (fileData) => {
-          if (fileData.error) return fileData;
+    const updatedFiles = files.map((fileData) => {
+      if (fileData.error) return fileData;
+      return {
+        ...fileData,
+        error: validatorIA,
+      };
+    });
 
-          if (onUploadError)
-            onUploadError('IA_processing_error', fileData.name);
-          return {
-            ...fileData,
-            error:
-              'El comprobante no pasó la validación por inteligencia artificial. Verificá que se vean bien el CBU/CVU y el monto. Si persiste, escribí a soporte@alquilerargentina.com',
-          };
-        }),
-      );
+    const hasChanges = updatedFiles.some((f, i) => f.error !== files[i].error);
 
-      const hasChanges = updatedFiles.some(
-        (f, i) => f.error !== files[i].error,
-      );
-
-      if (hasChanges) {
-        setFiles(updatedFiles);
-        if (onFileChange) onFileChange(updatedFiles);
-      }
-    };
-
-    revalidateFiles();
+    if (hasChanges) {
+      setFiles(updatedFiles);
+      if (onFileChange) onFileChange(updatedFiles);
+    }
   }, [files, validatorIA]);
 
   return (
