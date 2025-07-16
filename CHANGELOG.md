@@ -1,3 +1,10 @@
+## [5.0.1](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.0...v5.0.1) (2025-07-16)
+
+
+### Bug Fixes
+
+* **fileuplod:** error message from param ([c4412c8](https://gitlab.com/aa-dev/demiurgo/commit/c4412c8cda20be3438f06b64dd4cea8a7b282623))
+
 # [5.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v4.2.2...v5.0.0) (2025-07-15)
 
 
