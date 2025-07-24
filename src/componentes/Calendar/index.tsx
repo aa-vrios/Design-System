@@ -183,9 +183,8 @@ export default function Calendar({
 
   const followingDisabledDates: Date[] = useMemo(() => {
     if (!range.from || disableFollowingDays <= 0) return [];
-    const disabledDays = disableFollowingDays - 1;
     const arr: Date[] = [];
-    for (let i = 1; i <= disabledDays; i++) {
+    for (let i = 1; i <= disableFollowingDays; i++) {
       arr.push(addDays(range.from, i));
     }
     return arr;
