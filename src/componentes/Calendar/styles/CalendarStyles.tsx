@@ -269,7 +269,6 @@ export const CalendarStyles = () => {
         },
         '.rdp-range_start': {
           background: 'var(--rdp-range_start-background)',
-          opacity: '.80',
           fontWeight: 'bold',
         },
         '.rdp-range_start .rdp-day_button': {
@@ -306,6 +305,20 @@ export const CalendarStyles = () => {
             border: 'var(--rdp-selected-border)',
             fontWeight: 'bold',
           },
+        /* overrides */
+        '.rdp-day.rdp-disabled.rdp-selected': {
+          opacity: '1',
+        },
+        '.rdp-day.rdp-disabled.rdp-selected .rdp-day_button:disabled': {
+          opacity: '1',
+        },
+        '.rdp-hidden + .rdp-selected': {
+          borderRadius: '50% 0 0 50%',
+        },
+        'td.rdp-day.rdp-selected.rdp-range_middle:has(+ td.rdp-outside)': {
+          borderRadius: '0 50% 50% 0',
+        },
+
         /* 
          Animaciones
        */
