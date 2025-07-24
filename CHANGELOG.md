@@ -1,3 +1,10 @@
+## [5.0.2](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.1...v5.0.2) (2025-07-24)
+
+
+### Bug Fixes
+
+* **calendar:** calendar ui fixes ([490ac44](https://gitlab.com/aa-dev/demiurgo/commit/490ac44da49d714e0ea3c30e9a447902832c449e))
+
 ## [5.0.1](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.0...v5.0.1) (2025-07-16)
 
 
