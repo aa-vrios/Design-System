@@ -98,6 +98,7 @@ const FileUpload = ({
     if (!isMaxFilesReached) {
       const newFiles = Array.from(event.dataTransfer.files);
       handleFiles(newFiles);
+      event.dataTransfer.clearData();
     }
   };
 
@@ -218,6 +219,7 @@ const FileUpload = ({
           type="file"
           multiple
           onChange={handleFileSelect}
+          accept={acceptedTypes.join(',')}
           data-testid="file-input"
           disabled={isMaxFilesReached}
         />
