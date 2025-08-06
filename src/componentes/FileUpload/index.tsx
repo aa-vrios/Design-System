@@ -74,7 +74,7 @@ const FileUpload = ({
   files,
   setFiles,
   maxSize = 3 * 1024 * 1024,
-  acceptedTypes = ['application/pdf', 'image/png', 'image/jpeg'],
+  acceptedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'],
   maxFiles = 5,
   onFileChange,
   onRemoveFile,
@@ -118,7 +118,7 @@ const FileUpload = ({
           name: file.name,
           size: file.size,
           progress: 0,
-          error: `El comprobante no tiene el formato correcto (${formatosTexto}).`,
+          error: `El comprobante no tiene el formato correcto (${formatosTexto}).  Modificalo según lo requerido e intentá de nuevo. Si el problema persiste, escribinos a soporte@alquilerargentina.com`,
         });
         if (onUploadError)
           onUploadError('Unsupported file extension', file.type);
@@ -132,7 +132,7 @@ const FileUpload = ({
           progress: 0,
           error: `El comprobante supera el tamaño máximo de ${
             maxSize / (1024 * 1024)
-          }MB.`,
+          }MB.  Modificalo según lo requerido e intentá de nuevo. Si el problema persiste, escribinos a soporte@alquilerargentina.com`,
         });
         if (onUploadError) onUploadError('File size exceeded', file.size);
         return false;
