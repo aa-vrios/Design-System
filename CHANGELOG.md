@@ -1,3 +1,10 @@
+# [5.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.3...v5.1.0) (2025-08-06)
+
+
+### Features
+
+* **fileupload:** error messages imprv ([97b9e71](https://gitlab.com/aa-dev/demiurgo/commit/97b9e718cc879835e0d153a11cf0873b04703924))
+
 ## [5.0.3](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.2...v5.0.3) (2025-07-28)
 
 
