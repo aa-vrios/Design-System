@@ -32,7 +32,6 @@ export default [
       '@mui/icons-material',
       '@mui/lab',
       'dayjs',
-      'styled-components',
       'date-fns',
     ],
   },

@@ -25,12 +25,12 @@ export const getBannerStyles = (mode: 'default' | 'urgent'): BannerStyles => {
       return {
         textColor: '#fff',
         colorBg:
-          'linear-gradient(90deg, rgba(44,208,246,1) 0%, rgba(129,49,193,1) 100%)',
+          'linear-gradient(90deg, #F21D44 0%, #F2B705 50%, #F28705 100%)',
         ctaColor: '#000',
-        ctaBg: '#FBC02D',
-        countdownInherited: '#8131C1',
+        ctaBg: '#F2B705',
+        countdownInherited: '#F28705',
         countdownColor: '#fff',
-        countdownBg: '#6A27A0',
+        countdownBg: '#F21D44',
       };
   }
 };

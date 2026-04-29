@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
-import CyberMondayLogo from './components/CyberMondayLogo';
 import Countdown from './components/Countdown';
 import { getBannerStyles } from '../../utils/getBannerStyles';
 
@@ -21,6 +20,7 @@ interface CyberMondayBannerProps {
   date: Date;
   subtitleCta?: string;
   cta?: string;
+  imageSrc?: string;
   handleClose: () => void;
   handleCta?: () => void;
   htmlAttributes?: React.ComponentPropsWithoutRef<typeof Button>;
@@ -91,6 +91,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
   date,
   subtitleCta,
   cta,
+  imageSrc,
   handleClose,
   handleCta,
   htmlAttributes = {},
@@ -113,7 +114,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                 <StyledSubtitle>{subtitle}</StyledSubtitle>
               </Box>
               <StyledCountContainer>
-                <Countdown targetDate={date} mode={mode} />
+                <Countdown targetDate={date} mode={mode} imageSrc={imageSrc} />
               </StyledCountContainer>
               <Box textAlign={'center'}>
                 <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
@@ -138,9 +139,17 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
             </StyledClose>
-            <Box>
-              <CyberMondayLogo />
-            </Box>
+            {imageSrc && (
+              <img
+                src={imageSrc}
+                alt="Flash Sale"
+                style={{
+                  width: '150px',
+                  height: '110px',
+                  objectFit: 'contain',
+                }}
+              />
+            )}
             <Box sx={{ maxWidth: '36.8rem' }}>
               <StyledTitle>{title}</StyledTitle>
               <StyledSubtitle>{subtitle}</StyledSubtitle>
@@ -165,7 +174,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             </ButtonContainer>
           </StyledContainer>
           <Box sx={{ maxWidth: '21.25rem', width: 'fill-available' }}>
-            <Countdown targetDate={date} mode={mode} />
+            <Countdown targetDate={date} mode={mode} imageSrc={imageSrc} />
           </Box>
         </Box>
       )}

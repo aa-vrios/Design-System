@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Box, styled, useMediaQuery, useTheme } from '@mui/material';
 import { getBannerStyles } from '../../../utils/getBannerStyles';
-import CyberMondayLogo from './CyberMondayLogo';
 import useCountdown from './useCountdown';
 
 interface CountdownProps {
   targetDate: Date;
   mode: 'default' | 'urgent';
+  imageSrc?: string;
 }
 
 const StyledContainer = styled(Box)`
@@ -70,11 +70,11 @@ const StyledText = styled(Box)(`
 `);
 const StyledImg = styled(Box)(`
   position: absolute;
-  top: -0.5rem;
-  left: -0.5rem;
+  top: 1.375rem;
+  left: 0.75rem;
 `);
 
-const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
+const Countdown: React.FC<CountdownProps> = ({ targetDate, mode, imageSrc }) => {
   const timeLeft = useCountdown(targetDate);
   const { countdownInherited, countdownColor, countdownBg } = getBannerStyles(mode);
   const theme = useTheme();
@@ -82,27 +82,35 @@ const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
 
   return (
     <StyledContainer sx={{ backgroundColor: !isMobile ? countdownInherited : 'none', color: countdownColor }}>
-        { isMobile && <StyledImg><CyberMondayLogo imgWidth="90" /></StyledImg> }
-        <CountdownContainer sx={{ backgroundColor: countdownBg }}>
-            <StyledColumn>
-                <StyledNumber>{timeLeft.days}</StyledNumber>
-                <StyledText>Días</StyledText>
-            </StyledColumn>
-            <StyledColumn>
-                <StyledNumber>{timeLeft.hours}</StyledNumber>
-                <StyledText>Hs</StyledText>
-            </StyledColumn>
-            <StyledDots>:</StyledDots>
-            <StyledColumn>
-                <StyledNumber>{timeLeft.minutes}</StyledNumber>
-                <StyledText>Min</StyledText>
-            </StyledColumn>
-            <StyledDots>:</StyledDots>
-            <StyledColumn>
-                <StyledNumber>{timeLeft.seconds}</StyledNumber>
-                <StyledText>Seg</StyledText>
-            </StyledColumn>
-        </CountdownContainer>
+      {isMobile && imageSrc && <StyledImg><img
+        src={imageSrc}
+        alt="Flash Sale"
+        style={{
+          width: '65px',
+          height: '55px',
+          objectFit: 'contain',
+        }}
+      /></StyledImg>}
+      <CountdownContainer sx={{ backgroundColor: countdownBg }}>
+        <StyledColumn>
+          <StyledNumber>{timeLeft.days}</StyledNumber>
+          <StyledText>Días</StyledText>
+        </StyledColumn>
+        <StyledColumn>
+          <StyledNumber>{timeLeft.hours}</StyledNumber>
+          <StyledText>Hs</StyledText>
+        </StyledColumn>
+        <StyledDots>:</StyledDots>
+        <StyledColumn>
+          <StyledNumber>{timeLeft.minutes}</StyledNumber>
+          <StyledText>Min</StyledText>
+        </StyledColumn>
+        <StyledDots>:</StyledDots>
+        <StyledColumn>
+          <StyledNumber>{timeLeft.seconds}</StyledNumber>
+          <StyledText>Seg</StyledText>
+        </StyledColumn>
+      </CountdownContainer>
     </StyledContainer>
   );
 };

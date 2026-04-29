@@ -28,6 +28,11 @@ export default {
         type: 'date',
       },
     },
+    imageSrc: {
+      control: {
+        type: 'text',
+      },
+    },
     subtitleCta: {
       control: {
         type: 'text',
@@ -52,13 +57,9 @@ DefaultBanner.args = {
   subtitle:
     'Más de 2 millones de personas estarán buscando alojamiento: ¡cuanto mayor sea tu descuento, mayores posibilidades de reservas!',
   date: new Date('2024-11-01'),
+  imageSrc: 'https://dummyimage.com/150x110/000/fff&text=Flash+Sale',
   subtitleCta: '¡Activá tu descuento y asegurá tu lugar!',
   cta: 'Quiero participar',
   handleClose: action('Banner cerrado'),
   handleCta: action('CTA pulsado'),
-  htmlAttributes: {
-    'data-event': 'cyber-monday',
-    'data-key': 'banner-cta',
-    'data-action': 'participate',
-  },
 };
