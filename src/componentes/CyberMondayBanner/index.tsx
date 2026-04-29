@@ -114,7 +114,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
                 <StyledSubtitle>{subtitle}</StyledSubtitle>
               </Box>
               <StyledCountContainer>
-                <Countdown targetDate={date} mode={mode} />
+                <Countdown targetDate={date} mode={mode} imageSrc={imageSrc} />
               </StyledCountContainer>
               <Box textAlign={'center'}>
                 <StyledSubtitle sx={{ textWrap: 'nowrap' }}>
@@ -174,7 +174,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             </ButtonContainer>
           </StyledContainer>
           <Box sx={{ maxWidth: '21.25rem', width: 'fill-available' }}>
-            <Countdown targetDate={date} mode={mode} />
+            <Countdown targetDate={date} mode={mode} imageSrc={imageSrc} />
           </Box>
         </Box>
       )}

@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Box, styled, useMediaQuery, useTheme } from '@mui/material';
 import { getBannerStyles } from '../../../utils/getBannerStyles';
 import useCountdown from './useCountdown';
-import flashSaleImg from '../../../images/flash-sale.png';
 
 interface CountdownProps {
   targetDate: Date;
   mode: 'default' | 'urgent';
+  imageSrc?: string;
 }
 
 const StyledContainer = styled(Box)`
@@ -74,7 +74,7 @@ const StyledImg = styled(Box)(`
   left: 0.75rem;
 `);
 
-const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
+const Countdown: React.FC<CountdownProps> = ({ targetDate, mode, imageSrc }) => {
   const timeLeft = useCountdown(targetDate);
   const { countdownInherited, countdownColor, countdownBg } = getBannerStyles(mode);
   const theme = useTheme();
@@ -82,8 +82,8 @@ const Countdown: React.FC<CountdownProps> = ({ targetDate, mode }) => {
 
   return (
     <StyledContainer sx={{ backgroundColor: !isMobile ? countdownInherited : 'none', color: countdownColor }}>
-      {isMobile && <StyledImg><img
-        src={flashSaleImg}
+      {isMobile && imageSrc && <StyledImg><img
+        src={imageSrc}
         alt="Flash Sale"
         style={{
           width: '65px',
