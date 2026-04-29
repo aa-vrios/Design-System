@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
-import flashSaleImg from '../../images/flash-sale.png';
 import Countdown from './components/Countdown';
 import { getBannerStyles } from '../../utils/getBannerStyles';
 
@@ -21,6 +20,7 @@ interface CyberMondayBannerProps {
   date: Date;
   subtitleCta?: string;
   cta?: string;
+  imageSrc?: string;
   handleClose: () => void;
   handleCta?: () => void;
   htmlAttributes?: React.ComponentPropsWithoutRef<typeof Button>;
@@ -91,6 +91,7 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
   date,
   subtitleCta,
   cta,
+  imageSrc,
   handleClose,
   handleCta,
   htmlAttributes = {},
@@ -138,15 +139,17 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
             </StyledClose>
-            <img
-              src={flashSaleImg}
-              alt="Flash Sale"
-              style={{
-                width: '150px',
-                height: '110px',
-                objectFit: 'contain',
-              }}
-            />
+            {imageSrc && (
+              <img
+                src={imageSrc}
+                alt="Flash Sale"
+                style={{
+                  width: '150px',
+                  height: '110px',
+                  objectFit: 'contain',
+                }}
+              />
+            )}
             <Box sx={{ maxWidth: '36.8rem' }}>
               <StyledTitle>{title}</StyledTitle>
               <StyledSubtitle>{subtitle}</StyledSubtitle>
