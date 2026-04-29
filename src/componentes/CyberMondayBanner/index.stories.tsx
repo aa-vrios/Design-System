@@ -56,9 +56,4 @@ DefaultBanner.args = {
   cta: 'Quiero participar',
   handleClose: action('Banner cerrado'),
   handleCta: action('CTA pulsado'),
-  htmlAttributes: {
-    'data-event': 'cyber-monday',
-    'data-key': 'banner-cta',
-    'data-action': 'participate',
-  },
 };
