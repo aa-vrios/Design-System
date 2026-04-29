@@ -1,3 +1,17 @@
+# [5.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.1.0...v5.2.0) (2026-04-29)
+
+
+### Bug Fixes
+
+* **flash:** flash sale fix pipeline ([e31924c](https://gitlab.com/aa-dev/demiurgo/commit/e31924cfea06bd22a8cbbc97c606da4cbc1081f7))
+* **jest:** fix jest pipeline ([a121a73](https://gitlab.com/aa-dev/demiurgo/commit/a121a7325547608d5fa839eb1c44d0c854d580bc))
+* **pipeline:** fix pipeline ([b086659](https://gitlab.com/aa-dev/demiurgo/commit/b08665903cb6c73c801b6a2b9c95ed6b124d166e))
+
+
+### Features
+
+* **banner:** adapt flash ([5c2956b](https://gitlab.com/aa-dev/demiurgo/commit/5c2956ba27864496c677ef965d95d30e0548a6c1))
+
 # [5.1.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.0.3...v5.1.0) (2025-08-06)
 
 
