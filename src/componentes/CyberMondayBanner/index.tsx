@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
-import CyberMondayLogo from './components/CyberMondayLogo';
+import flashSaleImg from '../../images/flash-sale.png';
 import Countdown from './components/Countdown';
 import { getBannerStyles } from '../../utils/getBannerStyles';
 
@@ -138,9 +138,15 @@ const CyberMondayBanner: React.FC<CyberMondayBannerProps> = ({
             <StyledClose data-testid="close-button" onClick={handleClose}>
               <CloseIcon sx={{ fill: textColor, opacity: 0.5 }} />
             </StyledClose>
-            <Box>
-              <CyberMondayLogo />
-            </Box>
+            <img
+              src={flashSaleImg}
+              alt="Flash Sale"
+              style={{
+                width: '150px',
+                height: '110px',
+                objectFit: 'contain',
+              }}
+            />
             <Box sx={{ maxWidth: '36.8rem' }}>
               <StyledTitle>{title}</StyledTitle>
               <StyledSubtitle>{subtitle}</StyledSubtitle>
