@@ -1,3 +1,10 @@
+# [5.3.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.2.0...v5.3.0) (2026-05-05)
+
+
+### Features
+
+* **colors:** change colors banner ([18b4cfb](https://gitlab.com/aa-dev/demiurgo/commit/18b4cfbe4f6447e82631ff357b5de95a9dd1eccf))
+
 # [5.2.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.1.0...v5.2.0) (2026-04-29)
 
 
