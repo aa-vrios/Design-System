@@ -24,11 +24,10 @@ export const getBannerStyles = (mode: 'default' | 'urgent'): BannerStyles => {
     default:
       return {
         textColor: '#fff',
-        colorBg:
-          'linear-gradient(90deg, #F21D44 0%, #F2B705 50%, #F28705 100%)',
+        colorBg: '#F21D44',
         ctaColor: '#000',
         ctaBg: '#F2B705',
-        countdownInherited: '#F28705',
+        countdownInherited: '#F21D44',
         countdownColor: '#fff',
         countdownBg: '#F21D44',
       };
