@@ -1,0 +1,121 @@
+# Demiurgo — design system de AlquilerArgentina
+
+Librería de componentes React compartida por los tres fronts. Se publica como paquete npm privado **`@alquiler-argentina/demiurgo`** en el registry de GitLab (proyecto `37125859`).
+
+Sigue **Atomic Design**: átomos y moléculas reutilizables (~50 componentes en `src/componentes/`), sobre MUI 5 + Emotion.
+
+## Rol en el ecosistema
+
+Es el único repo del ecosistema cuyo producto es **un paquete**, no una aplicación. Sus consumidores:
+
+| Consumidor | Cómo lo usa         |
+| ---------- | ------------------- |
+| `apollo`   | Sitio del turista   |
+| `pdc-lite` | Panel del anfitrión |
+| `gandalf`  | Wizard de alta      |
+
+**Consecuencia práctica**: un cambio acá no se ve en ningún lado hasta que se publica una versión Y el consumidor actualiza su `package.json`. Y un breaking change impacta a los tres fronts a la vez. Es el repo donde más caro sale equivocarse y donde menos inmediato es el feedback.
+
+Antes de crear un componente visual en cualquier front, **revisar si demiurgo ya lo tiene**. Ese es el punto del repo.
+
+## Ramas y versión: por qué `dev` parece atrasada y no lo está
+
+**Se trabaja en `dev`.** El flujo es: `dev` → merge a `main` → `semantic-release` estampa en `main` el bump de versión y el `CHANGELOG.md` con commits `[skip ci]`.
+
+Esos commits de release **nunca volvían solos a `dev`**. Resultado: el `package.json` de `dev` mostraba una versión vieja (2.44.4) mientras `main` publicaba 5.3.0, y eso hacía parecer que las ramas habían divergido tres majors.
+
+**No divergieron.** `origin/dev` era ancestro directo de `origin/main`: el código de los componentes era idéntico, y la única diferencia entre ambas ramas eran dos archivos — `package.json` (la línea de versión) y `CHANGELOG.md`.
+
+**Al 2026-08-04 el back-merge sigue pendiente en el remoto**: `origin/dev` está en **2.44.4** y `origin/main` en **5.3.0** (tag `v5.3.0`), con 86 commits de diferencia. Todos esos commits están contenidos en `origin/main` y lo único que difiere entre las dos ramas son `CHANGELOG.md` y la línea de versión de `package.json`, así que **sigue sin haber divergencia de código** — pero si clonás y mirás el `package.json` de `dev`, vas a ver una versión vieja.
+
+Para que no vuelva a pasar: después de cada release, back-mergear `main` → `dev` **y pushearlo**. Si ves un `package.json` con versión más vieja que el último tag, es esto y no una divergencia real — comprobalo con:
+
+```bash
+git merge-base --is-ancestor origin/dev origin/main && echo "dev está contenida en main"
+```
+
+## Build y publicación
+
+```bash
+npm run build   # clean → tsc → rollup
+```
+
+El build genera el directorio **`components/`**, que es lo único que se publica (`files: ["components"]`, entrypoint `./components/index.js`). El código fuente en `src/` **no** se distribuye.
+
+`prepack` corre el build automáticamente antes de empaquetar, así que no se publica un `components/` viejo por olvido.
+
+Versionado y publicación con **semantic-release** a partir de los mensajes de commit — de nuevo: los conventional commits no son cosmética acá, determinan si el bump es patch, minor o major, y por lo tanto si los fronts lo reciben solos o no.
+
+## Comandos
+
+| Comando             | Qué hace                                             |
+| ------------------- | ---------------------------------------------------- |
+| `npm run build`     | Build completo (lo que se publica)                   |
+| `npm run storybook` | Storybook en :6006 — **la forma de desarrollar acá** |
+| `npm test`          | Jest con coverage                                    |
+| `npm run lint`      | ESLint con `--fix` sobre `src/`                      |
+| `npm run chromatic` | Sube Storybook a Chromatic para revisión visual      |
+
+No hay app que levantar: **el entorno de desarrollo es Storybook**. Un componente sin story es un componente que nadie va a encontrar ni revisar.
+
+## Estructura
+
+| Dir                                               | Contenido                                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/componentes/`                                | Los ~50 componentes (Accordion, Alert, Button, Calendar, Dialog, Input, LightBox, …) |
+| `src/hooks/`, `src/utils/`                        | Lógica compartida                                                                    |
+| `src/styles/`, `src/images/`, `IllustrationSvgs/` | Estilos y assets                                                                     |
+| `src/tests/`                                      | Tests                                                                                |
+| `components/`                                     | **Artefacto de build — no editar a mano**                                            |
+
+## Peer dependencies
+
+MUI (`material`, `lab`, `icons-material`, `x-date-pickers`, `x-date-pickers-pro`), Emotion (`react`, `styled`), `react` 18, `react-dom`, `date-fns`, `dayjs`, `react-input-verification-code`.
+
+`styled-components` **ya no es peer dependency** (lo fue en versiones anteriores). Ojo: `pdc-lite` sigue usándolo por su cuenta, así que ahí conviven Emotion y styled-components.
+
+**Son peers, no dependencies**: las provee el consumidor. Agregar una dependencia pesada como `dependency` en vez de `peer` duplica librerías en el bundle de los tres fronts. Pensarlo dos veces antes de sumar cualquier cosa.
+
+## Convenciones
+
+- **Conventional commits obligatorios** (`commitlint` + husky). Definen el número de versión — un `feat!` o un `BREAKING CHANGE` en el footer dispara un major.
+- **Pre-commit** vía `lint-staged`. No usar `--no-verify`.
+- Todo componente nuevo va con **story** y con test.
+- Los nombres de directorio están en español (`src/componentes`), el código en inglés. Es la convención existente: seguirla, no "arreglarla".
+
+## Trampas conocidas
+
+1. **La versión en `package.json` de `dev` puede quedar atrasada** respecto de lo publicado, porque los commits de release viven en `main` (ver arriba). No es divergencia de código: verificá antes de sacar conclusiones.
+2. **`components/` es artefacto de build**, está en el repo y es fácil confundirlo con fuente. La fuente es `src/`.
+3. Hay un `.tgz` empaquetado en la raíz (`alquiler-argentina-demiurgo-2.44.4.tgz`) y directorios `coverage/`, `junit.xml`, `building/` versionados o residuales. No son referencia de nada.
+4. **El feedback es diferido**: probar un cambio en un consumidor real requiere publicar o usar `npm link`. No asumas que porque se ve bien en Storybook, se ve bien en apollo.
+
+## Perímetro de cambios
+
+- **Un breaking change acá rompe tres aplicaciones en producción.** Si un componente necesita cambiar su API, preferí agregar la variante nueva y deprecar la vieja antes que modificarla en el lugar.
+- Los cambios de accesibilidad y de performance (peso del bundle, re-renders) son de alto impacto justamente porque se multiplican por tres consumidores.
+
+## Mantener la memoria colectiva
+
+Este archivo es memoria compartida del equipo, no documentación de una sola vez. Se actualiza **en el mismo MR** que el cambio que lo vuelve necesario.
+
+> **`AGENTS.md` es la fuente única.** Es el formato que leen de forma nativa Codex y el resto de los agentes. El `CLAUDE.md` de la raíz es un adaptador de una línea (`Ver @AGENTS.md`), porque Claude Code descubre `CLAUDE.md` y no `AGENTS.md`. **Editá siempre `AGENTS.md`**; el puntero no se toca.
+
+| Qué aprendiste                                                                     | Dónde va                                                                                                        |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Algo de **cómo se trabaja en este repo**: comando, convención, trampa, dependencia | Editar este `AGENTS.md`                                                                                         |
+| Algo de **cómo funciona el negocio o el sistema**                                  | Un MR a [aa-dev/docs](https://gitlab.com/aa-dev/docs), no acá — acá se apunta, no se copia                      |
+| Una **discrepancia** entre las docs y el código                                    | El código manda. Abrí issue en [aa-dev/docs](https://gitlab.com/aa-dev/docs) con archivo y línea como evidencia |
+| Algo que solo te sirve a vos o a tu máquina                                        | No va acá                                                                                                       |
+
+Regla práctica: **si te costó más de quince minutos descubrirlo y no estaba escrito, escribilo.** Y ninguna corrección muere en un chat.
+
+## Docs relacionadas
+
+Documentación funcional: **https://docs.alquilerargentina.com/** — repo [aa-dev/docs](https://gitlab.com/aa-dev/docs).
+
+- [Ecosistema completo](https://docs.alquilerargentina.com/arquitectura-ecosistema/)
+
+---
+
+_Verificado contra `origin/dev@64a6a9a` el 2026-08-04. Si el repo avanzó bastante desde ese commit, tomá lo de acá como probable y no como seguro: contrastá con el código y actualizá lo que encuentres vencido._
