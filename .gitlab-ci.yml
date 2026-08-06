@@ -4,63 +4,71 @@ stages:
   - publish
 
 build:
-  image: node:16.16.0
+  image: node:18.20-bookworm
   stage: build
   cache:
+    key: ${CI_COMMIT_REF_SLUG}
     paths:
-      - node_modules/
+      - .npm/
   artifacts:
-    expire_in: 1 days
+    expire_in: 1 day
     when: on_success
     paths:
       - node_modules/
   script:
-    - npm install
+    - npm ci --cache .npm --prefer-offline
     - npm run build
   only:
     - main
     - dev
 
 test:
-  image: node:latest
+  image: node:18.20-bookworm
   stage: test
   coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
   cache:
+    key: ${CI_COMMIT_REF_SLUG}
     paths:
-      - coverage/
+      - .npm/
   artifacts:
+    when: always
     paths:
       - coverage/
-      - /
-    when: always
     reports:
       junit:
         - junit.xml
       coverage_report:
         coverage_format: cobertura
         path: coverage/cobertura-coverage.xml
-  before_script:
-    - npm install
   script:
+    - npm ci --cache .npm --prefer-offline
     - npm run test:ci
   only:
     - merge_requests
 
 publish:
-  image: node:16.16.0
+  image: node:18.20-bookworm
+  stage: publish
+  variables:
+    NPM_TOKEN: ${CI_JOB_TOKEN}
+    GIT_DEPTH: "0"
   before_script:
-    - apt-get update && apt-get install -y curl
     - |
       {
         echo "@alquiler-argentina:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
         echo "${CI_API_V4_URL#https?}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=\${CI_JOB_TOKEN}"
-      } | tee -a .npmrc
-  stage: publish
-  variables:
-    NPM_TOKEN: ${CI_JOB_TOKEN}
+      } > .npmrc
+    - git fetch --prune --prune-tags --tags
   script:
     - npm run semantic-release
-    - curl -X POST -H "Content-Type:application/json" $WEBHOOK_URL -d "{\"text\":\"¡El deploy de *$CI_COMMIT_TAG* ha sido realizado exitosamente en *\`producción\`* de *$CI_PROJECT_NAME* por *$GITLAB_USER_NAME*!\"}"
+    - |
+      curl --fail-with-body \
+        --request POST \
+        --header "Content-Type: application/json" \
+        --data "{\"text\":\"¡El deploy de *${CI_COMMIT_TAG:-$CI_COMMIT_REF_NAME}* ha sido realizado exitosamente en *\`producción\`* de *${CI_PROJECT_NAME}* por *${GITLAB_USER_NAME}*!\"}" \
+        "$WEBHOOK_URL"
+  after_script:
+    - rm -f .npmrc
   only:
     - main
     - dev
