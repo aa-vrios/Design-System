@@ -18,6 +18,19 @@ Es el único repo del ecosistema cuyo producto es **un paquete**, no una aplicac
 
 Antes de crear un componente visual en cualquier front, **revisar si demiurgo ya lo tiene**. Ese es el punto del repo.
 
+## Empezar un desarrollo
+
+Todo trabajo nuevo arranca desde `dev` actualizada y en una rama propia:
+
+```bash
+git checkout dev && git pull
+git checkout -b <usuario-gitlab>/<ticket-jira>   # ej. lmollar/SA-5223
+```
+
+El nombre de rama es **`[usuario de gitlab]/[ticket de Jira]`**, sin excepciones: es lo que permite rastrear el cambio hasta el ticket.
+
+**Si no tenés el número de ticket, conseguilo antes de crear la rama.** Los agentes tienen que pedírselo al usuario: no inventarlo, no deducirlo del contexto ni usar un placeholder.
+
 ## Ramas y versión: por qué `dev` parece atrasada y no lo está
 
 **Se trabaja en `dev`.** El flujo es: `dev` → merge a `main` → `semantic-release` estampa en `main` el bump de versión y el `CHANGELOG.md` con commits `[skip ci]`.
@@ -82,6 +95,15 @@ MUI (`material`, `lab`, `icons-material`, `x-date-pickers`, `x-date-pickers-pro`
 - **Pre-commit** vía `lint-staged`. No usar `--no-verify`.
 - Todo componente nuevo va con **story** y con test.
 - Los nombres de directorio están en español (`src/componentes`), el código en inglés. Es la convención existente: seguirla, no "arreglarla".
+- **Comentarios de una línea, indicativos.** El comentario marca el punto o dice _por qué_; no narra lo que el código ya dice. Nada de bloques descriptivos ni docblocks arriba de cada función: si hace falta un párrafo para explicar el código, el problema es el código. **Los agentes no escriben comentarios multilínea salvo que se los pidan explícitamente.**
+
+## QA
+
+Este repo no tiene flujo de testing propio: es una librería, no una app. Acá se verifica en aislamiento — Storybook (`npm run storybook`), Jest (`npm test`) y la regresión visual de Chromatic. Eso cubre que el componente se vea y se comporte como dice su story.
+
+**La verificación funcional pasa aguas abajo**, cuando el componente se integra en `apollo`, `gandalf` o `pdc-lite`. Ahí corren los agentes de QA contra el ticket, con la app levantada. Un componente que pasa Storybook y Chromatic todavía puede romper el flujo que lo usa.
+
+Por eso acá no van `qa-exhaustivo` ni `qa-rapido`: sus pruebas asumen una app navegable y criterios de aceptación de negocio, que en una librería no existen.
 
 ## Trampas conocidas
 
