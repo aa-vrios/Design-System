@@ -3,16 +3,10 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Calendar from '../componentes/Calendar';
-import { LocalizationProvider } from '@mui/x-date-pickers-pro';
-import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
 
 describe('Calendar', () => {
   const renderCalendar = (props = {}) => {
-    return render(
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <Calendar handleClose={jest.fn()} {...props} />
-      </LocalizationProvider>,
-    );
+    return render(<Calendar handleClose={jest.fn()} {...props} />);
   };
 
   it('renderiza correctamente el componente', () => {

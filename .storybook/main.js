@@ -28,6 +28,8 @@ module.exports = {
         path.resolve(__dirname, '../node_modules/react-day-picker'),
         path.resolve(__dirname, '../node_modules/date-fns'),
         path.resolve(__dirname, '../node_modules/@date-fns'),
+        // MUI 6 publica sintaxis ES2020 (??, ?.) que webpack 4 no parsea
+        path.resolve(__dirname, '../node_modules/@mui'),
       ],
       use: {
         loader: 'babel-loader',

@@ -1,0 +1,19 @@
+{
+  // Solo emite .d.ts para los proyectos en TypeScript: el código es JSX y no
+  // se chequea (checkJs false); los tipos de las props salen de los defaults y
+  // del uso. Corre en `build:lib`.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2020",
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "dist/types"
+  },
+  "include": ["src/index.js", "src/entries/*.js"]
+}

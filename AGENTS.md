@@ -2,7 +2,20 @@
 
 Librería de componentes React compartida por los tres fronts. Se publica como paquete npm privado **`@alquiler-argentina/demiurgo`** en el registry de GitLab (proyecto `37125859`).
 
-Sigue **Atomic Design**: átomos y moléculas reutilizables (~50 componentes en `src/componentes/`), sobre MUI 5 + Emotion.
+Sigue **Atomic Design**: átomos y moléculas reutilizables (~50 componentes en `src/componentes/`), sobre MUI 6 + Emotion.
+
+## Dos design systems en el mismo repo
+
+| Paquete                        | Dónde           | Para qué                                                                                         |
+| ------------------------------ | --------------- | ------------------------------------------------------------------------------------------------ |
+| `@alquiler-argentina/demiurgo` | raíz (`src/`)   | El DS actual de los tres fronts. Se mantiene y se corrige; no se le suman pantallas nuevas.      |
+| `@alquiler-argentina/gea`      | `packages/gea/` | **El DS nuevo** (Figma AA - Design System V2-2026). Todo componente o sección nueva sale de acá. |
+
+Gea es un paquete independiente dentro de `packages/gea`: su propio `package.json`, `node_modules`, Storybook 8 + Vite y tests con Vitest. Su contexto está en [`packages/gea/AGENTS.md`](packages/gea/AGENTS.md). Se importa de a un componente (`@alquiler-argentina/gea/EmptyState`), así que los fronts pueden sumarlo de a poco sin migrar todo. Se empieza por **gandalf**.
+
+**Commits de Gea con scope `gea`** (`feat(gea): …`). El semantic-release de la raíz los ignora (`releaseRules` en `.releaserc`); un cambio de Gea sin ese scope publicaría una versión nueva de demiurgo. Gea se versiona a mano y lo publica el job `publish-gea`; su Storybook va a GitLab Pages (`pages`), en `/gea/` (la URL está en Deploy → Pages).
+
+MUI: los peers de Gea aceptan MUI 5.18 a 9 (apollo puede usarlo sin migrar) y los de demiurgo MUI 6. Antes de subir el piso de MUI en cualquiera de los dos, hay que subirlo en los tres fronts.
 
 ## Rol en el ecosistema
 
@@ -17,6 +30,19 @@ Es el único repo del ecosistema cuyo producto es **un paquete**, no una aplicac
 **Consecuencia práctica**: un cambio acá no se ve en ningún lado hasta que se publica una versión Y el consumidor actualiza su `package.json`. Y un breaking change impacta a los tres fronts a la vez. Es el repo donde más caro sale equivocarse y donde menos inmediato es el feedback.
 
 Antes de crear un componente visual en cualquier front, **revisar si demiurgo ya lo tiene**. Ese es el punto del repo.
+
+## Empezar un desarrollo
+
+Todo trabajo nuevo arranca desde `dev` actualizada y en una rama propia:
+
+```bash
+git checkout dev && git pull
+git checkout -b <usuario-gitlab>/<ticket-jira>   # ej. lmollar/SA-5223
+```
+
+El nombre de rama es **`[usuario de gitlab]/[ticket de Jira]`**, sin excepciones: es lo que permite rastrear el cambio hasta el ticket.
+
+**Si no tenés el número de ticket, conseguilo antes de crear la rama.** Los agentes tienen que pedírselo al usuario: no inventarlo, no deducirlo del contexto ni usar un placeholder.
 
 ## Ramas y versión: por qué `dev` parece atrasada y no lo está
 
@@ -67,10 +93,13 @@ No hay app que levantar: **el entorno de desarrollo es Storybook**. Un component
 | `src/styles/`, `src/images/`, `IllustrationSvgs/` | Estilos y assets                                                                     |
 | `src/tests/`                                      | Tests                                                                                |
 | `components/`                                     | **Artefacto de build — no editar a mano**                                            |
+| `packages/gea/`                                   | Gea, el design system nuevo (paquete aparte, ver arriba)                             |
 
 ## Peer dependencies
 
-MUI (`material`, `lab`, `icons-material`, `x-date-pickers`, `x-date-pickers-pro`), Emotion (`react`, `styled`), `react` 18, `react-dom`, `date-fns`, `dayjs`, `react-input-verification-code`.
+MUI 6 (`material`, `lab`, `icons-material`), Emotion (`react`, `styled`), `react` 18, `react-dom`, `date-fns`, `dayjs`, `react-input-verification-code`.
+
+**MUI X (`x-date-pickers`, `x-date-pickers-pro`) ya no es peer dependency**: el `Calendar` usa `react-day-picker` y no se pueden pagar licencias nuevas de MUI X. No volver a sumarlo.
 
 `styled-components` **ya no es peer dependency** (lo fue en versiones anteriores). Ojo: `pdc-lite` sigue usándolo por su cuenta, así que ahí conviven Emotion y styled-components.
 
@@ -82,6 +111,15 @@ MUI (`material`, `lab`, `icons-material`, `x-date-pickers`, `x-date-pickers-pro`
 - **Pre-commit** vía `lint-staged`. No usar `--no-verify`.
 - Todo componente nuevo va con **story** y con test.
 - Los nombres de directorio están en español (`src/componentes`), el código en inglés. Es la convención existente: seguirla, no "arreglarla".
+- **Comentarios de una línea, indicativos.** El comentario marca el punto o dice _por qué_; no narra lo que el código ya dice. Nada de bloques descriptivos ni docblocks arriba de cada función: si hace falta un párrafo para explicar el código, el problema es el código. **Los agentes no escriben comentarios multilínea salvo que se los pidan explícitamente.**
+
+## QA
+
+Este repo no tiene flujo de testing propio: es una librería, no una app. Acá se verifica en aislamiento — Storybook (`npm run storybook`), Jest (`npm test`) y la regresión visual de Chromatic. Eso cubre que el componente se vea y se comporte como dice su story.
+
+**La verificación funcional pasa aguas abajo**, cuando el componente se integra en `apollo`, `gandalf` o `pdc-lite`. Ahí corren los agentes de QA contra el ticket, con la app levantada. Un componente que pasa Storybook y Chromatic todavía puede romper el flujo que lo usa.
+
+Por eso acá no van `qa-exhaustivo` ni `qa-rapido`: sus pruebas asumen una app navegable y criterios de aceptación de negocio, que en una librería no existen.
 
 ## Trampas conocidas
 
