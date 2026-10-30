@@ -18,6 +18,7 @@ describe('Typography', () => {
   test('Align left', () => {
     render(<Typography align="left">This is a text</Typography>);
     const text = screen.getByTestId('typography');
-    expect(text).toHaveStyle('text-align: left');
+    // MUI 6 alinea con var(--Typography-textAlign), que jsdom no resuelve
+    expect(text).toHaveClass('MuiTypography-alignLeft');
   });
 });

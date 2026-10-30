@@ -1,0 +1,17 @@
+<script>
+  // El título de la pestaña siempre lleva la marca del DS, no "Storybook"
+  (function () {
+    var brand = "AA Design System — Marco Mejías";
+    var fix = function () {
+      if (/⋅ Storybook$/.test(document.title)) {
+        document.title = document.title.replace(/⋅ Storybook$/, "⋅ " + brand);
+      } else if (document.title === "Storybook") {
+        document.title = brand;
+      }
+    };
+    var t = document.querySelector("title");
+    if (t) new MutationObserver(fix).observe(t, { childList: true });
+    fix();
+    setTimeout(fix, 1500);
+  })();
+</script>

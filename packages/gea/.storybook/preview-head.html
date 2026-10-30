@@ -1,0 +1,24 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  /* Mobile: el canvas nunca deforma — lo que no entra, scrollea */
+  html, body { max-width: 100vw; }
+  #storybook-root { max-width: 100%; }
+  #storybook-root > * { max-width: 100%; }
+  #storybook-root img { max-width: 100%; height: auto; }
+  @media (max-width: 640px) {
+    .sb-show-main.sb-main-padded { padding: 8px; }
+    /* Las filas de componentes envuelven en vez de comprimir el contenido:
+       cada componente conserva su tamaño de spec y fluye en vertical */
+    #storybook-root .MuiStack-root { flex-wrap: wrap; row-gap: 10px; }
+    #storybook-root .MuiStack-root > * { flex-shrink: 0; max-width: 100%; }
+    /* Dentro de las cards, las filas mantienen su layout (space-between):
+       el wrap global es para las grillas de la story, no para el interior
+       de un componente */
+    #storybook-root .MuiPaper-root .MuiStack-root { flex-wrap: nowrap; }
+    #storybook-root .MuiPaper-root .MuiStack-root > * { flex-shrink: 1; }
+    #storybook-root svg { max-width: 100%; }
+  }
+</style>

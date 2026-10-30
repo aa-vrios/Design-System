@@ -1,0 +1,134 @@
+# @alquiler-argentina/gea
+
+**Gea** es el design system de Alquiler Argentina para los proyectos nuevos:
+componentes React + MUI, tema claro/oscuro y tokens sincronizados con el Figma
+[AA - Design System V2-2026](https://www.figma.com/design/TWzG4DJssyGQBPeNoDak7J/AA---Design-System-V2-2026).
+
+Vive en el repo de demiurgo (`aa-dev/demiurgo`, carpeta `packages/gea`), al
+lado del design system anterior (`@alquiler-argentina/demiurgo`, en la raíz).
+Los dos conviven: los proyectos suman componentes de Gea de a uno y migran a su
+ritmo.
+
+Storybook: GitLab Pages del proyecto, en `/gea/` (esperada: https://aa-dev.gitlab.io/demiurgo/gea/; si GitLab le asigna dominio único, la URL real está en Deploy → Pages). Se actualiza con cada cambio de Gea en `main`.
+
+## Instalar en un proyecto
+
+Se instala igual que demiurgo (mismo registry de GitLab y mismo `NPM_TOKEN`
+del `.npmrc` del proyecto):
+
+```sh
+npm i @alquiler-argentina/gea
+```
+
+Peers que pone el proyecto: `react` ≥ 18, `@mui/material` y
+`@mui/icons-material` (5.18+, 6.5+, 7 o 9), `@emotion/react` y `@emotion/styled`.
+Se probó con regresión visual de las 297 stories en MUI 5.18, 6.5, 7.3 y 9.1:
+así un proyecto en MUI 5 (apollo) o 6 (gandalf) lo suma sin cambiar su versión de MUI.
+
+## Usar: un componente por import
+
+Cada componente tiene su propia entrada, así el proyecto carga solo lo que usa:
+
+```jsx
+import { AAProvider } from "@alquiler-argentina/gea/Provider";
+import { AAEmptyState } from "@alquiler-argentina/gea/EmptyState";
+import { AAButton } from "@alquiler-argentina/gea/Button";
+
+export default function Seccion() {
+  return (
+    <AAProvider mode="light" locale="es">
+      <AAEmptyState title="Sin reservas" description="Cuando lleguen, las vas a ver acá." />
+      <AAButton variant="contained">Continuar</AAButton>
+    </AAProvider>
+  );
+}
+```
+
+El nombre de la entrada es la carpeta del componente en `src/components/`
+(`EmptyState`, `TextField`, `Calendar`, …) más `Provider` y `theme`. La lista
+completa sale de `src/index.js`; también se puede importar todo desde
+`@alquiler-argentina/gea`, pero en un proyecto con mucho tráfico conviene la
+entrada por componente.
+
+`AAProvider` inyecta el tema, las variables CSS de los tokens y el idioma: los
+componentes de Gea tienen que estar dentro de uno. En un proyecto que ya tiene
+su propio tema (gandalf, apollo, pdc-lite), envolvé solo la sección que usa Gea
+**con `baseline={false}`**:
+
+```jsx
+<AAProvider mode="light" locale="es" baseline={false}>
+  <AAEmptyState variant="page" title="No hay anuncios pendientes" />
+</AAProvider>
+```
+
+Sin eso, el `CssBaseline` de Gea reescribe los estilos de `body` de toda la
+app mientras la sección está montada. Las variables CSS (`--sb-*`,
+`--motion-*`) y las clases `.aa-*` que agrega son propias y no chocan con el
+proyecto.
+
+Costo medido: el primer componente suma ~10 KB gzip en gandalf (Vite, MUI 6) y
+~12,5 KB en apollo (Next 14, MUI 5), casi todo fijo (tema y variables de
+Figma); cada componente extra suma solo lo suyo (~1 KB el EmptyState).
+Importar desde la entrada por componente o desde el índice da el mismo bundle
+porque el paquete es ESM con `sideEffects: false`.
+
+En Next (apollo) no hace falta configurar nada: ni `transpilePackages` ni
+`modularizeImports`. En el servidor Next usa la versión CommonJS del paquete,
+y los tipos de cada entrada funcionan también con `moduleResolution: "node"`.
+
+Cargá la fuente Plus Jakarta Sans en el `index.html`:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" />
+```
+
+La lista completa de componentes, props y nodos de Figma está en
+[AI-USAGE.md](./AI-USAGE.md).
+
+## Que Claude use el DS en un proyecto
+
+Agregá esta línea al `CLAUDE.md` del proyecto:
+
+```
+@node_modules/@alquiler-argentina/gea/AI-USAGE.md
+```
+
+Claude Code carga esa guía al empezar (reglas, setup y tabla de
+componentes) y siempre lee la de la versión instalada.
+
+## Desarrollar
+
+```sh
+cd packages/gea
+npm ci
+npm run dev        # Storybook en :6006
+npm test           # Vitest
+npm run build:lib  # dist/ con una entrada por componente y tipos .d.ts
+```
+
+`build:lib` genera `src/entries/` a partir de `src/index.js`
+(`scripts/gen-entries.mjs`) y actualiza `exports` en `package.json`: para
+sumar un componente alcanza con exportarlo en `src/index.js`.
+
+Los tipos (`dist/types`) salen del JSX con `tsc`; todas las props quedan
+opcionales hasta que los componentes tengan tipos escritos
+(`scripts/loosen-types.mjs`).
+
+Para probar un cambio en un proyecto antes de publicarlo:
+`npm run build:lib && npm pack` acá, y `npm i ../ruta/alquiler-argentina-gea-<versión>.tgz`
+en el proyecto.
+
+## Publicar
+
+Gea se versiona a mano, no con semantic-release:
+
+1. Subí `version` en `packages/gea/package.json`: `patch` = ajustes visuales
+   que no cambian props, `minor` = componentes o props nuevos, `major` =
+   cambios que obligan a tocar código en los proyectos. Sumá la nota al
+   changelog de `AI-USAGE.md`.
+2. Commits con scope **`gea`** (`feat(gea): …`, `fix(gea): …`): así el
+   semantic-release de demiurgo los ignora y no publica una versión de
+   demiurgo por un cambio de Gea.
+3. MR a `dev` (el job `test-gea` corre tests y build) y después a `main`.
+   En `main`, `publish-gea` publica si esa versión todavía no está en el
+   registry, y `pages` actualiza el Storybook.
