@@ -131,6 +131,8 @@ pages:
     - npm run build
     - mkdir -p ../../public
     - cp -r storybook-static ../../public/gea
+    # Pages sirve el .gz si existe y no comprime al vuelo
+    - find ../../public -type f -regex '.*\.\(html\|js\|css\|json\|svg\)$' -exec gzip -f -k -9 {} +
   artifacts:
     paths:
       - public
