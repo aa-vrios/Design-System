@@ -13,3 +13,5 @@ build
 lib
 # don't lint unit-test coverage
 coverage
+# Cada paquete de packages/ tiene su propia configuración
+packages

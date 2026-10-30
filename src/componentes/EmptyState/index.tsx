@@ -67,7 +67,7 @@ export default function EmptyState({
           {illustration}
         </StyledBox>
       </Box>
-      <StyledTextContainer component="div">
+      <StyledTextContainer>
         <Box component="div">
           <StyledTypography
             variant="h5"

@@ -2,7 +2,20 @@
 
 Librería de componentes React compartida por los tres fronts. Se publica como paquete npm privado **`@alquiler-argentina/demiurgo`** en el registry de GitLab (proyecto `37125859`).
 
-Sigue **Atomic Design**: átomos y moléculas reutilizables (~50 componentes en `src/componentes/`), sobre MUI 5 + Emotion.
+Sigue **Atomic Design**: átomos y moléculas reutilizables (~50 componentes en `src/componentes/`), sobre MUI 6 + Emotion.
+
+## Dos design systems en el mismo repo
+
+| Paquete                        | Dónde           | Para qué                                                                                         |
+| ------------------------------ | --------------- | ------------------------------------------------------------------------------------------------ |
+| `@alquiler-argentina/demiurgo` | raíz (`src/`)   | El DS actual de los tres fronts. Se mantiene y se corrige; no se le suman pantallas nuevas.      |
+| `@alquiler-argentina/gea`      | `packages/gea/` | **El DS nuevo** (Figma AA - Design System V2-2026). Todo componente o sección nueva sale de acá. |
+
+Gea es un paquete independiente dentro de `packages/gea`: su propio `package.json`, `node_modules`, Storybook 8 + Vite y tests con Vitest. Su contexto está en [`packages/gea/AGENTS.md`](packages/gea/AGENTS.md). Se importa de a un componente (`@alquiler-argentina/gea/EmptyState`), así que los fronts pueden sumarlo de a poco sin migrar todo. Se empieza por **gandalf**.
+
+**Commits de Gea con scope `gea`** (`feat(gea): …`). El semantic-release de la raíz los ignora (`releaseRules` en `.releaserc`); un cambio de Gea sin ese scope publicaría una versión nueva de demiurgo. Gea se versiona a mano y lo publica el job `publish-gea`; su Storybook va a GitLab Pages (`pages`), en `/gea/` (la URL está en Deploy → Pages).
+
+MUI: los peers de Gea aceptan MUI 5.18 a 9 (apollo puede usarlo sin migrar) y los de demiurgo MUI 6. Antes de subir el piso de MUI en cualquiera de los dos, hay que subirlo en los tres fronts.
 
 ## Rol en el ecosistema
 
@@ -80,10 +93,13 @@ No hay app que levantar: **el entorno de desarrollo es Storybook**. Un component
 | `src/styles/`, `src/images/`, `IllustrationSvgs/` | Estilos y assets                                                                     |
 | `src/tests/`                                      | Tests                                                                                |
 | `components/`                                     | **Artefacto de build — no editar a mano**                                            |
+| `packages/gea/`                                   | Gea, el design system nuevo (paquete aparte, ver arriba)                             |
 
 ## Peer dependencies
 
-MUI (`material`, `lab`, `icons-material`, `x-date-pickers`, `x-date-pickers-pro`), Emotion (`react`, `styled`), `react` 18, `react-dom`, `date-fns`, `dayjs`, `react-input-verification-code`.
+MUI 6 (`material`, `lab`, `icons-material`), Emotion (`react`, `styled`), `react` 18, `react-dom`, `date-fns`, `dayjs`, `react-input-verification-code`.
+
+**MUI X (`x-date-pickers`, `x-date-pickers-pro`) ya no es peer dependency**: el `Calendar` usa `react-day-picker` y no se pueden pagar licencias nuevas de MUI X. No volver a sumarlo.
 
 `styled-components` **ya no es peer dependency** (lo fue en versiones anteriores). Ojo: `pdc-lite` sigue usándolo por su cuenta, así que ahí conviven Emotion y styled-components.
 
