@@ -1,0 +1,161 @@
+import React from "react";
+import { Box, Stack, Typography } from "@mui/material";
+import { varTokens as tokens } from "../../theme";
+import { figmaLinkMarkdown } from "../../figma";
+import { useLocale } from "../../i18n/LocaleContext";
+
+// Logo — 3 component sets reales verificados vía API contra el Figma:
+//   Isotype  (nodo 19:1417) — símbolo solo.
+//   Logo     (nodo 19:1472) — wordmark solo ("alquiler argentina" en paths,
+//            sin símbolo). OJO: el archivo real llama "Logo" a esto, no al
+//            lockup — invierte lo que una pasada anterior había asumido
+//            ("confirmado por el usuario" en su momento, pero el Figma
+//            actual —tras los cambios de Marco— dice lo contrario).
+//   Logotype (nodo 19:1743) — lockup completo (símbolo + wordmark), el que
+//            antes vivía acá como export `Logo`. Trae un eje Orientation
+//            (Horizontal/Vertical) que no existía en el código.
+// Cada uno de los 3 trae además un eje Color Variant (Full Color/White/
+// Black) — tampoco existía antes; se expone acá como prop `color`.
+//
+// Los paths vectoriales (geometría) ya estaban verificados 1:1 contra el
+// nodo 19:2650 en una pasada anterior — no se tocan. Lo que SÍ eran bugs
+// reales, confirmados leyendo los bindings de variable de cada Vector en la
+// API (no una suposición visual):
+//   - Trazo teal del isotipo: estaba atado a `brand.main` (Primary-600,
+//     el mismo tono que usa el fill del botón sólido) — el Vector real está
+//     bindeado a la variable Action/Primary/action-primary (Primary-400),
+//     que en este DS ya vive en `brand.border`.
+//   - Trazo dorado del isotipo: estaba hardcodeado en "#E1B546" fijo, sin
+//     reaccionar a light/dark — el Vector real está bindeado a Action/
+//     Secondary/action-secondary, que cambia entre modos (#E1B546 en light,
+//     #987620 en dark). Ahora usa `brandSecondary.border`.
+//   - Wordmark: ya usaba `text.tertiary`, que SÍ coincide con el binding
+//     real (Text/text-tertiary) — sin cambios.
+export const ISOTYPE_FILLS = {
+  // Revisión 2026-10-21: Full Color usa brand-primary (Primary 500); White
+  // y Black son fijos en los dos modos (inverse-text y Neutral 900), para
+  // que el logo blanco no se vuelva negro en dark mode.
+  full:  [tokens.brand.main, tokens.brandSecondary.border],
+  white: [tokens.v["inverse-text"], tokens.v["inverse-text"]],
+  black: ["#141414", "#141414"],
+};
+
+export const IsotypeSymbol = ({ color = "full" }) => {
+  const [c1, c2] = ISOTYPE_FILLS[color];
+  return (
+    <>
+      <path fillRule="evenodd" clipRule="evenodd" d="M11.598 6.94448C13.4993 6.49556 15.5907 7.201 16.6681 8.74015C16.985 9.2532 17.3019 9.83038 17.6188 10.4076C19.3933 13.6782 21.5482 17.3337 23.3861 20.6685C24.0199 21.7588 28.6464 30.2882 29.3435 30.8654C30.4843 31.8273 31.8786 31.9556 33.2095 31.3143C34.9207 30.4165 35.6178 28.3643 34.3503 26.1838L31.2448 20.7327C29.3435 17.2055 26.9986 13.4217 25.0973 9.89451C24.3367 8.54775 20.6609 1.74986 19.837 0.980283C18.4427 -0.430601 16.0977 -0.238208 14.957 1.04441C14.5767 1.49333 11.9149 6.23903 11.4712 7.00861L11.598 6.94448Z" fill={c1} />
+      <path fillRule="evenodd" clipRule="evenodd" d="M0 27.7229C0 28.8131 0.063377 29.7751 1.01403 30.6729C2.4717 32.0196 4.9434 31.8914 6.08419 30.224C6.3377 29.8392 6.59121 29.3903 6.84471 29.0055L9.06291 25.0935C11.1543 21.3098 13.626 17.2695 15.7175 13.4858C17.6188 9.95855 12.9289 6.36721 10.0136 9.70203L2.02806 23.6826C1.52105 24.6446 0 26.825 0 27.7229Z" fill={c2} />
+    </>
+  );
+};
+
+// Wordmark — letras "alquiler argentina" en paths reales.
+export const WordmarkPaths = ({ color = "full" }) => {
+  const fill = color === "full" ? tokens.text.tertiary : color === "white" ? tokens.v["inverse-text"] : "#141414";
+  return (
+    <g fill={fill}>
+      <path d="M39.5011 20.1126C39.4454 20.169 39.4454 20.2253 39.5011 20.338L40.0022 21.0704C40.0578 21.1831 40.1692 21.1831 40.2806 21.1267C40.893 20.7323 41.7838 20.507 42.7303 20.507C44.2336 20.507 44.7903 21.2394 44.7903 22.6479V23.2112C44.1779 23.0986 43.3984 22.9859 42.7303 22.9859C40.5033 22.9859 39 23.8873 39 25.7465C39 27.831 40.7816 28.6198 42.7303 28.6198C44.0109 28.6198 45.2357 28.3381 46.0709 28.0564C46.1822 28 46.2379 27.9437 46.2379 27.831V22.5915C46.2379 20.338 44.9017 19.2112 42.786 19.2112C41.4498 19.2112 40.3362 19.5492 39.5011 20.1126ZM40.3919 25.7465C40.3919 24.7887 41.1157 24.169 42.6746 24.169C43.3984 24.169 44.1779 24.2817 44.7347 24.3944V27.0423C44.2336 27.2113 43.4541 27.3803 42.6746 27.3803C41.3384 27.3803 40.3919 26.8169 40.3919 25.8028V25.7465Z" />
+      <path d="M51.9724 28.6199C52.0837 28.6199 52.1394 28.5072 52.1394 28.3945V27.4931C52.1394 27.3804 52.0837 27.3241 51.9167 27.3241C51.6383 27.3804 51.3599 27.3804 51.1372 27.3804C50.2464 27.3804 49.801 26.8734 49.801 25.4649V16.169C49.801 16.0563 49.7453 16 49.634 16H48.6318C48.5204 16 48.4091 16.0563 48.4091 16.169V25.4649C48.4091 27.5494 49.3556 28.6762 51.0259 28.6762C51.3599 28.6762 51.694 28.6762 51.9724 28.6199Z" />
+      <path d="M53.142 23.0421V24.9577C53.142 27.3239 54.701 28.676 56.928 28.676C57.7075 28.676 58.4869 28.4507 59.0437 28.1126V31.6056C59.0437 31.7183 59.0994 31.7747 59.2664 31.7747H60.2686C60.3799 31.7747 60.4356 31.7183 60.4356 31.6056V20.1125C60.4356 19.9998 60.3799 19.9435 60.2686 19.8872C59.2664 19.4928 58.0415 19.2674 56.928 19.2674C54.701 19.2674 53.0864 20.3942 53.0864 23.0421H53.142ZM54.5896 24.9577V23.0421C54.5896 21.183 55.4804 20.5069 57.0394 20.5069C57.7632 20.5069 58.5426 20.6196 59.0994 20.8449V26.7605C58.5426 27.1549 57.8188 27.3802 57.0394 27.3802C55.4804 27.3802 54.5896 26.6478 54.5896 24.9577Z" />
+      <path d="M68.7868 19.4366C68.6754 19.4366 68.5641 19.5493 68.5641 19.662V27.0987C68.0073 27.2677 67.2835 27.4367 66.5597 27.4367C65.0565 27.4367 64.1657 26.7607 64.1657 24.9015V19.7183C64.1657 19.6057 64.11 19.493 63.9986 19.493H62.9965C62.8851 19.493 62.7738 19.6057 62.7738 19.7183V24.9578C62.7738 27.6058 64.3327 28.7325 66.6154 28.7325C67.7846 28.7325 68.8981 28.5072 69.9003 28.0565C70.0117 28.0001 70.0117 27.9438 70.0117 27.8311V19.7183C70.0117 19.6057 69.956 19.493 69.8446 19.493H68.8425L68.7868 19.4366Z" />
+      <path d="M73.5747 28.4507C73.686 28.4507 73.7417 28.3944 73.7417 28.2817V19.6619C73.7417 19.5492 73.686 19.4365 73.5747 19.4365H72.5725C72.4611 19.4365 72.3498 19.5492 72.3498 19.6619V28.2817C72.3498 28.3944 72.4055 28.4507 72.5725 28.4507H73.5747ZM73.9087 16.9013C73.9087 16.3942 73.519 16.0562 73.0736 16.0562C72.5725 16.0562 72.1828 16.3942 72.1828 16.9013C72.1828 17.4083 72.5725 17.7464 73.0736 17.7464C73.5747 17.7464 73.9087 17.352 73.9087 16.9013Z" />
+      <path d="M79.6997 28.6199C79.811 28.6199 79.8667 28.5072 79.8667 28.3945V27.4931C79.8667 27.3804 79.811 27.3241 79.644 27.3241C79.3656 27.3804 79.0872 27.3804 78.8645 27.3804C77.9737 27.3804 77.5283 26.8734 77.5283 25.4649V16.169C77.5283 16.0563 77.4726 16 77.3613 16H76.3591C76.2477 16 76.1364 16.0563 76.1364 16.169V25.4649C76.1364 27.5494 77.0829 28.6762 78.7532 28.6762C79.0872 28.6762 79.4213 28.6762 79.6997 28.6199Z" />
+      <path d="M88.1064 22.7042C88.1064 20.2816 86.3805 19.2112 84.4875 19.2112C82.5945 19.2112 80.8129 20.2816 80.8129 22.7042V25.3521C80.8129 27.5493 82.5945 28.6198 84.4318 28.6198C85.8794 28.6198 86.9929 28.1127 87.8281 27.3803C87.9394 27.2676 87.9394 27.2113 87.8837 27.0986L87.3826 26.4226C87.327 26.3099 87.2156 26.3099 87.1043 26.3662C86.4918 26.8733 85.6567 27.324 84.4875 27.324C83.2069 27.324 82.2604 26.6479 82.2604 25.2958V24.5634H87.8837C87.9951 24.5634 88.0508 24.507 88.0508 24.338V22.6479L88.1064 22.7042ZM86.7145 22.7042V23.4366H82.2604V22.7042C82.2604 21.1831 83.2069 20.507 84.4875 20.507C85.768 20.507 86.7145 21.1831 86.7145 22.7042Z" />
+      <path d="M91.28 28.4507C91.3914 28.4507 91.5027 28.3943 91.5027 28.2816V20.8449C91.9481 20.6759 92.6719 20.5069 93.3957 20.5069C93.8968 20.5069 94.4536 20.5632 94.9546 20.6196C95.066 20.6759 95.1773 20.5632 95.1773 20.4506V19.6055C95.1773 19.4928 95.1217 19.3801 95.0103 19.3801C94.3979 19.2674 93.7854 19.2674 93.2287 19.2674C92.2265 19.2674 91.113 19.4928 90.2778 19.8872C90.1665 19.9435 90.1665 19.9998 90.1665 20.1125V28.2816C90.1665 28.3943 90.2222 28.4507 90.3335 28.4507H91.3357H91.28Z" />
+      <path d="M100.021 20.1126C99.9655 20.169 99.9655 20.2253 100.021 20.338L100.522 21.0704C100.578 21.1831 100.689 21.1831 100.801 21.1267C101.413 20.7323 102.304 20.507 103.25 20.507C104.754 20.507 105.31 21.2394 105.31 22.6479V23.2112C104.698 23.0986 103.919 22.9859 103.25 22.9859C101.023 22.9859 99.5201 23.8873 99.5201 25.7465C99.5201 27.831 101.302 28.6198 103.25 28.6198C104.531 28.6198 105.756 28.3381 106.591 28.0564C106.702 28 106.758 27.9437 106.758 27.831V22.5915C106.758 20.338 105.422 19.2112 103.306 19.2112C101.97 19.2112 100.856 19.5492 100.021 20.1126ZM100.912 25.7465C100.912 24.7887 101.636 24.169 103.195 24.169C103.919 24.169 104.698 24.2817 105.255 24.3944V27.0423C104.754 27.2113 103.974 27.3803 103.195 27.3803C101.858 27.3803 100.912 26.8169 100.912 25.8028V25.7465Z" />
+      <path d="M110.154 28.4507C110.266 28.4507 110.377 28.3943 110.377 28.2816V20.8449C110.822 20.6759 111.546 20.5069 112.27 20.5069C112.771 20.5069 113.328 20.5632 113.829 20.6196C113.94 20.6759 114.052 20.5632 114.052 20.4506V19.6055C114.052 19.4928 113.996 19.3801 113.885 19.3801C113.272 19.2674 112.66 19.2674 112.103 19.2674C111.101 19.2674 109.987 19.4928 109.152 19.8872C109.041 19.9435 109.041 19.9998 109.041 20.1125V28.2816C109.041 28.3943 109.096 28.4507 109.208 28.4507H110.21H110.154Z" />
+      <path d="M122.236 28.2253V20.1689C122.236 20.0562 122.18 19.9998 122.069 19.9435C121.178 19.5491 119.953 19.2674 118.729 19.2674C116.557 19.2674 114.887 20.2815 114.887 22.9295V24.676C114.887 27.0985 116.501 28.2253 118.617 28.2253C119.341 28.2253 120.176 28.0563 120.844 27.7183V28.1126C120.9 29.9155 120.176 30.7042 118.617 30.7042C117.559 30.7042 116.724 30.3098 116.056 29.7465C115.945 29.6338 115.833 29.6901 115.778 29.8028L115.277 30.5352C115.221 30.6479 115.221 30.7606 115.277 30.8169C116.167 31.6056 117.225 32 118.617 32C121.178 32 122.236 30.5352 122.236 28.2816V28.2253ZM116.334 24.6196V22.8731C116.334 21.1266 117.281 20.5069 118.784 20.5069C119.397 20.5069 120.343 20.6196 120.844 20.7886V26.3098C120.343 26.6478 119.508 26.8168 118.729 26.8168C117.337 26.8168 116.334 26.1971 116.334 24.5633V24.6196Z" />
+      <path d="M131.589 22.7043C131.589 20.2817 129.863 19.2113 127.971 19.2113C126.078 19.2113 124.296 20.2817 124.296 22.7043V25.3522C124.296 27.5494 126.078 28.6198 127.915 28.6198C129.362 28.6198 130.476 28.1128 131.311 27.3804C131.422 27.2677 131.422 27.2114 131.367 27.0987L130.866 26.4226C130.81 26.3099 130.699 26.3099 130.587 26.3663C129.975 26.8733 129.14 27.324 127.971 27.324C126.69 27.324 125.743 26.648 125.743 25.2958V24.5634H131.367C131.478 24.5634 131.534 24.5071 131.534 24.3381V22.6479L131.589 22.7043ZM130.198 22.7043V23.4367H125.743V22.7043C125.743 21.1831 126.69 20.507 127.971 20.507C129.251 20.507 130.198 21.1831 130.198 22.7043Z" />
+      <path d="M134.763 28.4507C134.874 28.4507 134.986 28.3943 134.986 28.2816V20.8449C135.542 20.6759 136.322 20.5069 137.046 20.5069C138.605 20.5069 139.495 21.183 139.495 23.0421V28.2816C139.495 28.3943 139.551 28.4507 139.662 28.4507H140.665C140.776 28.4507 140.887 28.3943 140.887 28.2816V23.0421C140.887 20.3942 139.328 19.2674 136.99 19.2674C135.821 19.2674 134.652 19.5491 133.649 19.9435C133.538 19.9998 133.538 20.0562 133.538 20.1689V28.2816C133.538 28.3943 133.594 28.4507 133.705 28.4507H134.707H134.763Z" />
+      <path d="M144.562 25.4647V20.7886H146.789C146.9 20.7886 146.956 20.7323 146.956 20.5633V19.6618C146.956 19.5492 146.9 19.4928 146.789 19.4928H144.562L144.451 17.352C144.451 17.2393 144.339 17.1829 144.284 17.1829H143.393C143.281 17.1829 143.17 17.2393 143.17 17.4083V25.5774C143.17 27.7183 144.451 28.676 146.177 28.676C146.399 28.676 146.789 28.676 147.123 28.6197C147.234 28.6197 147.29 28.507 147.29 28.3944V27.4929C147.29 27.3803 147.234 27.3239 147.067 27.3239C146.733 27.3239 146.455 27.3803 146.232 27.3803C145.174 27.3803 144.562 26.7042 144.562 25.5211V25.4647Z" />
+      <path d="M149.963 28.4507C150.074 28.4507 150.13 28.3944 150.13 28.2817V19.6619C150.13 19.5492 150.074 19.4365 149.963 19.4365H148.961C148.849 19.4365 148.738 19.5492 148.738 19.6619V28.2817C148.738 28.3944 148.794 28.4507 148.961 28.4507H149.963ZM150.297 16.9013C150.297 16.3942 149.907 16.0562 149.462 16.0562C148.961 16.0562 148.571 16.3942 148.571 16.9013C148.571 17.4083 148.961 17.7464 149.462 17.7464C149.963 17.7464 150.297 17.352 150.297 16.9013Z" />
+      <path d="M153.693 28.4507C153.805 28.4507 153.916 28.3943 153.916 28.2816V20.8449C154.473 20.6759 155.252 20.5069 155.976 20.5069C157.535 20.5069 158.426 21.183 158.426 23.0421V28.2816C158.426 28.3943 158.481 28.4507 158.593 28.4507H159.595C159.706 28.4507 159.818 28.3943 159.818 28.2816V23.0421C159.818 20.3942 158.259 19.2674 155.92 19.2674C154.751 19.2674 153.582 19.5491 152.58 19.9435C152.468 19.9998 152.468 20.0562 152.468 20.1689V28.2816C152.468 28.3943 152.524 28.4507 152.635 28.4507H153.638H153.693Z" />
+      <path d="M161.989 20.1127C161.933 20.169 161.933 20.2254 161.989 20.338L162.49 21.0704C162.545 21.1831 162.657 21.1831 162.768 21.1268C163.381 20.7324 164.271 20.507 165.218 20.507C166.721 20.507 167.278 21.2395 167.278 22.6479V23.2113C166.665 23.0986 165.886 22.986 165.218 22.986C162.991 22.986 161.488 23.8874 161.488 25.7466C161.488 27.8311 163.269 28.6198 165.218 28.6198C166.498 28.6198 167.723 28.3381 168.558 28.0564C168.67 28.0001 168.725 27.9438 168.725 27.8311V22.5916C168.725 20.338 167.389 19.2113 165.274 19.2113C163.937 19.2113 162.824 19.5493 161.989 20.1127ZM162.879 25.7466C162.879 24.7888 163.603 24.1691 165.162 24.1691C165.886 24.1691 166.665 24.2817 167.222 24.3944V27.0423C166.721 27.2114 165.942 27.3804 165.162 27.3804C163.826 27.3804 162.879 26.817 162.879 25.8029V25.7466Z" />
+    </g>
+  );
+};
+
+// Isotype — símbolo solo. viewBox recortado a su bounding box real.
+export const Isotype = ({ height = 32, color = "full" }) => (
+  // viewBox = bounding box real de los paths (35×31.7 ≈ master 35×32): sin
+  // el margen de 1px que tenía antes, el símbolo queda del tamaño exacto.
+  <Box component="svg" sx={{ display: "block", flexShrink: 0 }} width={(height * 35) / 32} height={height} viewBox="0 0 35 32" fill="none">
+    <IsotypeSymbol color={color} />
+  </Box>
+);
+
+// Logo — wordmark solo, sin símbolo (nodo 19:1472, "AA - Logo" en Figma).
+export const Logo = ({ height = 20, color = "full" }) => (
+  // viewBox = bounding box real de las letras (129.73×16). Antes 132×18 con
+  // aire alrededor: el wordmark salía ~10% más chico que en el master
+  // (Medium 117×16 en vez de 130×16).
+  <Box component="svg" sx={{ display: "block", flexShrink: 0 }} width={(height * 129.73) / 16} height={height} viewBox="39 16 129.73 16" fill="none">
+    <WordmarkPaths color={color} />
+  </Box>
+);
+
+// Logotype — lockup completo (símbolo + wordmark, nodo 19:1743, "AA -
+// Logotype" en Figma). Compone Isotype + Logo por flexbox en vez de mergear
+// paths en un solo viewBox — así Orientation sale gratis (mismos 2
+// componentes, se reacomodan) y no hay geometría duplicada que mantener.
+// Proporciones verificadas contra los frames Horizontal y Vertical del
+// Figma (Size=Medium): wordmark = 50% del alto del isotipo, gap = 25% del
+// alto del isotipo en ambas orientaciones; Horizontal alinea por abajo
+// (bottom), Vertical centra horizontalmente.
+export const Logotype = ({ height = 32, color = "full", orientation = "horizontal" }) => {
+  const wordmarkHeight = height * 0.5;
+  // Master 19:1743: el gap entre isotipo y wordmark es 8px fijo en los 5
+  // tamaños (XS 91 = 18+8+65, S 131 = 26+8+97, M 173 = 35+8+130…), no un
+  // porcentaje del alto.
+  const gap = 8;
+  const isRow = orientation === "horizontal";
+  return (
+    <Stack
+      direction={isRow ? "row" : "column"}
+      spacing={0}
+      sx={{ alignItems: isRow ? "flex-end" : "center", gap: `${gap}px`, width: "max-content" }}
+    >
+      <Isotype height={height} color={color} />
+      <Logo height={wordmarkHeight} color={color} />
+    </Stack>
+  );
+};
+
+export const STR = {
+  isotypeDesc: {
+    es: "Símbolo solo, sin texto — para espacios chicos (favicon, avatar de app, marca de agua).",
+    en: "Symbol only, no text — for small spaces (favicon, app avatar, watermark).",
+  },
+  logoDesc: {
+    es: "Wordmark solo, sin símbolo — cuando el símbolo ya está presente en otro lugar de la interfaz.",
+    en: "Wordmark only, no symbol — when the symbol already appears elsewhere in the interface.",
+  },
+  logotypeDesc: {
+    es: "Lockup completo (símbolo + wordmark) — la versión por defecto, usada en el Header.",
+    en: "Full lockup (symbol + wordmark) — the default version, used in the Header.",
+  },
+  onLight: { es: "Sobre fondo claro", en: "On light background" },
+  onDark: { es: "Sobre fondo oscuro", en: "On dark background" },
+  minSize: { es: "Tamaño mínimo recomendado: 20px de alto", en: "Recommended minimum size: 20px tall" },
+  colorVariants: { es: "Variantes de color", en: "Color variants" },
+  orientations: { es: "Orientación (solo Logotype)", en: "Orientation (Logotype only)" },
+};
+
+export const Variant = ({ title, description, children }) => {
+  const { t } = useLocale();
+  return (
+    <Stack spacing={1.5}>
+      <Typography sx={{ fontSize: 16, fontWeight: 700, color: "text.primary" }}>{title}</Typography>
+      <Typography sx={{ fontSize: 13, color: "text.secondary", maxWidth: 480 }}>{t(description)}</Typography>
+      <Stack direction="row" spacing={3}>
+        <Box sx={{ p: 3, borderRadius: "8px", border: "1px solid", borderColor: tokens.border.subtle, background: tokens.background.surface, display: "flex", alignItems: "center" }}>
+          {children}
+        </Box>
+        <Box sx={{ p: 3, borderRadius: "8px", background: "#141414", display: "flex", alignItems: "center" }}>
+          {children}
+        </Box>
+      </Stack>
+    </Stack>
+  );
+};

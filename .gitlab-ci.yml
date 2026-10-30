@@ -72,3 +72,69 @@ publish:
   only:
     - main
     - dev
+# ── Gea (packages/gea) ───────────────────────────────────────────────────
+# Paquete independiente de la raíz: sus jobs solo corren si cambia packages/gea.
+
+test-gea:
+  image: node:18.20-bookworm
+  stage: test
+  cache:
+    key: gea-${CI_COMMIT_REF_SLUG}
+    paths:
+      - packages/gea/.npm/
+  script:
+    - cd packages/gea
+    - npm ci --cache .npm --prefer-offline
+    - npm test
+    - npm run build:lib
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - packages/gea/**/*
+
+# Gea se versiona a mano (version en packages/gea/package.json): publica solo
+# si esa versión todavía no está en el registry.
+publish-gea:
+  image: node:18.20-bookworm
+  stage: publish
+  before_script:
+    - |
+      {
+        echo "@alquiler-argentina:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
+        echo "${CI_API_V4_URL#https?}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=\${CI_JOB_TOKEN}"
+      } > packages/gea/.npmrc
+  script:
+    - cd packages/gea
+    - VERSION=$(node -p "require('./package.json').version")
+    - |
+      if npm view "@alquiler-argentina/gea@${VERSION}" version >/dev/null 2>&1; then
+        echo "Gea ${VERSION} ya está publicada: no hay nada que publicar."
+        exit 0
+      fi
+    - npm ci --prefer-offline
+    - npm test
+    - npm publish
+  after_script:
+    - rm -f packages/gea/.npmrc
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - packages/gea/**/*
+
+# Storybook de Gea en GitLab Pages, bajo /gea/ (la URL está en Deploy → Pages)
+pages:
+  image: node:18.20-bookworm
+  stage: publish
+  script:
+    - cd packages/gea
+    - npm ci --prefer-offline
+    - npm run build
+    - mkdir -p ../../public
+    - cp -r storybook-static ../../public/gea
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - packages/gea/**/*

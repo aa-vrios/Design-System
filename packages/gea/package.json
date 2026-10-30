@@ -1,0 +1,505 @@
+{
+  "name": "@alquiler-argentina/gea",
+  "version": "0.1.0",
+  "description": "Gea — design system de Alquiler Argentina (React + MUI): componentes, tema y tokens sincronizados con el Figma AA - Design System V2-2026. Se importa de a un componente: @alquiler-argentina/gea/<Componente>.",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "build:lib": "node scripts/gen-entries.mjs && vite build --config vite.lib.config.js && tsc -p tsconfig.types.json && node scripts/loosen-types.mjs",
+    "prepublishOnly": "npm run build:lib",
+    "figma-vars": "node scripts/figma-vars.mjs",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "design-system",
+    "alquiler-argentina",
+    "react",
+    "mui"
+  ],
+  "author": "Marco Mejías Verdejo",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "6.5.0",
+    "@mui/material": "6.5.0",
+    "@storybook/addon-a11y": "^8.6.18",
+    "@storybook/addon-essentials": "8.6",
+    "@storybook/react": "8.6",
+    "@storybook/react-vite": "8.6",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "8.6",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9",
+    "typescript": "^5.6.3"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./Accordion": {
+      "types": "./dist/types/entries/Accordion.d.ts",
+      "import": "./dist/entries/Accordion.js",
+      "require": "./dist/entries/Accordion.cjs"
+    },
+    "./AuthModal": {
+      "types": "./dist/types/entries/AuthModal.d.ts",
+      "import": "./dist/entries/AuthModal.js",
+      "require": "./dist/entries/AuthModal.cjs"
+    },
+    "./Autocomplete": {
+      "types": "./dist/types/entries/Autocomplete.d.ts",
+      "import": "./dist/entries/Autocomplete.js",
+      "require": "./dist/entries/Autocomplete.cjs"
+    },
+    "./Avatar": {
+      "types": "./dist/types/entries/Avatar.d.ts",
+      "import": "./dist/entries/Avatar.js",
+      "require": "./dist/entries/Avatar.cjs"
+    },
+    "./Badge": {
+      "types": "./dist/types/entries/Badge.d.ts",
+      "import": "./dist/entries/Badge.js",
+      "require": "./dist/entries/Badge.cjs"
+    },
+    "./BrandIcon": {
+      "types": "./dist/types/entries/BrandIcon.d.ts",
+      "import": "./dist/entries/BrandIcon.js",
+      "require": "./dist/entries/BrandIcon.cjs"
+    },
+    "./Breadcrumb": {
+      "types": "./dist/types/entries/Breadcrumb.d.ts",
+      "import": "./dist/entries/Breadcrumb.js",
+      "require": "./dist/entries/Breadcrumb.cjs"
+    },
+    "./Button": {
+      "types": "./dist/types/entries/Button.d.ts",
+      "import": "./dist/entries/Button.js",
+      "require": "./dist/entries/Button.cjs"
+    },
+    "./ButtonBar": {
+      "types": "./dist/types/entries/ButtonBar.d.ts",
+      "import": "./dist/entries/ButtonBar.js",
+      "require": "./dist/entries/ButtonBar.cjs"
+    },
+    "./Calendar": {
+      "types": "./dist/types/entries/Calendar.d.ts",
+      "import": "./dist/entries/Calendar.js",
+      "require": "./dist/entries/Calendar.cjs"
+    },
+    "./Cards": {
+      "types": "./dist/types/entries/Cards.d.ts",
+      "import": "./dist/entries/Cards.js",
+      "require": "./dist/entries/Cards.cjs"
+    },
+    "./Carousel": {
+      "types": "./dist/types/entries/Carousel.d.ts",
+      "import": "./dist/entries/Carousel.js",
+      "require": "./dist/entries/Carousel.cjs"
+    },
+    "./Checkbox": {
+      "types": "./dist/types/entries/Checkbox.d.ts",
+      "import": "./dist/entries/Checkbox.js",
+      "require": "./dist/entries/Checkbox.cjs"
+    },
+    "./Chip": {
+      "types": "./dist/types/entries/Chip.d.ts",
+      "import": "./dist/entries/Chip.js",
+      "require": "./dist/entries/Chip.cjs"
+    },
+    "./Divider": {
+      "types": "./dist/types/entries/Divider.d.ts",
+      "import": "./dist/entries/Divider.js",
+      "require": "./dist/entries/Divider.cjs"
+    },
+    "./Dot": {
+      "types": "./dist/types/entries/Dot.d.ts",
+      "import": "./dist/entries/Dot.js",
+      "require": "./dist/entries/Dot.cjs"
+    },
+    "./EmptyState": {
+      "types": "./dist/types/entries/EmptyState.d.ts",
+      "import": "./dist/entries/EmptyState.js",
+      "require": "./dist/entries/EmptyState.cjs"
+    },
+    "./Feedback": {
+      "types": "./dist/types/entries/Feedback.d.ts",
+      "import": "./dist/entries/Feedback.js",
+      "require": "./dist/entries/Feedback.cjs"
+    },
+    "./FieldLabel": {
+      "types": "./dist/types/entries/FieldLabel.d.ts",
+      "import": "./dist/entries/FieldLabel.js",
+      "require": "./dist/entries/FieldLabel.cjs"
+    },
+    "./FileUploader": {
+      "types": "./dist/types/entries/FileUploader.d.ts",
+      "import": "./dist/entries/FileUploader.js",
+      "require": "./dist/entries/FileUploader.cjs"
+    },
+    "./FloatingButton": {
+      "types": "./dist/types/entries/FloatingButton.d.ts",
+      "import": "./dist/entries/FloatingButton.js",
+      "require": "./dist/entries/FloatingButton.cjs"
+    },
+    "./Footer": {
+      "types": "./dist/types/entries/Footer.d.ts",
+      "import": "./dist/entries/Footer.js",
+      "require": "./dist/entries/Footer.cjs"
+    },
+    "./FormFooter": {
+      "types": "./dist/types/entries/FormFooter.d.ts",
+      "import": "./dist/entries/FormFooter.js",
+      "require": "./dist/entries/FormFooter.cjs"
+    },
+    "./Header": {
+      "types": "./dist/types/entries/Header.d.ts",
+      "import": "./dist/entries/Header.js",
+      "require": "./dist/entries/Header.cjs"
+    },
+    "./IconButton": {
+      "types": "./dist/types/entries/IconButton.d.ts",
+      "import": "./dist/entries/IconButton.js",
+      "require": "./dist/entries/IconButton.cjs"
+    },
+    "./Link": {
+      "types": "./dist/types/entries/Link.d.ts",
+      "import": "./dist/entries/Link.js",
+      "require": "./dist/entries/Link.cjs"
+    },
+    "./Logo": {
+      "types": "./dist/types/entries/Logo.d.ts",
+      "import": "./dist/entries/Logo.js",
+      "require": "./dist/entries/Logo.cjs"
+    },
+    "./Marketing": {
+      "types": "./dist/types/entries/Marketing.d.ts",
+      "import": "./dist/entries/Marketing.js",
+      "require": "./dist/entries/Marketing.cjs"
+    },
+    "./Menu": {
+      "types": "./dist/types/entries/Menu.d.ts",
+      "import": "./dist/entries/Menu.js",
+      "require": "./dist/entries/Menu.cjs"
+    },
+    "./Modal": {
+      "types": "./dist/types/entries/Modal.d.ts",
+      "import": "./dist/entries/Modal.js",
+      "require": "./dist/entries/Modal.cjs"
+    },
+    "./Motion": {
+      "types": "./dist/types/entries/Motion.d.ts",
+      "import": "./dist/entries/Motion.js",
+      "require": "./dist/entries/Motion.cjs"
+    },
+    "./Pagination": {
+      "types": "./dist/types/entries/Pagination.d.ts",
+      "import": "./dist/entries/Pagination.js",
+      "require": "./dist/entries/Pagination.cjs"
+    },
+    "./Progress": {
+      "types": "./dist/types/entries/Progress.d.ts",
+      "import": "./dist/entries/Progress.js",
+      "require": "./dist/entries/Progress.cjs"
+    },
+    "./Provider": {
+      "types": "./dist/types/entries/Provider.d.ts",
+      "import": "./dist/entries/Provider.js",
+      "require": "./dist/entries/Provider.cjs"
+    },
+    "./QuantityStepper": {
+      "types": "./dist/types/entries/QuantityStepper.d.ts",
+      "import": "./dist/entries/QuantityStepper.js",
+      "require": "./dist/entries/QuantityStepper.cjs"
+    },
+    "./Radio": {
+      "types": "./dist/types/entries/Radio.d.ts",
+      "import": "./dist/entries/Radio.js",
+      "require": "./dist/entries/Radio.cjs"
+    },
+    "./ScrollBar": {
+      "types": "./dist/types/entries/ScrollBar.d.ts",
+      "import": "./dist/entries/ScrollBar.js",
+      "require": "./dist/entries/ScrollBar.cjs"
+    },
+    "./Search": {
+      "types": "./dist/types/entries/Search.d.ts",
+      "import": "./dist/entries/Search.js",
+      "require": "./dist/entries/Search.cjs"
+    },
+    "./Select": {
+      "types": "./dist/types/entries/Select.d.ts",
+      "import": "./dist/entries/Select.js",
+      "require": "./dist/entries/Select.cjs"
+    },
+    "./SelectableCard": {
+      "types": "./dist/types/entries/SelectableCard.d.ts",
+      "import": "./dist/entries/SelectableCard.js",
+      "require": "./dist/entries/SelectableCard.cjs"
+    },
+    "./Slider": {
+      "types": "./dist/types/entries/Slider.d.ts",
+      "import": "./dist/entries/Slider.js",
+      "require": "./dist/entries/Slider.cjs"
+    },
+    "./SocialLoginButton": {
+      "types": "./dist/types/entries/SocialLoginButton.d.ts",
+      "import": "./dist/entries/SocialLoginButton.js",
+      "require": "./dist/entries/SocialLoginButton.cjs"
+    },
+    "./Spinner": {
+      "types": "./dist/types/entries/Spinner.d.ts",
+      "import": "./dist/entries/Spinner.js",
+      "require": "./dist/entries/Spinner.cjs"
+    },
+    "./StateIcon": {
+      "types": "./dist/types/entries/StateIcon.d.ts",
+      "import": "./dist/entries/StateIcon.js",
+      "require": "./dist/entries/StateIcon.cjs"
+    },
+    "./Stepper": {
+      "types": "./dist/types/entries/Stepper.d.ts",
+      "import": "./dist/entries/Stepper.js",
+      "require": "./dist/entries/Stepper.cjs"
+    },
+    "./Switch": {
+      "types": "./dist/types/entries/Switch.d.ts",
+      "import": "./dist/entries/Switch.js",
+      "require": "./dist/entries/Switch.cjs"
+    },
+    "./Tab": {
+      "types": "./dist/types/entries/Tab.d.ts",
+      "import": "./dist/entries/Tab.js",
+      "require": "./dist/entries/Tab.cjs"
+    },
+    "./Table": {
+      "types": "./dist/types/entries/Table.d.ts",
+      "import": "./dist/entries/Table.js",
+      "require": "./dist/entries/Table.cjs"
+    },
+    "./TextField": {
+      "types": "./dist/types/entries/TextField.d.ts",
+      "import": "./dist/entries/TextField.js",
+      "require": "./dist/entries/TextField.cjs"
+    },
+    "./Toast": {
+      "types": "./dist/types/entries/Toast.d.ts",
+      "import": "./dist/entries/Toast.js",
+      "require": "./dist/entries/Toast.cjs"
+    },
+    "./Tooltip": {
+      "types": "./dist/types/entries/Tooltip.d.ts",
+      "import": "./dist/entries/Tooltip.js",
+      "require": "./dist/entries/Tooltip.cjs"
+    },
+    "./figma": {
+      "types": "./dist/types/entries/figma.d.ts",
+      "import": "./dist/entries/figma.js",
+      "require": "./dist/entries/figma.cjs"
+    },
+    "./theme": {
+      "types": "./dist/types/entries/theme.d.ts",
+      "import": "./dist/entries/theme.js",
+      "require": "./dist/entries/theme.cjs"
+    },
+    "./tokens/*": "./tokens/*",
+    "./AI-USAGE.md": "./AI-USAGE.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "AI-USAGE.md",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/aa-dev/demiurgo.git",
+    "directory": "packages/gea"
+  },
+  "publishConfig": {
+    "@alquiler-argentina:registry": "https://gitlab.com/api/v4/projects/37125859/packages/npm/"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^5.18.0 || ^6.5.0 || ^7.0.0 || ^9.0.0",
+    "@mui/material": "^5.18.0 || ^6.5.0 || ^7.0.0 || ^9.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "types": "./dist/types/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "Accordion": [
+        "dist/types/entries/Accordion.d.ts"
+      ],
+      "AuthModal": [
+        "dist/types/entries/AuthModal.d.ts"
+      ],
+      "Autocomplete": [
+        "dist/types/entries/Autocomplete.d.ts"
+      ],
+      "Avatar": [
+        "dist/types/entries/Avatar.d.ts"
+      ],
+      "Badge": [
+        "dist/types/entries/Badge.d.ts"
+      ],
+      "BrandIcon": [
+        "dist/types/entries/BrandIcon.d.ts"
+      ],
+      "Breadcrumb": [
+        "dist/types/entries/Breadcrumb.d.ts"
+      ],
+      "Button": [
+        "dist/types/entries/Button.d.ts"
+      ],
+      "ButtonBar": [
+        "dist/types/entries/ButtonBar.d.ts"
+      ],
+      "Calendar": [
+        "dist/types/entries/Calendar.d.ts"
+      ],
+      "Cards": [
+        "dist/types/entries/Cards.d.ts"
+      ],
+      "Carousel": [
+        "dist/types/entries/Carousel.d.ts"
+      ],
+      "Checkbox": [
+        "dist/types/entries/Checkbox.d.ts"
+      ],
+      "Chip": [
+        "dist/types/entries/Chip.d.ts"
+      ],
+      "Divider": [
+        "dist/types/entries/Divider.d.ts"
+      ],
+      "Dot": [
+        "dist/types/entries/Dot.d.ts"
+      ],
+      "EmptyState": [
+        "dist/types/entries/EmptyState.d.ts"
+      ],
+      "Feedback": [
+        "dist/types/entries/Feedback.d.ts"
+      ],
+      "FieldLabel": [
+        "dist/types/entries/FieldLabel.d.ts"
+      ],
+      "FileUploader": [
+        "dist/types/entries/FileUploader.d.ts"
+      ],
+      "FloatingButton": [
+        "dist/types/entries/FloatingButton.d.ts"
+      ],
+      "Footer": [
+        "dist/types/entries/Footer.d.ts"
+      ],
+      "FormFooter": [
+        "dist/types/entries/FormFooter.d.ts"
+      ],
+      "Header": [
+        "dist/types/entries/Header.d.ts"
+      ],
+      "IconButton": [
+        "dist/types/entries/IconButton.d.ts"
+      ],
+      "Link": [
+        "dist/types/entries/Link.d.ts"
+      ],
+      "Logo": [
+        "dist/types/entries/Logo.d.ts"
+      ],
+      "Marketing": [
+        "dist/types/entries/Marketing.d.ts"
+      ],
+      "Menu": [
+        "dist/types/entries/Menu.d.ts"
+      ],
+      "Modal": [
+        "dist/types/entries/Modal.d.ts"
+      ],
+      "Motion": [
+        "dist/types/entries/Motion.d.ts"
+      ],
+      "Pagination": [
+        "dist/types/entries/Pagination.d.ts"
+      ],
+      "Progress": [
+        "dist/types/entries/Progress.d.ts"
+      ],
+      "Provider": [
+        "dist/types/entries/Provider.d.ts"
+      ],
+      "QuantityStepper": [
+        "dist/types/entries/QuantityStepper.d.ts"
+      ],
+      "Radio": [
+        "dist/types/entries/Radio.d.ts"
+      ],
+      "ScrollBar": [
+        "dist/types/entries/ScrollBar.d.ts"
+      ],
+      "Search": [
+        "dist/types/entries/Search.d.ts"
+      ],
+      "Select": [
+        "dist/types/entries/Select.d.ts"
+      ],
+      "SelectableCard": [
+        "dist/types/entries/SelectableCard.d.ts"
+      ],
+      "Slider": [
+        "dist/types/entries/Slider.d.ts"
+      ],
+      "SocialLoginButton": [
+        "dist/types/entries/SocialLoginButton.d.ts"
+      ],
+      "Spinner": [
+        "dist/types/entries/Spinner.d.ts"
+      ],
+      "StateIcon": [
+        "dist/types/entries/StateIcon.d.ts"
+      ],
+      "Stepper": [
+        "dist/types/entries/Stepper.d.ts"
+      ],
+      "Switch": [
+        "dist/types/entries/Switch.d.ts"
+      ],
+      "Tab": [
+        "dist/types/entries/Tab.d.ts"
+      ],
+      "Table": [
+        "dist/types/entries/Table.d.ts"
+      ],
+      "TextField": [
+        "dist/types/entries/TextField.d.ts"
+      ],
+      "Toast": [
+        "dist/types/entries/Toast.d.ts"
+      ],
+      "Tooltip": [
+        "dist/types/entries/Tooltip.d.ts"
+      ],
+      "figma": [
+        "dist/types/entries/figma.d.ts"
+      ],
+      "theme": [
+        "dist/types/entries/theme.d.ts"
+      ]
+    }
+  }
+}

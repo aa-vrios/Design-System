@@ -9,3 +9,6 @@ building
 
 # Ignore coverage
 coverage
+
+# Cada paquete de packages/ tiene sus propias convenciones de formato
+packages
