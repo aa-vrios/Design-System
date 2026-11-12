@@ -4,7 +4,7 @@ Este proyecto usa `@alquiler-argentina/gea`. Toda la UI se construye con
 sus componentes y su tema. Esta guía viene dentro del paquete, así que
 siempre corresponde a la versión instalada.
 
-- Storybook (referencia visual y props): https://aa-design-system-alpha.vercel.app
+- Storybook (referencia visual y props): https://aa-dev.gitlab.io/demiurgo/gea/ (pide login de GitLab)
 - Figma: https://www.figma.com/design/TWzG4DJssyGQBPeNoDak7J/AA---Design-System-V2-2026
 
 ## Reglas
@@ -437,6 +437,9 @@ Cambios visuales de la 1.8.0 (Figma del 18/10/2026):
   como `hasMenu` y `navItems` de AAHeader.
   `border-subtle` en modo oscuro pasa a color-neutral-700 (#404040): antes
   valía lo mismo que background-surface y los bordes y divisores no se veían.
+- 0.1.1 (`@alquiler-argentina/gea`; las 1.x de abajo son la numeración del
+  repo original): el Storybook de referencia pasa a ser
+  https://aa-dev.gitlab.io/demiurgo/gea/ (GitLab Pages) en vez de Vercel.
 - 1.22.0: Motion: `AAReveal`, `AACountUp`, `AAWordReveal`, `aaZoomSx`, prop
   `animated` en AAStatCard/AAStatGroup y duraciones reveal/count/zoom (Figma:
   página Motion y variables en Tokens - Motion). Label flotante de Text Field y

@@ -113,6 +113,15 @@ MUI 6 (`material`, `lab`, `icons-material`), Emotion (`react`, `styled`), `react
 - Los nombres de directorio están en español (`src/componentes`), el código en inglés. Es la convención existente: seguirla, no "arreglarla".
 - **Comentarios de una línea, indicativos.** El comentario marca el punto o dice _por qué_; no narra lo que el código ya dice. Nada de bloques descriptivos ni docblocks arriba de cada función: si hace falta un párrafo para explicar el código, el problema es el código. **Los agentes no escriben comentarios multilínea salvo que se los pidan explícitamente.**
 
+## Agentes de interfaz
+
+Los fronts (apollo, gandalf, pdc-lite, aa-legacy) tienen el agente **`gea-ui`** y la skill **`gea-diseno`** en su `.claude/`; acá también están, en `.claude/` de la raíz:
+
+- **`gea-ui`** dentro de demiurgo trabaja sobre `packages/gea`: es el camino cuando, al maquetar en un front, se elige "respetar el diseño corrigiendo el manual y la librería en Gea", o cuando falta un componente. Sigue el flujo de [`packages/gea/AGENTS.md`](packages/gea/AGENTS.md) y no toca el demiurgo viejo.
+- **`gea-diseno`** genera prototipos HTML con los componentes reales de Gea (MUI 6.5, la versión del Storybook). Desde acá conviene instalar Gea local: `.claude/skills/gea-diseno/scripts/nuevo-prototipo.sh ../prototipos-gea/<ticket>-<slug> .` (requiere `packages/gea/dist`, o sea `npm run build:lib`).
+
+Si cambia cómo se usa Gea en los fronts (import, `AAProvider`, versión de MUI), actualizá la sección "Interfaces y Gea" del `AGENTS.md` de cada front y estos dos archivos en los cinco repos.
+
 ## QA
 
 Este repo no tiene flujo de testing propio: es una librería, no una app. Acá se verifica en aislamiento — Storybook (`npm run storybook`), Jest (`npm test`) y la regresión visual de Chromatic. Eso cubre que el componente se vea y se comporte como dice su story.
