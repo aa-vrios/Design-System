@@ -1,6 +1,6 @@
 {
   "name": "@alquiler-argentina/gea",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gea — design system de Alquiler Argentina (React + MUI): componentes, tema y tokens sincronizados con el Figma AA - Design System V2-2026. Se importa de a un componente: @alquiler-argentina/gea/<Componente>.",
   "scripts": {
     "dev": "storybook dev -p 6006",
