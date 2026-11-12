@@ -9,7 +9,7 @@ lado del design system anterior (`@alquiler-argentina/demiurgo`, en la raíz).
 Los dos conviven: los proyectos suman componentes de Gea de a uno y migran a su
 ritmo.
 
-Storybook: GitLab Pages del proyecto, en `/gea/` (esperada: https://aa-dev.gitlab.io/demiurgo/gea/; si GitLab le asigna dominio único, la URL real está en Deploy → Pages). Se actualiza con cada cambio de Gea en `main`.
+Storybook: https://aa-dev.gitlab.io/demiurgo/gea/ (GitLab Pages, pide login de GitLab). Se actualiza con cada cambio de Gea en `main`.
 
 ## Instalar en un proyecto
 
