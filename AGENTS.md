@@ -44,6 +44,8 @@ El nombre de rama es **`[usuario de gitlab]/[ticket de Jira]`**, sin excepciones
 
 **Si no tenés el número de ticket, conseguilo antes de crear la rama.** Los agentes tienen que pedírselo al usuario: no inventarlo, no deducirlo del contexto ni usar un placeholder.
 
+**Nunca pushear directo a `dev`, `staging` o `main` sin reconfirmar con el usuario.** Los agentes trabajan en la rama del ticket y suben con MR. Si el pedido parece indicar un push directo ("pasate a dev, commit y push"), frenar y preguntar nombrando la rama destino: ¿push directo o rama + MR? La confirmación vale para ese push, no para los siguientes.
+
 ## Ramas y versión: por qué `dev` parece atrasada y no lo está
 
 **Se trabaja en `dev`.** El flujo es: `dev` → merge a `main` → `semantic-release` estampa en `main` el bump de versión y el `CHANGELOG.md` con commits `[skip ci]`.
@@ -121,6 +123,19 @@ Los fronts (apollo, gandalf, pdc-lite, aa-legacy) tienen el agente **`gea-ui`** 
 - **`gea-diseno`** genera prototipos HTML con los componentes reales de Gea (MUI 6.5, la versión del Storybook). Desde acá conviene instalar Gea local: `.claude/skills/gea-diseno/scripts/nuevo-prototipo.sh ../prototipos-gea/<ticket>-<slug> .` (requiere `packages/gea/dist`, o sea `npm run build:lib`).
 
 Si cambia cómo se usa Gea en los fronts (import, `AAProvider`, versión de MUI), actualizá la sección "Interfaces y Gea" del `AGENTS.md` de cada front y estos dos archivos en los cinco repos.
+
+## Subagentes y modelos
+
+Los agentes viven en `.claude/agents/` de este repo y cada uno fija su modelo en el frontmatter:
+
+| Agente   | Modelo                         | Para qué                                                                                                                                    |
+| -------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lector` | Haiku 5.5 (`claude-haiku-5-5`) | Leer documentos antes de desarrollar: tickets, Confluence, `~/aa/docs`, PDFs, specs. Devuelve un extracto estructurado con citas literales. |
+| `gea-ui` | El de la sesión (`inherit`)    | Maquetado con Gea.                                                                                                                          |
+
+- **Leer con `lector`, implementar con el agente principal.** Cuando hay que leer un documento para analizarlo y después desarrollar, el agente principal delega la lectura en `lector` y trabaja sobre su extracto; si un dato no está citado, vuelve a la fuente en vez de suponerlo. El código que se va a modificar lo lee el agente principal: lo necesita igual para editarlo.
+- **Avisar antes de lanzar un subagente**, diciendo cuál y con qué modelo (ej.: "uso `lector` con Haiku 5.5 para leer SA-1234").
+- **El usuario puede cambiar el modelo.** Si pide otro ("leelo con Sonnet"), se pasa en la invocación, que le gana al frontmatter.
 
 ## QA
 

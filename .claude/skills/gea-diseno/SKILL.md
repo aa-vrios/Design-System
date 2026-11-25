@@ -69,7 +69,7 @@ Saca mobile (390 px) y desktop (1440 px) en claro y oscuro. **Miralas vos antes 
 - Radios, bordes y medidas de componentes: los de Gea, sin corregirlos con `sx`.
 - Interacción: estados de cada control (hover, focus visible, active, disabled, error, loading). Íconos Outlined en reposo y Filled en active/seleccionado (`activeIcon`, `AAStateIcon`). Nada de `div` clickeables.
 - Accesibilidad: `aria-label` en botones de solo ícono, labels reales, contraste de los tokens, orden de foco lógico.
-- Copy en **español neutro** (nunca voseo), realista y del negocio: nada de lorem ipsum.
+- Copy en **voseo** (sitio argentino), realista y del negocio: nada de lorem ipsum.
 - Responsive real: el mismo prototipo funciona en 390 y en 1440.
 - Performance de UX: reservar espacio para imágenes y contenido asíncrono (sin saltos de layout).
 
