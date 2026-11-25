@@ -31,7 +31,7 @@ desde esta carpeta.
 ## Flujo de un cambio desde Figma
 
 1. Aplicar el cambio en el componente (manda el master de Figma sobre las
-   variables de tamaño; copy en español neutro).
+   variables de tamaño; copy en voseo).
 2. Verificar en el Storybook (`npm run dev`), correr los tests (`npm test`,
    Vitest + Testing Library, archivos `*.test.jsx`) y que la librería
    compile (`npm run build:lib`).

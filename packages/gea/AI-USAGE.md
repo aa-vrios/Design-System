@@ -23,9 +23,9 @@ siempre corresponde a la versión instalada.
 4. **Si algo no existe en el DS**, armalo con MUI + el tema y avisá al
    usuario: probablemente haya que sumarlo al DS (en el repo aa-dev/demiurgo, `packages/gea`),
    no dejarlo solo en este proyecto.
-5. **Copy en español neutro**, nunca voseo (“Ingresa”, no “Ingresá”;
-   “Selecciona una opción”, no “Seleccioná”). Aplica a botones, labels,
-   placeholders, tooltips, aria-labels y mensajes de error.
+5. **Copy en voseo rioplatense**, como el resto del sitio (“Ingresá”,
+   “Seleccioná una opción”). Aplica a botones, labels, placeholders,
+   tooltips, aria-labels y mensajes de error.
 6. **Ante una diferencia entre el código y Figma, manda el master del
    componente en Figma** (no las variables de tamaño, que a veces están
    desactualizadas). Si encontrás una, avisá: se corrige en el DS.
