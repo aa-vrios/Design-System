@@ -10,7 +10,6 @@ export default {
 };
 
 export const Default = () => <Link href="#">Lorem ipsum dolor</Link>;
-Default.storyName = "Default";
 
 export const InText = () => (
   <Typography sx={{ maxWidth: 420 }}>

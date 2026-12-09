@@ -1,9 +1,9 @@
 // Historias de Storybook. El componente vive en ./Progress.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
 import { useState, useEffect } from "react";
 import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
@@ -12,8 +12,6 @@ import { useLocale } from "../../i18n/LocaleContext";
 import {
   STR,
   TONES,
-  WIDTHS,
-  JUSTIFY,
   AAProgressBar,
 } from "./Progress";
 
@@ -126,4 +124,12 @@ export const Animado = () => {
     </Box>
   );
 };
-Animado.storyName = "Animado";
+
+// Buffer e indeterminado (1.29.0, LinearProgress de MUI).
+export const BufferEIndeterminado = () => (
+  <Stack spacing={3}>
+    <AAProgressBar label="Subiendo video" value={35} buffer={60} breakpoint="desktop" />
+    <AAProgressBar label="Cargando resultados" indeterminate breakpoint="desktop" />
+  </Stack>
+);
+BufferEIndeterminado.storyName = "Buffer e indeterminado";

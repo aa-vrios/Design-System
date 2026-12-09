@@ -1,10 +1,10 @@
 import React from "react";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Divider from "@mui/material/Divider";
-import Stack from "@mui/material/Stack";
-import Button from "@mui/material/Button";
-import Snackbar from "@mui/material/Snackbar";
+import { Typography } from "@mui/material";
+import { Box } from "@mui/material";
+import { Divider } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Button } from "@mui/material";
+import { Snackbar } from "@mui/material";
 import { ContentCopy, OpenInNew } from "@mui/icons-material";
 import { useState } from "react";
 import { figmaLinkMarkdown } from "../../figma";
@@ -103,10 +103,10 @@ export const TypeScale = () => (
     {SCALE.map((s, i) => (
       <Box key={i} sx={{ display: "flex", alignItems: "baseline", gap: 2, py: 0.5 }}>
         <Box sx={{ width: 160, flexShrink: 0 }}>
-          <Typography sx={{ fontSize: 11, color: "text.secondary", fontWeight: 600, letterSpacing: 0.4, textTransform: "uppercase" }}>
+          <Typography sx={{ fontSize: 12, color: "text.secondary", fontWeight: 600, letterSpacing: 0.4, textTransform: "uppercase" }}>
             {s.label}
           </Typography>
-          <Typography sx={{ fontSize: 10, color: "text.disabled" }}>
+          <Typography sx={{ fontSize: 12, color: "text.disabled" }}>
             {s.size}px / lh:{s.lh}px{s.ls ? ` / ls:${s.ls}` : ""}{s.styleMismatch ? " ⚠" : ""}
           </Typography>
         </Box>
@@ -133,7 +133,7 @@ export const Weights = () => (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       {WEIGHTS.map((w) => (
         <Box key={w}>
-          <Typography sx={{ fontSize: 11, color: "text.secondary", mb: 0.5 }}>
+          <Typography sx={{ fontSize: 12, color: "text.secondary", mb: 0.5 }}>
             {w} — {w === 300 ? "Light" : w === 400 ? "Regular" : w === 600 ? "SemiBold" : "Bold"}
           </Typography>
           <Typography sx={{ fontSize: 32, fontWeight: w, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
@@ -168,7 +168,7 @@ export const ComponentStyles = () => (
       { name: "Nav Label",          size: 14, ls: 0.2, w: 600 },
     ].map((s) => (
       <Box key={s.name} sx={{ display: "flex", alignItems: "center", gap: 3 }}>
-        <Typography sx={{ width: 160, fontSize: 11, color: "text.secondary", flexShrink: 0 }}>{s.name}</Typography>
+        <Typography sx={{ width: 160, fontSize: 12, color: "text.secondary", flexShrink: 0 }}>{s.name}</Typography>
         <Typography sx={{ fontSize: s.size, fontWeight: s.w, letterSpacing: s.ls, textTransform: s.upper ? "uppercase" : "none", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
           Booking confirmed — Departamento en Palermo
         </Typography>
@@ -250,11 +250,11 @@ export const FontFamily = () => {
           {t(FONT_STR.downloadOnGoogleFonts)}
         </Button>
       </Stack>
-      <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", mb: 1 }}>
+      <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", mb: 1 }}>
         CSS — @import
       </Typography>
       <CodeBlock code={CSS_IMPORT_SNIPPET} onCopy={() => setCopied("css")} />
-      <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", mb: 1, mt: 3 }}>
+      <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", mb: 1, mt: 3 }}>
         HTML — &lt;link&gt;
       </Typography>
       <CodeBlock code={HTML_LINK_SNIPPET} onCopy={() => setCopied("html")} />

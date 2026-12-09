@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
+import { useTextSize } from "../../lib/Density";
 
 /**
  * AAFieldLabel — título de un campo o de un grupo de campos (ej.
@@ -8,14 +9,16 @@ import { varTokens as tokens } from "../../theme";
  * labelPlacement="top" de Text Field / Autocomplete / Quantity Stepper:
  * 14/20 SemiBold text-primary, asterisco chip-error-text.
  *
- * @param {string} htmlFor  si apunta a un input, se renderiza como <label>
- * @param {string} id  para nombrar un grupo con aria-labelledby
- * @param {boolean} required · disabled
- * @param {ReactNode} action  a la derecha (ej. botón "Escribir con IA")
- * @param {ReactNode} description  texto de ayuda debajo (12/16 text-secondary)
+ * @prop {string} htmlFor  si apunta a un input, se renderiza como <label>
+ * @prop {string} id  para nombrar un grupo con aria-labelledby
+ * @prop {boolean} required · disabled
+ * @prop {ReactNode} action  a la derecha (ej. botón "Escribir con IA")
+ * @prop {ReactNode} description  texto de ayuda debajo (12/16 text-secondary)
  */
 export const AAFieldLabel = ({ children, htmlFor, id, required = false, disabled = false, action, description, sx }) => {
   const t = tokens;
+  // comfortable (1.28.7): description 12/16 → 14/20.
+  const tx = useTextSize();
   return (
     <Box sx={[{ mb: "8px" }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: "8px", minHeight: 20 }}>
@@ -31,7 +34,7 @@ export const AAFieldLabel = ({ children, htmlFor, id, required = false, disabled
         {action && <Box sx={{ flexShrink: 0, display: "flex", alignItems: "center" }}>{action}</Box>}
       </Stack>
       {description && (
-        <Typography sx={{ mt: "2px", fontSize: 12, lineHeight: "16px", color: disabled ? t.text.disabled : t.text.secondary }}>
+        <Typography sx={{ mt: "2px", ...tx(12, 16), color: disabled ? t.text.disabled : t.text.secondary }}>
           {description}
         </Typography>
       )}

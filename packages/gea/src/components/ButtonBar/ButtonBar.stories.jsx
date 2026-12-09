@@ -4,17 +4,18 @@ import React from "react";
 import { useState } from "react";
 import { Stack, Typography } from "@mui/material";
 import {
-  Home, HomeOutlined, Search, SearchOutlined, Favorite, FavoriteBorder,
-  Notifications, NotificationsNone, Person, PersonOutlineOutlined,
+  Home,
+  HomeOutlined,
+  Search,
+  SearchOutlined,
+  Person,
+  PersonOutlineOutlined,
 } from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
-  NAV,
   STR,
-  Item,
   AAButtonBar,
 } from "./ButtonBar";
 

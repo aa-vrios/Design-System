@@ -1,10 +1,9 @@
 // Historias de Storybook. El componente vive en ./Modal.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box, Stack, Typography, Button, Dialog } from "@mui/material";
-import { Close, InfoOutlined, EventBusyOutlined, CheckCircleOutlined } from "@mui/icons-material";
+import { Stack, Typography, Button } from "@mui/material";
+import { EventBusyOutlined, CheckCircleOutlined } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
@@ -124,3 +123,17 @@ export const LongContent = () => {
   );
 };
 LongContent.storyName = "Contenido largo (scroll)";
+
+// secondaryColor (1.28.5): la acción secundaria también puede ir en neutral o
+// error, para algo destructivo como descartar lo cargado.
+export const DestructiveSecondary = () => (
+  <Stack spacing={3}>
+    <AAModalCard headerTitle="Lorem ipsum" bodyTitle="¿Salir sin guardar?" primaryLabel="Seguir editando" secondaryLabel="Descartar lo cargado" secondaryColor="error" onPrimary={() => {}} onSecondary={() => {}} onClose={() => {}}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </AAModalCard>
+    <AAModalCard breakpoint="mobile" headerTitle="Lorem ipsum" bodyTitle="¿Salir sin guardar?" primaryLabel="Seguir editando" secondaryLabel="Descartar lo cargado" secondaryColor="error" onPrimary={() => {}} onSecondary={() => {}} onClose={() => {}}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </AAModalCard>
+  </Stack>
+);
+DestructiveSecondary.storyName = "Secundaria destructiva (secondaryColor)";

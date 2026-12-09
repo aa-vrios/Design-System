@@ -1,16 +1,13 @@
 import React from "react";
-import { Stack, Typography, MenuItem, Select, FormControl, InputLabel, Checkbox, Radio, Divider, Box, Button } from "@mui/material";
+import { Stack, Typography, Checkbox, Radio, Box } from "@mui/material";
 import {
-  Tune, Share, Edit, EditOutlined, ContentCopy, Archive, Visibility, Delete,
-  DownloadOutlined, CancelOutlined, ChevronRight, OpenInNew,
+  Tune,
+  ChevronRight,
 } from "@mui/icons-material";
 import { useState, useRef, useEffect } from "react";
 import { varTokens as tokens } from "../../theme";
-import { ReservationsCard } from "../Cards/Cards";
 import { AABadge } from "../Badge/Badge";
-import { RangeMonthGrid } from "../Calendar/Calendar";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 export const STR = {
@@ -80,6 +77,7 @@ export const OptionRow = ({
   // ocultos por default: Has Badge, Has Trailing Icon, Has Divider.
   badge, trailingIcon: TrailingIcon, hasDivider = false,
 }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
   const [hover, setHover] = useState(false);
   const isError = tone === "error" || state === "error" || state === "errorHover";
   const isActive = state === "active";
@@ -89,10 +87,14 @@ export const OptionRow = ({
   const isHover = state ? state === "hover" || state === "errorHover" : hover;
   // Variables del master 140:1750 por estado (texto e ícono / fondo).
   const v = tokens.v;
-  const color = isError ? v["alert-error-text"]
+  // Contraste (1.28.11): el texto en brand-primary daba 2.8:1; ahora va en
+  // button-outline-text (7.5:1 o más) y el ícono sigue en el tono de marca
+  // (3:1 alcanza para íconos).
+  const iconColor = isError ? v["alert-error-text"]
     : isActive ? v["brand-primary-active"]
     : isHover ? v["brand-primary-hover"]
     : v["brand-primary"];
+  const color = isError ? v["alert-error-text"] : v["button-outline-text"];
   const bg = isError ? (isHover ? v["alert-error-bg"] : "transparent")
     : isActive ? v["button-ghost-active"]
     : isHover ? v["button-ghost-hover"]
@@ -145,12 +147,12 @@ export const OptionRow = ({
       ) : withRadio ? (
         <Radio size="small" checked={checked} {...visualOnly} sx={{ p: 0, mr: "4px", pointerEvents: "none" }} />
       ) : (
-        <Icon sx={{ fontSize: 20, color, flexShrink: 0 }} />
+        <Icon sx={{ fontSize: 20, color: iconColor, flexShrink: 0 }} />
       )}
       {/* Label: 12/20 SemiBold (antes 14/500, no coincidía con el master). */}
-      <Typography sx={{ fontSize: 12, lineHeight: "20px", fontWeight: 600, color, flexGrow: badge ? 0 : 1 }}>{label}</Typography>
+      <Typography sx={{ ...tx(12, 20), fontWeight: 600, color, flexGrow: badge ? 0 : 1 }}>{label}</Typography>
       {badge && <Box sx={{ flexGrow: 1, display: "flex" }}><AABadge size="small" tone={isError ? "error" : "primary"} variant="primary">{badge}</AABadge></Box>}
-      {TrailingIcon && <TrailingIcon sx={{ fontSize: 20, color, flexShrink: 0, ml: "12px" }} />}
+      {TrailingIcon && <TrailingIcon sx={{ fontSize: 20, color: iconColor, flexShrink: 0, ml: "12px" }} />}
       {hasSubmenu && <ChevronRight sx={{ fontSize: 18, color, flexShrink: 0 }} />}
     </Stack>
   );
@@ -168,17 +170,22 @@ export const Card = ({ children, width = 264, onClose, autoFocus = false, "aria-
     if (autoFocus) ref.current?.querySelector('[role^="menuitem"]:not([aria-disabled="true"])')?.focus();
   }, [autoFocus]);
   return (
-    <div
+    <Box
       ref={ref}
       role="menu"
       aria-label={ariaLabel}
       tabIndex={0}
       onFocus={(e) => { if (e.target === e.currentTarget) e.currentTarget.querySelector('[role^="menuitem"]:not([aria-disabled="true"])')?.focus(); }}
       onKeyDown={menuKeyDown(onClose)}
-      style={{ width, background: tokens.background.surface, borderRadius: 8, border: `1px solid ${tokens.border.subtle}`, padding: "11px 0", boxShadow: "0 1px 4px rgba(0,0,0,0.10)", outline: "none" }}
+      // 1.29.1: 6px de aire en los cuatro lados (antes 12 arriba y abajo y 0 a
+      // los costados); las opciones quedan con radio 6 y el
+      // texto en el mismo lugar (6 + 18 = 24). El divisor sigue a 14 del borde.
+      sx={{ width, boxSizing: "border-box", background: tokens.background.surface, borderRadius: "8px", border: `1px solid ${tokens.border.subtle}`, padding: "6px", boxShadow: "0 1px 4px rgba(0,0,0,0.10)", outline: "none",
+        "& > [role^='menuitem']": { borderRadius: "6px", paddingLeft: "18px", paddingRight: "18px" },
+        "& > [role^='menuitem']::after": { left: "8px", right: "8px" } }}
     >
       {children}
-    </div>
+    </Box>
   );
 };
 
@@ -192,7 +199,15 @@ export const SCRIM = "rgba(20, 20, 20, 0.8)";
 
 // `menu`: el contenido son OptionRow → se comporta como menú ARIA (teclado
 // y Escape). Sin `menu` (ej. un calendario) es un diálogo con contenido libre.
-export const BottomSheetModal = ({ open, onClose, title, children, menu = false }) => {
+// Contenido libre = componente "Bottom Sheet" de Figma (1958:772, página
+// Context Menu), con el slot Content: padding 8/24/12 y gap 16. Opcionales
+// (2026-12, no cambian el default):
+//   `padded`: aplica ese padding y gap al contenido (formularios, texto).
+//   `fixed`: cubre la ventana (position fixed, z-index de modal) en vez del
+//     contenedor posicionado más cercano. Para usarla a nivel de página.
+// Siempre: si el contenido no entra, la hoja deja 24 px libres arriba y el
+// contenido hace scroll (el handle y el título quedan fijos).
+export const BottomSheetModal = ({ open, onClose, title, children, menu = false, padded = false, fixed = false }) => {
   const sheetRef = useRef(null);
   useEffect(() => {
     if (open) (sheetRef.current?.querySelector('[role^="menuitem"]') ?? sheetRef.current)?.focus();
@@ -202,7 +217,7 @@ export const BottomSheetModal = ({ open, onClose, title, children, menu = false 
     <Box
       onClick={onClose}
       sx={{
-        position: "absolute", inset: 0, zIndex: 20,
+        position: fixed ? "fixed" : "absolute", inset: 0, zIndex: fixed ? 1300 : 20,
         background: SCRIM,
         display: "flex", alignItems: "flex-end", justifyContent: "center",
       }}
@@ -223,12 +238,18 @@ export const BottomSheetModal = ({ open, onClose, title, children, menu = false 
           border: `1px solid ${tokens.border.subtle}`,
           borderBottom: "none",
           padding: "16px 0 12px",
+          maxHeight: "calc(100% - 24px)",
+          boxSizing: "border-box",
+          display: "flex", flexDirection: "column",
           animation: "aa-sheet-up 0.22s ease-out",
+          "@media (prefers-reduced-motion: reduce)": { animation: "none" },
         }}
       >
-        <div style={{ width: 70, height: 6, borderRadius: 3, background: tokens.v["button-outline-disabled-border"], margin: "0 auto 16px" }} />
-        {title && <Typography sx={{ fontSize: 16, lineHeight: "24px", fontWeight: 700, px: "24px", py: "12px" }}>{title}</Typography>}
-        {menu ? <div role="menu" aria-label={title} onKeyDown={menuKeyDown(onClose)}>{children}</div> : children}
+        <div style={{ width: 70, height: 6, borderRadius: 3, background: tokens.v["button-outline-disabled-border"], margin: "0 auto 16px", flexShrink: 0 }} />
+        {title && <Typography sx={{ fontSize: 16, lineHeight: "24px", fontWeight: 700, px: "24px", py: "12px", flexShrink: 0 }}>{title}</Typography>}
+        <Box data-aa-sheet-content="" sx={{ minHeight: 0, overflowY: "auto", ...(padded && { p: "8px 24px 12px", display: "flex", flexDirection: "column", gap: "16px" }) }}>
+          {menu ? <div role="menu" aria-label={title} tabIndex={-1} onKeyDown={menuKeyDown(onClose)}>{children}</div> : children}
+        </Box>
       </Box>
       <style>{"@keyframes aa-sheet-up{from{transform:translateY(100%)}to{transform:translateY(0)}}"}</style>
     </Box>

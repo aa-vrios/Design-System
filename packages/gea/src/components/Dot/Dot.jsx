@@ -1,8 +1,5 @@
 import React from "react";
-import { Stack, Typography, Box } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 
 export const STR = {
   labels: {

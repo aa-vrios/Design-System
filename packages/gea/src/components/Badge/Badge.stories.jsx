@@ -2,15 +2,13 @@
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
 import { Stack, Typography } from "@mui/material";
-import Star from "@mui/icons-material/Star";
-import { varTokens as tokens } from "../../theme";
+import { Star } from "@mui/icons-material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   TONES,
-  DISABLED_TONE,
   SIZES,
   AABadge,
 } from "./Badge";

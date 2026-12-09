@@ -1,14 +1,12 @@
 // Historias de Storybook. El componente vive en ./Slider.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box, Stack, Typography, Slider } from "@mui/material";
-import { varTokens as tokens } from "../../theme";
+import { Box, Stack, Typography } from "@mui/material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  SIZES,
   AASlider,
 } from "./Slider";
 
@@ -47,16 +45,31 @@ export const Layouts = () => {
 };
 Layouts.storyName = "Layout × Breakpoint";
 
-export const Playground = ({ breakpoint, layout, disabled, step }) => (
-  <AASlider key={layout} breakpoint={breakpoint} layout={layout} disabled={disabled} step={step} ariaLabel="Slider" getAriaLabel={(i) => `Slider ${i + 1}`} />
+// Progress Bar arrastrable: los mismos tonos que AAProgressBar, con un valor
+// (Left) o un rango (Center). Disabled usa el tono Disabled de la barra.
+export const Tones = () => (
+  <Stack spacing={3}>
+    {["brand", "success", "warning", "error", "disabled"].map((tone) => (
+      <Stack key={tone} spacing={1}>
+        <Typography variant="caption" color="text.secondary" sx={{ textTransform: "capitalize" }}>{tone}</Typography>
+        <AASlider tone={tone === "disabled" ? "brand" : tone} disabled={tone === "disabled"} defaultValue={60} ariaLabel={`Lorem ipsum ${tone}`} />
+        <AASlider tone={tone === "disabled" ? "brand" : tone} disabled={tone === "disabled"} layout="center" defaultValue={[25, 70]} getAriaLabel={(i) => `Lorem ipsum ${tone} ${i + 1}`} />
+      </Stack>
+    ))}
+  </Stack>
+);
+
+export const Playground = ({ breakpoint, layout, tone, disabled, step }) => (
+  <AASlider key={layout} breakpoint={breakpoint} layout={layout} tone={tone} disabled={disabled} step={step} ariaLabel="Slider" getAriaLabel={(i) => `Slider ${i + 1}`} />
 );
 Playground.argTypes = {
   breakpoint: { control: "inline-radio", options: ["mobile", "desktop"] },
   layout: { control: "inline-radio", options: ["left", "center", "right"] },
+  tone: { control: "inline-radio", options: ["brand", "success", "warning", "error"] },
   step: { control: { type: "number", min: 1, max: 50 } },
   disabled: { control: "boolean" },
 };
-Playground.args = { breakpoint: "mobile", layout: "left", step: 10, disabled: false };
+Playground.args = { breakpoint: "mobile", layout: "left", tone: "brand", step: 10, disabled: false };
 
 // Usos reales en los filtros de búsqueda.
 export const SearchFilters = () => {
@@ -87,3 +100,15 @@ export const SearchFilters = () => {
   );
 };
 SearchFilters.storyName = "Filtros de búsqueda (rango / valor / inverso)";
+
+// Marcas, etiqueta de valor y vertical (1.29.0, Slider de MUI).
+export const MarcasYVertical = () => {
+  const [v, setV] = useState(3);
+  return (
+    <Stack direction="row" spacing={6} sx={{ alignItems: "flex-start" }}>
+      <AASlider ariaLabel="Huéspedes" min={1} max={8} step={1} value={v} onChange={setV} marks={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ value: n, label: String(n) }))} valueLabel="auto" breakpoint="desktop" />
+      <AASlider ariaLabel="Volumen" orientation="vertical" height={160} marks defaultValue={40} step={20} />
+    </Stack>
+  );
+};
+MarcasYVertical.storyName = "Marcas, valor y vertical";

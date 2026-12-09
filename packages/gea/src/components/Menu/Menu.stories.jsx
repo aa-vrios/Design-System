@@ -2,27 +2,25 @@
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
 import { useState } from "react";
-import { Stack, Typography, Button, Box } from "@mui/material";
+import { Stack, Box } from "@mui/material";
 import {
-  Home, HomeOutlined, Apartment, ApartmentOutlined, EventAvailable, EventAvailableOutlined,
-  ChatBubble, ChatBubbleOutlineOutlined, BarChart, BarChartOutlined, CalendarMonth, CalendarMonthOutlined,
-  Star, StarBorder, Payments, PaymentsOutlined, Receipt, ReceiptOutlined, Handyman, HandymanOutlined,
-  Groups, GroupsOutlined, Description, DescriptionOutlined, NotificationsActive, NotificationsNone,
-  Settings, SettingsOutlined, Help, HelpOutlineOutlined,
-  Logout, AddHome, PersonOutlineOutlined,
+  Home,
+  HomeOutlined,
+  Apartment,
+  ApartmentOutlined,
+  BarChartOutlined,
+  ReceiptOutlined,
+  SettingsOutlined,
+  Logout,
+  AddHome,
 } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AABadge } from "../Badge/Badge";
-import { AAAvatarListItem } from "../Avatar/Avatar";
 import { Bar, AALogotype, MenuButton, NotificationButton } from "../Header/Header";
 import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 
 import {
-  GoogleBrandIcon,
-  NAV,
   STR,
-  ITEM_SCALE,
   MenuItem,
   AAMenu,
   AAMobileMenu,
@@ -36,7 +34,7 @@ export default {
 };
 
 export const MenuStates = () => (
-  <Stack spacing={1} sx={{ width: 260, background: tokens.background.surface, borderRadius: 2, border: `1px solid ${tokens.border.subtle}`, py: 1 }}>
+  <Stack sx={{ width: 260, background: tokens.background.surface, borderRadius: "8px", border: `1px solid ${tokens.border.subtle}`, py: "6px" }}>
     <MenuItem iconOutline={HomeOutlined} iconFilled={Home} label={STR.defaultHover} selected={false} onClick={() => {}} />
     <MenuItem iconOutline={ApartmentOutlined} iconFilled={Apartment} label={STR.selected} selected onClick={() => {}} />
   </Stack>

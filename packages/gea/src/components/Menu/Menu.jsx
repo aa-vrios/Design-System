@@ -10,10 +10,9 @@ import {
   Logout, AddHome, PersonOutlineOutlined, ExpandMore,
 } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
+import googleG from "../../assets/brands/google-g.svg";
 import { AABadge } from "../Badge/Badge";
 import { AAAvatarListItem } from "../Avatar/Avatar";
-import { Bar, AALogotype, MenuButton, NotificationButton } from "../Header/Header";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 import { slots } from "../../lib/muiCompat";
 
@@ -21,13 +20,13 @@ import { slots } from "../../lib/muiCompat";
 // componentId 23:1362) que el master de Menu (140:3330) nestea junto al
 // avatar — antes usábamos el ícono mono de @mui/icons-material, que no es
 // la marca real (Figma trae el isotipo "G" a 4 colores).
+// Logo de Google de "Icon Brands" (412:142, Brand=Google): desde el
+// 2026-11-18 el master usa el isotipo 2025 en degradado (el mismo SVG oficial
+// de AAGoogleLogo type="g"). Va como <img> para que los ids de sus
+// degradados no choquen entre instancias. Decorativo: quien lo usa pone el
+// nombre accesible.
 export const GoogleBrandIcon = ({ size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 20 20" style={{ flexShrink: 0 }}>
-    <path fill="#4285F4" d="M19.6 10.23c0-.68-.06-1.36-.17-2H10v3.79h5.48a4.68 4.68 0 01-2.04 3.07v2.55h3.3c1.93-1.78 3.04-4.4 3.04-7.41z" />
-    <path fill="#34A853" d="M10 20c2.7 0 4.96-.89 6.62-2.42l-3.3-2.55c-.92.62-2.1.98-3.32.98-2.55 0-4.71-1.72-5.48-4.03H1.13v2.63A9.99 9.99 0 0010 20z" />
-    <path fill="#FBBC05" d="M4.52 11.98A5.99 5.99 0 014.2 10c0-.69.12-1.36.32-1.98V5.39H1.13A9.99 9.99 0 000 10c0 1.61.39 3.14 1.13 4.61l3.39-2.63z" />
-    <path fill="#EA4335" d="M10 3.98c1.47 0 2.79.5 3.82 1.49l2.87-2.87C14.96.99 12.7 0 10 0 6.09 0 2.7 2.24 1.13 5.39l3.39 2.63C5.29 5.71 7.45 3.98 10 3.98z" />
-  </svg>
+  <img src={googleG} width={size} height={size} alt="" aria-hidden="true" style={{ flexShrink: 0, display: "block", objectFit: "contain" }} />
 );
 
 // Menu — nodo 140:3330 del Figma, verificado vía API. 2 variantes reales
@@ -110,26 +109,32 @@ export const MenuItem = ({
       aria-expanded={expandable ? expanded : undefined}
       sx={{
         alignItems: "center",
-        width: "100%",
+        // 1.29.1: como los desplegables, 6px de aire a cada lado y el
+        // resaltado con radio 6; el texto queda en el mismo lugar (6 + 18).
+        width: "calc(100% - 12px)",
+        mx: "6px",
+        borderRadius: "6px",
         boxSizing: "border-box",
         border: "none",
         textAlign: "left",
         textDecoration: "none",
         font: "inherit",
-        pl: nested ? 5 : 3,
-        pr: 3,
+        pl: nested ? "34px" : "18px",
+        pr: "18px",
         py: s.py,
         cursor: "pointer",
         background: selected && !expandable ? V["button-ghost-active"] : hover ? V["button-ghost-hover"] : "transparent",
         transition: "background 0.15s",
-        "&:focus-visible": { outline: `2px solid ${V["button-outline-border"]}`, outlineOffset: "-2px" },
+        // Focus (master 140:1750): fondo de reposo + anillo de 2px action-primary por dentro.
+        "&:focus-visible": { outline: `2px solid ${V["action-primary"]}`, outlineOffset: "-2px" },
       }}
     >
       {Icon && <Icon sx={{ fontSize: s.icon, color: itemColor, flexShrink: 0 }} />}
       <Typography component="span" sx={{ flex: 1, fontSize: s.fs, lineHeight: `${s.lh}px`, fontWeight: 600, letterSpacing: 0.2, color: itemColor }}>
         {text}
       </Typography>
-      {badge && <AABadge tone="primary" size="small">{badge}</AABadge>}
+      {/* 1.29.1: Badge Small en mobile y Medium en desktop (Menu Option Medium / Large del master). */}
+      {badge && <AABadge tone="primary" size={size === "desktop" ? "medium" : "small"}>{badge}</AABadge>}
       {expandable && <ExpandMore sx={{ fontSize: s.icon, color: itemColor, transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.15s" }} />}
     </Stack>
   );
@@ -140,14 +145,14 @@ const defaultNav = () => NAV.map((n, i) => ({ key: String(i), label: n.label, ic
 /**
  * AAMenu — panel lateral (Menu 140:3330). Sin props muestra el contenido del
  * master. En una app real:
- * @param {{key: string, label: string, icon?: Component, iconSelected?: Component, href?: string, to?: string, onClick?: Function, badge?: string, children?: Array}[]} navItems
- * @param {string} value · defaultValue  `key` del ítem seleccionado
- * @param {(key: string, item: object) => void} onSelect
- * @param {{label: string, icon?: ReactNode, onClick?: Function, href?: string}|false} primaryAction  CTA de arriba
- * @param {{label: string, icon?: ReactNode, variant?: string, onClick?: Function}[]|false} footerActions  botones del pie
- * @param {string} avatarPhoto · name · email · verified · googleConnected · showGoogle
- * @param {number|string} height  alto fijo: la lista de ítems hace scroll y el pie queda visible
- * @param {React.ElementType} linkComponent  para ítems con `to` (react-router)
+ * @prop {{key: string, label: string, icon?: Component, iconSelected?: Component, href?: string, to?: string, onClick?: Function, badge?: string, children?: Array}[]} navItems
+ * @prop {string} value · defaultValue  `key` del ítem seleccionado
+ * @prop {(key: string, item: object) => void} onSelect
+ * @prop {{label: string, icon?: ReactNode, onClick?: Function, href?: string}|false} primaryAction  CTA de arriba
+ * @prop {{label: string, icon?: ReactNode, variant?: string, onClick?: Function}[]|false} footerActions  botones del pie
+ * @prop {string} avatarPhoto · name · email · verified · googleConnected · showGoogle
+ * @prop {number|string} height  alto fijo: la lista de ítems hace scroll y el pie queda visible
+ * @prop {React.ElementType} linkComponent  para ítems con `to` (react-router)
  */
 export const AAMenu = ({
   size = "mobile", width, items, name = "María González", email = "maria@ejemplo.com", verified = true, googleConnected = true,
@@ -206,7 +211,9 @@ export const AAMenu = ({
       }, ...(Array.isArray(sx) ? sx : [sx])]}
     >
       {showAccount && (
-      <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", p: 3, pb: isDesktop ? 2.5 : 2, flexShrink: 0 }}>
+      // Master 140:3330 (revisión de Marco, 2026-11-18): Header, Account Action
+      // y Bottom con padding 16 parejo; los botones del pie a 12.
+      <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", p: 2, flexShrink: 0 }}>
         <AAAvatarListItem layout="stacked" size={isDesktop ? "large" : "medium"} name={name} supportingText={email} verified={verified} photo={avatarPhoto} />
         {accountStatus ? <Box sx={{ flexShrink: 0 }}>{accountStatus}</Box> : showGoogle && (
           <Stack sx={{ alignItems: "center" }} spacing={0.5}>
@@ -216,7 +223,7 @@ export const AAMenu = ({
             {googleConnected ? (
               <AABadge tone="success" size={isDesktop ? "medium" : "small"}>{t(STR.connected)}</AABadge>
             ) : (
-              <AABadge disabled size={isDesktop ? "medium" : "small"}>{t(STR.disconnected)}</AABadge>
+              <AABadge tone="warning" variant="secondary" size={isDesktop ? "medium" : "small"}>{t(STR.disconnected)}</AABadge>
             )}
           </Stack>
         )}
@@ -224,7 +231,7 @@ export const AAMenu = ({
       )}
 
       {primary && (
-        <Box sx={{ px: 3, pt: showAccount ? 0 : 3, pb: isDesktop ? 2.5 : 2, flexShrink: 0 }}>
+        <Box sx={{ p: 2, flexShrink: 0 }}>
           <Button variant="contained" size={btnSize} fullWidth startIcon={primary.icon} onClick={primary.onClick} href={primary.href}>
             {primary.label}
           </Button>
@@ -236,7 +243,7 @@ export const AAMenu = ({
       </Box>
 
       {footer.length > 0 && (
-        <Box sx={{ px: 3, pb: 3, pt: 1, display: "flex", flexDirection: "column", gap: 1, flexShrink: 0 }}>
+        <Box sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1.5, flexShrink: 0 }}>
           {footer.map((a) => (
             <Button key={a.label} variant={a.variant ?? "text"} size={btnSize} fullWidth startIcon={a.icon} onClick={a.onClick} href={a.href}>
               {a.label}
@@ -251,9 +258,9 @@ export const AAMenu = ({
 /**
  * AAMobileMenu — el menú mobile real: AAMenu (size "mobile") dentro de un
  * Drawer accesible (foco atrapado, Escape y clic afuera cierran).
- * @param {boolean} open · {Function} onClose
- * @param {number} topOffset  alto del header que queda visible arriba (ej. 64)
- * @param {"left"|"right"} anchor · {number} width  ancho máximo (default 360)
+ * @prop {boolean} open · {Function} onClose
+ * @prop {number} topOffset  alto del header que queda visible arriba (ej. 64)
+ * @prop {"left"|"right"} anchor · {number} width  ancho máximo (default 360)
  * El resto de los props van a AAMenu (navItems, value, onSelect, showAccount…).
  */
 export const AAMobileMenu = ({ open = false, onClose, topOffset = 0, anchor = "left", width = 360, ...menuProps }) => (

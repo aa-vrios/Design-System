@@ -48,4 +48,3 @@ export const ScrollBar = () => {
     </Stack>
   );
 };
-ScrollBar.storyName = "Scroll bar";

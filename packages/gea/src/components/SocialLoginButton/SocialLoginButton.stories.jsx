@@ -7,7 +7,7 @@ import { AASocialLoginButton } from "./SocialLoginButton";
 export default {
   title: "Actions/Social Login Button",
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "Botón de inicio de sesión con Google según su guía de marca: fondo, borde y texto fijos en claro y oscuro, y el logo G a color. Tamaños Medium (40) y Large (52)." } } },
+  parameters: { docs: { description: { component: "Botón de inicio de sesión con Google (o Facebook, `provider=\"facebook\"`) según su guía de marca: fondo, borde y texto fijos en claro y oscuro, y el logo a color. Tamaños Medium (40) y Large (52)." } } },
 };
 
 export const Sizes = () => (
@@ -24,3 +24,11 @@ export const FullWidth = () => (
   </Box>
 );
 FullWidth.storyName = "Ancho completo (mobile)";
+
+// provider="facebook" (1.28.8): colores de marca de Meta.
+export const Facebook = () => (
+  <Stack spacing={2} sx={{ alignItems: "flex-start" }}>
+    <AASocialLoginButton provider="facebook" size="medium" onClick={() => {}} />
+    <AASocialLoginButton provider="facebook" size="large" onClick={() => {}} />
+  </Stack>
+);

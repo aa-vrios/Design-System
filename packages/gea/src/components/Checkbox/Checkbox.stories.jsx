@@ -1,6 +1,5 @@
 import React from "react";
 import { Checkbox, FormControlLabel, FormGroup, Stack, Typography } from "@mui/material";
-import { useState } from "react";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
@@ -32,8 +31,6 @@ export default {
 
 export const States = () => {
   const { t } = useLocale();
-  const [checked, setChecked] = useState([true, false]);
-
   return (
     <Stack spacing={3}>
       <div>

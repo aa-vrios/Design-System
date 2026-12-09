@@ -1,13 +1,20 @@
 import React from "react";
-import { Accordion as MuiAccordion, AccordionSummary, AccordionDetails, Typography, Stack, Box } from "@mui/material";
+import { Accordion as MuiAccordion } from "@mui/material";
+import { AccordionSummary } from "@mui/material";
+import { AccordionDetails } from "@mui/material";
+import { Typography } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Box } from "@mui/material";
 import {
-  ExpandMore, Close, HelpOutlineOutlined, HomeOutlined, AttachMoneyOutlined, DescriptionOutlined,
+  ExpandMore,
+  Close,
+  HelpOutlineOutlined,
 } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AABadge } from "../Badge/Badge";
 import { useState } from "react";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 
 export const STR = {
   faqItems: {
@@ -88,8 +95,8 @@ export const AAAccordion = ({
 }) => {
   const t = tokens;
   const D = breakpoint === "desktop"
-    ? { row: 24, title: 16, lh: "20px", icon: 24, glyph: 24, chevron: 20, badge: "large" }
-    : { row: 20, title: 14, lh: "16px", icon: 20, glyph: 16, chevron: 16, badge: "medium" };
+    ? { row: 24, title: 16, lh: "20px", icon: 24, glyph: 24, chevron: 20, badge: "medium" } // 2.0.0: Badge M (24) = el L viejo; el header sigue en 56
+    : { row: 20, title: 14, lh: "16px", icon: 20, glyph: 16, chevron: 16, badge: "small" }; // 2.0.0: Badge S (20), texto 12; el header sigue en 52
   const { t: tr } = useLocale();
   const [hover, setHover] = useState(false);
   const s = STATUS(t)[highlighted ? "info" : status] || STATUS(t).default;
@@ -197,11 +204,14 @@ export const AAAccordion = ({
 
 // El contenido expandido del master: ícono grande + heading bold + subtítulo
 // — ambos en texto primario (no gris), tal como está en el Figma.
-export const MasterContent = ({ icon: Icon = HelpOutlineOutlined, heading = "Use your content here", subtitle = "Use your content here" }) => (
+export const MasterContent = ({ icon: Icon = HelpOutlineOutlined, heading = "Use your content here", subtitle = "Use your content here" }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
+  return (
   // Section=Body del Accordion Header (19:1141): padding 12, gap 4, ícono 20.
   <Stack sx={{ width: "100%", alignItems: "center", textAlign: "center", p: "12px", gap: "4px" }}>
     <Icon sx={{ fontSize: 20, color: tokens.text.primary }} />
     <Typography sx={{ fontWeight: 700, fontSize: 18, lineHeight: "24px", color: tokens.text.primary }}>{heading}</Typography>
-    <Typography sx={{ fontWeight: 300, fontSize: 12, lineHeight: "16px", letterSpacing: "0.3px", color: tokens.text.primary }}>{subtitle}</Typography>
+    <Typography sx={{ fontWeight: 300, ...tx(12, 16), letterSpacing: "0.3px", color: tokens.text.primary }}>{subtitle}</Typography>
   </Stack>
-);
+  );
+};

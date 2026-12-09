@@ -1,11 +1,10 @@
 // Historias de Storybook. El componente vive en ./Spinner.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import CircularProgress from "@mui/material/CircularProgress";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { useState, useEffect } from "react";
 import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
@@ -14,7 +13,6 @@ import { useLocale } from "../../i18n/LocaleContext";
 import {
   STR,
   SIZES,
-  BRAND,
   AASpinner,
 } from "./Spinner";
 

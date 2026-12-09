@@ -1,7 +1,8 @@
 // Historias de Storybook. El componente vive en ./FormFooter.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
+import { HelpOutlineOutlined, Help } from "@mui/icons-material";
 import { figmaLinkMarkdown } from "../../figma";
 import { AAFormFooter } from "./FormFooter";
 
@@ -17,10 +18,8 @@ const Frame = ({ w, children }) => <Box sx={{ width: w, maxWidth: "100%" }}>{chi
 const NOTICE = { title: "Lorem ipsum dolor", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." };
 
 export const Desktop = () => <Frame w={1000}><AAFormFooter position="static" onCancel={noop} onBack={noop} onNext={noop} /></Frame>;
-Desktop.storyName = "Desktop";
 
 export const Mobile = () => <Frame w={390}><AAFormFooter position="static" breakpoint="mobile" onCancel={noop} onBack={noop} onNext={noop} /></Frame>;
-Mobile.storyName = "Mobile";
 
 export const FirstStep = () => <Frame w={1000}><AAFormFooter position="static" onCancel={noop} onNext={noop} /></Frame>;
 FirstStep.storyName = "Primer paso (sin Anterior)";
@@ -54,3 +53,31 @@ export const Interactive = () => {
   );
 };
 Interactive.storyName = "Interactivo";
+
+// startActions (1.28.4): acciones extra junto a Cancelar. En mobile, las que
+// tienen ícono pasan a Icon Button con tooltip.
+const START = [
+  { label: "¿Dudas?", icon: HelpOutlineOutlined, activeIcon: Help, onClick: noop },
+  { label: "Guardar y salir", onClick: noop },
+];
+export const StartActions = () => (
+  <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Frame w={1000}><AAFormFooter position="static" onCancel={noop} onBack={noop} onNext={noop} startActions={START} /></Frame>
+    <Frame w={390}><AAFormFooter position="static" breakpoint="mobile" onCancel={noop} onBack={noop} onNext={noop} startActions={START} /></Frame>
+  </Box>
+);
+StartActions.storyName = "Acciones junto a Cancelar (¿Dudas?, Guardar y salir)";
+
+// position="inline" (1.28.5): los botones al final del contenido, sin barra
+// fija. Para pantallas cortas, donde el pie fijo aleja la acción.
+export const Inline = () => (
+  <Stack spacing={4}>
+    {["desktop", "mobile"].map((bp) => (
+      <Box key={bp} sx={{ width: bp === "mobile" ? 343 : 640, maxWidth: "100%", p: 3, borderRadius: 2, display: "flex", flexDirection: "column", gap: 3 }}>
+        <Typography>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Typography>
+        <AAFormFooter position="inline" breakpoint={bp} onBack={() => {}} onNext={() => {}} backLabel="Volver" />
+      </Box>
+    ))}
+  </Stack>
+);
+Inline.storyName = "Al final del contenido (position inline)";

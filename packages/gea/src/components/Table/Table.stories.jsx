@@ -1,27 +1,11 @@
 // Historias de Storybook. El componente vive en ./Table.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
-import React, { useMemo, useState } from "react";
-import { Box, Stack, Typography, Checkbox } from "@mui/material";
-import {
-  SwapVert, ArrowUpward, ArrowDownward, FilterAlt, Add, DeleteOutlined, MoreVert, HomeWorkOutlined,
-} from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
-import { AABadge } from "../Badge/Badge";
-import { AAChip } from "../Chip/Chip";
-import { AASearchBar } from "../Search/Search";
-import { AATablePagination, AAPaginationBar } from "../Pagination/Pagination";
+import React from "react";
 import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 
 import {
-  STR,
-  cellBase,
-  text,
-  CellCheckbox,
   AATable,
   PROPS,
-  STATUS_TONE,
   useColumns,
 } from "./Table";
 

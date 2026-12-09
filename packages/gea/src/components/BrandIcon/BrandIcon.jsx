@@ -4,16 +4,26 @@ import { GoogleBrandIcon } from "../Menu/Menu";
 import googleG from "../../assets/brands/google-g.svg";
 
 // Icon Brands — nodo 412:142 del Figma (página Icon): logos a color de
-// Google, Booking (#0C3B7C + punto #00BAFC) y Airbnb (#FF5A5F), 12px en el
-// master. Se usan junto a texto (cuenta conectada, sincronización), por eso
+// Google (isotipo 2025 en degradado), Booking (#0C3B7C + punto #00BAFC),
+// Airbnb (#FF5A5F) y Facebook (círculo #0866FF con la "f" blanca), 12px en
+// el master. Se usan junto a texto (cuenta conectada, sincronización), por eso
 // llevan nombre accesible propio salvo que se marquen como decorativos.
-export const BRAND_ICON_LABEL = { google: "Google", booking: "Booking", airbnb: "Airbnb" };
+export const BRAND_ICON_LABEL = { google: "Google", booking: "Booking", airbnb: "Airbnb", facebook: "Facebook" };
+
+// Facebook (Brand=Facebook del master): logo oficial de Meta, azul #0866FF.
+const FacebookLogo = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ display: "block" }}>
+    <path fill="#0866FF" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+    <path fill="#FFFFFF" d="M16.671 15.563l.532-3.49h-3.328V9.809c0-.956.465-1.886 1.956-1.886h1.513V4.952s-1.374-.236-2.686-.236c-2.741 0-4.533 1.671-4.533 4.697v2.66H7.078v3.49h3.047V24a12.1 12.1 0 003.75 0v-8.437h2.796z" />
+  </svg>
+);
 
 export const AABrandIcon = ({ brand = "google", size = 12, decorative = false }) => {
   const logo = {
     google: <GoogleBrandIcon size={size} />,
     booking: <BookingLogo color="#0c3b7c" dotColor="#00bafc" size={size} />,
     airbnb: <AirbnbLogo color="#ff5a5f" size={size * 11 / 12} />,
+    facebook: <FacebookLogo size={size} />,
   }[brand];
   return (
     <span

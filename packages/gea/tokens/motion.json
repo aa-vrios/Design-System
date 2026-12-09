@@ -1,0 +1,81 @@
+{
+  "Duration": {
+    "motion-duration-short": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "100 ms: hover, cambios de color, chips.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1438:9097",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-duration-standard": {
+      "$type": "number",
+      "$value": 200,
+      "$description": "200 ms: aparición de toasts, menús y desplegables.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1438:9098",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-duration-complex": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "300 ms: modales, transiciones de pantalla.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1438:9099",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-duration-reveal": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "Entradas largas al hacer scroll.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1475:5",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-duration-count": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Contadores (AACountUp).",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1475:6",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-duration-zoom": {
+      "$type": "number",
+      "$value": 6000,
+      "$description": "Zoom lento de fotos (20 × complex), escala 1,06 → 1.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1475:7",
+        "com.figma.scopes": []
+      }
+    }
+  },
+  "Easing": {
+    "motion-easing-standard": {
+      "$type": "string",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$description": "Movimiento general. Con prefers-reduced-motion: sin animación.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1438:9100",
+        "com.figma.scopes": []
+      }
+    },
+    "motion-easing-emphasized": {
+      "$type": "string",
+      "$value": "cubic-bezier(0.3, 0, 0, 1)",
+      "$description": "Entradas destacadas (toast, modal).",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1438:9101",
+        "com.figma.scopes": []
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mode 1"
+  }
+}

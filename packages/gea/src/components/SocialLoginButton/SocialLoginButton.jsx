@@ -1,12 +1,21 @@
 import React from "react";
 import { ButtonBase, Box } from "@mui/material";
+import { Facebook } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { GoogleBrandIcon } from "../Menu/Menu";
 import { useLocale } from "../../i18n/LocaleContext";
 
 export const STR = {
   google: { es: "Continuar con Google", en: "Continue with Google" },
+  facebook: { es: "Continuar con Facebook", en: "Continue with Facebook" },
 };
+
+// provider="facebook" (1.28.8, auditoría de alquilerargentina.com: la web
+// ofrece "Ingresar con Facebook"). Colores de marca fijos de Meta (azul
+// #0866FF, hover #1464D8: blanco sobre el #1877F2 viejo daba 4.2:1; texto y logo "f" blancos).
+// Variables Social/Facebook/* (1.28.11), iguales en claro y oscuro., iguales en claro y
+// oscuro: como con Google, no se tiñen con las variables del DS.
+
 
 // Social Login Button — master "Social Login Button" (página Button,
 // 2026-10-21). Sigue la guía de marca de Google: fondo, borde y texto fijos
@@ -24,6 +33,10 @@ export const AASocialLoginButton = ({ provider = "google", size = "medium", full
   const { t } = useLocale();
   const s = SIZES[size] ?? SIZES.medium;
   const V = tokens.v;
+  const fb = provider === "facebook";
+  const c = fb
+    ? { border: V["social-facebook-bg"], bg: V["social-facebook-bg"], text: V["social-facebook-text"], hover: V["social-facebook-bg-hover"] }
+    : { border: V["social-google-border"], bg: V["social-google-bg"], text: V["social-google-text"], hover: V["social-google-bg-hover"] };
   return (
     <ButtonBase
       onClick={onClick}
@@ -32,17 +45,17 @@ export const AASocialLoginButton = ({ provider = "google", size = "medium", full
       sx={[{
         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: `${s.gap}px`,
         height: s.h, px: `${s.px - 1}px`, width: fullWidth ? "100%" : "auto", boxSizing: "border-box",
-        borderRadius: `${s.r}px`, border: `1px solid ${V["social-google-border"]}`,
-        background: V["social-google-bg"], color: V["social-google-text"],
+        borderRadius: `${s.r}px`, border: `1px solid ${c.border}`,
+        background: c.bg, color: c.text,
         fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: s.fs, lineHeight: `${s.lh}px`, fontWeight: 600,
         transition: "background-color 150ms ease",
-        "&:hover": { background: V["social-google-bg-hover"] },
+        "&:hover": { background: c.hover },
         "&.Mui-focusVisible": { outline: `2px solid ${V["border-focus"]}`, outlineOffset: "2px" },
         "&.Mui-disabled": { opacity: 0.38 },
       }, ...(Array.isArray(sx) ? sx : [sx])]}
     >
-      {provider === "google" && <GoogleBrandIcon size={s.icon} />}
-      <Box component="span">{children ?? t(STR.google)}</Box>
+      {fb ? <Facebook aria-hidden sx={{ fontSize: s.icon }} /> : <GoogleBrandIcon size={s.icon} />}
+      <Box component="span">{children ?? t(fb ? STR.facebook : STR.google)}</Box>
     </ButtonBase>
   );
 };

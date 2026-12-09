@@ -22,10 +22,8 @@ const ITEMS = [
 const LONG = [...ITEMS.slice(0, 3), { label: "Consectetur", href: "#" }, { label: "Adipiscing", href: "#" }, { label: "Sit amet" }];
 
 export const Medium = () => <AABreadcrumb items={ITEMS} />;
-Medium.storyName = "Medium";
 
 export const Small = () => <AABreadcrumb items={ITEMS} size="small" />;
-Small.storyName = "Small";
 
 export const Collapsed = () => (
   <Stack spacing={2}>

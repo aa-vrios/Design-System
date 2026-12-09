@@ -1,15 +1,18 @@
 import React from "react";
-import { Chip, Stack, Typography, Box, Avatar } from "@mui/material";
+import { Chip, Box } from "@mui/material";
 import {
-  Home, Star,
-  MoveToInbox, Check, CheckCircle, Block, FlightLand, Timer, ExpandMore,
+  MoveToInbox,
+  Check,
+  CheckCircle,
+  Block,
+  FlightLand,
+  Timer,
 } from "@mui/icons-material";
 import FreeCancellation from "../../lib/icons/FreeCancellation";
 import { varTokens as tokens } from "../../theme";
 import { AAStateIcon } from "../../lib/StateIcon";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
-import photoAndrea from "../../assets/avatars/andrea.png";
+import { useComfortable } from "../../lib/Density";
 
 // Chip — página "Chip" del Figma (nodo 16:1899, verificado vía API contra
 // las 150 variantes reales: 3 tamaños × 5 variantes × 10 tonos, incluyendo
@@ -91,14 +94,18 @@ export const chipColors = (tone, variant, disabled) => {
 // activeIcon: versión Filled del ícono; se ve presionado o seleccionado
 // (aria-pressed / aria-checked), con AAStateIcon.
 export const AAChip = ({ tone = "primary", variant = "filled", size = "medium", disabled, dot = false, label = "Chip", icon, activeIcon, avatar, trailingIcon: TrailingIcon, ...props }) => {
-  const s = SIZES[size];
+  const comfortable = useComfortable();
+  // comfortable (1.28.5): texto mínimo 14/20 en Small y Medium.
+  const s = comfortable ? { ...SIZES[size], fs: Math.max(SIZES[size].fs, 14), lh: Math.max(SIZES[size].lh, 20) } : SIZES[size];
   const c = chipColors(tone, variant, disabled);
   const styles = { background: c.bg, color: c.text, border: `1px solid ${c.border}` };
   const V = tokens.v;
+  // Focus (master 16:1899, State=Focus): colores de Hover + Focus Ring de 2px
+  // action-primary a 2px del chip.
   const interaction = disabled ? {} : {
     "&.MuiChip-clickable:hover": { background: c.bgHover, borderColor: c.borderHover },
     "&.MuiChip-clickable:active": { background: c.bgActive, borderColor: c.borderActive, boxShadow: "none" },
-    "&.MuiChip-clickable.Mui-focusVisible": { background: c.bgHover, outline: `2px solid ${V["button-outline-border"]}`, outlineOffset: "2px" },
+    "&.MuiChip-clickable.Mui-focusVisible": { background: c.bgHover, outline: `2px solid ${V["action-primary"]}`, outlineOffset: "2px" },
   };
   const dotIcon = dot ? (
     <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", background: c.icon, display: "inline-block", flexShrink: 0 }} />
@@ -156,7 +163,7 @@ export const AAChip = ({ tone = "primary", variant = "filled", size = "medium", 
   );
 };
 
-// Chip de solicitudes — master aparte del Figma (nodo 139:2642, verificado
+// Base Component _ Request Chip — master aparte del Figma (nodo 139:2642, verificado
 // vía API), NO una variante más de AAChip: 7 estados fijos, cada uno con su
 // propio ícono y su propia combinación tono+filled/outline (no se derivan
 // de las 3 variantes genéricas de arriba).
@@ -170,26 +177,28 @@ export const AAChip = ({ tone = "primary", variant = "filled", size = "medium", 
 // Claves estables (no el label visible) — así el status sirve de key/prop
 // de comparación en Cards.stories.jsx sin importar el idioma activo.
 export const STATUS_SPEC = {
-  received:      { tone: "warning", Icon: MoveToInbox,      filled: true,  labelEs: "Solicitud Recibida",    labelEn: "Request Received" },
-  accepted:      { tone: "success", Icon: Check,             filled: false, labelEs: "Reserva Aceptada",      labelEn: "Booking Accepted" },
-  confirmed:     { tone: "success", Icon: CheckCircle,       filled: true,  labelEs: "Reserva Confirmada",    labelEn: "Booking Confirmed" },
-  upcoming:      { tone: "info",    Icon: FlightLand,        filled: true,  labelEs: "Ingreso Próximo",       labelEn: "Upcoming Check-in" },
-  cancelPending: { tone: "error",   Icon: Timer,              filled: false, labelEs: "Cancelación Pendiente", labelEn: "Cancellation Pending" },
-  cancelled:     { tone: "error",   Icon: FreeCancellation,  filled: true,  labelEs: "Reserva Cancelada",     labelEn: "Booking Cancelled" },
-  blocked:       { tone: "neutral", Icon: Block,              filled: false, labelEs: "Fecha Bloqueada",       labelEn: "Date Blocked" },
+  received:      { tone: "warning", Icon: MoveToInbox,      filled: true,  labelEs: "Solicitud recibida",    labelEn: "Request received" },
+  accepted:      { tone: "success", Icon: Check,             filled: false, labelEs: "Reserva aceptada",      labelEn: "Booking accepted" },
+  confirmed:     { tone: "success", Icon: CheckCircle,       filled: true,  labelEs: "Reserva confirmada",    labelEn: "Booking confirmed" },
+  upcoming:      { tone: "info",    Icon: FlightLand,        filled: true,  labelEs: "Ingreso próximo",       labelEn: "Upcoming check-in" },
+  cancelPending: { tone: "error",   Icon: Timer,              filled: false, labelEs: "Cancelación pendiente", labelEn: "Cancellation pending" },
+  cancelled:     { tone: "error",   Icon: FreeCancellation,  filled: true,  labelEs: "Reserva cancelada",     labelEn: "Booking cancelled" },
+  blocked:       { tone: "neutral", Icon: Block,              filled: false, labelEs: "Fecha bloqueada",       labelEn: "Date blocked" },
 };
 
 // Size (master 2026-10-18): Small 28 (texto 12/16, ícono 14, padding Y 4)
 // y Medium 32 (13/18, ícono 16, padding Y 6). Horizontal: 8 a la izquierda
 // y 12 a la derecha (el label lleva 4 de padding), con borde interior.
-export const AAStatusChip = ({ status, size = "medium" }) => {
+export const AAStatusChip = ({ status = "received", size = "medium" }) => {
+  const comfortable = useComfortable(); // comfortable (1.28.7): texto mínimo 14/20.
   const { locale } = useLocale();
-  const { tone, Icon, filled, labelEs, labelEn } = STATUS_SPEC[status];
+  const { tone, Icon, filled, labelEs, labelEn } = STATUS_SPEC[status] ?? STATUS_SPEC.received;
   const label = locale === "en" ? labelEn : labelEs;
   const isBlocked = status === "blocked";
   const c = tokens.chips[tone];
   // "Fecha Bloqueada" es la única excepción: usa el par disabled, no chips.neutral
-  const color = isBlocked ? tokens.text.disabled : c.text;
+  // text-tertiary (1.28.11): "Fecha bloqueada" es un estado, no un control deshabilitado (text-disabled daba 2.3:1).
+  const color = isBlocked ? tokens.text.tertiary : c.text;
   // Master: las rellenas llevan el borde de Filled Soft; las otras, el de Outline.
   const border = isBlocked ? tokens.v["button-outline-disabled-border"]
     : tone === "neutral" ? c.border
@@ -210,8 +219,8 @@ export const AAStatusChip = ({ status, size = "medium" }) => {
         background: filled ? c.bg : "transparent",
         border: `1px solid ${border}`,
         color,
-        fontSize: size === "small" ? 12 : 13,
-        lineHeight: size === "small" ? "16px" : "18px",
+        fontSize: comfortable ? 14 : size === "small" ? 12 : 13,
+        lineHeight: comfortable ? "20px" : size === "small" ? "16px" : "18px",
         fontWeight: 600,
         letterSpacing: 0.2,
         fontFamily: "'Plus Jakarta Sans', sans-serif",

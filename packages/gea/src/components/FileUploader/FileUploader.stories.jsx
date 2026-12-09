@@ -1,8 +1,8 @@
 // Historias de Storybook. El componente vive en ./FileUploader.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
-import { ImageOutlined, InsertDriveFileOutlined, DeleteOutlined } from "@mui/icons-material";
+import { InsertDriveFileOutlined, DeleteOutlined } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AAIconButton } from "../IconButton/IconButton";
 import { figmaLinkMarkdown } from "../../figma";
@@ -79,3 +79,15 @@ export const WithError = () => (
   <AAFileUploader id="fotos" error errorText="Faltan 4 fotos: sube al menos 6." width="100%" />
 );
 WithError.storyName = "Con error";
+
+// Compacto (1.28.1): una fila de 64 para cuando ya hay archivos arriba (el
+// Photo Album lo usa solo cuando tiene fotos).
+export const Compact = () => (
+  <Stack spacing={2} sx={{ width: 720, maxWidth: "100%" }}>
+    <AAFileUploader variant="compact" width="100%" />
+    <Box sx={{ width: 343 }}><AAFileUploader variant="compact" width="100%" /></Box>
+    <AAFileUploader variant="compact" width="100%" loading />
+    <AAFileUploader variant="compact" width="100%" error errorText="Faltan 4 fotos: sube al menos 6." id="compact-error" />
+  </Stack>
+);
+Compact.storyName = "Compacto";

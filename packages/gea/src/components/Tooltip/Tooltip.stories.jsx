@@ -1,26 +1,29 @@
 import React from "react";
-import Tooltip from "@mui/material/Tooltip";
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { Tooltip } from "@mui/material";
+import { Button } from "@mui/material";
+import { IconButton } from "@mui/material";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
 import { Info as InfoIcon, Help as HelpIcon, Star as StarIcon } from "@mui/icons-material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
+// Historias con lorem ipsum, nunca copy real (el contenido va como prop en
+// cada proyecto). Solo las indicaciones de uso ("Pasa el mouse") se traducen.
+const LOREM = (s) => ({ es: s, en: s });
 const STR = {
-  livingArea: { es: "Superficie habitable del inmueble", en: "Property's livable area" },
-  additionalInfo: { es: "Información adicional", en: "Additional information" },
-  coveredArea: { es: "Superficie cubierta", en: "Covered area" },
-  livingAreaLong: { es: "Superficie habitable del inmueble, sin contar terrazas ni balcones", en: "Property's livable area, not counting terraces or balconies" },
-  requiredGuarantee: { es: "Garantía requerida", en: "Required guarantee" },
-  guaranteeOptions: { es: "Puedes presentar garantía de propietario, seguros de caución o garantía bancaria", en: "You can provide a landlord guarantee, surety insurance, or a bank guarantee" },
-  saveToFavorites: { es: "Guardar en favoritos", en: "Save to favorites" },
-  verifiedProperty: { es: "Esta es una propiedad verificada por AA", en: "This property is verified by AA" },
-  expensesIncluded: { es: "Expensas incluidas", en: "Fees included" },
-  expensesDetail: { es: "Gas, agua y electricidad de partes comunes", en: "Gas, water, and electricity for common areas" },
-  expenses: { es: "Expensas", en: "Fees" },
+  livingArea: LOREM("Lorem ipsum dolor sit amet"),
+  additionalInfo: LOREM("Lorem ipsum dolor"),
+  coveredArea: LOREM("Lorem ipsum"),
+  livingAreaLong: LOREM("Lorem ipsum dolor sit amet, consectetur adipiscing elit"),
+  requiredGuarantee: LOREM("Dolor sit amet"),
+  guaranteeOptions: LOREM("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"),
+  saveToFavorites: LOREM("Lorem ipsum"),
+  verifiedProperty: LOREM("Lorem ipsum dolor sit amet"),
+  expensesIncluded: LOREM("Lorem ipsum dolor"),
+  expensesDetail: LOREM("Consectetur adipiscing elit, sed do eiusmod"),
+  expenses: LOREM("Lorem ipsum"),
   hoverMe: { es: "Pasa el mouse", en: "Hover me" },
 };
 
@@ -28,14 +31,42 @@ export default {
   title: "Feedback/Tooltip",
   component: Tooltip,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: figmaLinkMarkdown("498:2844") } } },
+  parameters: { docs: { description: { component: figmaLinkMarkdown("1589:10228") } } },
   argTypes: {
     title:     { control: "text" },
     placement: { control: "select", options: ["top","bottom","left","right","top-start","top-end","bottom-start","bottom-end"] },
     arrow:     { control: "boolean" },
   },
-  args: { title: "Superficie habitable del inmueble", placement: "top", arrow: true },
+  args: { title: "Lorem ipsum dolor sit amet", placement: "top", arrow: true },
 };
+
+// Las 9 variantes del set Tooltip (1589:10228), abiertas y fijas:
+// Placement=Top sin flecha (el default del master) y los 8 placements con
+// flecha. La flecha mide 10 × 7, sin borde, pegada por fuera del borde.
+const MASTER_VARIANTS = [
+  { label: "Top (sin flecha)", placement: "top", arrow: false },
+  { label: "Top", placement: "top", arrow: true },
+  { label: "Top Start", placement: "top-start", arrow: true },
+  { label: "Top End", placement: "top-end", arrow: true },
+  { label: "Bottom", placement: "bottom", arrow: true },
+  { label: "Bottom Start", placement: "bottom-start", arrow: true },
+  { label: "Bottom End", placement: "bottom-end", arrow: true },
+  { label: "Left", placement: "left", arrow: true },
+  { label: "Right", placement: "right", arrow: true },
+];
+
+export const MasterVariants = () => (
+  <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, 220px)", justifyContent: "center", rowGap: 6, columnGap: 2, py: 6, px: 2, maxWidth: 740 }}>
+    {MASTER_VARIANTS.map(({ label, placement, arrow }) => (
+      <Box key={label} sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 96 }}>
+        <Tooltip title="Lorem ipsum dolor sit amet" placement={placement} arrow={arrow} open slotProps={{ popper: { disablePortal: true } }}>
+          <Button size="small" variant="outlined" sx={{ minWidth: 0 }}>{label}</Button>
+        </Tooltip>
+      </Box>
+    ))}
+  </Box>
+);
+MasterVariants.storyName = "Master variants";
 
 export const Placements = () => {
   const { t } = useLocale();

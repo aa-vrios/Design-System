@@ -2,9 +2,7 @@
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
-import { Add, Remove } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
 import { AATextField } from "../TextField/TextField";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
@@ -131,3 +129,15 @@ export const Sizes = () => (
   </Stack>
 );
 Sizes.storyName = "Tamaños (alineados con Text Field)";
+
+// 1.28.1: con un label flotante más largo que el stepper, el stepper se
+// ensancha para que el título quede en una línea; con fullWidth ocupa todo
+// el ancho y los botones quedan en los extremos.
+export const LongLabelAndFullWidth = () => (
+  <Stack spacing={3} sx={{ pt: 2, width: 343 }}>
+    <AAQuantityStepper id="qs-long" size="small" label="Cantidad de huéspedes adultos" showLabel labelPosition="floating" />
+    <AAQuantityStepper id="qs-full-floating" fullWidth label="Huéspedes" showLabel labelPosition="floating" />
+    <AAQuantityStepper id="qs-full-top" fullWidth label="Huéspedes" showLabel />
+  </Stack>
+);
+LongLabelAndFullWidth.storyName = "Label largo y ancho completo";

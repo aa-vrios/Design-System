@@ -1,11 +1,11 @@
-import React, { useRef, useState } from "react";
-import { Box, Stack, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { Box } from "@mui/material";
 import {
-  Close, HomeOutlined, CalendarMonthOutlined, ChatBubbleOutlineOutlined, StarBorder, ExpandMore,
+  Close,
 } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable } from "../../lib/Density";
 
 export const STR = {
   tab: { es: "Pestaña", en: "Tab" },
@@ -62,6 +62,8 @@ export const SIZES = {
 };
 export const TAB_FONT = { small: 12, medium: 14, large: 16 };
 export const TAB_LH = { small: 12, medium: 16, large: 20 };
+// Component/Tab S/M/L: letter-spacing 0.3 / 0.2 / 0.2 (antes 0.3 en los tres).
+export const TAB_LS = { small: "0.3px", medium: "0.2px", large: "0.2px" };
 
 export const tabStyles = (state, disabled, t) => {
   const V = t.v;
@@ -89,11 +91,24 @@ export const AATab = ({
   onClick,
   onKeyDown,
   tabRef,
+  // count (1.29.0, Tab con Badge de MUI): cantidad en una píldora
+  // después del texto (background-subtle / text-secondary; en la activa
+  // brand-primary-subtle / button-outline-text), 12/16 SemiBold.
+  count,
+  countLabel,
+  // vertical (1.29.0): pestaña de una lista vertical; la línea va a la
+  // derecha y el texto a la izquierda. Figma: Tab Orientation=Vertical.
+  vertical = false,
 }) => {
   const t = tokens;
   const { t: tr } = useLocale();
   const [hover, setHover] = useState(false);
-  const s = SIZES[size] || SIZES.small;
+  const comfortable = useComfortable();
+  // comfortable (1.28.5): 48 de alto mínimo y texto mínimo 14.
+  const s0 = SIZES[size] || SIZES.small;
+  const s = comfortable ? { ...s0, h: Math.max(s0.h, 48) } : s0;
+  const tabFont = comfortable ? Math.max(TAB_FONT[size] ?? 12, 14) : TAB_FONT[size];
+  const tabLh = comfortable ? Math.max(TAB_LH[size] ?? 12, 20) : TAB_LH[size];
   const state = forceState ?? (selected ? "active" : hover ? "hover" : "default");
   const st = tabStyles(state, disabled, t);
   return (
@@ -118,17 +133,25 @@ export const AATab = ({
         // clave conserva su posición original en el objeto y el "border:
         // none" posterior la pisa (bug real: la línea inferior no se veía).
         border: "none",
-        background: st.background, color: st.color, borderBottom: st.borderBottom,
+        background: st.background, color: st.color, ...(vertical ? { borderRight: st.borderBottom, width: "100%" } : { borderBottom: st.borderBottom }),
         borderRadius: 0, height: s.h, boxSizing: "border-box", px: "12px", py: 0,
-        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "4px",
-        fontFamily: "inherit", fontSize: TAB_FONT[size], lineHeight: `${TAB_LH[size]}px`, fontWeight: state === "active" && !disabled ? 700 : 400, letterSpacing: "0.3px",
+        position: "relative", display: "inline-flex", alignItems: "center", justifyContent: vertical ? "flex-start" : "center", gap: "4px",
+        fontFamily: "inherit", fontSize: tabFont, lineHeight: `${tabLh}px`, fontWeight: state === "active" && !disabled ? 700 : 400, letterSpacing: TAB_LS[size],
         whiteSpace: "nowrap", cursor: disabled ? "not-allowed" : "pointer",
         transition: "background-color 150ms ease, border-color 150ms ease",
-        "&:focus-visible": { outline: `2px solid ${t.brand.border}`, outlineOffset: "-2px" },
+        // Focus (master 18:888, State=Focus): Focus Ring de 2px action-primary por dentro.
+        "&:focus-visible": { outline: `2px solid ${t.v["action-primary"]}`, outlineOffset: "-2px" },
       }}
     >
       {LeadingIcon && (() => { const I = ActiveIcon && (selected || forceState === "active") ? ActiveIcon : LeadingIcon; return <I sx={{ fontSize: s.icon }} />; })()}
       <span>{label}</span>
+      {count != null && (
+        <Box component="span" data-count sx={{ ml: "2px", px: "6px", borderRadius: "999px", fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 600, fontVariantNumeric: "tabular-nums",
+          background: selected ? t.v["brand-primary-subtle"] : t.v["background-subtle"], color: selected ? t.v["button-outline-text"] : t.v["text-secondary"] }}>
+          <span aria-hidden="true">{count}</span>
+          <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{countLabel ?? `(${count})`}</Box>
+        </Box>
+      )}
       {TrailingIcon && <TrailingIcon sx={{ fontSize: s.icon }} />}
       {onRemove && (
         // "Close Icon" (Is Removable): span con role=button porque el tab
@@ -151,8 +174,22 @@ export const AATab = ({
 // Grupo de pestañas con el patrón WAI-ARIA "Tabs": flechas izquierda/
 // derecha, Home/End, activación automática y Supr/Backspace para quitar
 // una pestaña removible.
-export const AATabs = ({ items, value, onChange, size = "small", onRemove, ariaLabel, idPrefix = "aa-tab", fullWidth = false }) => {
+// scrollable (1.29.0, variant="scrollable" de MUI): si las pestañas
+// no entran, se desplazan en horizontal adentro de su caja (sin barra
+// visible, con 2px arriba y abajo para el foco) y la activa se trae a la
+// vista al cambiar. Sin `scrollable` se ven igual que antes. Figma: Tabs ·
+// Desplazables (1903:1063).
+// orientation="vertical" (1.29.0): lista vertical (flechas arriba y
+// abajo), cada pestaña a todo el ancho con la línea a la derecha.
+// items[].count: cantidad en una píldora (ej. "Mensajes 3").
+export const AATabs = ({ items = [], value, onChange, size = "small", onRemove, ariaLabel, idPrefix = "aa-tab", fullWidth = false, scrollable = false, orientation = "horizontal" }) => {
+  const vertical = orientation === "vertical";
   const refs = useRef([]);
+  const selectedIndex = items.findIndex((it) => it.value === value);
+  useEffect(() => {
+    if (!scrollable) return;
+    refs.current[selectedIndex]?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }, [scrollable, selectedIndex]);
   const enabled = items.map((it, i) => (!it.disabled ? i : null)).filter((i) => i !== null);
   const move = (from, dir) => {
     const pos = enabled.indexOf(from);
@@ -161,7 +198,8 @@ export const AATabs = ({ items, value, onChange, size = "small", onRemove, ariaL
     refs.current[next]?.focus();
   };
   return (
-    <Box role="tablist" aria-label={ariaLabel} sx={{ display: "flex", width: fullWidth ? "100%" : "auto", "& > *": fullWidth ? { flex: 1 } : {} }}>
+    <Box role="tablist" aria-label={ariaLabel} aria-orientation={vertical ? "vertical" : undefined} sx={{ display: "flex", flexDirection: vertical ? "column" : "row", alignItems: vertical ? "stretch" : undefined, width: fullWidth ? "100%" : "auto", "& > *": fullWidth ? { flex: 1 } : scrollable ? { flexShrink: 0 } : {},
+      ...(scrollable && { position: "relative", maxWidth: "100%", overflowX: "auto", py: "2px", my: "-2px", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }) }}>
       {items.map((it, i) => (
         <AATab
           key={it.value}
@@ -175,11 +213,14 @@ export const AATabs = ({ items, value, onChange, size = "small", onRemove, ariaL
           leadingIcon={it.icon}
           activeIcon={it.activeIcon}
           trailingIcon={it.trailingIcon}
+          count={it.count}
+          countLabel={it.countLabel}
+          vertical={vertical}
           onRemove={onRemove && it.removable ? () => onRemove(it.value) : undefined}
           onClick={() => onChange(it.value)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") { e.preventDefault(); move(i, 1); }
-            else if (e.key === "ArrowLeft") { e.preventDefault(); move(i, -1); }
+            if (e.key === (vertical ? "ArrowDown" : "ArrowRight")) { e.preventDefault(); move(i, 1); }
+            else if (e.key === (vertical ? "ArrowUp" : "ArrowLeft")) { e.preventDefault(); move(i, -1); }
             else if (e.key === "Home") { e.preventDefault(); onChange(items[enabled[0]].value); refs.current[enabled[0]]?.focus(); }
             else if (e.key === "End") { e.preventDefault(); const last = enabled[enabled.length - 1]; onChange(items[last].value); refs.current[last]?.focus(); }
             else if ((e.key === "Delete" || e.key === "Backspace") && onRemove && it.removable) { e.preventDefault(); onRemove(it.value); }
@@ -189,7 +230,3 @@ export const AATabs = ({ items, value, onChange, size = "small", onRemove, ariaL
     </Box>
   );
 };
-
-export const Caption = ({ children }) => (
-  <Typography sx={{ fontSize: 11, fontWeight: 600, letterSpacing: 0.4, textTransform: "uppercase", color: "text.secondary" }}>{children}</Typography>
-);

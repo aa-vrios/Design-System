@@ -1,9 +1,8 @@
 import React from "react";
-import { Stack, Typography } from "@mui/material";
 import { useState } from "react";
+import { Box } from "@mui/material";
 import { Add } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 export const ADD_LABEL = { es: "Agregar", en: "Add" };
@@ -65,9 +64,13 @@ export const VARIANT = (t) => {
 
 // activeIcon: versión Filled del ícono, presionado (regla del DS: Outlined
 // en reposo y hover, Filled en Active).
-export const AAFab = ({ size = "medium", variant = "primary", icon: Icon = Add, activeIcon: ActiveIcon, disabled, onClick, "aria-label": ariaLabel, style: styleProp, ...rest }) => {
+// label (1.29.0, "Extended FAB" de MUI): con texto, el botón es una
+// píldora (alto del tamaño, padding 16 a la izquierda y 20 a la derecha, gap 8, texto 14/20
+// SemiBold) y el texto visible es el nombre accesible.
+// forwardRef (1.29.0): para anclar Tooltips y mover el foco (Speed Dial).
+export const AAFab = React.forwardRef(function AAFab({ size = "medium", variant = "primary", icon: Icon = Add, activeIcon: ActiveIcon, label: text, disabled, onClick, onMouseEnter, onMouseLeave, onMouseDown, onMouseUp, "aria-label": ariaLabel, style: styleProp, ...rest }, ref) {
   const { t } = useLocale();
-  const label = ariaLabel ?? t(ADD_LABEL);
+  const label = text ? ariaLabel : ariaLabel ?? t(ADD_LABEL);
   const px = SIZES[size];
   const v = VARIANT(tokens)[variant];
   const [hover, setHover] = useState(false);
@@ -78,26 +81,44 @@ export const AAFab = ({ size = "medium", variant = "primary", icon: Icon = Add, 
   // si el usuario suelta el mouse fuera del botón.
   const state = disabled ? "disabled" : pressed ? "active" : hover ? "hover" : "default";
   return (
-    <button
+    <Box
+      component="button"
+      ref={ref}
+      // Focus (master 36:171, State=Focus): Focus Ring redondo de 2px
+      // action-primary a 2px del botón.
+      sx={{ "&:focus-visible": { outline: `2px solid ${tokens.v["action-primary"]}`, outlineOffset: "2px" } }}
       type="button"
       disabled={disabled}
       aria-label={label}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => { setHover(false); setPressed(false); }}
-      onMouseDown={() => setPressed(true)}
-      onMouseUp={() => setPressed(false)}
+      onMouseEnter={(e) => { setHover(true); onMouseEnter?.(e); }}
+      onMouseLeave={(e) => { setHover(false); setPressed(false); onMouseLeave?.(e); }}
+      onMouseDown={(e) => { setPressed(true); onMouseDown?.(e); }}
+      onMouseUp={(e) => { setPressed(false); onMouseUp?.(e); }}
       onClick={onClick}
       {...rest}
       style={{
         ...styleProp,
-        width: px,
+        width: text ? "auto" : px,
         height: px,
+        gap: text ? 8 : undefined,
+        paddingLeft: text ? 16 : 0,
+        paddingRight: text ? 20 : 0,
+        fontFamily: '"Plus Jakarta Sans", sans-serif',
+        fontSize: 14,
+        lineHeight: "20px",
+        fontWeight: 600,
+        // Texto (Extended): Primary en el color del ícono (inverso); Secondary y
+        // Ghost en button-outline-text (el brand-primary del ícono no llega a
+        // 4,5:1 para texto).
+        color: variant === "primary" || state === "disabled" ? v.icon[state] : tokens.v["button-outline-text"],
+        whiteSpace: "nowrap",
         flexShrink: 0,
-        borderRadius: "50%",
+        borderRadius: text ? 999 : "50%",
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: 0,
+        paddingTop: 0,
+        paddingBottom: 0,
         background: v.bg[state],
         border: v.border ? `1px solid ${v.border[state]}` : "1px solid transparent",
         boxShadow: v.shadow[state] ? SHADOW : "none",
@@ -106,6 +127,7 @@ export const AAFab = ({ size = "medium", variant = "primary", icon: Icon = Add, 
       }}
     >
       {(() => { const I = ActiveIcon && state === "active" ? ActiveIcon : Icon; return <I sx={{ fontSize: ICON_SIZES[size], color: v.icon[state] }} />; })()}
-    </button>
+      {text}
+    </Box>
   );
-};
+});

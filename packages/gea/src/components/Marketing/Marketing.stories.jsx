@@ -125,3 +125,18 @@ export const BarShadows = () => (
   </Stack>
 );
 BarShadows.storyName = "Sombras de barras fijas";
+
+// density="compact" (1.28.2): padding 20 y gaps más chicos, mismos textos.
+// Para 3 planes seleccionables en fila en pantallas bajas (≤ 720) y mobile.
+export const PlansCompact = () => {
+  const [plan, setPlan] = useState("b");
+  return (
+    <Stack direction="row" spacing={2} role="radiogroup" aria-label="Plan" sx={{ pt: 2, alignItems: "stretch" }}>
+      {["a", "b", "c"].map((p, i) => (
+        <AAPlanCard key={p} density="compact" selectable inputName="plan-compact" value={p} checked={plan === p} onChange={() => setPlan(p)} featured={i === 1}
+          name="Lorem ipsum" subtitle="Dolor sit amet" price={{ amount: "$00.000", period: "/lorem" }} includesLabel="Lorem ipsum:" items={ITEMS.slice(0, 4)} sx={{ width: 300, height: "100%" }} />
+      ))}
+    </Stack>
+  );
+};
+PlansCompact.storyName = "Plan Card compacta (density)";

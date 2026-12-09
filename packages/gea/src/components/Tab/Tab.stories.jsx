@@ -1,23 +1,27 @@
 // Historias de Storybook. El componente vive en ./Tab.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import {
-  Close, HomeOutlined, CalendarMonthOutlined, ChatBubbleOutlineOutlined, StarBorder, ExpandMore,
+  HomeOutlined,
+  CalendarMonthOutlined,
+  ChatBubbleOutlineOutlined,
+  StarBorder,
+  ExpandMore,
 } from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  SIZES,
-  TAB_FONT,
-  tabStyles,
   AATab,
   AATabs,
-  Caption,
 } from "./Tab";
+
+// Etiqueta de las grillas de la historia (no es parte del DS).
+const Caption = ({ children }) => (
+  <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: 0.4, textTransform: "uppercase", color: "text.secondary" }}>{children}</Typography>
+);
 
 export default {
   title: "Navigation/Tab",
@@ -46,12 +50,12 @@ export const AllVariants = () => {
             {["default", "hover", "active"].map((st) => (
               <Stack key={st} spacing={0.5} sx={{ alignItems: "center" }}>
                 <AATab label={t(STR.tab)} size={size} forceState={st} selected={st === "active"} />
-                <Typography sx={{ fontSize: 10, color: "text.secondary" }}>{st}</Typography>
+                <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{st}</Typography>
               </Stack>
             ))}
             <Stack spacing={0.5} sx={{ alignItems: "center" }}>
               <AATab label={t(STR.tab)} size={size} disabled />
-              <Typography sx={{ fontSize: 10, color: "text.secondary" }}>disabled</Typography>
+              <Typography sx={{ fontSize: 12, color: "text.secondary" }}>disabled</Typography>
             </Stack>
           </Stack>
         </Stack>
@@ -144,3 +148,29 @@ export const Sizes = () => {
     </Stack>
   );
 };
+
+// Scrollable (1.29.0): las pestañas se desplazan adentro de su caja.
+export const Scrollable = () => {
+  const items = ["Resumen", "Reservas", "Calendario", "Precios", "Fotos", "Reseñas", "Mensajes", "Documentación", "Pagos"].map((l) => ({ value: l, label: l }));
+  const [v, setV] = React.useState("Resumen");
+  return (
+    <div style={{ maxWidth: 360 }}>
+      <AATabs items={items} value={v} onChange={setV} scrollable ariaLabel="Secciones del alojamiento" />
+    </div>
+  );
+};
+Scrollable.storyName = "Scrollable (no entran en la caja)";
+
+// Contador y vertical (1.29.0).
+export const ContadorYVertical = () => {
+  const items = [{ value: "todas", label: "Todas", count: 24 }, { value: "pendientes", label: "Pendientes", count: 3, countLabel: "3 pendientes" }, { value: "confirmadas", label: "Confirmadas", count: 21 }];
+  const [a, setA] = React.useState("pendientes");
+  const [b, setB] = React.useState("todas");
+  return (
+    <Stack direction="row" spacing={6} sx={{ alignItems: "flex-start" }}>
+      <AATabs items={items} value={a} onChange={setA} size="medium" ariaLabel="Reservas" idPrefix="cnt" />
+      <Box sx={{ width: 220 }}><AATabs items={items} value={b} onChange={setB} size="medium" orientation="vertical" ariaLabel="Reservas (vertical)" idPrefix="vert" /></Box>
+    </Stack>
+  );
+};
+ContadorYVertical.storyName = "Contador y vertical";

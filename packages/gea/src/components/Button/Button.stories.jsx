@@ -150,7 +150,7 @@ const Section = ({ label, children }) => (
   <div>
     <Typography
       sx={{
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 700,
         letterSpacing: "0.1em",
         textTransform: "uppercase",
