@@ -382,6 +382,8 @@ espejo del repo de Marco) y su registro formal está en `CHANGELOG.md`.
   aplicados a los componentes nuevos (imports por nombre desde el barrel,
   `slots()` para Dialog/Drawer/Checkbox/Radio/Autocomplete, ícono
   FreeCancellation propio) y el Backdrop anuncia su estado también en MUI 5–7.
+- Gea 0.1.1: el Storybook de referencia pasa a ser
+  https://aa-dev.gitlab.io/demiurgo/gea/ (GitLab Pages) en vez de Vercel.
 
 - 2.0.0 (MAJOR, estable por `latest`; salió sin el reporte previo a AA,
   que está en `docs/reporte-aa-2.0.0.md`): **piso de texto de 12/16 en todo el DS**. `AABadge` mide 20 /
