@@ -1,7 +1,6 @@
 import React from "react";
 import { Box, Stack, Typography, Button, Link, useMediaQuery } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 import { Logotype } from "../Logo/Logo";
 import appStoreBadge from "../../assets/brands/app-store-badge.svg";
@@ -14,9 +13,10 @@ import instagramMono from "../../assets/brands/instagram-mono.svg";
 import youtubeMono from "../../assets/brands/youtube-mono.svg";
 import linkedinMono from "../../assets/brands/linkedin-mono.svg";
 import whatsappMono from "../../assets/brands/whatsapp-mono.svg";
-import dataFiscalLogo from "../../assets/brands/data-fiscal.png";
-import caceLogo from "../../assets/brands/cace.png";
-import pdpLogo from "../../assets/brands/pdp.png";
+import dataFiscalLogo from "../../assets/brands/data-fiscal.webp";
+import caceLogo from "../../assets/brands/cace.webp";
+import pdpLogo from "../../assets/brands/pdp.webp";
+import { useTextSize } from "../../lib/Density";
 
 export const STR = {
   aa: { es: "Alquiler Argentina", en: "Alquiler Argentina" },
@@ -112,12 +112,15 @@ export const AASocialIcon = ({ brand = "instagram", size = 40, mono = false, col
 //   Logos legales (Data Fiscal, CACE, PDP) a 40 de alto, centrados, gap 40.
 //   Copyright: borde superior border-subtle, padding-top 20, Chip S
 //   Regular 12/16 text-primary, centrado.
-export const Column = ({ title, children }) => (
+export const Column = ({ title, children }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
+  return (
   <Stack component="nav" aria-label={title} sx={{ gap: "12px", alignItems: "flex-start" }}>
-    <Typography component="h2" sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 600, letterSpacing: "0.3px", color: tokens.text.primary }}>{title}</Typography>
+    <Typography component="h2" sx={{ ...tx(12, 16), fontWeight: 600, letterSpacing: "0.3px", color: tokens.text.primary }}>{title}</Typography>
     <Stack component="ul" sx={{ listStyle: "none", m: 0, p: 0, alignItems: "flex-start" }}>{children}</Stack>
   </Stack>
-);
+  );
+};
 export const LinkItem = ({ children, href = "#", to, onClick, icon, external, linkComponent }) => {
   const { t } = useLocale();
   // Con linkComponent (ej. Link de react-router) el ítem navega sin recargar.
@@ -134,7 +137,7 @@ export const LinkItem = ({ children, href = "#", to, onClick, icon, external, li
         sx={{ fontWeight: 700, "& .MuiButton-startIcon": { mr: 0, "& > *:nth-of-type(1)": { fontSize: 20 } } }}
       >
         <Box component="span" sx={{ px: "4px" }}>{children}</Box>
-        {external && <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{t(STR.newTab)}</Box>}
+        {external && <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{t(STR.newTab)}</Box>}
       </Button>
     </Box>
   );
@@ -161,11 +164,12 @@ export const AALegalLogos = ({ dataFiscal = true, pdp = true, cace = false, size
 // datos de la empresa en text-secondary (cada dato sin cortes, unidos con
 // " · "). La usan el Footer Minimal y, al pie, el Footer completo.
 const LegalBar = ({ desktop, links = [], companyInfo = [], linkComponent }) => {
+  const tx = useTextSize();
   const { t } = useLocale();
   return (
     <>
       <Logotype height={desktop ? 32 : 24} />
-      <Stack sx={{ gap: "4px", flex: 1, minWidth: 0, alignItems: desktop ? "flex-start" : "center" }}>
+      <Stack sx={{ gap: "4px", flex: desktop ? "1 1 280px" : 1, minWidth: 0, alignItems: desktop ? "flex-start" : "center" }}>
         {links.length > 0 && (
           <Box component="nav" aria-label={t(STR.legalBarNav)}>
             <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexWrap: "wrap", columnGap: "16px", rowGap: "4px", justifyContent: desktop ? "flex-start" : "center" }}>
@@ -174,7 +178,7 @@ const LegalBar = ({ desktop, links = [], companyInfo = [], linkComponent }) => {
                 return (
                   // display:flex: sin esto el line-box del <li> sumaba 3 px por fila (21 en vez de 18).
                   <Box component="li" key={l.label} sx={{ display: "flex" }}>
-                    <Link {...routing} onClick={l.onClick} sx={{ fontSize: 12, lineHeight: "18px", letterSpacing: "0.2px", fontWeight: 400 }}>{l.label}</Link>
+                    <Link {...routing} onClick={l.onClick} sx={{ ...tx(12, 18), letterSpacing: "0.2px", fontWeight: 400 }}>{l.label}</Link>
                   </Box>
                 );
               })}
@@ -182,7 +186,7 @@ const LegalBar = ({ desktop, links = [], companyInfo = [], linkComponent }) => {
           </Box>
         )}
         {companyInfo.length > 0 && (
-          <Typography sx={{ fontSize: 12, lineHeight: "18px", letterSpacing: "0.2px", color: tokens.text.secondary }}>
+          <Typography sx={{ ...tx(12, 18), letterSpacing: "0.2px", color: tokens.text.secondary }}>
             {companyInfo.map((d, i) => (
               <React.Fragment key={i}>{i > 0 && " · "}<Box component="span" sx={{ whiteSpace: "nowrap" }}>{d}</Box></React.Fragment>
             ))}
@@ -203,7 +207,7 @@ const MinimalFooter = ({ desktop, links, companyInfo, showLegalLogos = true, lin
     sx={{
       width: "100%", boxSizing: "border-box", background: tokens.background.default, borderTop: `1px solid ${tokens.border.subtle}`,
       py: "24px", px: desktop ? "40px" : "16px",
-      display: "flex", flexDirection: desktop ? "row" : "column", alignItems: "center", gap: desktop ? "32px" : "16px", textAlign: desktop ? "left" : "center",
+      display: "flex", flexDirection: desktop ? "row" : "column", flexWrap: desktop ? "wrap" : "nowrap", alignItems: "center", gap: desktop ? "32px" : "16px", textAlign: desktop ? "left" : "center",
     }}
   >
     <LegalBar desktop={desktop} links={links} companyInfo={companyInfo} linkComponent={linkComponent} />
@@ -213,22 +217,23 @@ const MinimalFooter = ({ desktop, links, companyInfo, showLegalLogos = true, lin
 
 /**
  * AAFooter — sin props muestra el contenido del master. En un sitio real:
- * @param {"desktop"|"mobile"|"auto"} breakpoint  "auto" cambia en 900px
- * @param {{title: string, links: {label: string, href?: string, to?: string, onClick?: Function, external?: boolean}[]}[]} columns
+ * @prop {"desktop"|"mobile"|"auto"} breakpoint  "auto" cambia en 900px
+ * @prop {{title: string, links: {label: string, href?: string, to?: string, onClick?: Function, external?: boolean}[]}[]} columns
  *        reemplaza las columnas de texto (Alquiler Argentina / Secciones / Legales)
- * @param {{brand: "instagram"|"youtube"|"linkedin"|"whatsapp", href: string}[]|false} social
- * @param {{googlePlay?: string, appStore?: string}|false} stores  links de las tiendas
- * @param {string} socialTitle · downloadTitle · copyright  textos (ej. voseo del proyecto)
- * @param {boolean} showLegalLogos  Data Fiscal, CACE y PDP
- * @param {React.ElementType} linkComponent  para links internos con `to`
- * @param {"full"|"minimal"} variant  minimal: footer legal para conversión
- * @param {{label: string, href?: string, to?: string, onClick?: Function}[]} links  links de la franja legal (full y minimal)
- * @param {string[]} companyInfo  datos de la empresa (©, razón social, CUIT, domicilio), se unen con " · "
+ * @prop {{brand: "instagram"|"youtube"|"linkedin"|"whatsapp", href: string}[]|false} social
+ * @prop {{googlePlay?: string, appStore?: string}|false} stores  links de las tiendas
+ * @prop {string} socialTitle · downloadTitle · copyright  textos (ej. voseo del proyecto)
+ * @prop {boolean} showLegalLogos  Data Fiscal, CACE y PDP
+ * @prop {React.ElementType} linkComponent  para links internos con `to`
+ * @prop {"full"|"minimal"} variant  minimal: footer legal para conversión
+ * @prop {{label: string, href?: string, to?: string, onClick?: Function}[]} links  links de la franja legal (full y minimal)
+ * @prop {string[]} companyInfo  datos de la empresa (©, razón social, CUIT, domicilio), se unen con " · "
  */
 export const AAFooter = ({
   breakpoint = "desktop", variant = "full", columns, social, stores, socialTitle, downloadTitle, copyright,
   showLegalLogos = true, linkComponent, links, companyInfo,
 }) => {
+  const tx = useTextSize();
   const { t } = useLocale();
   const wide = useMediaQuery("(min-width:900px)");
   const desktop = breakpoint === "auto" ? wide : breakpoint === "desktop";
@@ -270,7 +275,7 @@ export const AAFooter = ({
         )}
         {storeLinks && (
           <Stack sx={{ gap: "12px" }}>
-            <Typography component="h2" sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 600, letterSpacing: "0.3px", color: tokens.text.primary }}>{downloadTitle ?? t(STR.download)}</Typography>
+            <Typography component="h2" sx={{ ...tx(12, 16), fontWeight: 600, letterSpacing: "0.3px", color: tokens.text.primary }}>{downloadTitle ?? t(STR.download)}</Typography>
             <Stack direction={desktop ? "column" : "row"} sx={{ gap: "12px", alignItems: "flex-start" }}>
               <AAStoreBadge brand="googlePlay" href={storeLinks.googlePlay} />
               <AAStoreBadge brand="appStore" href={storeLinks.appStore} />
@@ -286,7 +291,7 @@ export const AAFooter = ({
         </Stack>
       )}
       {/* Franja legal al pie (2026-10-27): reemplaza la línea de copyright. */}
-      <Box sx={{ borderTop: `1px solid ${tokens.border.subtle}`, pt: "20px", display: "flex", flexDirection: desktop ? "row" : "column", alignItems: "center", gap: desktop ? "32px" : "16px", textAlign: desktop ? "left" : "center" }}>
+      <Box sx={{ borderTop: `1px solid ${tokens.border.subtle}`, pt: "20px", display: "flex", flexDirection: desktop ? "row" : "column", flexWrap: desktop ? "wrap" : "nowrap", alignItems: "center", gap: desktop ? "32px" : "16px", textAlign: desktop ? "left" : "center" }}>
         <LegalBar desktop={desktop} links={legalLinks} companyInfo={info} linkComponent={linkComponent} />
       </Box>
     </Box>

@@ -1,17 +1,13 @@
 // Historias de Storybook. El componente vive en ./Pagination.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box, Stack, Typography, Button, Select, MenuItem } from "@mui/material";
-import usePagination from "@mui/material/usePagination";
-import { ChevronLeft, ChevronRight, MoreHoriz, ExpandMore } from "@mui/icons-material";
+import { Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  PageButton,
   AAPagination,
   AATablePagination,
   AAPaginationBar,

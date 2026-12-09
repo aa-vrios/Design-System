@@ -1,30 +1,26 @@
 // Historias de Storybook. El componente vive en ./Search.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box, Stack, Typography, Button } from "@mui/material";
-import { Search as SearchIcon } from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
-import { AATextField } from "../TextField/TextField";
+import { Box, Stack, Typography } from "@mui/material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   AASearchBar,
-  Cell,
-  AANewSearch,
+  AASearchForm,
 } from "./Search";
 
 export default {
   title: "Inputs/Search",
   tags: ["autodocs"],
-  excludeStories: ["AASearchBar", "AANewSearch"],
+  excludeStories: ["AASearchBar", "AASearchForm", "AANewSearch"],
   parameters: {
     docs: {
       description: {
-        component: `${figmaLinkMarkdown("888:7036")} · [New search en Figma →](https://www.figma.com/design/TWzG4DJssyGQBPeNoDak7J/AA---Design-System-V2-2026?node-id=888-7372&m=dev)
+        component: `${figmaLinkMarkdown("888:7036")} · [New Search en Figma →](https://www.figma.com/design/TWzG4DJssyGQBPeNoDak7J/AA---Design-System-V2-2026?node-id=888-7372&m=dev)
 
-**Search bar**: buscador de una línea. Con \`label\` funciona como el resumen colapsado de una búsqueda ya hecha (botón que reabre el formulario); sin \`label\` es un \`<input type="search">\` real. **New search**: formulario completo de búsqueda de alojamiento (\`role="search"\`), con validación de los campos obligatorios al enviar. Transición de fondo: 150 ms ease.`,
+**Search bar**: buscador de una línea. Con \`label\` funciona como el resumen colapsado de una búsqueda ya hecha (botón que reabre el formulario); sin \`label\` es un \`<input type="search">\` real. **New Search**: formulario completo de búsqueda de alojamiento (\`role="search"\`), con validación de los campos obligatorios al enviar. Transición de fondo: 150 ms ease.`,
       },
     },
   },
@@ -65,25 +61,25 @@ SearchBarPlayground.argTypes = {
 };
 SearchBarPlayground.args = { placeholder: "Buscar", label: "", subLabel: "", disabled: false };
 
-export const NewSearchMobile = () => <AANewSearch breakpoint="mobile" />;
-NewSearchMobile.storyName = "New search — Mobile";
+export const NewSearchMobile = () => <AASearchForm breakpoint="mobile" />;
+NewSearchMobile.storyName = "New Search — Mobile";
 
 export const NewSearchDesktop = () => (
   <Box sx={{ maxWidth: 1176 }}>
-    <AANewSearch breakpoint="desktop" />
+    <AASearchForm breakpoint="desktop" />
   </Box>
 );
-NewSearchDesktop.storyName = "New search — Desktop";
+NewSearchDesktop.storyName = "New Search — Desktop";
 
 export const NewSearchFilled = () => (
   <Stack spacing={3}>
-    <AANewSearch breakpoint="mobile" defaultValues={{ destination: "San Carlos de Bariloche", guests: "2 personas" }} />
+    <AASearchForm breakpoint="mobile" defaultValues={{ destination: "San Carlos de Bariloche", guests: "2 personas" }} />
     <Box sx={{ maxWidth: 1176 }}>
-      <AANewSearch breakpoint="desktop" defaultValues={{ destination: "San Carlos de Bariloche", guests: "2 personas" }} />
+      <AASearchForm breakpoint="desktop" defaultValues={{ destination: "San Carlos de Bariloche", guests: "2 personas" }} />
     </Box>
   </Stack>
 );
-NewSearchFilled.storyName = "New search — Filled (Mobile / Desktop)";
+NewSearchFilled.storyName = "New Search — Filled (Mobile / Desktop)";
 
 // Flujo completo: el formulario colapsa en el Search bar (estado Active)
 // al buscar, y el Search bar lo vuelve a abrir.
@@ -104,6 +100,6 @@ export const SearchFlow = () => {
       </Stack>
     );
   }
-  return <AANewSearch breakpoint="mobile" onSearch={setResult} />;
+  return <AASearchForm breakpoint="mobile" onSearch={setResult} />;
 };
-SearchFlow.storyName = "Flujo: New search → Search bar";
+SearchFlow.storyName = "Flujo: New Search → Search Bar";

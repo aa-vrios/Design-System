@@ -1,10 +1,11 @@
 import React from "react";
 import { useState } from "react";
 import { Stack, Typography, Box, IconButton } from "@mui/material";
-import { Close, InfoOutlined, ErrorOutlineOutlined, WarningAmberOutlined, Check, Search, Person } from "@mui/icons-material";
+import { Close, InfoOutlined, ErrorOutlineOutlined, WarningAmberOutlined, Check } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
+import { NotchedOutline, parseBorder } from "../../lib/NotchedOutline";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable, useFieldHeight } from "../../lib/Density";
 
 export const STR = {
   writeMe: { es: "Escríbeme (hover/focus reales)", en: "Type here (real hover/focus)" },
@@ -36,7 +37,7 @@ export const STR = {
 // patrón de label flotante en foco ya validado en Autocomplete.
 //   Primary:   caja completa 4 bordes, radius 4 (radius.xs). Fill SIEMPRE
 //               transparente salvo Hover(brand.soft)/Active(brand.light).
-//               Borde brand.border 1px (2px en Active), error.border en
+//               Borde brand.border 1px (2px en Active), button-outline-error-border en
 //               error, border.default en disabled.
 //   Secondary: SOLO borde inferior (radius solo arriba). Fill SIEMPRE
 //               background.default salvo Hover/Active/Disabled. A diferencia
@@ -56,9 +57,9 @@ export const VARIANT = (t, r = t.radius.xs) => ({
     base:   { borderRadius: `${r}px`, background: "transparent", border: `1px solid ${t.brand.outline}`, padding: "0 11px" }, // alto fijo: el texto se centra con flex (con 16 de padding, Small medía 34 en vez de 32)
     hover:  { background: t.brand.soft },
     active: { background: t.brand.light, border: `2px solid ${t.brand.outline}`, padding: "0 10px" },
-    error:  { border: `1px solid ${t.error.border}` },
-    errorHover: { background: t.error.soft, border: `2px solid ${t.error.border}`, padding: "0 10px" },
-    errorActive: { background: t.error.soft, border: `2px solid ${t.error.border}`, padding: "0 10px" },
+    error:  { border: `1px solid ${t.v["button-outline-error-border"]}` },
+    errorHover: { background: t.error.soft, border: `2px solid ${t.v["button-outline-error-border"]}`, padding: "0 10px" },
+    errorActive: { background: t.error.soft, border: `2px solid ${t.v["button-outline-error-border"]}`, padding: "0 10px" },
     disabled: { background: "transparent", border: `1px solid ${t.action.disabledBorder}` },
   },
   secondary: {
@@ -70,9 +71,9 @@ export const VARIANT = (t, r = t.radius.xs) => ({
     base:   { borderRadius: `${r}px ${r}px 0 0`, background: t.background.default, borderBottom: `1px solid ${t.brand.outline}`, padding: "12px" },
     hover:  { background: t.brand.soft },
     active: { background: t.brand.light, borderBottom: `2px solid ${t.brand.outline}` },
-    error:  { borderBottom: `1px solid ${t.error.border}` },
-    errorHover: { background: t.error.soft, borderBottom: `2px solid ${t.error.border}` },
-    errorActive: { background: t.error.soft, borderBottom: `2px solid ${t.error.border}` },
+    error:  { borderBottom: `1px solid ${t.v["button-outline-error-border"]}` },
+    errorHover: { background: t.error.soft, borderBottom: `2px solid ${t.v["button-outline-error-border"]}` },
+    errorActive: { background: t.error.soft, borderBottom: `2px solid ${t.v["button-outline-error-border"]}` },
     disabled: { background: t.action.disabledBg, borderBottom: `1px solid ${t.text.disabled}` },
   },
   tertiary: {
@@ -88,15 +89,15 @@ export const VARIANT = (t, r = t.radius.xs) => ({
     // Secondary — antes no tenía fill en ningún estado.
     hover:  { background: t.brand.soft },
     active: { background: t.brand.light, borderBottom: `2px solid ${t.brand.outline}` },
-    error:  { borderBottom: `1px solid ${t.error.border}` },
-    errorHover: { background: t.error.soft, borderBottom: `2px solid ${t.error.border}` },
-    errorActive: { background: t.error.soft, borderBottom: `2px solid ${t.error.border}` },
+    error:  { borderBottom: `1px solid ${t.v["button-outline-error-border"]}` },
+    errorHover: { background: t.error.soft, borderBottom: `2px solid ${t.v["button-outline-error-border"]}` },
+    errorActive: { background: t.error.soft, borderBottom: `2px solid ${t.v["button-outline-error-border"]}` },
     disabled: { borderBottom: `1px solid ${t.text.disabled}` },
   },
   // Ghost — 4ª variante (nueva en el master 171:76): sin borde en ningún
   // estado (el trazo inferior existe en la capa pero sin pintura), solo
   // cambia el fondo: Hover = button-outline-hover, Active =
-  // button-outline-active. Es la que usa "New search" dentro de sus celdas.
+  // button-outline-active. Es la que usa "New Search" dentro de sus celdas.
   ghost: {
     base:   { borderRadius: `${r}px`, background: "transparent", border: "1px solid transparent", padding: "6px 11px" },
     hover:  { background: t.brand.soft },
@@ -129,13 +130,14 @@ export const SIZES = {
   // gap ícono↔texto = 4 en los cuatro tamaños (master 171:76, 2026-10-18;
   // antes 6/8/8/8). Las variables text-field-* (alto 40/48/66, ícono
   // 16/18/20) están desactualizadas: manda el master.
-  // mlHeight: alto mínimo de la variante Multiline (master 2026-10-26).
+  // mlHeight: alto inicial de la variante Multiline (master 171:76,
+  // Multiline=Yes, State=Default, medido 2026-11-07: 60 / 64 / 72 / 72).
   // radius por tamaño (2026-10-26): radius-xs / sm / md / lg, igual en
   // Autocomplete y Quantity Stepper; las esquinas que en Figma son 0 siguen en 0.
-  small:      { height: 32, mlHeight: 60, icon: 16, gap: 4, fs: 10, lh: 18, radius: 4 },
+  small:      { height: 32, mlHeight: 60, icon: 16, gap: 4, fs: 12, lh: 18, radius: 4 }, // 2.0.0: texto 10 → 12
   medium:     { height: 40, mlHeight: 64, icon: 20, gap: 4, fs: 12, lh: 20, radius: 6 },
-  large:      { height: 52, mlHeight: 96, icon: 24, gap: 4, fs: 16, lh: 24, radius: 8 },
-  extraLarge: { height: 60, mlHeight: 96, icon: 32, gap: 4, fs: 16, lh: 24, radius: 12 }, // ícono 32 como el master
+  large:      { height: 52, mlHeight: 72, icon: 24, gap: 4, fs: 16, lh: 24, radius: 8 },
+  extraLarge: { height: 60, mlHeight: 72, icon: 32, gap: 4, fs: 16, lh: 24, radius: 12 }, // ícono 32 como el master
 };
 
 // Posición del label flotante por variante. Las coordenadas de "Input
@@ -166,7 +168,7 @@ export const LABEL_POS = {
   secondary: { top: -22, left: 12, patch: false, reserve: 20 },
   tertiary:  { top: -30, left: 0,  patch: false, reserve: 28 },
   // Ghost no reserva espacio propio: el contenedor que lo usa (las celdas
-  // de New search) ya suma 16px de padding-top en estado Filled, que es
+  // de New Search) ya suma 16px de padding-top en estado Filled, que es
   // exactamente donde vive el label en el master.
   ghost:     { top: -16, left: 12, patch: false, reserve: 0 },
 };
@@ -182,16 +184,17 @@ const helperColors = (tone) => {
   if (tone === "disabled") return { icon: V["icon-disabled"], text: V["text-disabled"] };
   return { icon: tokens.chips[tone].text, text: tokens.chips[tone].text };
 };
-// size (master 2026-10-27): medium 12/16, small 10/14 (Text Field Small);
-// ícono de 12 en los dos.
+// 12/16 en los dos tamaños (piso de 12px; antes small era 10/14); ícono de 12.
+// `size` se conserva por compatibilidad.
 const HelperContent = ({ tone, text, size = "medium" }) => {
   const HelperIcon = HELPER_ICONS[tone];
   const c = helperColors(tone);
-  const small = size === "small";
+  // comfortable (1.28.5): 14/20 con ícono de 16.
+  const comfortable = useComfortable();
   return (
     <>
-      {HelperIcon && <HelperIcon aria-hidden sx={{ fontSize: 12, color: c.icon, flexShrink: 0 }} />}
-      <Typography sx={{ fontSize: small ? 10 : 12, lineHeight: small ? "14px" : "16px", fontWeight: 600, color: c.text }}>{text}</Typography>
+      {HelperIcon && <HelperIcon aria-hidden sx={{ fontSize: comfortable ? 16 : 12, color: c.icon, flexShrink: 0 }} />}
+      <Typography sx={{ fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 600, color: c.text }}>{text}</Typography>
     </>
   );
 };
@@ -226,13 +229,15 @@ export const AATextField = ({
   // multiline: <textarea> (descripciones); `rows` es el alto inicial en
   // líneas y crece con el contenido hasta `maxRows`.
   multiline = false,
-  rows = 3,
+  // Sin `rows`, el alto inicial es el del master por tamaño (1.28.0; antes
+  // 3 líneas, que en Medium daba 86 en vez de 64).
+  rows,
   maxRows,
   // prefix: texto fijo antes del valor (ej. "alquilerargentina.com/").
   prefix,
   sx,
   // Modo controlado opcional: si se pasa `value`, el padre es dueño del
-  // texto (ej. el formulario de New search). Sin `value`, sigue siendo
+  // texto (ej. el formulario de New Search). Sin `value`, sigue siendo
   // no controlado como antes.
   value: controlledValue,
   onValueChange,
@@ -250,9 +255,17 @@ export const AATextField = ({
   const setValue = (v) => { if (controlledValue === undefined) setInnerValue(v); onValueChange?.(v); };
   const [focused, setFocused] = useState(false);
   const [hover, setHover] = useState(false);
-  const sz = SIZES[size] || SIZES.medium;
+  // comfortable (1.28.5): 56 de alto en desktop / 48 en mobile, valor en
+  // 16/24 y label flotante en 14/20 (sube 3 para seguir centrado en el borde).
+  const comfortable = useComfortable();
+  const sz0 = SIZES[size] || SIZES.medium;
+  const fieldH = useFieldHeight(sz0.height);
+  const sz = comfortable ? { ...sz0, height: fieldH, fs: Math.max(sz0.fs, 16), lh: Math.max(sz0.lh, 24), icon: Math.max(sz0.icon, 20) } : sz0;
   const v = VARIANT(t, sz.radius)[variant];
-  const pos = LABEL_POS[variant];
+  const pos0 = LABEL_POS[variant];
+  const pos = comfortable
+    ? { ...pos0, top: pos0.top - 3, reserve: pos0.reserve ? pos0.reserve + 6 : 0 }
+    : { ...pos0, top: pos0.top - 1, reserve: pos0.reserve ? pos0.reserve + 2 : 0 }; // label 12/16 (antes 10/14)
   const style = {
     ...v.base,
     ...(multiline ? { minHeight: sz.mlHeight, height: "auto", alignItems: "flex-start", paddingTop: "12px", paddingBottom: "12px" } : { height: sz.height }),
@@ -280,6 +293,10 @@ export const AATextField = ({
   const inputId = inputProps.id ?? reactId;
   const iconColor = disabled ? t.text.disabled : error ? t.error.main : t.brand.border;
   const showClear = clearable && value && !disabled;
+  // Label flotante sobre el borde (Primary): borde con corte real en vez de
+  // un parche de fondo (ver NotchedOutline).
+  const notch = label && !topLabel && pos.patch ? parseBorder(style.border) : null;
+  const boxStyle = notch ? { ...style, border: `${notch.width}px solid transparent`, backgroundClip: "padding-box" } : style;
   return (
     <Box sx={{ width, ...sx }}>
       {/* Spacer real (no margin/padding): el selector de spacing de MUI
@@ -305,7 +322,6 @@ export const AATextField = ({
             top: pos.top,
             left: pos.left,
             px: pos.patch ? 0.5 : 0,
-            background: pos.patch ? t.background.surface : "transparent",
             zIndex: 1,
             lineHeight: 0,
             opacity: showLabel ? 1 : 0,
@@ -314,9 +330,9 @@ export const AATextField = ({
             pointerEvents: "none",
           }}
         >
-          {/* "Input Label" (170:297): 10/14 Regular; Bold en estado Active
+          {/* "Input Label" (170:297): 12/16 Regular (piso de 12px); Bold en estado Active
               (con foco). Error = chip-error-text, Disabled = text-disabled. */}
-          <Typography sx={{ fontSize: 10, lineHeight: "14px", fontWeight: focused && !disabled ? 700 : 400, color: disabled ? t.text.disabled : error ? t.chips.error.text : t.text.primary }}>
+          <Typography sx={{ fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: focused && !disabled ? 700 : 400, color: disabled ? t.text.disabled : error ? t.chips.error.text : t.text.primary }}>
             {label}
             {required && <Box component="span" sx={{ color: disabled ? t.text.disabled : t.chips.error.text }}> *</Box>}
           </Typography>
@@ -332,9 +348,16 @@ export const AATextField = ({
           gap: `${sz.gap}px`,
           boxSizing: "border-box",
           cursor: disabled ? "not-allowed" : "text",
-          ...style,
+          ...boxStyle,
         }}
       >
+        {notch && (
+          <NotchedOutline
+            width={notch.width} color={notch.color} radius={style.borderRadius} left={pos.left}
+            show={showLabel} fontWeight={focused && !disabled ? 700 : 400} fontSize={comfortable ? 14 : 12}
+            label={<>{label}{required && " *"}</>}
+          />
+        )}
         {LeadingIcon && <LeadingIcon sx={{ fontSize: sz.icon, color: iconColor, flexShrink: 0 }} />}
         {prefix && (
           <Typography component="span" aria-hidden sx={{ flexShrink: 0, mr: `${-sz.gap}px`, fontSize: sz.fs, lineHeight: `${sz.lh}px`, color: disabled ? t.text.disabled : t.text.secondary, whiteSpace: "nowrap" }}>
@@ -344,7 +367,7 @@ export const AATextField = ({
         <Box sx={{ position: "relative", flex: 1, minWidth: 0 }}>
           <Box
             component={multiline ? "textarea" : "input"}
-            rows={multiline ? rows : undefined}
+            rows={multiline ? rows ?? 1 : undefined}
             onInput={multiline ? (e) => {
               // Autoalto: crece con el contenido hasta maxRows.
               const el = e.currentTarget; el.style.height = "auto";
@@ -375,7 +398,7 @@ export const AATextField = ({
               lineHeight: `${sz.lh}px`,
               color: disabled ? t.text.disabled : t.text.primary,
               cursor: disabled ? "not-allowed" : "text",
-              ...(multiline && { resize: "none", whiteSpace: "pre-wrap", overflowWrap: "anywhere", minHeight: `${rows * sz.lh}px` }),
+              ...(multiline && { resize: "none", whiteSpace: "pre-wrap", overflowWrap: "anywhere", minHeight: rows ? `${rows * sz.lh}px` : `${sz.mlHeight - 26}px` }),
             }}
             {...inputProps}
           />
@@ -385,11 +408,12 @@ export const AATextField = ({
                 position: "absolute", inset: 0, display: "flex", alignItems: multiline ? "flex-start" : "center",
                 pointerEvents: "none", fontSize: sz.fs, lineHeight: `${sz.lh}px`, fontFamily: "'Plus Jakarta Sans', sans-serif",
                 // Placeholder del master Text Field (171:76, 2026-10-18):
-                // text-tertiary; error = chip-error-text, disabled =
+                // text-tertiary (también con error desde 1.28.5: en
+                // chip-error-text parecía un valor cargado), disabled =
                 // text-disabled. El asterisco va en 16/24 chip-error-text.
                 // Sobre el fondo tintado de Hover/Active pasa a text-secondary
                 // (text-tertiary no llegaba a 4,5:1, revisión 2026-10-21).
-                color: disabled ? t.text.disabled : error ? t.chips.error.text : (hover || focused) ? t.text.secondary : t.text.tertiary, overflow: "hidden", whiteSpace: multiline ? "normal" : "nowrap",
+                color: disabled ? t.text.disabled : (hover || focused) ? t.text.secondary : t.text.tertiary, overflow: "hidden", whiteSpace: multiline ? "normal" : "nowrap",
               }}
             >
               {overlayText}

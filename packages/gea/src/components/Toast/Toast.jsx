@@ -4,8 +4,8 @@ import { WarningAmber, ErrorOutlineOutlined, Check, InfoOutlined, HelpOutlineOut
 import { useState, useEffect, useRef } from "react";
 import { varTokens as tokens } from "../../theme";
 import { Isotype } from "../Logo/Logo";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable } from "../../lib/Density";
 
 export const STR = {
   newMessageTitle: { es: "Nuevo mensaje", en: "New message" },
@@ -155,7 +155,9 @@ export const SIZES = {
 
 // Reglas de cierre (2026-10-27, práctica general del DS):
 //   · Feedback sin acción ("Guardado"): se cierra solo a los 5 s.
-//   · Con "Deshacer" (actionLabel): 5 s, con pausa por foco o puntero.
+//   · Con "Deshacer" (actionLabel): 5 s por defecto, con pausa por foco o
+//     puntero. autoDismissMs lo cambia y null lo deja hasta que se cierra
+//     (con X): para personas mayores, null o 15000+ (WCAG 2.2.1).
 //   · Con CTA (primaryCtaLabel / secondaryCtaLabel / ctaLabel) o aviso
 //     contextual: sin cierre automático y siempre con X. Si un proyecto
 //     necesita timer, autoDismissMs de 30000 o más (menos se ignora), con la
@@ -223,7 +225,10 @@ export const AAToast = ({
 }) => {
   const { t: tr } = useLocale();
   const t = TONES[tone];
-  const s = SIZES[size];
+  // comfortable (1.28.7): título 14/20 SemiBold y cuerpo 14/20.
+  const comfortable = useComfortable();
+  const s0 = SIZES[size] ?? SIZES.medium;
+  const s = comfortable ? { ...s0, titleFs: 14, titleLh: 20, bodyFs: 14, bodyLh: 20 } : s0;
   const hasBody = Boolean(children);
   const ctaText = ctaLabel ?? actionLabel;
   const onCtaFn = onCta ?? onAction;

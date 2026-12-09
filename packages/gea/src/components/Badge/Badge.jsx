@@ -1,10 +1,8 @@
 import React from "react";
-import { Box, Stack, Typography } from "@mui/material";
-import { Star } from "@mui/icons-material";
+import { Box } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 import { chipColors } from "../Chip/Chip";
+import { useComfortable } from "../../lib/Density";
 
 export const STR = {
   sizes: { es: "Tamaños", en: "Sizes" },
@@ -49,10 +47,12 @@ export const DISABLED_TONE = {
 //   Medium: alto 20, padding 8 + label 2 = 10 por lado, texto 10/14 SemiBold
 //   Large:  alto 24, padding 8 + label 2 = 10 por lado, texto 12/16 SemiBold
 //   Ghost:  sin padding de caja, alto 12/14/16 (= line-height).
+// 2.0.0 (piso de accesibilidad de 12px): Small 20 / 12-16, Medium 24 /
+// 12-16, Large 28 / 14-20 (antes 16 / 8-12, 20 / 10-14 y 24 / 12-16).
 export const SIZES = {
-  small:  { h: 16, ghostH: 12, fs: 8,  lh: 12, px: 6,  icon: 12 },
-  medium: { h: 20, ghostH: 14, fs: 10, lh: 14, px: 10, icon: 16 },
-  large:  { h: 24, ghostH: 16, fs: 12, lh: 16, px: 10, icon: 20 },
+  small:  { h: 20, ghostH: 16, fs: 12, lh: 16, px: 6,  icon: 12 },
+  medium: { h: 24, ghostH: 16, fs: 12, lh: 16, px: 10, icon: 16 },
+  large:  { h: 28, ghostH: 20, fs: 14, lh: 20, px: 10, icon: 20 },
 };
 // Variante del Badge → variante de Chip con las mismas variables.
 const CHIP_VARIANT = { solid: "solid", primary: "filled", secondary: "outlineSoft", tertiary: "outline", ghost: "ghost" };
@@ -64,7 +64,9 @@ export const AABadge = ({
   dot = false, icon: Icon, children = "Badge", sx, ...rest
 }) => {
   if (tone === "disabled") { disabled = true; tone = "primary"; }
-  const s = SIZES[size];
+  const comfortable = useComfortable();
+  // comfortable (1.28.5): texto mínimo 14/20; el alto crece para que entre.
+  const s = comfortable ? { ...SIZES[size], fs: Math.max(SIZES[size].fs, 14), lh: Math.max(SIZES[size].lh, 20), h: Math.max(SIZES[size].h, 24), ghostH: Math.max(SIZES[size].ghostH ?? 0, 20), icon: Math.max(SIZES[size].icon ?? 0, 16) } : SIZES[size];
   const isGhost = variant === "ghost";
   let c, styles;
   if (disabled) {

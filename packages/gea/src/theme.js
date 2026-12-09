@@ -107,7 +107,7 @@ const tokens = {
       // reconciliación (no correspondía a ninguna categoría real del
       // archivo de tipografía). XL comparte el fontSize de L (16) — Figma
       // no define un paso de tipografía propio para Extra Large.
-      font: { S: 10, M: 12, L: 16, XL: 16 }, icon: { S: 16, M: 20, L: 24, XL: 28 },
+      font: { S: 12, M: 12, L: 16, XL: 16 }, icon: { S: 16, M: 20, L: 24, XL: 28 }, // 2.0.0: S 10 → 12 (piso de accesibilidad)
     },
     chip:    {
       height: { S: 28, M: 32, L: 36 }, font: { S: 12, M: 13, L: 14 },
@@ -117,10 +117,9 @@ const tokens = {
     badge:   {
       // Variables Badge/* de Figma (2026-10-20). El master ata el alto a
       // badge-height-* (16/20/24), que manda sobre padY.
-      height: { S: 16, M: 20, L: 24 }, font: { S: 8, M: 10, L: 12 },
+      height: { S: 20, M: 24, L: 28 }, font: { S: 12, M: 12, L: 14 }, // 2.0.0: piso de 12px
       padX: { S: 4, M: 8, L: 8 }, padY: { S: 4, M: 6, L: 8 }, radius: { S: 4, M: 4, L: 4 },
     },
-    tab:     { height: { S: 36, M: 40, L: 48 }, font: { S: 12, M: 13, L: 14 } },
     avatar:  {
       S: 32, M: 40, L: 48,
       // avatar-icon-* de Figma (2026-10-20). Las variables avatar-font-size-*
@@ -162,7 +161,6 @@ const tokens = {
 };
 
 const makeTheme = (t, mode) => createTheme({
-  // eslint-disable-next-line no-unused-vars
   palette: {
     mode,
     primary: { main: t.brand.main, light: t.brand.light, dark: t.brand.active, contrastText: t.v["text-inverse"] },
@@ -196,7 +194,7 @@ const makeTheme = (t, mode) => createTheme({
     body1: { fontSize: 14, lineHeight: "20px", fontWeight: 400, letterSpacing: 0.1 },   // Body M
     body2: { fontSize: 12, lineHeight: "18px", fontWeight: 400, letterSpacing: 0.2 },   // Body S
     caption: { fontSize: 12, lineHeight: "16px", fontWeight: 400, letterSpacing: 0.3 }, // Caption M
-    overline: { fontSize: 11, lineHeight: "16px", fontWeight: 600, letterSpacing: 0.1, textTransform: "uppercase" }, // Overline M
+    overline: { fontSize: 12, lineHeight: "16px", fontWeight: 600, letterSpacing: 0.1, textTransform: "uppercase" }, // Overline M
   },
   shape: { borderRadius: t.radius.xs },
   components: {
@@ -261,7 +259,6 @@ const makeTheme = (t, mode) => createTheme({
         // "Descartar"). Variables Button/Feedback/*/Neutral del Figma.
         { color: "neutral",   s: t.text,    c: t.chips.neutral },
       ];
-      const disabledSx = { background: "transparent", color: t.action.disabledText };
 
       const BTN_PAD = { S: 8, M: 12, L: 16, XL: 16 };
       const btnSize = (k) => ({
@@ -285,6 +282,10 @@ const makeTheme = (t, mode) => createTheme({
           fontWeight: 700,
           transition: "background 0.18s ease, border-color 0.18s ease, color 0.18s ease",
           "&.Mui-disabled": { background: t.action.disabledBg, color: t.action.disabledText },
+          // Focus (master 13:240, State=Focus): mismo fondo que Default y un
+          // Focus Ring de 2px action-primary a 2px del botón (radio del botón
+          // + 4). En Inverse Color el anillo es inverse-text (ver variants).
+          "&.Mui-focusVisible": { outline: `2px solid ${t.v["action-primary"]}`, outlineOffset: "2px" },
         },
         // Alturas y paddings exactos: 32/40/48 · 8/12/16 · 13/14/16. El
         // padding vertical del archivo de Semantic Tokens (button-padding-
@@ -380,7 +381,7 @@ const makeTheme = (t, mode) => createTheme({
       // por defecto de MUI (ej. hover de Primary = palette.dark #487F84 en
       // vez de button-primary-hover #54979D). Todo va por `variants`.
       const variants = [];
-      for (const { color, s, c } of TONES) {
+      for (const { color } of TONES) {
         // Primary — fill sólido, main→hover→active
         // Primary: button-primary(-tono)-bg/hover/active, texto text-inverse
         // (negro en dark). Disabled: action-disabled-bg + text-disabled.
@@ -419,6 +420,7 @@ const makeTheme = (t, mode) => createTheme({
         "&:hover": { background: V["inverse-bg-hover"], color: V["inverse-brand-text"] },
         "&:active": { background: V["inverse-bg-active"], color: V["inverse-brand-text"] },
         "&.Mui-disabled": { color: V["text-disabled"], borderColor: V["border-default"] },
+        "&.Mui-focusVisible": { outlineColor: V["inverse-text"] },
       };
       // Tertiary inverse: texto text-inverse; Hover blanco 10 %
       // (bg-transparent-clear-primary), Active blanco 90 %
@@ -448,7 +450,8 @@ const makeTheme = (t, mode) => createTheme({
       });
       variants.push({ props: { variant: "link", size: "extraLarge" }, style: linkSize("XL") });
 
-      return { defaultProps: { disableElevation: true }, styleOverrides, variants };
+      // disableFocusRipple: el foco es el Focus Ring del master, sin la onda de MUI.
+      return { defaultProps: { disableElevation: true, disableFocusRipple: true }, styleOverrides, variants };
     })(),
     MuiChip: {
       styleOverrides: {
@@ -469,7 +472,7 @@ const makeTheme = (t, mode) => createTheme({
           "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: t.text.secondary },
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: t.brand.main, borderWidth: 1 },
           "&.Mui-focused": { boxShadow: `0 0 0 3px ${t.brand.soft}` },
-          "&.Mui-error .MuiOutlinedInput-notchedOutline": { borderColor: t.error.border },
+          "&.Mui-error .MuiOutlinedInput-notchedOutline": { borderColor: t.v["button-outline-error-border"] },
         },
       },
     },
@@ -494,6 +497,9 @@ const makeTheme = (t, mode) => createTheme({
           // Hover: círculo bg-transparent-dark-primary (Base Component _
           // Circle 224:4689, State=Hover), encendido o apagado.
           "&:hover, &.Mui-checked:hover": { backgroundColor: t.v["bg-transparent-dark-primary"] },
+          // Focus (Base Component _ Circle, State=Focus): el mismo círculo
+          // del hover + Focus Ring de 2px action-primary pegado por fuera.
+          "&.Mui-focusVisible": { backgroundColor: t.v["bg-transparent-dark-primary"], outline: `2px solid ${t.v["action-primary"]}`, outlineOffset: 0 },
         },
         track: { backgroundColor: t.action.disabledBg, opacity: 1 },
         // Sombra del knob del master (Base Component _ Circle): 0 1 1 al 25%,
@@ -547,7 +553,7 @@ const makeTheme = (t, mode) => createTheme({
     // icon-disabled. El eje del set ahora se llama "Is Disabled" (antes "Is Enabled") y ya no
     // está invertido como en la versión anterior del archivo.
     MuiCheckbox: {
-      // Tamaños del master (Base Check Box and Radio Button 140:1753,
+      // Tamaños del master (Base Component _ Checkbox & Radio Button 140:1753,
       // 2026-10-17): Medium = ícono 20 (default), Large = 24. MUI usa 24
       // para "medium", así que se reasigna.
       variants: [
@@ -557,11 +563,18 @@ const makeTheme = (t, mode) => createTheme({
       ],
       styleOverrides: {
         root: {
+          // Área táctil 40 × 40 como el master (ícono 20 + 10 por lado; MUI trae 9 → 38).
+          padding: 10,
           color: t.v["icon-action-primary"],
           "&:hover": { backgroundColor: t.v["button-outline-active"] }, // master 120:186: hover button-outline-active
           "&.Mui-checked": { color: t.v["icon-action-primary"] },
           "&.MuiCheckbox-indeterminate": { color: t.v["icon-action-primary"] },
+          // Error=Yes del master 120:186 (color="error"): ícono icon-error.
+          "&.MuiCheckbox-colorError, &.MuiCheckbox-colorError.Mui-checked": { color: t.v["icon-error"] },
           "&.Mui-disabled": { color: t.action.disabledText },
+          // Focus (master 120:186): anillo redondo de 2px action-primary por
+          // dentro del área táctil.
+          "&.Mui-focusVisible": { outline: `2px solid ${t.v["action-primary"]}`, outlineOffset: "-2px" },
         },
       },
     },
@@ -574,15 +587,19 @@ const makeTheme = (t, mode) => createTheme({
       ],
       styleOverrides: {
         root: {
+          // Área táctil 40 × 40 como el master (ícono 20 + 10 por lado; MUI trae 9 → 38).
+          padding: 10,
           color: t.v["icon-action-primary"],
           "&:hover": { backgroundColor: t.v["button-outline-active"] }, // master 120:186: hover button-outline-active
           "&.Mui-checked": { color: t.v["icon-action-primary"] },
+          "&.MuiRadio-colorError, &.MuiRadio-colorError.Mui-checked": { color: t.v["icon-error"] },
           "&.Mui-disabled": { color: t.action.disabledText },
+          "&.Mui-focusVisible": { outline: `2px solid ${t.v["action-primary"]}`, outlineOffset: "-2px" },
         },
       },
     },
     MuiBadge: {
-      styleOverrides: { badge: { fontWeight: 600, fontSize: 10, borderRadius: 4 } },
+      styleOverrides: { badge: { fontWeight: 600, fontSize: 12, borderRadius: 4 } },
     },
     MuiAvatar: {
       styleOverrides: {
@@ -608,22 +625,38 @@ const makeTheme = (t, mode) => createTheme({
     },
     MuiTooltip: {
       styleOverrides: {
-        // Tooltip/Default (nodo 498:2844) está atado a Background/
-        // Transparent/bg-transparent-dark-tertiary (#141414 al 90%, fijo en
-        // los DOS modos) — no a text.primary, que en dark mode es blanco y
-        // dejaría el tooltip con fondo claro en vez de oscuro. Verificado
-        // vía API leyendo el binding real del Vector.
+        // Tooltip (set 1589:10228: Placement × Has Arrow).
         // Master: texto 10/16 Regular, padding 6/8, radius 4, alto 28
-        // (revisado 2026-10-18).
-        // Borde 1px border-focus (#595959 / dark #737373), como el master.
-        tooltip: { backgroundColor: "rgba(20, 20, 20, 0.9)", color: "#ffffff", fontSize: 10, lineHeight: "16px", fontWeight: 400, borderRadius: t.radius.xs, padding: "5px 7px", border: `1px solid ${t.border.focus}` }, // 6/8 del master con borde interior
-        arrow: { color: "rgba(20, 20, 20, 0.9)" },
+        // (revisado 2026-10-18), borde 1px.
+        // 1.28.0: variables propias Tooltip/tooltip-bg, -text y -border. En
+        // claro: oscuro al 90 % con texto blanco y borde border-focus; en
+        // oscuro se invierte (neutral-100 con texto neutral-900 y borde
+        // neutral-300), para que se despegue del fondo oscuro.
+        tooltip: { backgroundColor: t.v["tooltip-bg"], color: t.v["tooltip-text"], fontSize: 12, lineHeight: "16px", fontWeight: 400, borderRadius: t.radius.xs, padding: "5px 7px", border: `1px solid ${t.v["tooltip-border"]}` }, // 6/8 del master con borde interior
+        // Flecha (Has Arrow=Yes, revisado 2026-11-06): triángulo de 10 × 7
+        // (7 × 10 en Left/Right), mismo relleno que el tooltip y SIN borde,
+        // pegado por fuera del borde: el borde del tooltip sigue entero
+        // debajo de la flecha. MUI dibuja un cuadrado girado de 45° (5 de
+        // alto visible) que tapa 1px del borde; acá se recorta con
+        // clip-path y se corre 1px más afuera (margen −8 = 7 + borde).
+        arrow: { color: t.v["tooltip-bg"], "&::before": { transform: "none" } },
+        popper: {
+          '&[data-popper-placement*="top"] .MuiTooltip-arrow': { width: 10, height: 7, marginBottom: -8, "&::before": { clipPath: "polygon(0 0, 100% 0, 50% 100%)" } },
+          '&[data-popper-placement*="bottom"] .MuiTooltip-arrow': { width: 10, height: 7, marginTop: -8, "&::before": { clipPath: "polygon(50% 0, 100% 100%, 0 100%)" } },
+          '&[data-popper-placement*="left"] .MuiTooltip-arrow': { width: 7, height: 10, marginInlineEnd: -8, "&::before": { clipPath: "polygon(0 0, 100% 50%, 0 100%)" } },
+          '&[data-popper-placement*="right"] .MuiTooltip-arrow': { width: 7, height: 10, marginInlineStart: -8, "&::before": { clipPath: "polygon(100% 0, 100% 100%, 0 50%)" } },
+        },
       },
     },
     MuiPaper:     { styleOverrides: { root: { borderRadius: t.radius.md } } },
     // El Paper del Dialog recibe el foco al abrir: MUI 9 ya trae outline 0,
     // MUI 6/7 no y el navegador dibuja su anillo de foco alrededor del modal.
     MuiDialog:    { styleOverrides: { paper: { outline: 0 } } },
+    // 1.29.1: los desplegables (Menu y listas de Select de MUI) dejan 6px de
+    // aire en los cuatro lados y la opción resaltada queda con radio 6, como el
+    // Context Menu y el Autocomplete del DS.
+    MuiMenu:      { styleOverrides: { list: { padding: 6 } } },
+    MuiMenuItem:  { styleOverrides: { root: { borderRadius: 6 } } },
     // card-radius de las variables dice 12, pero todos los masters de Card
     // (Amount Summary, Questions, Reservations, Review) usan 8: manda el master.
     MuiCard:      { styleOverrides: { root: { borderRadius: t.radius.md, border: `1px solid ${t.border.subtle}` } } },

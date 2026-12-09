@@ -1,9 +1,11 @@
 import React from "react";
-import { Box, Button, CircularProgress } from "@mui/material";
+import { Box, Button, CircularProgress, Tooltip } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
 import { useLocale } from "../../i18n/LocaleContext";
 import { AAToast } from "../Toast/Toast";
 import { SHADOW } from "../Marketing/Marketing";
+import { AAIconButton } from "../IconButton/IconButton";
+import { AAStateIcon } from "../../lib/StateIcon";
 
 export const STR = {
   cancel: { es: "Cancelar", en: "Cancel" },
@@ -22,8 +24,18 @@ export const STR = {
 //   mobile.
 //   Aviso opcional (Has Notice): el Toast del DS en tono error o warning, a
 //   ancho completo, sin sombra ni cierre.
+// startActions (1.28.4, pedido de Gandalf): acciones extra a la izquierda,
+// después de Cancelar (ej. "¿Dudas?" con ícono, "Guardar y salir").
+// [{ key, label, icon, activeIcon, onClick, ariaLabel, disabled }]. Desktop:
+// Button Ghost Brand (con el ícono adelante). Mobile: las que tienen ícono
+// pasan a Icon Button Ghost Brand con tooltip (el label es el nombre) para
+// que entren; las que no, Button Ghost Medium.
 // position: "fixed" (default) lo pega al borde inferior de la ventana;
-// "static" lo deja en el flujo (Storybook, maquetas).
+// "static" lo deja en el flujo (Storybook, maquetas). "inline" (1.28.5): los
+// mismos botones al final del contenido, sin barra (sin fondo, sombra ni
+// padding), al ancho de su contenedor; para pantallas que no scrollean,
+// donde el pie fijo aleja la acción del contenido. Va como <div>, no como
+// <footer>, para no sumar un landmark dentro de la página.
 export const AAFormFooter = ({
   onCancel, onBack, onNext,
   cancelLabel, backLabel, nextLabel,
@@ -32,6 +44,7 @@ export const AAFormFooter = ({
   // Cancelar y Anterior). Figma: Has Next.
   hasNext = true,
   notice, // { tone: "error" | "warning", title, text }
+  startActions = [],
   breakpoint = "desktop",
   position = "fixed",
   sx,
@@ -40,10 +53,14 @@ export const AAFormFooter = ({
   const mobile = breakpoint === "mobile";
   const size = mobile ? "medium" : "large";
   const V = tokens.v;
+  const inline = position === "inline";
   return (
     <Box
-      component="footer"
-      sx={[{
+      component={inline ? "div" : "footer"}
+      data-position={position}
+      sx={[inline ? {
+        position: "static", width: "100%", display: "flex", flexDirection: "column", gap: "12px", boxSizing: "border-box",
+      } : {
         position, left: 0, right: 0, bottom: 0, zIndex: 1100,
         background: V["background-surface"], boxShadow: SHADOW.barBottom,
         p: mobile ? "16px" : "16px 24px", display: "flex", flexDirection: "column", gap: "12px", boxSizing: "border-box",
@@ -54,11 +71,26 @@ export const AAFormFooter = ({
           {notice.text}
         </AAToast>
       )}
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-        {onCancel ? (
-          <Button variant="outlined" color="neutral" size={size} onClick={onCancel}>{cancelLabel ?? t(STR.cancel)}</Button>
-        ) : <span />}
-        <Box sx={{ display: "flex", gap: "8px" }}>
+      {/* Si no entra todo en una fila (mobile con startActions), Anterior y
+          Siguiente bajan a una segunda línea alineada a la derecha. */}
+      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", "& .MuiButton-root": { whiteSpace: "nowrap" } }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          {onCancel && <Button variant="outlined" color="neutral" size={size} onClick={onCancel}>{cancelLabel ?? t(STR.cancel)}</Button>}
+          {startActions.map((a, i) => (mobile && a.icon ? (
+            <Tooltip key={a.key ?? a.label ?? i} title={a.label} disableInteractive>
+              <Box component="span" aria-label={null} aria-labelledby={null} sx={{ display: "inline-flex" }}>
+                <AAIconButton size={size} variant="ghost" tone="brand" icon={a.icon} activeIcon={a.activeIcon}
+                  aria-label={a.ariaLabel ?? a.label} onClick={a.onClick} disabled={a.disabled} />
+              </Box>
+            </Tooltip>
+          ) : (
+            <Button key={a.key ?? a.label ?? i} variant="text" color="primary" size={size} onClick={a.onClick} disabled={a.disabled}
+              aria-label={a.ariaLabel} startIcon={a.icon ? <AAStateIcon icon={a.icon} activeIcon={a.activeIcon} /> : undefined}>
+              {a.label}
+            </Button>
+          )))}
+        </Box>
+        <Box sx={{ display: "flex", gap: "8px", ml: "auto" }}>
           {onBack && <Button variant="secondary" color="primary" size={size} onClick={onBack} disabled={backDisabled}>{backLabel ?? t(STR.back)}</Button>}
           {hasNext && (
           <Button

@@ -7,7 +7,8 @@
   html, body { max-width: 100vw; }
   #storybook-root { max-width: 100%; }
   #storybook-root > * { max-width: 100%; }
-  #storybook-root img { max-width: 100%; height: auto; }
+  /* :where() deja la regla sin especificidad: no pisa el height: 100% de las fotos de los componentes (Photo Thumbnail, Listing Preview, Search Result Card). */
+  :where(#storybook-root) img { max-width: 100%; height: auto; }
   @media (max-width: 640px) {
     .sb-show-main.sb-main-padded { padding: 8px; }
     /* Las filas de componentes envuelven en vez de comprimir el contenido:

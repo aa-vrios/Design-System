@@ -1,25 +1,24 @@
 // Historias de Storybook. El componente vive en ./Autocomplete.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import MuiAutocomplete from "@mui/material/Autocomplete";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
 import { AAChip } from "../Chip/Chip";
 import {
-  ExpandMore, Close, InfoOutlined, ErrorOutlineOutlined, Check,
-  HomeOutlined, ApartmentOutlined, VillaOutlined, CottageOutlined, StorefrontOutlined,
+  HomeOutlined,
+  ApartmentOutlined,
+  VillaOutlined,
+  CottageOutlined,
+  StorefrontOutlined,
 } from "@mui/icons-material";
 import { useState } from "react";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
+import { AATextField } from "../TextField/TextField";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  AC_SIZES,
-  VARIANT_BOX,
-  OptionIndicator,
   AAAutocomplete,
   BARRIOS,
   TIPOS,
@@ -38,20 +37,20 @@ export const AllVariants = () => {
     <Stack spacing={5}>
       {["primary", "secondary", "tertiary", "ghost"].map((variant) => (
         <Box key={variant}>
-          <Typography sx={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
             {variant}
           </Typography>
           <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: "wrap", rowGap: 4 }}>
             <Stack spacing={0.5}>
-              <Typography sx={{ fontSize: 11, color: "text.disabled" }}>{t(STR.defaultHover)}</Typography>
+              <Typography sx={{ fontSize: 12, color: "text.disabled" }}>{t(STR.defaultHover)}</Typography>
               <AAAutocomplete variant={variant} label="Label" placeholder="Input" options={BARRIOS} />
             </Stack>
             <Stack spacing={0.5}>
-              <Typography sx={{ fontSize: 11, color: "text.disabled" }}>{t(STR.error)}</Typography>
+              <Typography sx={{ fontSize: 12, color: "text.disabled" }}>{t(STR.error)}</Typography>
               <AAAutocomplete variant={variant} label="Label" placeholder="Input" options={BARRIOS} error helperText={t(STR.fieldRequired)} />
             </Stack>
             <Stack spacing={0.5}>
-              <Typography sx={{ fontSize: 11, color: "text.disabled" }}>{t(STR.disabled)}</Typography>
+              <Typography sx={{ fontSize: 12, color: "text.disabled" }}>{t(STR.disabled)}</Typography>
               <AAAutocomplete variant={variant} label="Label" placeholder="Input" options={BARRIOS} disabled />
             </Stack>
           </Stack>
@@ -67,7 +66,7 @@ export const Sizes = () => (
   <Stack spacing={2}>
     {["small", "medium", "large", "extraLarge"].map((size) => (
       <Stack key={size} direction="row" spacing={2} sx={{ alignItems: "center" }}>
-        <Typography sx={{ fontSize: 11, color: "text.secondary", width: 80 }}>{size}</Typography>
+        <Typography sx={{ fontSize: 12, color: "text.secondary", width: 80 }}>{size}</Typography>
         {["primary", "secondary", "tertiary", "ghost"].map((variant) => (
           <AAAutocomplete key={variant} variant={variant} size={size} options={BARRIOS} sx={{ width: 220 }} />
         ))}
@@ -137,10 +136,11 @@ export const MultiSelect = () => {
         // como después de este cambio a AAChip. No era un problema del
         // Chip en sí, era el nombre de prop equivocado para esta versión.
         renderValue={(val, getItemProps) =>
-          val.map((option, index) => (
+          val.map((option, index) => {
             // AAChip real (Chip.stories.jsx) en vez de un MUI Chip suelto.
-            <AAChip tone="primary" size="small" label={option} {...getItemProps({ index })} />
-          ))
+            const { key, ...itemProps } = getItemProps({ index });
+            return <AAChip key={key ?? option} tone="primary" size="small" label={option} {...itemProps} />;
+          })
         }
         sx={{ width: 400 }}
       />
@@ -297,3 +297,14 @@ export const ObjectOptionsWithGetOptionLabel = () => (
   />
 );
 ObjectOptionsWithGetOptionLabel.storyName = "Opciones de objeto con getOptionLabel";
+
+// 1.28.3: el asterisco de obligatorio es rojo, igual que en AATextField,
+// para que una fila de campos se vea pareja.
+export const RequiredNextToTextField = () => (
+  <Stack direction="row" spacing={2} sx={{ pt: 2, flexWrap: "wrap" }}>
+    <AAAutocomplete label="Tipo de alojamiento" required options={["Casa", "Departamento", "Cabaña"]} sx={{ width: 240 }} />
+    <AAAutocomplete label="Provincia" required options={["Córdoba", "Mendoza"]} sx={{ width: 240 }} />
+    <AATextField label="Localidad" required width={240} />
+  </Stack>
+);
+RequiredNextToTextField.storyName = "Obligatorio junto a un Text Field";

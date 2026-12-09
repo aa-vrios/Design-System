@@ -112,7 +112,7 @@ const IconCard = ({ name, Icon, onCopied }) => {
         <Icon sx={{ fontSize: 24, color: tokens.text.primary }} />
       </Box>
       <Typography
-        sx={{ fontSize: 10, color: tokens.text.tertiary, textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+        sx={{ fontSize: 12, color: tokens.text.tertiary, textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
         title={name}
       >
         {humanize(name)}
@@ -183,7 +183,7 @@ export const SemanticTones = () => {
         {ICON_TONES.map((tone) => (
           <Stack key={tone} spacing={1} sx={{ alignItems: "center", p: 2, borderRadius: "8px", border: "1px solid", borderColor: tokens.border.subtle, background: tone === "inverse" ? "#141414" : tokens.background.surface }}>
             <Search sx={{ fontSize: 24, color: tokens.icon[tone] }} />
-            <Typography sx={{ fontSize: 11, color: tone === "inverse" ? "#ffffff" : "text.secondary", textTransform: "capitalize" }}>{tone}</Typography>
+            <Typography sx={{ fontSize: 12, color: tone === "inverse" ? "#ffffff" : "text.secondary", textTransform: "capitalize" }}>{tone}</Typography>
           </Stack>
         ))}
       </Box>
@@ -266,7 +266,7 @@ export const Sizes = () => {
         {ICON_SIZES.map(([name, key, px]) => (
           <Stack key={key} spacing={1} sx={{ alignItems: "center" }}>
             <Search sx={{ fontSize: px, color: tokens.icon.primary }} />
-            <Typography sx={{ fontSize: 11, color: "text.secondary", textAlign: "center" }}>{name}<br />icon-{key} · {px}px</Typography>
+            <Typography sx={{ fontSize: 12, color: "text.secondary", textAlign: "center" }}>{name}<br />icon-{key} · {px}px</Typography>
           </Stack>
         ))}
       </Stack>
@@ -282,7 +282,7 @@ export const BrandIcons = () => {
       <Typography sx={{ fontSize: 13, color: tokens.text.secondary, maxWidth: 560 }}>{t(STR.brandsDesc)}</Typography>
       {[12, 24].map((size) => (
         <Stack key={size} direction="row" sx={{ gap: 3, alignItems: "center" }}>
-          {["google", "booking", "airbnb"].map((brand) => (
+          {["google", "airbnb", "facebook", "booking"].map((brand) => (
             <Stack key={brand} direction="row" spacing={1} sx={{ alignItems: "center" }}>
               <AABrandIcon brand={brand} size={size} />
               <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{brand} · {size}px</Typography>

@@ -1,14 +1,13 @@
 // Historias de Storybook. El componente vive en ./Chip.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import CheckRounded from "@mui/icons-material/CheckRounded";
-import { Chip, Stack, Typography, Box, Avatar } from "@mui/material";
+import { CheckRounded } from "@mui/icons-material";
+import { Stack, Typography, Box, Avatar } from "@mui/material";
 import {
-  Home, Star,
-  MoveToInbox, Check, CheckCircle, Block, FlightLand, Timer, ExpandMore,
+  Home,
+  Star,
+  ExpandMore,
 } from "@mui/icons-material";
-import FreeCancellation from "../../lib/icons/FreeCancellation";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 import photoAndrea from "../../assets/avatars/andrea.png";

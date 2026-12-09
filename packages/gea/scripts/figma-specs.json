@@ -1,0 +1,362 @@
+{
+  "_nota": "Medidas raíz de masters de Figma que src/parity.browser.test.jsx compara con el DOM (1.28.11; Location Map Field 1.28.12; masters de uso diario 1.28.13). padding = distancia del borde exterior al contenido: si el master incluye el borde en el layout (strokesIncludedInLayout, el default de Figma) es padding + borde; si no, el padding solo. Se compara con padding + borde en el DOM. padding null = el padding vive en capas internas; height = alto exacto. Regenerar con use_figma si cambia el master.",
+  "BookingCard": {
+    "node": "1739:148",
+    "padding": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "gap": 16,
+    "radius": 16,
+    "stroke": 0,
+    "width": 340
+  },
+  "BookingBar": {
+    "node": "1739:172",
+    "padding": [
+      12,
+      16,
+      12,
+      16
+    ],
+    "gap": 12,
+    "radius": 0,
+    "stroke": 0
+  },
+  "GuestsPicker": {
+    "node": "1751:3174",
+    "padding": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "gap": 16,
+    "radius": null,
+    "stroke": 0,
+    "width": 320
+  },
+  "FilterPanel": {
+    "node": "1742:538",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gap": 0,
+    "radius": 16,
+    "stroke": 1,
+    "width": 328
+  },
+  "HostCard": {
+    "node": "1743:221",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gap": 0,
+    "radius": 16,
+    "stroke": 1
+  },
+  "AISummaryCard": {
+    "node": "1743:425",
+    "padding": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "gap": 16,
+    "radius": 16,
+    "stroke": 0
+  },
+  "NewsletterCard": {
+    "node": "1744:165",
+    "padding": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "gap": 8,
+    "radius": 16,
+    "stroke": 1
+  },
+  "AppPromoCard": {
+    "node": "1744:166",
+    "padding": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "gap": 8,
+    "radius": 16,
+    "stroke": 1
+  },
+  "OfferCard": {
+    "node": "1762:270",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gap": 0,
+    "radius": 16,
+    "stroke": 1
+  },
+  "LocationMapField": {
+    "node": "1774:334",
+    "padding": [
+      1,
+      17,
+      1,
+      17
+    ],
+    "gap": 8,
+    "radius": 6,
+    "stroke": 1
+  },
+  "ArticleMeta": {
+    "node": "1753:49",
+    "padding": [
+      12,
+      16,
+      12,
+      16
+    ],
+    "gap": 20,
+    "radius": 8,
+    "stroke": 0
+  },
+  "LoginPrompt": {
+    "node": "1744:31",
+    "padding": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "gap": 12,
+    "radius": 16,
+    "stroke": 0,
+    "width": 360
+  },
+  "AnnouncementBar": {
+    "node": "1744:4",
+    "padding": [
+      0,
+      16,
+      0,
+      16
+    ],
+    "gap": 12,
+    "radius": 0,
+    "stroke": 0,
+    "minHeight": 40
+  },
+  "SearchSummary": {
+    "node": "1742:754",
+    "padding": [
+      7,
+      13,
+      7,
+      13
+    ],
+    "gap": 12,
+    "radius": 8,
+    "stroke": 1,
+    "minHeight": 48
+  },
+  "MapPreview": {
+    "node": "1742:768",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "gap": 0,
+    "radius": 16,
+    "stroke": 1,
+    "width": 328
+  },
+  "IconButton": {
+    "node": "14:655",
+    "padding": null,
+    "radius": 4,
+    "stroke": 0,
+    "width": 28,
+    "height": 28
+  },
+  "Chip": {
+    "node": "16:1899",
+    "padding": null,
+    "radius": 999,
+    "stroke": 0,
+    "height": 28
+  },
+  "QuantityStepper": {
+    "node": "1014:657",
+    "padding": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "radius": 6,
+    "stroke": 1,
+    "height": 32
+  },
+  "EmptyState": {
+    "node": "1438:27",
+    "padding": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "gap": 16,
+    "stroke": 0
+  },
+  "PlanCard": {
+    "node": "1362:167",
+    "padding": [
+      28,
+      28,
+      28,
+      28
+    ],
+    "gap": 24,
+    "radius": 16,
+    "stroke": 1
+  },
+  "SelectableCard": {
+    "node": "1025:2392",
+    "padding": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "radius": 16,
+    "stroke": 0,
+    "minHeight": 64
+  },
+  "DescriptionList": {
+    "node": "1678:1024",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "radius": 16,
+    "stroke": 1
+  },
+  "ListItem": {
+    "node": "1678:184",
+    "padding": [
+      17,
+      17,
+      17,
+      17
+    ],
+    "gap": 8,
+    "radius": 8,
+    "stroke": 1
+  },
+  "FileUploaderItem": {
+    "node": "1662:159",
+    "padding": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "gap": 12,
+    "radius": 8,
+    "stroke": 1,
+    "height": 72
+  },
+  "PhotoThumbnail": {
+    "node": "1664:234",
+    "padding": null,
+    "radius": 8,
+    "stroke": 0,
+    "width": 160,
+    "height": 160
+  },
+  "TextField": {
+    "node": "171:76",
+    "padding": null,
+    "radius": 4,
+    "stroke": 1,
+    "height": 32
+  },
+  "Autocomplete": {
+    "node": "1452:859",
+    "padding": null,
+    "radius": 4,
+    "stroke": 1,
+    "height": 32
+  },
+  "ListingPreviewCard": {
+    "node": "1679:563",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "radius": 16,
+    "stroke": 1
+  },
+  "SearchResultCard": {
+    "node": "1699:723",
+    "padding": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "radius": 16,
+    "stroke": 1,
+    "minHeight": 192
+  },
+  "FormFooter": {
+    "node": "1433:78",
+    "padding": [
+      16,
+      24,
+      16,
+      24
+    ],
+    "stroke": 0
+  },
+  "Modal": {
+    "node": "985:411",
+    "padding": null,
+    "radius": 8,
+    "stroke": 0
+  },
+  "Divider": {
+    "node": "1438:37",
+    "padding": null,
+    "stroke": 0,
+    "height": 1
+  },
+  "Checkbox": {
+    "node": "120:186",
+    "padding": null,
+    "stroke": 0,
+    "width": 40,
+    "height": 40
+  }
+}

@@ -9,8 +9,8 @@ import { AABadge } from "../Badge/Badge";
 import { AAChip } from "../Chip/Chip";
 import { AASearchBar } from "../Search/Search";
 import { AATablePagination, AAPaginationBar } from "../Pagination/Pagination";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 export const STR = {
@@ -58,7 +58,8 @@ export const STR = {
 // whiteSpace nowrap: la celda del master es de una sola línea (alto fijo
 // 48); si no entra, la tabla scrollea en horizontal en vez de partir filas.
 export const cellBase = { height: 48, boxSizing: "border-box", px: "12px", py: 0, textAlign: "left", verticalAlign: "middle", borderBottom: "none", whiteSpace: "nowrap" };
-export const text = (t) => ({ fontSize: 12, lineHeight: "18px", fontWeight: 400, color: t.text.primary, letterSpacing: "0.2px" });
+// comfortable (1.28.7): 12/18 → 14/20.
+export const text = (t, comfortable = false) => ({ ...(comfortable ? { fontSize: 14, lineHeight: "20px" } : { fontSize: 12, lineHeight: "18px" }), fontWeight: 400, color: t.text.primary, letterSpacing: "0.2px" });
 
 // La caja del Checkbox mide 40 en el master (padding propio); se le resta
 // el margen vertical para no agrandar la fila de 48.
@@ -79,6 +80,7 @@ export const AATable = ({
   getRowId = (r) => r.id,
   searchKeys = [],
 }) => {
+  const comfortable = useComfortable(); // comfortable (1.28.7): texto mínimo 14/20.
   const t = tokens;
   const { t: tr } = useLocale();
   const [query, setQuery] = useState("");
@@ -130,7 +132,9 @@ export const AATable = ({
           </Stack>
         </Box>
       )}
-      <Box sx={{ overflowX: "auto" }}>
+      {/* contain: inline-size (1.28.4): el ancho mínimo de la tabla (640) no
+          estira la card ni la página en mobile; la tabla se desplaza acá adentro. */}
+      <Box sx={{ position: "relative", overflowX: "auto", contain: "inline-size" }}>
         <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", minWidth: 640 }}>
           <Box component="thead">
             <Box component="tr">
@@ -157,7 +161,7 @@ export const AATable = ({
                         />
                       )}
                       {col.sortable === false ? (
-                        <Typography sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 700, letterSpacing: "0.4px", color: t.text.primary }}>{col.label}</Typography>
+                        <Typography sx={{ fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 700, letterSpacing: "0.4px", color: t.text.primary }}>{col.label}</Typography>
                       ) : (
                         <Box
                           component="button"
@@ -165,7 +169,7 @@ export const AATable = ({
                           onClick={() => toggleSort(col.key)}
                           sx={{
                             all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "2px", pr: "16px",
-                            fontSize: 12, lineHeight: "16px", fontWeight: 700, letterSpacing: "0.4px", color: t.text.primary, fontFamily: "inherit",
+                            fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 700, letterSpacing: "0.4px", color: t.text.primary, fontFamily: "inherit",
                             borderRadius: "4px", "&:focus-visible": { outline: `2px solid ${t.brand.border}`, outlineOffset: "2px" },
                           }}
                         >
@@ -178,8 +182,8 @@ export const AATable = ({
                 );
               })}
               {rowActions && (
-                <Box component="th" scope="col" sx={{ ...cellBase, background: t.background.default, width: 1 }}>
-                  <Box component="span" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{tr(STR.actions)}</Box>
+                <Box component="th" scope="col" sx={{ ...cellBase, background: t.background.default, width: "1px", position: "relative" }}>
+                  <Box component="span" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{tr(STR.actions)}</Box>
                 </Box>
               )}
             </Box>
@@ -187,7 +191,7 @@ export const AATable = ({
           <Box component="tbody">
             {visible.length === 0 && (
               <Box component="tr">
-                <Box component="td" colSpan={columns.length + (rowActions ? 1 : 0)} sx={{ ...cellBase, ...text(t), color: t.text.secondary, textAlign: "center" }}>
+                <Box component="td" colSpan={columns.length + (rowActions ? 1 : 0)} sx={{ ...cellBase, ...text(t, comfortable), color: t.text.secondary, textAlign: "center" }}>
                   {tr(STR.noResults)}
                 </Box>
               </Box>
@@ -207,7 +211,7 @@ export const AATable = ({
                   }}
                 >
                   {columns.map((col, ci) => (
-                    <Box component={ci === 0 ? "th" : "td"} scope={ci === 0 ? "row" : undefined} key={col.key} sx={{ ...cellBase, ...text(t) }}>
+                    <Box component={ci === 0 ? "th" : "td"} scope={ci === 0 ? "row" : undefined} key={col.key} sx={{ ...cellBase, ...text(t, comfortable) }}>
                       <Stack direction="row" sx={{ alignItems: "center", gap: "4px" }}>
                         {selectable && ci === 0 && (
                           <CellCheckbox checked={selected.has(id)} onChange={() => toggleRow(id)} {...slots({ input: { "aria-label": `${tr(STR.selectRow)}: ${row[col.key]}` } }, { input: "inputProps" })} />
@@ -217,7 +221,7 @@ export const AATable = ({
                     </Box>
                   ))}
                   {rowActions && (
-                    <Box component="td" sx={{ ...cellBase, width: 1, whiteSpace: "nowrap" }}>
+                    <Box component="td" sx={{ ...cellBase, width: "1px", whiteSpace: "nowrap" }}>
                       <Stack direction="row" sx={{ gap: "4px", justifyContent: "flex-end" }}>
                         <AAIconButton size="small" variant="ghost" icon={Add} aria-label={`${tr(STR.add)}: ${row[columns[0].key]}`} />
                         <AAIconButton size="small" variant="ghost" icon={DeleteOutlined} aria-label={`${tr(STR.remove)}: ${row[columns[0].key]}`} />

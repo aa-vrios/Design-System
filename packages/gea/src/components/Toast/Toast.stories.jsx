@@ -1,22 +1,15 @@
 // Historias de Storybook. El componente vive en ./Toast.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import { Stack, Typography, Button, Box, IconButton } from "@mui/material";
-import { WarningAmber, ErrorOutlineOutlined, Check, InfoOutlined, HelpOutlineOutlined, Close } from "@mui/icons-material";
-import { useState, useEffect, useRef } from "react";
-import { varTokens as tokens } from "../../theme";
-import { Isotype } from "../Logo/Logo";
+import { Stack, Typography, Button, Box } from "@mui/material";
+import { InfoOutlined } from "@mui/icons-material";
+import { useState, useRef } from "react";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   TONES,
-  ToastCta,
-  SIZES,
-  AUTO_DISMISS_MS,
-  ENTER_MS,
-  EXIT_MS,
   AAToast,
 } from "./Toast";
 

@@ -1,12 +1,9 @@
 import React from "react";
-import { Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 
 export const STR = { item: { es: "Ítem de contenido", en: "Content item" } };
 
-// Scroll bar — página "Scroll bar" del Figma (nodo 193:8080), verificado
+// Scroll bar — página "Scroll Bar" del Figma (nodo 193:8080), verificado
 // vía API leyendo el fill real de cada Rectangle: track=action.disabledBg
 // (no background.subtle, un paso más claro), thumb=action.disabledText (no
 // "#9e9e9e" hardcodeado, que no correspondía a ningún token real — quedaba

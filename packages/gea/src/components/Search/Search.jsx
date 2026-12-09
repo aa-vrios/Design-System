@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Box, Stack, Typography, Button } from "@mui/material";
+import { Box, Typography, Button } from "@mui/material";
 import { Search as SearchIcon } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AATextField } from "../TextField/TextField";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 
 export const STR = {
   search: { es: "Buscar", en: "Search" },
@@ -45,6 +45,7 @@ export const AASearchBar = ({
   width = 360,
   inputLabel,
 }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
   const t = tokens;
   const { t: tr } = useLocale();
   const [hover, setHover] = useState(false);
@@ -79,11 +80,11 @@ export const AASearchBar = ({
         sx={{ ...box, font: "inherit", textAlign: "left", "&:focus-visible": { outline: `2px solid ${t.brand.border}`, outlineOffset: "2px" } }}
       >
         <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <Typography sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 700, color: disabled ? t.text.disabled : t.text.primary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <Typography sx={{ ...tx(12, 16), fontWeight: 700, color: disabled ? t.text.disabled : t.text.primary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {label}
           </Typography>
           {subLabel && (
-            <Typography sx={{ fontSize: 10, lineHeight: "14px", fontWeight: 400, color: disabled ? t.text.disabled : t.text.primary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <Typography sx={{ ...tx(10, 14), fontWeight: 400, color: disabled ? t.text.disabled : t.text.primary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {subLabel}
             </Typography>
           )}
@@ -110,7 +111,7 @@ export const AASearchBar = ({
         placeholder={placeholder ?? tr(STR.search)}
         aria-label={inputLabel ?? placeholder ?? tr(STR.search)}
         sx={{
-          all: "unset", flex: 1, minWidth: 0, fontFamily: "inherit", fontSize: 12, lineHeight: "16px",
+          all: "unset", flex: 1, minWidth: 0, fontFamily: "inherit", ...tx(12, 16),
           color: disabled ? t.text.disabled : t.text.primary,
           // Sobre el fondo tintado (hover/foco) pasa a text-secondary (contraste).
           "&::placeholder": { color: disabled ? t.text.disabled : (hover || focus) ? t.text.secondary : t.text.tertiary, opacity: 1 },
@@ -122,7 +123,7 @@ export const AASearchBar = ({
   );
 };
 
-// ── New search — master 888:7372 ───────────────────────────────────────
+// ── New Search — master 888:7372 ───────────────────────────────────────
 // 4 variantes: Status (Default/Filled) × Breakpoint (Mobile/Desktop).
 // Contenedor: fondo background-default, padding 12, gap 12, radius 12.
 // Grupo de campos: borde 1px border-default, radius 8, celdas pegadas
@@ -153,7 +154,9 @@ export const Cell = ({ children, filled, dividerLeft, dividerTop, stacked }) => 
   </Box>
 );
 
-export const AANewSearch = ({ breakpoint = "mobile", onSearch, defaultValues = {} }) => {
+// Search Form (Figma 888:7372; antes "New Search"): el buscador de
+// alojamientos (destino, fechas y huéspedes).
+export const AASearchForm = ({ breakpoint = "mobile", onSearch, defaultValues = {} }) => {
   const t = tokens;
   const { t: tr } = useLocale();
   const [values, setValues] = useState({ destination: "", stay: "", guests: "", ...defaultValues });
@@ -231,10 +234,16 @@ export const AANewSearch = ({ breakpoint = "mobile", onSearch, defaultValues = {
         {tr(STR.search)}
       </Button>
       {error && (
-        <Typography role="alert" sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+        <Typography role="alert" sx={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
           {tr(STR.missing)}
         </Typography>
       )}
     </Box>
   );
 };
+
+/**
+ * @deprecated Desde la 1.28.16 se llama `AASearchForm` (mismo nombre que en
+ * Figma). Este alias se mantiene para no romper proyectos.
+ */
+export const AANewSearch = AASearchForm;

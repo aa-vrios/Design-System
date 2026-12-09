@@ -22,7 +22,9 @@ export const STR = {
 //   Mobile:  ancho completo, padding 16 a los lados, gap 12, cada card de
 //            itemWidth (290) para que la siguiente asome. Puntos centrados.
 //   Desktop: gap 24, perView cards por vista (4). Puntos a la izquierda y
-//            flechas (Icon Button Secondary) a la derecha.
+//            flechas (Icon Button Secondary) a la derecha. Si la caja es
+//            angosta, muestra menos cards para que ninguna quede más
+//            angosta que minItemWidth (240) (1.29.0).
 //   Gap 24 entre el carril y los controles. Puntos: Dot Medium Primary,
 //   Filled el activo y Outline Soft el resto, gap 8.
 // Avance automático (autoPlay, cada interval ms): pasa a la siguiente card y
@@ -36,6 +38,7 @@ export const AACarousel = ({
   breakpoint = "mobile",
   itemWidth = 290,
   perView = 4,
+  minItemWidth = 240,
   autoPlay = true,
   interval = 5000,
   hasPagination = true,
@@ -48,11 +51,20 @@ export const AACarousel = ({
   const mobile = breakpoint === "mobile";
   const items = React.Children.toArray(children);
   const gap = mobile ? 12 : 24;
-  const view = mobile ? 1 : Math.min(perView, items.length);
+  const [boxW, setBoxW] = useState(0);
+  const fit = boxW ? Math.max(1, Math.floor((boxW + gap) / (minItemWidth + gap))) : perView;
+  const view = mobile ? 1 : Math.max(1, Math.min(perView, items.length, fit));
   const pages = Math.max(1, items.length - view + 1);
   const showArrows = hasArrows ?? !mobile;
 
   const trackRef = useRef(null);
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || mobile || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(([e]) => setBoxW(Math.round(e.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mobile]);
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -113,7 +125,7 @@ export const AACarousel = ({
         onTouchStart={() => setStopped(true)}
         aria-live={playing && !hovered && !focused ? "off" : "polite"}
         sx={{
-          display: "flex", gap: `${gap}px`, overflowX: "auto", scrollSnapType: "x mandatory",
+          position: "relative", display: "flex", gap: `${gap}px`, overflowX: "auto", scrollSnapType: "x mandatory",
           px: mobile ? "16px" : 0, scrollPaddingInline: mobile ? "16px" : 0,
           scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" },
         }}
@@ -150,7 +162,8 @@ export const AACarousel = ({
                 key={i} component="button" type="button"
                 aria-label={t(STR.goTo)(i + 1)} aria-current={i === active ? "true" : undefined}
                 onClick={() => manual(i)}
-                sx={{ width: 16, height: 24, p: 0, m: 0, border: 0, background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "4px", "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: "1px" } }}
+                // 1.29.1: 24 × 24 (WCAG 2.5.8; antes 16 de ancho, con los puntos a 16 de distancia).
+                sx={{ width: 24, height: 24, p: 0, m: 0, border: 0, background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "4px", "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: "1px" } }}
               >
                 <Dot size="medium" tone="primary" style={i === active ? "full" : "outlineSoft"} />
               </Box>

@@ -2,10 +2,9 @@
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
 import { Stack, Typography, Button, Box } from "@mui/material";
-import { Menu, Close, NotificationsNone, NotificationsActive, Refresh, FilterList, PersonOutlineOutlined, AddHome, ChevronLeft, ExpandMore } from "@mui/icons-material";
+import { Refresh, FilterList, PersonOutlineOutlined, AddHome } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AAIconButton } from "../IconButton/IconButton";
-import { Logotype } from "../Logo/Logo";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
@@ -19,12 +18,13 @@ import {
   NavLink,
   BackButton,
   AAHeader,
+  AccountButton,
 } from "./Header";
 
 export default {
   title: "Navigation/Header",
   tags: ["autodocs"],
-  excludeStories: ["AALogotype", "Bar", "MenuButton", "NotificationButton", "BackButton", "AAHeader"],
+  excludeStories: ["AALogotype", "Bar", "MenuButton", "NotificationButton", "BackButton", "AAHeader", "AccountButton"],
   parameters: { docs: { description: { component: figmaLinkMarkdown("19:2981") } } },
 };
 
@@ -41,7 +41,7 @@ export const AllVariants = () => {
     <Stack spacing={4}>
       {VARIANTS.map(([bp, design, key]) => (
         <Box key={key}>
-          <Typography sx={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
             {STR[key] ? t(STR[key]) : `${bp} — ${design}`}
           </Typography>
           <Box sx={{ width: bp === "mobile" ? 360 : "100%", maxWidth: "100%" }}>
@@ -71,8 +71,8 @@ export const CommercialHeader = () => {
         <NavLink hasSubmenu>{t(STR.popularDestinations)}</NavLink>
       </Stack>
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-        <Button variant="text">{t(STR.publishListing)}</Button>
-        <Button variant="outlined" startIcon={<PersonOutlineOutlined />}>{t(STR.signInLong)}</Button>
+        <Button variant="text" sx={{ whiteSpace: "nowrap" }}>{t(STR.publishListing)}</Button>
+        <Button variant="outlined" startIcon={<PersonOutlineOutlined />} sx={{ whiteSpace: "nowrap" }}>{t(STR.signInLong)}</Button>
       </Stack>
     </Bar>
   </Stack>
@@ -177,7 +177,7 @@ export const HeaderButtons = () => (
   <Stack spacing={2}>
     {["mobile", "desktop"].map((bp) => (
       <Stack key={bp} direction="row" spacing={2} sx={{ alignItems: "center" }}>
-        <Typography sx={{ width: 70, fontSize: 11, color: "text.secondary" }}>{bp}</Typography>
+        <Typography sx={{ width: 70, fontSize: 12, color: "text.secondary" }}>{bp}</Typography>
         <NotificationButton breakpoint={bp} />
         <NotificationButton breakpoint={bp} hasNotifications />
         <MenuButton breakpoint={bp} />
@@ -211,3 +211,30 @@ export const RealSite = () => {
   );
 };
 RealSite.storyName = "Sitio real — auto, sticky, acciones y usuario";
+// progress (1.28.5): "Paso 2 de 6 · Unidades" y la barra en la franja del
+// logo; en mobile, debajo del logo.
+export const WithProgress = () => (
+  <Stack spacing={3}>
+    {["new", "commercial"].map((design) => (
+      <Stack key={design} spacing={2}>
+        <AAHeader design={design} breakpoint="desktop" hasSecondaryAction={false} progress={{ label: "Paso 2 de 6 · Unidades", value: 33 }} />
+        <Box sx={{ width: 375, maxWidth: "100%" }}>
+          <AAHeader design={design} breakpoint="mobile" progress={{ label: "Paso 2 de 6 · Unidades", value: 33 }} />
+        </Box>
+      </Stack>
+    ))}
+  </Stack>
+);
+WithProgress.storyName = "Con progreso (progress)";
+// actions en mobile Commercial (1.28.12, pedido de Gandalf): botón de cuenta
+// (Icon Button Tertiary con person_outline) junto al menú, logo centrado.
+// Figma: propiedad Has Account en Breakpoint=Mobile, Design=Current - Commercial.
+export const MobileCommercialActions = () => (
+  <Stack spacing={2} sx={{ width: 360, maxWidth: "100%" }}>
+    <AAHeader design="commercial" breakpoint="mobile"
+      actions={<AccountButton />} />
+    <AAHeader design="commercial" breakpoint="mobile"
+      actions={<AccountButton name="Marco" initials="MM" aria-haspopup="menu" />} />
+  </Stack>
+);
+MobileCommercialActions.storyName = "Mobile Commercial con cuenta (invitado y logueado)";

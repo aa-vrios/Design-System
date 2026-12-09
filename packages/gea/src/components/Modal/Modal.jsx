@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { Box, Stack, Typography, Button, Dialog } from "@mui/material";
-import { Close, InfoOutlined, EventBusyOutlined, CheckCircleOutlined } from "@mui/icons-material";
+import { Close, InfoOutlined } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AAIconButton } from "../IconButton/IconButton";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 export const STR = {
@@ -67,6 +67,9 @@ export const AAModalCard = ({
   onSecondary,
   onClose,
   primaryColor = "primary",
+  // secondaryColor (1.28.5): "primary" (default), "neutral" o "error", para
+  // una acción destructiva como "Descartar lo cargado".
+  secondaryColor = "primary",
   titleId,
   bodyId,
   // maxHeight: con contenido largo, el cuerpo hace scroll y el header y los
@@ -74,6 +77,7 @@ export const AAModalCard = ({
   maxHeight,
   width,
 }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
   const t = tokens;
   const { t: tr } = useLocale();
   const desktop = breakpoint === "desktop";
@@ -102,13 +106,13 @@ export const AAModalCard = ({
           {onClose !== null && <AAIconButton size="large" variant="ghost" icon={Close} onClick={onClose} aria-label={tr(STR.close)} />}
         </Stack>
       )}
-      <Stack sx={{ p: "24px", gap: "8px", ...(maxHeight && { flex: 1, minHeight: 0, overflowY: "auto" }) }}>
+      <Stack sx={{ p: "24px", gap: "8px", ...(maxHeight && { position: "relative", flex: 1, minHeight: 0, overflowY: "auto" }) }}>
         {bodyTitle !== null && (
           <Typography component={showHeader && hasHeaderTitle ? "h3" : "h2"} id={showHeader && hasHeaderTitle ? undefined : titleId} sx={{ fontSize: 20, lineHeight: "28px", fontWeight: 700, color: t.v["button-outline-text"] }}>
             {bodyTitle ?? tr(STR.bodyTitle)}
           </Typography>
         )}
-        <Box id={bodyId} sx={{ fontSize: 12, lineHeight: "18px", letterSpacing: "0.2px", color: t.text.primary }}>
+        <Box id={bodyId} sx={{ ...tx(12, 18), letterSpacing: "0.2px", color: t.text.primary }}>
           {children ?? tr(STR.lorem)}
         </Box>
       </Stack>
@@ -117,13 +121,16 @@ export const AAModalCard = ({
           sx={{
             p: "24px", display: "flex", gap: "12px", flexShrink: 0,
             flexDirection: desktop ? "row" : "column", justifyContent: "flex-end",
+            // 1.29.1: en una caja angosta los botones pasan a otra línea en
+            // vez de partir el texto en dos.
+            ...(desktop && { flexWrap: "wrap", "& > .MuiButton-root": { whiteSpace: "nowrap" } }),
           }}
         >
           <Button variant="contained" color={primaryColor} size={desktop ? "large" : "medium"} fullWidth={!desktop} onClick={onPrimary}>
             {primaryLabel ?? tr(STR.button)}
           </Button>
           {hasSecondaryCta && (
-            <Button variant="secondary" color="primary" size={desktop ? "large" : "medium"} fullWidth={!desktop} onClick={onSecondary ?? onClose}>
+            <Button variant="secondary" color={secondaryColor} size={desktop ? "large" : "medium"} fullWidth={!desktop} onClick={onSecondary ?? onClose}>
               {secondaryLabel ?? tr(STR.button)}
             </Button>
           )}

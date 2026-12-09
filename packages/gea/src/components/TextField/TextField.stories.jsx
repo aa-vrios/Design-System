@@ -1,18 +1,13 @@
 // Historias de Storybook. El componente vive en ./TextField.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import { useState } from "react";
-import { Stack, Typography, Box, IconButton } from "@mui/material";
-import { Close, InfoOutlined, ErrorOutlineOutlined, WarningAmberOutlined, Check, Search, Person } from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
+import { Stack, Typography } from "@mui/material";
+import { Search, Person } from "@mui/icons-material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  VARIANT,
-  SIZES,
-  LABEL_POS,
   AATextField,
 } from "./TextField";
 

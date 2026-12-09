@@ -1,28 +1,14 @@
 // Historias de Storybook. El componente vive en ./Footer.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import { Box, Stack, Typography, Button } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
-import appStoreBadge from "../../assets/brands/app-store-badge.svg";
-import googlePlayBadge from "../../assets/brands/google-play-badge.svg";
-import instagramIcon from "../../assets/brands/instagram.svg";
-import youtubeIcon from "../../assets/brands/youtube.svg";
-import linkedinIcon from "../../assets/brands/linkedin.svg";
-import whatsappIcon from "../../assets/brands/whatsapp.svg";
-import dataFiscalLogo from "../../assets/brands/data-fiscal.png";
-import caceLogo from "../../assets/brands/cace.png";
-import pdpLogo from "../../assets/brands/pdp.png";
 
 import {
-  STR,
-  STORE,
   AAStoreBadge,
   SOCIAL,
   AASocialIcon,
-  Column,
-  LinkItem,
   AAFooter,
   AALegalLogos,
 } from "./Footer";
@@ -82,7 +68,6 @@ export const SocialNetworks = () => (
     ))}
   </Stack>
 );
-SocialNetworks.storyName = "Social Networks";
 
 // Style=Mono: un solo color que hereda currentColor (o `color`).
 export const SocialNetworksMono = () => (

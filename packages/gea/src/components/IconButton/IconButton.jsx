@@ -1,10 +1,10 @@
 import React from "react";
-import { Stack, Typography } from "@mui/material";
 import { useState } from "react";
+import { Box } from "@mui/material";
 import { Edit } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable, HIT_AREA } from "../../lib/Density";
 
 export const STR = {
   sizes: { es: "Tamaños", en: "Sizes" },
@@ -115,8 +115,13 @@ export const inverseStyle = (variant, state, borderless = false) => {
 // activeIcon: versión Filled del ícono (ej. FavoriteOutlined → Favorite). Se
 // muestra presionado y con `selected` (toggle: aria-pressed). Regla del DS:
 // Outlined en reposo y hover, Filled en Active o seleccionado.
-export const AAIconButton = ({ size = "medium", tone = "brand", variant = "primary", inverse = false, borderless = false, disabled, icon: Icon = Edit, activeIcon: ActiveIcon, selected, onClick, "aria-label": ariaLabel }) => {
+// aria-haspopup / aria-expanded / aria-controls (1.28.5): para un Icon Button
+// que abre un menú o panel (ej. la cuenta en el header mobile).
+// aria-busy (opcional, 1.28.0): para un botón que muestra un Spinner como
+// ícono mientras trabaja (ej. "Escribir con IA" del AI Assist Field).
+export const AAIconButton = ({ size = "medium", tone = "brand", variant = "primary", inverse = false, borderless = false, disabled, icon: Icon = Edit, activeIcon: ActiveIcon, selected, onClick, "aria-label": ariaLabel, "aria-busy": ariaBusy, "aria-describedby": ariaDescribedby, "aria-haspopup": ariaHaspopup, "aria-expanded": ariaExpanded, "aria-controls": ariaControls }) => {
   const { t } = useLocale();
+  const comfortable = useComfortable();
   const t2 = TONE[tone];
   const px = SIZES[size];
   const [hover, setHover] = useState(false);
@@ -144,10 +149,22 @@ export const AAIconButton = ({ size = "medium", tone = "brand", variant = "prima
   // nada, aunque lo ideal siga siendo que cada instancia pase el suyo.
   const label = ariaLabel ?? t(STR.edit);
   return (
-    <button
+    <Box
+      component="button"
+      // Focus (master 14:655, State=Focus): fondo de reposo + Focus Ring de
+      // 2px a 2px del botón (radio + 4); action-primary, o inverse-text en
+      // Inverse Color.
+      // comfortable (1.28.5): área táctil invisible de 48 × 48 (el tamaño
+      // visual no cambia, para no romper miniaturas ni barras de acciones).
+      sx={{ "&:focus-visible": { outline: `2px solid ${inverse && !disabled ? V["inverse-text"] : V["action-primary"]}`, outlineOffset: "2px" }, ...(comfortable && px < 48 && HIT_AREA) }}
       type="button"
       disabled={disabled}
       aria-label={label}
+      aria-busy={ariaBusy || undefined}
+      aria-describedby={ariaDescribedby}
+      aria-haspopup={ariaHaspopup}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       aria-pressed={selected === undefined ? undefined : Boolean(selected)}
       onClick={onClick}
       onMouseEnter={() => setHover(true)}
@@ -172,6 +189,6 @@ export const AAIconButton = ({ size = "medium", tone = "brand", variant = "prima
       }}
     >
       <ShownIcon sx={{ fontSize: ICON_SIZES[size] }} />
-    </button>
+    </Box>
   );
 };

@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { Box, Stack, Typography, Checkbox, Radio } from "@mui/material";
+import { Box, Typography, Checkbox, Radio } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
 import { AAHelperText } from "../TextField/TextField";
+import { useTextSize } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 export const STR = {
@@ -31,7 +30,9 @@ export const STR = {
 //   Hover:    fondo button-outline-hover.
 //   Active:   fondo button-outline-hover + borde brand-primary
 //             (border-width-sm) + control marcado.
-//   Error:    fondo background-default + borde button-outline-error-border.
+//   Error:    fondo alert-error-bg (master 2026-12-01) + borde
+//             button-outline-error-border y el control en Error=Yes
+//             (icon-error; master 2026-11-18).
 //   Focus:    anillo de 1px brand-primary separado 4px (radius-2xl, 20).
 //   Disabled: fondo action-disabled-bg, control y texto deshabilitados.
 // En CSS el borde de 1px está siempre (transparente en reposo) para que
@@ -56,7 +57,8 @@ export const AASelectableCard = ({
   // labelSize="large": título 16/24 Bold (ej. nombre de un plan).
   // surface: fondo background-surface con borde border-subtle, para
   // destacarse sobre una página con fondo background-default.
-  // error + errorText: borde button-outline-error-border y mensaje debajo.
+  // error + errorText: fondo alert-error-bg, borde button-outline-error-border
+  // y mensaje debajo.
   labelSize = "small",
   surface = false,
   error = false,
@@ -64,6 +66,9 @@ export const AASelectableCard = ({
   id,
 }) => {
   const t = tokens;
+  // comfortable (1.28.7): el label es una opción para leer y elegir, como
+  // las de Chip Group: 12/16 → 16/24.
+  const tx = useTextSize();
   const errId = error && errorText && id ? `${id}-error` : undefined;
   const [hover, setHover] = useState(false);
   const state = forceState ?? (checked ? "active" : hover ? "hover" : "default");
@@ -77,7 +82,7 @@ export const AASelectableCard = ({
       sx={{
         width, maxWidth: "100%", minHeight: 64, boxSizing: "border-box", p: "7px", borderRadius: "16px",
         display: "flex", alignItems: children ? "flex-start" : "center", cursor: disabled ? "not-allowed" : "pointer",
-        background: disabled ? t.action.disabledBg : state === "hover" || state === "active" ? t.v["button-outline-hover"] : surface ? t.background.surface : t.background.default,
+        background: disabled ? t.action.disabledBg : error ? t.v["alert-error-bg"] : state === "hover" || state === "active" ? t.v["button-outline-hover"] : surface ? t.background.surface : t.background.default,
         border: `1px solid ${error ? t.v["button-outline-error-border"] : state === "active" && !disabled ? t.v["brand-primary"] : surface ? t.border.subtle : "transparent"}`,
         transition: "background-color var(--motion-duration-short, 100ms) var(--motion-easing-standard, ease), border-color var(--motion-duration-short, 100ms) var(--motion-easing-standard, ease)",
         outline: forceState === "focus" ? `1px solid ${t.brand.border}` : "none", outlineOffset: "4px",
@@ -93,12 +98,13 @@ export const AASelectableCard = ({
         value={value}
         id={id}
         {...slots({ input: { "aria-invalid": error || undefined, "aria-describedby": errId } }, { input: "inputProps" })}
+        color={error && !disabled ? "error" : "primary"}
         size="small"
         disableRipple
         sx={{ p: "11px", flexShrink: 0, "&:hover": { background: "transparent" } }}
       />
       <Box sx={{ p: "8px", flex: 1, minWidth: 0 }}>
-        <Typography sx={{ ...(labelSize === "large" ? { fontSize: 16, lineHeight: "24px", fontWeight: 700 } : { fontSize: 12, lineHeight: "16px", fontWeight: 400 }), color: disabled ? t.text.disabled : t.text.primary }}>
+        <Typography sx={{ ...(labelSize === "large" ? { fontSize: 16, lineHeight: "24px", fontWeight: 700 } : { ...tx(12, 16, true), fontWeight: 400 }), color: disabled ? t.text.disabled : t.text.primary }}>
           {label}
         </Typography>
         {children && <Box sx={{ mt: "8px", color: disabled ? t.text.disabled : t.text.primary }}>{children}</Box>}
