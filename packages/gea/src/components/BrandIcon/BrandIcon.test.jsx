@@ -1,7 +1,7 @@
 import React from "react";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import { AAGoogleLogo } from "./BrandIcon";
+import { AAGoogleLogo, AABrandIcon } from "./BrandIcon";
 
 afterEach(cleanup);
 
@@ -25,5 +25,14 @@ describe("AAGoogleLogo", () => {
   it("type g White es la silueta en blanco", () => {
     const { container } = render(<AAGoogleLogo type="g" color="white" />);
     expect(container.querySelector("path").getAttribute("fill")).toBe("#FFFFFF");
+  });
+});
+
+describe("AABrandIcon", () => {
+  it("Google es el isotipo 2025 (img) y Facebook tiene nombre propio", () => {
+    const { container } = render(<><AABrandIcon brand="google" /><AABrandIcon brand="facebook" /></>);
+    expect(screen.getByRole("img", { name: "Google" }).querySelector("img")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Facebook" }).querySelector("path").getAttribute("fill")).toBe("#0866FF");
+    expect(container.querySelectorAll("[role=img]")).toHaveLength(2);
   });
 });

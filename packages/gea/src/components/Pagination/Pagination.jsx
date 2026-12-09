@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { Box, Stack, Typography, Button, Select, MenuItem, usePagination } from "@mui/material";
+import { Box, Typography, Button, Select, MenuItem } from "@mui/material";
+import { usePagination } from "@mui/material";
 import { ChevronLeft, ChevronRight, MoreHoriz, ExpandMore } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AAIconButton } from "../IconButton/IconButton";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 
 export const STR = {
   pagination: { es: "Paginación", en: "Pagination" },
@@ -32,6 +33,7 @@ export const STR = {
 // Los números y la elipsis se calculan con usePagination de MUI (mismo
 // algoritmo que su <Pagination>), con la estética del DS.
 export const PageButton = ({ selected, children, ...props }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
   const t = tokens;
   return (
     <Button
@@ -42,7 +44,7 @@ export const PageButton = ({ selected, children, ...props }) => {
       {...props}
       sx={{
         minWidth: 28, width: "auto", height: 28, px: "8px",
-        fontSize: 10, lineHeight: "18px", fontWeight: 700, letterSpacing: "0.3px",
+        ...tx(10, 18), fontWeight: 700, letterSpacing: "0.3px",
         ...(selected && {
           background: t.v["brand-primary-subtle"], color: t.v["brand-primary-active"],
           "&:hover": { background: t.v["brand-primary-subtle"], color: t.v["brand-primary-active"] },
@@ -88,12 +90,13 @@ export const AAPagination = ({ count = 10, page, defaultPage = 1, onChange, sibl
 
 // Estilo "Table": filas por página + rango + anterior/siguiente.
 export const AATablePagination = ({ total = 100, page = 1, rowsPerPage = 10, rowsPerPageOptions = [5, 10, 25], onPageChange, onRowsPerPageChange }) => {
+  const tx = useTextSize();
   const t = tokens;
   const { t: tr } = useLocale();
   const pages = Math.max(1, Math.ceil(total / rowsPerPage));
   const from = total === 0 ? 0 : (page - 1) * rowsPerPage + 1;
   const to = Math.min(total, page * rowsPerPage);
-  const text = { fontSize: 11, lineHeight: "14px", fontWeight: 400, color: t.text.primary, whiteSpace: "nowrap" };
+  const text = { ...tx(11, 14), fontWeight: 400, color: t.text.primary, whiteSpace: "nowrap" };
   const selectId = React.useId();
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
@@ -112,13 +115,16 @@ export const AATablePagination = ({ total = 100, page = 1, rowsPerPage = 10, row
           SelectDisplayProps={{ "aria-label": tr(STR.rowsPerPage) }}
           IconComponent={(props) => <ExpandMore {...props} sx={{ fontSize: 16, color: `${t.brand.border} !important` }} />}
           sx={{
-            height: 32, px: "12px", borderRadius: "4px", fontSize: 10, lineHeight: "18px",
+            height: 32, px: "12px", borderRadius: "4px", ...tx(10, 18),
             "&:hover": { background: t.brand.soft },
             "&.Mui-focused": { background: t.brand.light },
-            "& .MuiSelect-select": { pr: "16px !important", py: 0, lineHeight: "18px", minHeight: 0, background: "transparent !important" },
+            "& .MuiSelect-select": { pr: "20px !important", py: 0, lineHeight: "18px", minHeight: 0, background: "transparent !important" },
+            // 1.29.1: la flecha a 12 del borde, como el texto del otro lado
+            // (MUI la deja en right: 0, pegada al borde).
+            "& .MuiSelect-icon": { right: "12px", top: "calc(50% - 8px)" },
           }}
         >
-          {rowsPerPageOptions.map((n) => <MenuItem key={n} value={n} sx={{ fontSize: 12 }}>{n}</MenuItem>)}
+          {rowsPerPageOptions.map((n) => <MenuItem key={n} value={n} sx={{ fontSize: tx(12, 16).fontSize }}>{n}</MenuItem>)}
         </Select>
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>

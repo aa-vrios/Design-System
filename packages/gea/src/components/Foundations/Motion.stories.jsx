@@ -97,7 +97,7 @@ export const TimingReference = () => {
       <Box sx={{ overflowX: "auto" }}>
         <Box sx={{ display: "grid", gridTemplateColumns: "180px 220px 90px 220px 90px", gap: 1, minWidth: 780 }}>
           {[BEHAVIOR_STR.component, BEHAVIOR_STR.trigger, BEHAVIOR_STR.duration, BEHAVIOR_STR.properties, BEHAVIOR_STR.easing].map((h, i) => (
-            <Typography key={i} sx={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", pb: 1, borderBottom: "1px solid", borderColor: tokens.border.subtle }}>
+            <Typography key={i} sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", pb: 1, borderBottom: "1px solid", borderColor: tokens.border.subtle }}>
               {t(h)}
             </Typography>
           ))}

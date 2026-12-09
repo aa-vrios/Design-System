@@ -2,7 +2,7 @@
 // navegador y comparar contra el master de Figma (ver scripts de revisión).
 import React from "react";
 import { Box, Button, Switch, Stack } from "@mui/material";
-import { Add, Search, CheckRounded, ExpandMore } from "@mui/icons-material";
+import { Search, CheckRounded, ExpandMore } from "@mui/icons-material";
 import { AAIconButton } from "../IconButton/IconButton";
 import { AAFab } from "../FloatingButton/FloatingButton";
 import { AAChip } from "../Chip/Chip";

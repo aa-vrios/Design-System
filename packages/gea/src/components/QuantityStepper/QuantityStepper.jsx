@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Add, Remove } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AAIconButton } from "../IconButton/IconButton";
 import { AAHelperText } from "../TextField/TextField";
-import { figmaLinkMarkdown } from "../../figma";
+import { NotchedOutline } from "../../lib/NotchedOutline";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable, useFieldHeight } from "../../lib/Density";
 
 export const STR = {
   decrease: { es: "Restar", en: "Decrease" },
@@ -47,6 +48,10 @@ export const STR = {
 // Input Label del Text Field apoyado sobre el borde (10/14, Bold con foco,
 // fondo background-surface que corta la línea), para alinearlo con Text
 // Fields de label flotante en una misma fila.
+// 1.28.1 (pedido de Gandalf): con label flotante el stepper mide al menos
+// lo que su label (en Bold, con 12 a cada lado), así el título no se parte
+// en dos líneas; con `fullWidth` ocupa todo el ancho y los botones quedan en
+// los extremos (la columna del número crece desde 56).
 const SIZES = {
   small:      { h: 32, button: "small", pad: 2, radius: 6 },
   medium:     { h: 40, button: "small", pad: 6, radius: 6 },
@@ -67,22 +72,37 @@ export const AAQuantityStepper = ({ size = "large", value, defaultValue = 1, onC
   const name = label ?? tr(STR.quantity);
   const helpId = helperText && id ? `${id}-help` : undefined;
   const floating = showLabel && labelPosition === "floating";
-  const sz = SIZES[size] ?? SIZES.large;
+  // comfortable (1.28.5): 56 / 48 de alto, botones Medium (40, con área
+  // táctil de 48), número 16/24 y label 14/20.
+  const comfortable = useComfortable();
+  const sz0 = SIZES[size] ?? SIZES.large;
+  const fieldH = useFieldHeight(sz0.h);
+  // 1.29.1: el padding es la mitad de lo que sobra alrededor del botón de 40
+  // (8 en 56, 4 en 48), igual arriba y a los costados. Antes era 4 fijo y en
+  // 56 el botón quedaba a 3px del borde (el anillo de foco lo pisaba).
+  const sz = comfortable ? { ...sz0, h: fieldH, button: "medium", pad: Math.max(4, (fieldH - 40) / 2) } : sz0;
+  const start = labelPosition === "start";
+  const stretch = fullWidth && !start;
   const borderColor = disabled ? t.v["button-outline-disabled-border"] : error ? t.v["button-outline-error-border"] : t.v["button-outline-border"];
   const box = (
     <Box
       sx={{
-        display: "inline-flex", alignItems: "center", height: sz.h, p: `${sz.pad - 1}px`, borderRadius: `${sz.radius}px`, boxSizing: "border-box", flexShrink: 0, // el borde no suma al alto (mismo alto que Text Field)
+        display: stretch ? "flex" : "inline-flex", width: stretch ? "100%" : undefined, alignItems: "center", height: sz.h, p: `${sz.pad - 1}px`, borderRadius: `${sz.radius}px`, boxSizing: "border-box", flexShrink: 0, // el borde no suma al alto (mismo alto que Text Field)
         position: "relative",
         ...(floating && !disabled ? { "&:focus-within .aa-qs-label, &:active .aa-qs-label": { fontWeight: 700 } } : {}),
-        border: `1px solid ${borderColor}`,
+        // Con label flotante, el borde lo dibuja NotchedOutline (corte real).
+        border: `1px solid ${floating ? "transparent" : borderColor}`,
+        ...(floating && { backgroundClip: "padding-box", "&:focus-within legend, &:active legend": { fontWeight: disabled ? 400 : 700 } }),
         // Status=Active del master: mientras se presiona, el número pasa a text-primary.
         ...(!disabled ? { "&:active [role=spinbutton]": { color: t.text.primary } } : {}),
       }}
     >
       {floating && (
-        <Box component="label" htmlFor={id} sx={{ position: "absolute", top: "-9px", left: "8px", px: "4px", background: t.background.surface, lineHeight: 0, pointerEvents: "none" }}>
-          <Box component="span" className="aa-qs-label" sx={{ fontSize: 10, lineHeight: "14px", fontWeight: 400, color: disabled ? t.text.disabled : error ? t.chips.error.text : t.text.primary }}>
+        <NotchedOutline width={1} color={borderColor} radius={sz.radius} left={9} fontSize={comfortable ? 14 : 12} label={<>{name}{required && " *"}</>} />
+      )}
+      {floating && (
+        <Box component="label" htmlFor={id} sx={{ position: "absolute", top: comfortable ? "-12px" : "-10px", left: "8px", px: "4px", lineHeight: 0, pointerEvents: "none", zIndex: 1 }}>
+          <Box component="span" className="aa-qs-label" sx={{ whiteSpace: "nowrap", fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 400, color: disabled ? t.text.disabled : error ? t.chips.error.text : t.text.primary }}>
             {name}
             {required && <Box component="span" aria-hidden sx={{ color: disabled ? t.text.disabled : t.chips.error.text }}> *</Box>}
           </Box>
@@ -112,8 +132,8 @@ export const AAQuantityStepper = ({ size = "large", value, defaultValue = 1, onC
           else if (e.key === "End") { e.preventDefault(); set(max); }
         }}
         sx={{
-          width: 56, height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 12, lineHeight: "16px", fontWeight: 600, color: disabled ? t.text.disabled : t.text.tertiary,
+          flex: "1 0 56px", minWidth: 56, height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: comfortable ? 16 : 12, lineHeight: comfortable ? "24px" : "16px", fontWeight: 600, color: disabled ? t.text.disabled : t.text.tertiary,
           borderRadius: "4px", "&:focus-visible": { outline: `2px solid ${t.brand.border}`, color: t.text.primary },
           fontVariantNumeric: "tabular-nums",
         }}
@@ -126,8 +146,17 @@ export const AAQuantityStepper = ({ size = "large", value, defaultValue = 1, onC
       />
     </Box>
   );
-  if ((!showLabel || floating) && !helperText) return box;
-  const start = labelPosition === "start";
+  // Label flotante: el label va en absoluto, así que una copia invisible en
+  // la misma celda de grilla le da al stepper su ancho mínimo.
+  const field = floating ? (
+    <Box sx={{ display: stretch ? "grid" : "inline-grid", width: stretch ? "100%" : undefined, "& > *": { gridArea: "1 / 1" } }}>
+      {box}
+      <Box aria-hidden sx={{ height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap", px: "12px", fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: 700 }}>
+        {name}{required && " *"}
+      </Box>
+    </Box>
+  ) : box;
+  if ((!showLabel || floating) && !helperText) return field;
   return (
     <Box sx={{ display: fullWidth || start ? "flex" : "inline-flex", flexDirection: "column", gap: "4px", width: fullWidth ? "100%" : undefined }}>
       <Box sx={{ display: "flex", flexDirection: start ? "row" : "column", alignItems: start ? "center" : "flex-start", justifyContent: "space-between", gap: start ? "16px" : "8px" }}>
@@ -137,7 +166,7 @@ export const AAQuantityStepper = ({ size = "large", value, defaultValue = 1, onC
             {required && <Box component="span" aria-hidden sx={{ color: disabled ? t.text.disabled : t.chips.error.text, ml: "2px" }}>*</Box>}
           </Typography>
         )}
-        {box}
+        {field}
       </Box>
       {helperText && (
         // Error (master 1014:657, Error=Yes): Helper Text Tone=Error, ícono

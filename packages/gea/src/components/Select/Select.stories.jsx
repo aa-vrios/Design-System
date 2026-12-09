@@ -1,17 +1,25 @@
 // Historias de Storybook. El componente vive en ./Select.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import { Stack, Typography, MenuItem, Select, FormControl, InputLabel, Checkbox, Radio, Divider, Box, Button } from "@mui/material";
+import { Stack, Typography, Divider, Box, Button } from "@mui/material";
 import {
-  Tune, Share, Edit, EditOutlined, ContentCopy, Archive, Visibility, Delete,
-  DownloadOutlined, CancelOutlined, ChevronRight, OpenInNew,
+  Share,
+  Edit,
+  EditOutlined,
+  ContentCopy,
+  Archive,
+  Visibility,
+  Delete,
+  DownloadOutlined,
+  CancelOutlined,
+  OpenInNew,
 } from "@mui/icons-material";
 import { useState } from "react";
 import { varTokens as tokens } from "../../theme";
 import { ReservationsCard } from "../Cards/Cards";
-import { AABadge } from "../Badge/Badge";
 import { RangeMonthGrid } from "../Calendar/Calendar";
 import { AAAutocomplete } from "../Autocomplete/Autocomplete";
+import { AATextField } from "../TextField/TextField";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
@@ -19,7 +27,6 @@ import {
   STR,
   OptionRow,
   Card,
-  SCRIM,
   BottomSheetModal,
 } from "./Select";
 
@@ -163,6 +170,36 @@ export const CalendarBottomSheet = () => {
   );
 };
 CalendarBottomSheet.storyName = "Bottom sheet — selector de fechas (mobile)";
+
+// Contenido libre: componente "Bottom Sheet" de Figma (1958:772) con un
+// formulario corto en el slot Content. `padded` da el padding 8/24/12 y el
+// gap 16 del slot; si no entra, el contenido hace scroll. Caso de Gandalf:
+// en mobile, el CTA de una card de planes abre el formulario sin perder la
+// página de atrás.
+export const FormBottomSheet = () => {
+  const [open, setOpen] = useState(true);
+  return (
+    <Box
+      sx={{
+        position: "relative", width: 360, height: 640, mx: "auto", overflow: "hidden",
+        background: tokens.background.default, border: `1px solid ${tokens.border.subtle}`, borderRadius: 2,
+      }}
+    >
+      {!open && (
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
+          <Button variant="contained" onClick={() => setOpen(true)}>Lorem ipsum</Button>
+        </Box>
+      )}
+      <BottomSheetModal padded open={open} onClose={() => setOpen(false)} title="Lorem ipsum dolor sit amet">
+        <AATextField label="Lorem" placeholder="Lorem" width="100%" />
+        <AATextField label="Ipsum" placeholder="Ipsum" width="100%" />
+        <AATextField label="Dolor" placeholder="Dolor" width="100%" />
+        <Button variant="contained" size="medium" fullWidth onClick={() => setOpen(false)}>Lorem ipsum</Button>
+      </BottomSheetModal>
+    </Box>
+  );
+};
+FormBottomSheet.storyName = "Bottom sheet con contenido libre (formulario, mobile)";
 
 // Selector de formulario con el componente del DS (Autocomplete), no con el
 // Select nativo de MUI, que no tiene el estilo del master.

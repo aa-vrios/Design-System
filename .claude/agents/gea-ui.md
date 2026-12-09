@@ -51,7 +51,7 @@ No dupliques acá lo que dice `AI-USAGE.md`; esto es el checklist mínimo que re
 - **Radios, bordes, sombras.** Del tema y de `tokens.dims`. No se corrigen medidas de componentes de Gea con `sx` en el proyecto (están verificadas contra el master).
 - **Elementos interactivos.** Todos los estados del componente de Gea (hover, focus visible, active, disabled, loading, error). Íconos **Outlined en reposo y hover, Filled en active/seleccionado** (`activeIcon`, `AAStateIcon`). Nunca un `div` clickeable en lugar de un botón/link.
 - **Accesibilidad.** `aria-label` en botones de solo ícono, foco visible, orden de tabulación lógico, contraste según tokens, labels reales en campos.
-- **Copy en español neutro**, nunca voseo ("Ingresa", no "Ingresá"), en botones, labels, placeholders, tooltips, aria-labels y errores.
+- **Copy en voseo**, como el resto del sitio ("Ingresá", "Seleccioná"), en botones, labels, placeholders, tooltips, aria-labels y errores.
 - **Responsive.** Mobile primero; respetá los breakpoints del Figma y los del proyecto.
 - **Performance de UX.** Import por componente (`@alquiler-argentina/gea/<Carpeta>`), reservar espacio para contenido asíncrono e imágenes (sin CLS), no cargar fuentes duplicadas, no sumar dependencias por un detalle visual.
 

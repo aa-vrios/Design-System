@@ -1,11 +1,10 @@
 import React, { useRef, useState } from "react";
-import { Box, Stack, Typography } from "@mui/material";
-import { ImageOutlined, InsertDriveFileOutlined, DeleteOutlined, ErrorOutlineOutlined } from "@mui/icons-material";
+import { Box, Typography } from "@mui/material";
+import { ImageOutlined, ErrorOutlineOutlined } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
 import { AASpinner } from "../Spinner/Spinner";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize, useComfortable } from "../../lib/Density";
 
 export const STR = {
   title: { es: "Arrastra tus fotos o haz clic para subirlas", en: "Drag your photos here or click to upload" },
@@ -35,11 +34,19 @@ export const STR = {
 // propio cuando hay varios uploaders en la misma pantalla.
 // Status=Loading (master 2026-10-21): Spinner Large en el círculo, que
 // mantiene su fondo de marca; la zona queda bloqueada (aria-busy).
-// Status=Error: borde punteado button-outline-error-border y, 4 px debajo,
+// Status=Error: fondo alert-error-bg (2026-12-01), borde punteado
+// button-outline-error-border y, 4 px debajo,
 // el Helper Text Tone=Error (ícono 12 + texto 12/16 SemiBold, gap 2).
-export const AAFileUploader = ({ accept = "image/jpeg", multiple = true, disabled: disabledProp = false, loading = false, error = false, errorText, onFiles, title, helper, forceState, width = 360, "aria-label": ariaLabel, id }) => {
+// variant="compact" (1.28.1, para el Photo Album con fotos): una fila de 64
+// (padding 12/16 con el borde adentro, gap 12): círculo de 40 con ícono 20,
+// y a la derecha título 14/20 Bold (Label L) + ayuda 12/16, alineados a la izquierda.
+// Mismos estados, colores y accesibilidad que el default.
+export const AAFileUploader = ({ variant = "default", accept = "image/jpeg", multiple = true, disabled: disabledProp = false, loading = false, error = false, errorText, onFiles, title, helper, forceState, width = 360, "aria-label": ariaLabel, id }) => {
   const t = tokens;
   const { t: tr } = useLocale();
+  // comfortable (1.28.7): helper y error 12/16 → 14/20 (ícono 16).
+  const tx = useTextSize();
+  const comfortable = useComfortable();
   const disabled = disabledProp || loading;
   const input = useRef(null);
   const [hover, setHover] = useState(false);
@@ -47,12 +54,14 @@ export const AAFileUploader = ({ accept = "image/jpeg", multiple = true, disable
   const active = forceState === "hover" || hover || drag;
   const take = (list) => { if (!disabled && list?.length) onFiles?.(Array.from(list)); };
   const errId = errorText && id ? `${id}-error` : undefined;
+  const compact = variant === "compact";
   return (
     <>
     <Box
       id={id}
       role="button"
-      aria-invalid={error || undefined}
+      // El error se anuncia con aria-describedby (aria-invalid no aplica al
+      // rol button).
       aria-describedby={errId}
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled || undefined}
@@ -66,23 +75,29 @@ export const AAFileUploader = ({ accept = "image/jpeg", multiple = true, disable
       onDragLeave={() => setDrag(false)}
       onDrop={(e) => { e.preventDefault(); setDrag(false); take(e.dataTransfer.files); }}
       sx={{
-        width, maxWidth: "100%", boxSizing: "border-box", p: "40px 16px", borderRadius: "8px",
-        display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", textAlign: "center",
+        width, maxWidth: "100%", boxSizing: "border-box", borderRadius: "8px", display: "flex", alignItems: "center",
+        ...(compact
+          ? { p: "11px 15px", flexDirection: "row", gap: "12px", textAlign: "left" }
+          : { p: "40px 16px", flexDirection: "column", gap: "8px", textAlign: "center" }),
         border: `1px dashed ${disabledProp ? t.v["button-outline-disabled-border"] : error ? t.v["button-outline-error-border"] : t.border.default}`,
-        background: loading ? t.background.surface : disabled ? t.v["button-secondary-disabled-bg"] : active ? t.background.subtle : t.background.surface,
+        background: loading ? t.background.surface : disabled ? t.v["button-secondary-disabled-bg"] : active ? t.background.subtle : error ? t.v["alert-error-bg"] : t.background.surface,
         cursor: loading ? "progress" : disabled ? "not-allowed" : "pointer", transition: "background-color 150ms ease",
         "&:focus-visible": { outline: `2px solid ${t.brand.border}`, outlineOffset: "2px" },
       }}
     >
-      <Box sx={{ width: 48, height: 48, borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", background: disabledProp ? t.action.disabledBg : t.v["background-soft-default-primary"] }}>
-        {loading ? <AASpinner size="lg" /> : <ImageOutlined sx={{ fontSize: 24, color: disabled ? t.text.disabled : t.brand.border }} />}
+      <Box sx={{ width: compact ? 40 : 48, height: compact ? 40 : 48, flexShrink: 0, borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", background: disabledProp ? t.action.disabledBg : t.v["background-soft-default-primary"] }}>
+        {loading ? <AASpinner size={compact ? "md" : "lg"} /> : <ImageOutlined sx={{ fontSize: compact ? 20 : 24, color: disabled ? t.text.disabled : t.brand.border }} />}
       </Box>
-      <Typography sx={{ fontSize: 16, lineHeight: "24px", fontWeight: 700, color: disabledProp ? t.text.disabled : t.text.primary }}>
-        {title ?? tr(STR.title)}
-      </Typography>
-      <Typography sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 400, color: disabledProp ? t.text.disabled : t.text.secondary }}>
-        {helper ?? tr(STR.helper)}
-      </Typography>
+      <Box sx={compact ? { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "2px" } : { display: "contents" }}>
+        <Typography sx={{ fontSize: compact ? 14 : 16, lineHeight: compact ? "20px" : "24px", fontWeight: 700, letterSpacing: compact ? "0.2px" : undefined, color: disabledProp ? t.text.disabled : t.text.primary }}>
+          {title ?? tr(STR.title)}
+        </Typography>
+        {helper !== null && (
+          <Typography sx={{ ...tx(12, 16), fontWeight: 400, color: disabledProp ? t.text.disabled : t.text.secondary }}>
+            {helper ?? tr(STR.helper)}
+          </Typography>
+        )}
+      </Box>
       <input
         ref={input}
         type="file"
@@ -95,8 +110,8 @@ export const AAFileUploader = ({ accept = "image/jpeg", multiple = true, disable
     </Box>
     {error && errorText && (
       <Box id={errId} sx={{ mt: "4px", display: "flex", alignItems: "center", gap: "2px" }}>
-        <ErrorOutlineOutlined aria-hidden sx={{ fontSize: 12, color: t.chips.error.text, flexShrink: 0 }} />
-        <Typography component="span" sx={{ fontSize: 12, lineHeight: "16px", fontWeight: 600, color: t.chips.error.text }}>{errorText}</Typography>
+        <ErrorOutlineOutlined aria-hidden sx={{ fontSize: comfortable ? 16 : 12, color: t.chips.error.text, flexShrink: 0 }} />
+        <Typography component="span" sx={{ ...tx(12, 16), fontWeight: 600, color: t.chips.error.text }}>{errorText}</Typography>
       </Box>
     )}
     </>

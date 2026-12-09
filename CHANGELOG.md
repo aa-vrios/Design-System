@@ -1,18 +1,15 @@
 # [6.0.0](https://gitlab.com/aa-dev/demiurgo/compare/v5.3.0...v6.0.0) (2026-10-30)
 
-
 ### Bug Fixes
 
-* **gea:** storybook en GitLab Pages sin cortes por exceso de pedidos ([f5e8684](https://gitlab.com/aa-dev/demiurgo/commit/f5e86842368aaf6a453a87a0dd33016fe76e5018))
+- **gea:** storybook en GitLab Pages sin cortes por exceso de pedidos ([f5e8684](https://gitlab.com/aa-dev/demiurgo/commit/f5e86842368aaf6a453a87a0dd33016fe76e5018))
 
-
-* feat!: migrar a MUI 6 y quitar MUI X ([6d41884](https://gitlab.com/aa-dev/demiurgo/commit/6d41884c9a9c2d65444da27f6b58799e9c0200a0))
-
+- feat!: migrar a MUI 6 y quitar MUI X ([6d41884](https://gitlab.com/aa-dev/demiurgo/commit/6d41884c9a9c2d65444da27f6b58799e9c0200a0))
 
 ### BREAKING CHANGES
 
-* los consumidores necesitan @mui/material e icons-material
-6.5+ y @mui/lab 6. Gandalf se verificó en MUI 6 sin cambios visuales.
+- los consumidores necesitan @mui/material e icons-material
+  6.5+ y @mui/lab 6. Gandalf se verificó en MUI 6 sin cambios visuales.
 
 Refs: SA-5522
 

@@ -88,7 +88,7 @@ const Swatch = ({ value }) => {
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: "center", width: 190, flexShrink: 0 }}>
       <Box sx={{ width: 28, height: 28, borderRadius: "6px", background: c.css, border: "1px solid", borderColor: "divider", flexShrink: 0, backgroundImage: c.css === "transparent" ? "linear-gradient(45deg, #888 25%, transparent 25%), linear-gradient(-45deg, #888 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #888 75%), linear-gradient(-45deg, transparent 75%, #888 75%)" : undefined, backgroundSize: c.css === "transparent" ? "8px 8px" : undefined, backgroundPosition: c.css === "transparent" ? "0 0, 0 4px, 4px -4px, -4px 0" : undefined, opacity: c.css === "transparent" ? 0.3 : 1 }} />
-      <Typography sx={{ fontSize: 11, fontFamily: "'SF Mono', Menlo, monospace", color: "text.secondary" }}>{c.label}</Typography>
+      <Typography sx={{ fontSize: 12, fontFamily: "'SF Mono', Menlo, monospace", color: "text.secondary" }}>{c.label}</Typography>
     </Stack>
   );
 };
@@ -124,14 +124,14 @@ const CategorySection = ({ name, filter }) => {
       <AccordionSummary expandIcon={<ExpandMore />}>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{name}</Typography>
-          <Chip label={rows.length} size="small" sx={{ height: 20, fontSize: 11 }} />
+          <Chip label={rows.length} size="small" sx={{ height: 20, fontSize: 12 }} />
         </Stack>
       </AccordionSummary>
       <AccordionDetails sx={{ pt: 0 }}>
         <Stack direction="row" spacing={2} sx={{ mb: 0.5 }}>
           <Box sx={{ width: 260 }} />
-          <Typography sx={{ width: 190, fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.disabled" }}>Light</Typography>
-          <Typography sx={{ width: 190, fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.disabled" }}>Dark</Typography>
+          <Typography sx={{ width: 190, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.disabled" }}>Light</Typography>
+          <Typography sx={{ width: 190, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "text.disabled" }}>Dark</Typography>
         </Stack>
         {rows.map((r) => <TokenRow key={r.label} {...r} />)}
       </AccordionDetails>

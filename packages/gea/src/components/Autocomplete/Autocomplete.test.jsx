@@ -44,4 +44,11 @@ describe("AAAutocomplete", () => {
     expect(screen.getByRole("option", { name: "Palermo" })).toBeTruthy();
     expect(screen.getByRole("option", { name: "Recoleta" })).toBeTruthy();
   });
+  it("required: el asterisco es rojo como en AATextField y el campo conserva su nombre (1.28.3)", () => {
+    const { container } = render(<AAProvider><AAAutocomplete label="Provincia" required options={["Córdoba"]} /></AAProvider>);
+    const input = screen.getByRole("combobox", { name: "Provincia" });
+    expect(input.getAttribute("placeholder")).toBe("");
+    const star = [...container.querySelectorAll("span")].find((s) => s.textContent === "*" && s.closest("[aria-hidden]"));
+    expect(star).toBeTruthy();
+  });
 });

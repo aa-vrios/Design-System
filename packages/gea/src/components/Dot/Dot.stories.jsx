@@ -2,14 +2,12 @@
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
 import { Stack, Typography, Box } from "@mui/material";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   TONES,
-  toneColor,
   Dot,
 } from "./Dot";
 
@@ -38,7 +36,7 @@ export const AllTones = () => {
       <Box sx={{ display: "grid", gridTemplateColumns: `96px repeat(${TONES.length}, 64px)`, alignItems: "center" }}>
         <Box />
         {TONES.map((tone) => (
-          <Typography key={tone} variant="caption" sx={{ color: "text.secondary", fontSize: 10, textAlign: "center" }}>{tone}</Typography>
+          <Typography key={tone} variant="caption" sx={{ color: "text.secondary", fontSize: 12, textAlign: "center" }}>{tone}</Typography>
         ))}
         {rows.map(([style, size]) => (
           <React.Fragment key={style + size}>

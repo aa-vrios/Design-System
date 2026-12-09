@@ -1,28 +1,15 @@
 import React from "react";
-import { Box, Stack, Typography } from "@mui/material";
-import { PersonOutlineOutlined, Verified } from "@mui/icons-material";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
+import { PersonOutlineOutlined } from "@mui/icons-material";
+import { Verified } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
-import photoAndrea from "../../assets/avatars/andrea.png";
-import photoCaroline from "../../assets/avatars/caroline.png";
-import photoDaisy from "../../assets/avatars/daisy.png";
-import photoJane from "../../assets/avatars/jane.png";
-import photoJim from "../../assets/avatars/jim.png";
-import photoJohn from "../../assets/avatars/john.png";
-import photoLiu from "../../assets/avatars/liu.png";
-import photoMark from "../../assets/avatars/mark.png";
+import { useTextSize } from "../../lib/Density";
 
-// Type=Image — 3er tipo real (nodo 11:409, verificado vía API), faltaba
-// por completo. Usa el sub-componente "Avatar Photos" (nodo 715:612, 8
-// fotos con nombre real: Andrea/Caroline/Daisy/Jane/Jim/John/Liu/Mark),
-// exportadas vía la API de imágenes de Figma y guardadas como assets del
-// proyecto — no un placeholder inventado.
-export const PHOTOS = {
-  Andrea: photoAndrea, Caroline: photoCaroline, Daisy: photoDaisy, Jane: photoJane,
-  Jim: photoJim, John: photoJohn, Liu: photoLiu, Mark: photoMark,
-};
-export const PHOTO_NAMES = Object.keys(PHOTOS);
+// Type=Image (nodo 11:409): `photo` es la URL de la foto (alt en `alt`).
+// Las 8 fotos de ejemplo del master (Avatar Photos, 715:612) viven en
+// src/assets/avatars y solo las usa el Storybook: no viajan en el paquete.
 
 export const STR = {
   model1: { es: "Model 1 — 2 líneas, badge sobre el avatar", en: "Model 1 — 2 lines, badge over the avatar" },
@@ -58,14 +45,15 @@ export const SIZES = {
   large:  { outer: 48, icon: 24, font: 14, lh: 20, ls: 0.2 },
 };
 
-export function AAAvatar({ size = "medium", type = "avatar", initials = "MM", photo = "Andrea" }) {
+export function AAAvatar({ size = "medium", type = "avatar", initials = "MM", photo, alt = "" }) {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
   const s = SIZES[size] || SIZES.medium;
-  if (type === "image") {
+  if (type === "image" && photo) {
     return (
       <Box
         component="img"
-        src={PHOTOS[photo] || PHOTOS.Andrea}
-        alt={photo}
+        src={photo}
+        alt={alt}
         sx={{ width: s.outer, height: s.outer, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
       />
     );
@@ -87,8 +75,7 @@ export function AAAvatar({ size = "medium", type = "avatar", initials = "MM", ph
         justifyContent: "center",
         fontFamily: '"Plus Jakarta Sans", sans-serif',
         fontWeight: 400,
-        fontSize: s.font,
-        lineHeight: `${s.lh}px`,
+        ...tx(s.font, s.lh),
         letterSpacing: `${s.ls}px`,
         flexShrink: 0,
       }}
@@ -110,9 +97,9 @@ export function AAAvatar({ size = "medium", type = "avatar", initials = "MM", ph
 // El avatar en XS y Small mide lo MISMO (32px) — solo el texto se achica un
 // escalón más en XS; Medium/Large sí escalan el avatar (40/48).
 export const LIST_SIZES = {
-  extraSmall: { avatarSize: "small",  name: 14, nameLh: 20, sub: 8,  subLh: 12, subWeight: 300, badgeStacked: 12, badgeInline: 16, gapStacked: 8, gapInline: 4 },
-  small:      { avatarSize: "small",  name: 16, nameLh: 24, sub: 10, subLh: 14, badgeStacked: 12, badgeInline: 16, gapStacked: 8, gapInline: 4 },
-  medium:     { avatarSize: "medium", name: 18, nameLh: 24, sub: 11, subLh: 16, badgeStacked: 16, badgeInline: 20, gapStacked: 8, gapInline: 8 },
+  extraSmall: { avatarSize: "small",  name: 14, nameLh: 20, sub: 12, subLh: 16, subWeight: 300, badgeStacked: 12, badgeInline: 16, gapStacked: 8, gapInline: 4 },
+  small:      { avatarSize: "small",  name: 16, nameLh: 24, sub: 12, subLh: 16, badgeStacked: 12, badgeInline: 16, gapStacked: 8, gapInline: 4 },
+  medium:     { avatarSize: "medium", name: 18, nameLh: 24, sub: 12, subLh: 16, badgeStacked: 16, badgeInline: 20, gapStacked: 8, gapInline: 8 },
   large:      { avatarSize: "large",  name: 20, nameLh: 28, sub: 12, subLh: 16, badgeStacked: 20, badgeInline: 24, gapStacked: 8, gapInline: 8 },
 };
 export const AVATAR_PX = { small: 32, medium: 40, large: 48 };
@@ -150,6 +137,8 @@ export function AAAvatarListItem({
   hasAvatar = true,
 }) {
   const s = LIST_SIZES[size] || LIST_SIZES.small;
+  // comfortable (1.28.7): supportingText (ej. el email) 14/20 como mínimo.
+  const tx = useTextSize();
   const avatarPx = AVATAR_PX[s.avatarSize];
   const fw = weight === "semibold" ? 600 : 400;
   const autoInitials = name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -182,7 +171,7 @@ export function AAAvatarListItem({
             {!hasAvatar && verified && <VerifiedBadge size={s.badgeInline} />}
           </Stack>
           {supportingText && (
-            <Typography sx={{ fontSize: s.sub, lineHeight: `${s.subLh}px`, fontWeight: s.subWeight ?? 400, color: tokens.text.tertiary }}>
+            <Typography sx={{ ...tx(s.sub, s.subLh), fontWeight: s.subWeight ?? 400, color: tokens.text.tertiary }}>
               {supportingText}
             </Typography>
           )}

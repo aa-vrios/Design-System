@@ -6,6 +6,7 @@ import { CodeInspector } from "./CodeInspector";
 import { usePrefersDarkMode } from "./usePrefersDarkMode";
 import { LocaleProvider } from "../src/i18n/LocaleContext";
 import { stateIconStyles } from "../src/lib/StateIcon";
+import { DensityProvider, comfortableTheme } from "../src/lib/Density";
 
 // Mismo bug que ya se había resuelto en el Storybook de INVAP: la pestaña
 // "Docs" (autodocs) es una superficie de Storybook aparte del Canvas de
@@ -46,6 +47,20 @@ export const globalTypes = {
       dynamicTitle: true,
     },
   },
+  // Densidad (1.28.5): igual que <AAProvider density>.
+  density: {
+    description: "Densidad (comfortable: personas mayores)",
+    defaultValue: "default",
+    toolbar: {
+      title: "Densidad",
+      icon: "accessibility",
+      items: [
+        { value: "default", title: "Default" },
+        { value: "comfortable", title: "Comfortable" },
+      ],
+      dynamicTitle: true,
+    },
+  },
   locale: {
     name: "Locale",
     description: "Idioma / Language",
@@ -67,6 +82,8 @@ export const decorators = [
     const mode = context.globals.theme ?? "auto";
     const dark = mode === "dark" || (mode === "auto" && prefersDark);
     const locale = context.globals.locale ?? "es";
+    const density = context.globals.density ?? "default";
+    const base = dark ? aaThemeDark : aaTheme;
     // Los componentes de MUI que usan Popper (Autocomplete, Select, Menu,
     // Tooltip, Dialog) se portean a document.body por defecto — fuera del
     // <div> de abajo que trae las CSS vars de varTokens inline. Sin esto,
@@ -80,10 +97,11 @@ export const decorators = [
       Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     }, [dark]);
     return (
-      <ThemeProvider theme={dark ? aaThemeDark : aaTheme}>
+      <ThemeProvider theme={density === "comfortable" ? comfortableTheme(base) : base}>
         <CssBaseline />
         <GlobalStyles styles={motionGlobalStyles} />
         <GlobalStyles styles={stateIconStyles} />
+        <DensityProvider density={density}>
         <LocaleProvider locale={locale}>
           <div
             style={{
@@ -105,6 +123,7 @@ export const decorators = [
             </CodeInspector>
           </div>
         </LocaleProvider>
+        </DensityProvider>
       </ThemeProvider>
     );
   },

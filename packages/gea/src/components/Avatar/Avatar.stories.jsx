@@ -1,32 +1,17 @@
 // Historias de Storybook. El componente vive en ./Avatar.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import PersonOutlineOutlined from "@mui/icons-material/PersonOutlineOutlined";
-import Verified from "@mui/icons-material/Verified";
-import { varTokens as tokens } from "../../theme";
+import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Typography } from "@mui/material";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
-import photoAndrea from "../../assets/avatars/andrea.png";
-import photoCaroline from "../../assets/avatars/caroline.png";
-import photoDaisy from "../../assets/avatars/daisy.png";
-import photoJane from "../../assets/avatars/jane.png";
-import photoJim from "../../assets/avatars/jim.png";
-import photoJohn from "../../assets/avatars/john.png";
-import photoLiu from "../../assets/avatars/liu.png";
-import photoMark from "../../assets/avatars/mark.png";
 
+import { PHOTOS, PHOTO_NAMES } from "../../assets/avatars";
 import {
-  PHOTOS,
-  PHOTO_NAMES,
   STR,
   SIZES,
   AAAvatar,
-  LIST_SIZES,
-  AVATAR_PX,
-  VerifiedBadge,
   AAAvatarListItem,
 } from "./Avatar";
 
@@ -40,7 +25,7 @@ export default {
     size:     { control: "inline-radio", options: ["small", "medium", "large"] },
     type:     { control: "inline-radio", options: ["avatar", "initials", "image"] },
     initials: { control: "text", if: { arg: "type", eq: "initials" } },
-    photo:    { control: "select", options: PHOTO_NAMES, if: { arg: "type", eq: "image" } },
+    photo:    { control: "select", options: PHOTO_NAMES, mapping: PHOTOS, if: { arg: "type", eq: "image" } },
   },
   args: { size: "medium", type: "avatar", initials: "MM", photo: "Andrea" },
 };
@@ -58,7 +43,7 @@ export const AllVariants = () => {
         <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
           {Object.entries(SIZES).map(([size, s]) => (
             <Box key={size} sx={{ textAlign: "center" }}>
-              <AAAvatar size={size} type={type} initials="LG" photo="Andrea" />
+              <AAAvatar size={size} type={type} initials="LG" photo={PHOTOS.Andrea} alt="Andrea" />
               <Typography variant="caption" sx={{ display: "block", mt: 0.5 }}>{s.outer}px</Typography>
             </Box>
           ))}
@@ -74,7 +59,7 @@ export const Photos = () => (
   <Stack direction="row" spacing={2.5} useFlexGap sx={{ flexWrap: "wrap" }}>
     {PHOTO_NAMES.map((name) => (
       <Stack key={name} spacing={1} sx={{ alignItems: "center" }}>
-        <AAAvatar size="large" type="image" photo={name} />
+        <AAAvatar size="large" type="image" photo={PHOTOS[name]} alt={name} />
         <Typography variant="caption" sx={{ color: "text.secondary" }}>{name}</Typography>
       </Stack>
     ))}
@@ -91,13 +76,13 @@ export const AllVariantsListItem = () => {
       { layout: "inline",  label: t(STR.model2) },
     ].map(({ layout, label }) => (
       <Box key={layout}>
-        <Typography sx={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
+        <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary", mb: 1.5 }}>
           {label}
         </Typography>
         <Stack spacing={2.5}>
           {["extraSmall", "small", "medium", "large"].map((size) => (
             <Stack key={size} direction="row" spacing={4} sx={{ alignItems: "center" }}>
-              <Typography sx={{ fontSize: 11, color: "text.disabled", width: 72, textTransform: "capitalize" }}>
+              <Typography sx={{ fontSize: 12, color: "text.disabled", width: 72, textTransform: "capitalize" }}>
                 {size === "extraSmall" ? "Extra small" : size}
               </Typography>
               <AAAvatarListItem

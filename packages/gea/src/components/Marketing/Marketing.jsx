@@ -4,6 +4,7 @@ import { CheckCircleOutlined, LocationOnOutlined } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { AABadge } from "../Badge/Badge";
 import { AACountUp } from "../Motion/Motion";
+import { useTextSize } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 // Piezas de landing — página "Marketing" del Figma (2026-10-25), armadas a
@@ -34,9 +35,12 @@ const TYPE = {
   bodySSemi: { fontSize: 12, lineHeight: "18px", fontWeight: 600, letterSpacing: "0.2px" },
 };
 export const SHADOW = { card: "0 8px 24px rgba(20,20,20,0.10)", raised: "0 12px 40px rgba(20,20,20,0.18)", barTop: "0 4px 12px rgba(0,0,0,0.12)", barBottom: "0 -4px 12px rgba(0,0,0,0.12)" };
-const T = ({ variant, color, sx, component = "span", id, children }) => (
-  <Box component={component} id={id} sx={{ display: "block", m: 0, fontFamily: font, ...TYPE[variant], color, ...sx }}>{children}</Box>
-);
+const T = ({ variant, color, sx, component = "span", id, children }) => {
+  const tx = useTextSize(); // comfortable (1.28.7): texto mínimo 14/20.
+  const ty = TYPE[variant] ?? {};
+  const size = typeof ty.fontSize === "number" && ty.fontSize < 14 ? tx(ty.fontSize, parseFloat(ty.lineHeight)) : {};
+  return <Box component={component} id={id} sx={{ display: "block", m: 0, fontFamily: font, ...ty, ...size, color, ...sx }}>{children}</Box>;
+};
 const outline = { background: V["background-default"], border: `1px solid ${V["border-subtle"]}` };
 
 /** Ítem de lista con check. tone: "primary" | "secondary". */
@@ -48,8 +52,9 @@ export const AACheckItem = ({ children, tone = "primary", sx }) => (
 );
 
 /** Lista de Check Items (ul semántica, gap 12). */
-export const AACheckList = ({ items = [], tone, sx }) => (
-  <Box component="ul" sx={[{ m: 0, p: 0, display: "flex", flexDirection: "column", gap: "12px" }, ...(Array.isArray(sx) ? sx : [sx])]}>
+// gap: 12 por defecto (master 1359:15); la Plan Card compacta usa 8.
+export const AACheckList = ({ items = [], tone, gap = 12, sx }) => (
+  <Box component="ul" sx={[{ m: 0, p: 0, display: "flex", flexDirection: "column", gap: `${gap}px` }, ...(Array.isArray(sx) ? sx : [sx])]}>
     {items.map((it, i) => <AACheckItem key={i} tone={tone}>{it}</AACheckItem>)}
   </Box>
 );
@@ -57,18 +62,20 @@ export const AACheckList = ({ items = [], tone, sx }) => (
 /** Dato destacado. layout: "card" | "inline"; size: "medium" (número H3 28, padding 24: grillas angostas) | "large" (número H2 32, padding 28). */
 // animated: el número cuenta desde 0 al entrar en pantalla (AACountUp).
 // align: "start" (default) | "center" (Figma: Align=Center; ej. grilla de
-// "¿Por qué Alquiler Argentina?").
+// "¿Por qué Alquiler Argentina?"). Centra también en vertical: si la card
+// se estira (height 100% en una grilla de alto parejo) el contenido queda al
+// medio, no arriba.
 export const AAStatCard = ({ value, label, layout = "card", size = "medium", animated = false, align = "start", sx }) => {
   const center = align === "center";
   const shown = animated && (typeof value === "string" || typeof value === "number") ? <AACountUp value={value} /> : value;
   if (layout === "inline") return (
-    <Box sx={[{ display: "flex", alignItems: "baseline", gap: "6px", flexWrap: "wrap", justifyContent: center ? "center" : "flex-start", textAlign: center ? "center" : "left" }, ...(Array.isArray(sx) ? sx : [sx])]}>
+    <Box sx={[{ display: "flex", alignItems: "baseline", gap: "6px", flexWrap: "wrap", justifyContent: center ? "center" : "flex-start", alignContent: center ? "center" : "normal", textAlign: center ? "center" : "left" }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <T variant={size === "large" ? "h5" : "h6"} color={V["button-outline-text"]}>{shown}</T>
       <T variant="bodyM" color={V["text-secondary"]}>{label}</T>
     </Box>
   );
   return (
-    <Box sx={[{ ...outline, borderRadius: "16px", p: size === "large" ? "27px" : "23px", display: "flex", flexDirection: "column", gap: "8px", boxSizing: "border-box", alignItems: center ? "center" : "stretch", textAlign: center ? "center" : "left" }, ...(Array.isArray(sx) ? sx : [sx])]}>
+    <Box sx={[{ ...outline, borderRadius: "16px", p: size === "large" ? "27px" : "23px", display: "flex", flexDirection: "column", gap: "8px", boxSizing: "border-box", alignItems: center ? "center" : "stretch", justifyContent: center ? "center" : "flex-start", textAlign: center ? "center" : "left" }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <T variant={size === "large" ? "h2" : "h3"} color={V["button-outline-text"]}>{shown}</T>
       <T variant="bodyM" color={V["text-primary"]}>{label}</T>
     </Box>
@@ -134,7 +141,15 @@ export const AAFeatureCard = ({ type = "icon", variant = "outline", layout = "ve
  */
 // price (2026-10-29): { amount: "$86.000", period: "/año", note } debajo del
 // nombre (Figma: Has Price). badgeIcon: ícono del Badge destacado.
-export const AAPlanCard = ({ name, subtitle, price, includesLabel = "Incluye:", items = [], featured = false, badgeLabel = "Recomendado", badgeTone = "primary", badgeVariant = "primary", badgeIcon, variant = "outline", action, checkTone, selectable = false, checked = false, onChange, inputName, value, disabled = false, sx }) => {
+// density="compact" (1.28.2, pedido de Gandalf: 3 planes en fila en
+// pantallas de 720 de alto): padding 28 → 20, gap entre bloques 24 → 16,
+// gap interno 16 → 12 y Check Items 12 → 8; el radio queda a 12 del borde.
+// Los textos no cambian (el más chico sigue en 12/18).
+const PLAN_DENSITY = {
+  default: { pad: 28, gap: 24, inner: 16, list: 12, radio: 16 },
+  compact: { pad: 20, gap: 16, inner: 12, list: 8, radio: 12 },
+};
+export const AAPlanCard = ({ density = "default", name, subtitle, price, includesLabel = "Incluye:", items = [], featured = false, badgeLabel = "Recomendado", badgeTone = "primary", badgeVariant = "primary", badgeIcon, variant = "outline", action, checkTone, selectable = false, checked = false, onChange, inputName, value, disabled = false, sx }) => {
   const elevated = variant === "elevated";
   const titleId = useId();
   // Selection (2026-10-26, master 1362:167): Unselected/Selected agregan un
@@ -144,8 +159,10 @@ export const AAPlanCard = ({ name, subtitle, price, includesLabel = "Incluye:", 
   // elegir uno entre varios, envolverlas en un contenedor role="radiogroup"
   // con aria-label y pasarles el mismo inputName.
   const selected = selectable && checked;
-  // El master suma el borde por fuera del padding de 28 (outline 413, destacado
-  // 415); solo Elevated sin destacar usa borde transparente dentro de los 28.
+  const d = PLAN_DENSITY[density] ?? PLAN_DENSITY.default;
+  // Borde dentro de los 28 (master 2026-10-29, stroke fuera del layout): todas
+  // las variantes miden 411 y el contenido y el botón quedan a 28 del borde
+  // exterior, así en una fila de planes los botones se alinean.
   const bw = featured || selected || elevated ? 2 : 1;
   const border = featured || selected ? `2px solid ${V["brand-primary"]}` : elevated ? "2px solid transparent" : `1px solid ${V["border-subtle"]}`;
   const background = selected ? V["button-outline-hover"] : elevated ? V["background-surface"] : V["background-default"];
@@ -154,8 +171,8 @@ export const AAPlanCard = ({ name, subtitle, price, includesLabel = "Incluye:", 
       component={selectable ? "label" : "div"}
       sx={[{
         position: "relative", boxSizing: "border-box", borderRadius: "16px", border, background,
-        boxShadow: elevated ? (featured ? SHADOW.raised : SHADOW.card) : "none", p: elevated && !featured ? "26px" : "28px",
-        display: "flex", flexDirection: "column", gap: "24px",
+        boxShadow: elevated ? (featured ? SHADOW.raised : SHADOW.card) : "none", p: `${d.pad - bw}px`,
+        display: "flex", flexDirection: "column", gap: `${d.gap}px`,
         ...(selectable && {
           cursor: disabled ? "not-allowed" : "pointer",
           transition: "background-color var(--motion-duration-short, 100ms) var(--motion-easing-standard, ease), border-color var(--motion-duration-short, 100ms) var(--motion-easing-standard, ease)",
@@ -178,10 +195,10 @@ export const AAPlanCard = ({ name, subtitle, price, includesLabel = "Incluye:", 
           disabled={disabled}
           disableRipple
           {...slots({ input: { "aria-labelledby": titleId } }, { input: "inputProps" })}
-          sx={{ position: "absolute", top: 16 - bw, right: 16 - bw, p: "10px", "&:hover": { background: "transparent" } }}
+          sx={{ position: "absolute", top: d.radio - bw, right: d.radio - bw, p: "10px", "&:hover": { background: "transparent" } }}
         />
       )}
-      <Box sx={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: `${d.inner}px` }}>
         <T component="h3" variant="h5" color={V["text-primary"]} id={titleId} sx={selectable ? { pr: "40px" } : undefined}>{name}</T>
         {price && (
           <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px", flexWrap: "wrap" }}>
@@ -193,7 +210,7 @@ export const AAPlanCard = ({ name, subtitle, price, includesLabel = "Incluye:", 
         <T variant="bodyM" color={V["text-secondary"]}>{subtitle}</T>
         <Box aria-hidden sx={{ height: "1px", background: V["border-subtle"] }} />
         <T variant="bodySSemi" color={V["text-secondary"]}>{includesLabel}</T>
-        <AACheckList items={items} tone={checkTone} />
+        <AACheckList items={items} tone={checkTone} gap={d.list} />
       </Box>
       {/* margin-top auto: con la card estirada (height 100% en una grilla) el
           botón queda siempre al pie, aunque las cards tengan distinta cantidad

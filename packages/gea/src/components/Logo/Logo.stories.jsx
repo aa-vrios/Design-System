@@ -7,9 +7,6 @@ import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
-  ISOTYPE_FILLS,
-  IsotypeSymbol,
-  WordmarkPaths,
   Isotype,
   Logo,
   Logotype,
@@ -70,13 +67,13 @@ export const Orientations = () => {
           <Box sx={{ p: 3, borderRadius: "8px", border: "1px solid", borderColor: tokens.border.subtle, background: tokens.background.surface }}>
             <Logotype height={40} orientation="horizontal" />
           </Box>
-          <Typography sx={{ fontSize: 11, color: "text.disabled" }}>Horizontal</Typography>
+          <Typography sx={{ fontSize: 12, color: "text.disabled" }}>Horizontal</Typography>
         </Stack>
         <Stack spacing={1} sx={{ alignItems: "center" }}>
           <Box sx={{ p: 3, borderRadius: "8px", border: "1px solid", borderColor: tokens.border.subtle, background: tokens.background.surface }}>
             <Logotype height={40} orientation="vertical" />
           </Box>
-          <Typography sx={{ fontSize: 11, color: "text.disabled" }}>Vertical</Typography>
+          <Typography sx={{ fontSize: 12, color: "text.disabled" }}>Vertical</Typography>
         </Stack>
       </Stack>
     </Stack>
@@ -93,7 +90,7 @@ export const Sizes = () => (
     {[24, 32, 48, 64].map((h) => (
       <Stack key={h} spacing={1} sx={{ alignItems: "center" }}>
         <Logotype height={h} />
-        <Typography sx={{ fontSize: 11, color: "text.disabled" }}>{h}px</Typography>
+        <Typography sx={{ fontSize: 12, color: "text.disabled" }}>{h}px</Typography>
       </Stack>
     ))}
   </Stack>

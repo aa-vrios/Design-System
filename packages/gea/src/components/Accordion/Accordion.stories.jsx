@@ -1,24 +1,20 @@
 // Historias de Storybook. El componente vive en ./Accordion.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import MuiAccordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
-import Box from "@mui/material/Box";
+import { Typography } from "@mui/material";
+import { Stack } from "@mui/material";
+import { Box } from "@mui/material";
 import {
-  ExpandMore, Close, HelpOutlineOutlined, HomeOutlined, AttachMoneyOutlined, DescriptionOutlined,
+  HomeOutlined,
+  AttachMoneyOutlined,
+  DescriptionOutlined,
 } from "@mui/icons-material";
-import { varTokens as tokens } from "../../theme";
-import { AABadge } from "../Badge/Badge";
 import { useState } from "react";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
-  STATUS,
   AAAccordion,
   MasterContent,
 } from "./Accordion";
@@ -36,7 +32,7 @@ export const Master = () => (
   <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 2, alignItems: "start" }}>
     {["default", "info", "warning", "error"].map((status) => (
       <Stack key={status} spacing={2}>
-        <Typography sx={{ fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.4, color: "text.secondary" }}>
+        <Typography sx={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.4, color: "text.secondary" }}>
           {status === "info" ? "Highlighted (info)" : status}
         </Typography>
         <AAAccordion title="Title" badge="Badge" status={status}>

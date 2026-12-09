@@ -6,7 +6,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:155",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -16,7 +16,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:168",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -26,7 +26,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:169",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -36,7 +36,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:170",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -46,7 +46,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:171",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -56,7 +56,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:172",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -66,7 +66,17 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:173",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
+        ]
+      }
+    },
+    "radius-2xl": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7855",
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
         ]
       }
     }
@@ -78,7 +88,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:136",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -88,7 +98,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:143",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -98,7 +108,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:144",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -108,7 +118,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:145",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -118,7 +128,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:146",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -128,7 +138,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:147",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -138,7 +148,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:148",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -148,7 +158,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:149",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -158,7 +168,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:150",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -168,7 +178,8 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:151",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT",
+          "GAP"
         ]
       }
     },
@@ -178,7 +189,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:152",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -188,7 +199,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:153",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -198,7 +209,37 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:154",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
+        ]
+      }
+    },
+    "space-2": {
+      "$type": "number",
+      "$value": 2,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7852",
+        "com.figma.scopes": [
+          "GAP"
+        ]
+      }
+    },
+    "space-6": {
+      "$type": "number",
+      "$value": 6,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7853",
+        "com.figma.scopes": [
+          "GAP"
+        ]
+      }
+    },
+    "space-10": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7854",
+        "com.figma.scopes": [
+          "GAP"
         ]
       }
     }
@@ -210,7 +251,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:176",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -220,7 +261,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:183",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -230,7 +271,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:184",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -240,7 +281,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:185",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -250,7 +291,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:186",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     }
@@ -262,7 +303,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:198",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -272,7 +313,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:203",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -282,7 +323,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:204",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -292,7 +333,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:205",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -302,7 +343,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:206",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -312,7 +353,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:207",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -322,20 +363,40 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:208",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     }
   },
   "Accordion": {
     "Closed": {
+      "accordion-closed-height-desktop": {
+        "$type": "number",
+        "$value": 56,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:9:117",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "accordion-closed-height-mobile": {
+        "$type": "number",
+        "$value": 52,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:1174:2122",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
       "accordion-closed-padding": {
         "$type": "number",
         "$value": 16,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:118",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -345,25 +406,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:119",
           "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      },
-      "accordion-closed-height-desktop": {
-        "$type": "number",
-        "$value": 56,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      },
-      "accordion-closed-height-mobile": {
-        "$type": "number",
-        "$value": 52,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -375,7 +418,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:120",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -385,7 +428,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:121",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -399,7 +442,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:27",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -409,7 +452,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:28",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -419,7 +462,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:29",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -431,7 +474,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:30",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -441,7 +484,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:31",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -451,7 +494,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:32",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -465,7 +508,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:725:4748",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -475,7 +518,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:36",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -485,7 +528,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:37",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -495,7 +538,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:38",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -507,7 +550,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:725:4746",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -517,7 +560,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:45",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -527,7 +570,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:46",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -537,7 +580,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:47",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -549,7 +592,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:725:4747",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -559,7 +602,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:213",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -569,7 +612,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:214",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -579,7 +622,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:215",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -591,7 +634,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:48",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -601,7 +644,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:49",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -611,7 +654,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:50",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -623,7 +666,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:733:10424",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -633,7 +676,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:51",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -643,7 +686,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:52",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -653,7 +696,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:53",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -661,22 +704,30 @@
     "Radius": {
       "button-radius-lg": {
         "$type": "number",
-        "$value": 4,
+        "$value": 8,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:54",
           "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
+            "CORNER_RADIUS"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Border Radius/radius-md",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
         }
       },
       "button-radius-md": {
         "$type": "number",
-        "$value": 4,
+        "$value": 6,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:55",
           "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
+            "CORNER_RADIUS"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Border Radius/radius-sm",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
         }
       },
       "button-radius-sm": {
@@ -685,8 +736,26 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:56",
           "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
+            "CORNER_RADIUS"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Border Radius/radius-xs",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "button-radius-xl": {
+        "$type": "number",
+        "$value": 12,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:1423:376",
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Border Radius/radius-lg",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
         }
       }
     },
@@ -697,7 +766,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:210",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -707,7 +776,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:211",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -717,7 +786,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:212",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -727,31 +796,31 @@
     "Height": {
       "badge-height-lg": {
         "$type": "number",
-        "$value": 24,
+        "$value": 28,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:87",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
       "badge-height-md": {
         "$type": "number",
-        "$value": 20,
+        "$value": 24,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:88",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
       "badge-height-sm": {
         "$type": "number",
-        "$value": 16,
+        "$value": 20,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:89",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -763,7 +832,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:90",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -773,7 +842,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:91",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -783,7 +852,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:92",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -795,7 +864,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:222",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -805,7 +874,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:223",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -815,7 +884,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:224",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -823,31 +892,31 @@
     "Font": {
       "badge-font-size-lg": {
         "$type": "number",
-        "$value": 12,
+        "$value": 14,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:93",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_SIZE"
           ]
         }
       },
       "badge-font-size-md": {
         "$type": "number",
-        "$value": 10,
+        "$value": 12,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:94",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_SIZE"
           ]
         }
       },
       "badge-font-size-sm": {
         "$type": "number",
-        "$value": 8,
+        "$value": 12,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:95",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_SIZE"
           ]
         }
       }
@@ -859,7 +928,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:99",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       },
@@ -869,7 +938,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:100",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       },
@@ -879,7 +948,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:101",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       }
@@ -892,7 +961,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:57",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -902,7 +971,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:58",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     }
@@ -914,7 +983,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:225",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -924,17 +993,17 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:227",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
     "card-radius": {
       "$type": "number",
-      "$value": 8,
+      "$value": 16,
       "$extensions": {
         "com.figma.variableId": "VariableID:9:228",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     }
@@ -947,7 +1016,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:72",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -957,7 +1026,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:73",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -967,7 +1036,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:74",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -979,7 +1048,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:75",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -989,7 +1058,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:76",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -999,7 +1068,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:77",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1011,7 +1080,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:219",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1021,7 +1090,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:220",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1031,7 +1100,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:221",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1043,7 +1112,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:78",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1053,7 +1122,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:79",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1063,7 +1132,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:80",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1075,7 +1144,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:81",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1085,7 +1154,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:82",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1095,7 +1164,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:83",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -1107,7 +1176,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:84",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       },
@@ -1117,7 +1186,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:85",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       },
@@ -1127,7 +1196,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:86",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "CORNER_RADIUS"
           ]
         }
       }
@@ -1140,7 +1209,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2427",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1150,7 +1219,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2429",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1160,7 +1229,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2430",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1170,7 +1239,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2431",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1180,7 +1249,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2432",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1190,7 +1259,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2433",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1200,7 +1269,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:19:2434",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     }
@@ -1213,7 +1282,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:102",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1223,7 +1292,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:103",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1233,7 +1302,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:104",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1243,7 +1312,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:174",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1253,7 +1322,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:175",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -1265,7 +1334,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:187",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "STROKE_FLOAT"
           ]
         }
       },
@@ -1275,7 +1344,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:188",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "STROKE_FLOAT"
           ]
         }
       }
@@ -1287,7 +1356,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:192",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1297,7 +1366,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:193",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1307,7 +1376,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:194",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1315,13 +1384,23 @@
   },
   "Text Field": {
     "Height": {
+      "text-field-height-xl": {
+        "$type": "number",
+        "$value": 60,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:1219:4086",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
       "text-field-height-lg": {
         "$type": "number",
         "$value": 52,
         "$extensions": {
           "com.figma.variableId": "VariableID:9:105",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1331,7 +1410,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:106",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1341,16 +1420,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:107",
           "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      },
-      "text-field-height-xl": {
-        "$type": "number",
-        "$value": 60,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -1362,7 +1432,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:108",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1372,7 +1442,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:109",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1382,7 +1452,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:110",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1394,7 +1464,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:216",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1404,7 +1474,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:217",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1414,7 +1484,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:218",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       }
@@ -1426,7 +1496,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:111",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1436,7 +1506,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:112",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       },
@@ -1446,7 +1516,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:113",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -1458,7 +1528,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:114",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1468,7 +1538,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:115",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
           ]
         }
       },
@@ -1478,7 +1548,217 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:9:116",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "Tab": {
+    "Horizontal Padding": {
+      "tab-horizontal-padding-sm": {
+        "$type": "number",
+        "$value": 8,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8754",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-sm",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-horizontal-padding-md": {
+        "$type": "number",
+        "$value": 12,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8756",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-md",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-horizontal-padding-lg": {
+        "$type": "number",
+        "$value": 16,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8757",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-lg",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      }
+    },
+    "Vertical Padding": {
+      "tab-vertical-padding-sm": {
+        "$type": "number",
+        "$value": 12,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8758",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-md",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-vertical-padding-md": {
+        "$type": "number",
+        "$value": 16,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8759",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-lg",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-vertical-padding-lg": {
+        "$type": "number",
+        "$value": 24,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8760",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Padding/padding-xl",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      }
+    },
+    "Gap": {
+      "tab-gap-sm": {
+        "$type": "number",
+        "$value": 4,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8761",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Gap/gap-xs",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-gap-md": {
+        "$type": "number",
+        "$value": 8,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8762",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Gap/gap-sm",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-gap-lg": {
+        "$type": "number",
+        "$value": 12,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8763",
+          "com.figma.scopes": [
+            "GAP"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Gap/gap-md",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      }
+    },
+    "Icon": {
+      "tab-icon-size-sm": {
+        "$type": "number",
+        "$value": 16,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8764",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Icon/Sizes/icon-sm",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-icon-size-md": {
+        "$type": "number",
+        "$value": 20,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8765",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Icon/Sizes/icon-md",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      },
+      "tab-icon-size-lg": {
+        "$type": "number",
+        "$value": 24,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:8766",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "Icon/Sizes/icon-lg",
+            "targetVariableSetName": "Tokens - Semantic Sizes"
+          }
+        }
+      }
+    },
+    "Height": {
+      "tab-height-sm": {
+        "$type": "number",
+        "$value": 28,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:9043",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "tab-height-md": {
+        "$type": "number",
+        "$value": 36,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:9044",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "tab-height-lg": {
+        "$type": "number",
+        "$value": 44,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:895:9045",
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
           ]
         }
       }
@@ -1491,7 +1771,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:129",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -1501,7 +1781,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:130",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1511,7 +1791,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:131",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
         ]
       }
     },
@@ -1521,7 +1801,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:132",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
         ]
       }
     },
@@ -1531,7 +1811,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:133",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "CORNER_RADIUS"
         ]
       }
     },
@@ -1541,7 +1821,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:134",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "FONT_SIZE"
         ]
       }
     },
@@ -1551,7 +1831,7 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:135",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "FONT_SIZE"
         ]
       }
     }
@@ -1563,7 +1843,27 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:229",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
+        ]
+      }
+    },
+    "modal-gap-body": {
+      "$type": "number",
+      "$value": 8,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:9:230",
+        "com.figma.scopes": [
+          "GAP"
+        ]
+      }
+    },
+    "modal-gap-cta": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1174:3709",
+        "com.figma.scopes": [
+          "GAP"
         ]
       }
     },
@@ -1573,213 +1873,58 @@
       "$extensions": {
         "com.figma.variableId": "VariableID:9:231",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "Border Width": {
+    "border-width-sm": {
+      "$type": "number",
+      "$value": 1,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7856",
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
         ]
       }
     },
-    "modal-gap-body": {
+    "border-width-md": {
       "$type": "number",
-      "$value": 8,
+      "$value": 2,
       "$extensions": {
+        "com.figma.variableId": "VariableID:1393:7857",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "STROKE_FLOAT"
         ]
       }
-    },
-    "modal-gap-cta": {
+    }
+  },
+  "Menu": {
+    "menu-option-indent": {
       "$type": "number",
-      "$value": 12,
+      "$value": 36,
       "$extensions": {
+        "com.figma.variableId": "VariableID:1401:1049",
         "com.figma.scopes": [
-          "ALL_SCOPES"
+          "GAP"
+        ]
+      }
+    }
+  },
+  "Search": {
+    "search-field-overlap": {
+      "$type": "number",
+      "$value": -1,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:1401:1050",
+        "com.figma.scopes": [
+          "GAP"
         ]
       }
     }
   },
   "$extensions": {
     "com.figma.modeName": "Mode 1"
-  },
-  "Tab": {
-    "Horizontal Padding": {
-      "tab-horizontal-padding-sm": {
-        "$type": "number",
-        "$value": 8,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-sm"
-          }
-        }
-      },
-      "tab-horizontal-padding-md": {
-        "$type": "number",
-        "$value": 12,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-md"
-          }
-        }
-      },
-      "tab-horizontal-padding-lg": {
-        "$type": "number",
-        "$value": 16,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-lg"
-          }
-        }
-      }
-    },
-    "Vertical Padding": {
-      "tab-vertical-padding-sm": {
-        "$type": "number",
-        "$value": 12,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-md"
-          }
-        }
-      },
-      "tab-vertical-padding-md": {
-        "$type": "number",
-        "$value": 16,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-lg"
-          }
-        }
-      },
-      "tab-vertical-padding-lg": {
-        "$type": "number",
-        "$value": 24,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Padding/padding-xl"
-          }
-        }
-      }
-    },
-    "Gap": {
-      "tab-gap-sm": {
-        "$type": "number",
-        "$value": 4,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Gap/gap-xs"
-          }
-        }
-      },
-      "tab-gap-md": {
-        "$type": "number",
-        "$value": 8,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Gap/gap-sm"
-          }
-        }
-      },
-      "tab-gap-lg": {
-        "$type": "number",
-        "$value": 12,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Gap/gap-md"
-          }
-        }
-      }
-    },
-    "Icon": {
-      "tab-icon-size-sm": {
-        "$type": "number",
-        "$value": 16,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Icon/Sizes/icon-sm"
-          }
-        }
-      },
-      "tab-icon-size-md": {
-        "$type": "number",
-        "$value": 20,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Icon/Sizes/icon-md"
-          }
-        }
-      },
-      "tab-icon-size-lg": {
-        "$type": "number",
-        "$value": 24,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "Icon/Sizes/icon-lg"
-          }
-        }
-      }
-    },
-    "Height": {
-      "tab-height-sm": {
-        "$type": "number",
-        "$value": 28,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      },
-      "tab-height-md": {
-        "$type": "number",
-        "$value": 36,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      },
-      "tab-height-lg": {
-        "$type": "number",
-        "$value": 44,
-        "$extensions": {
-          "com.figma.scopes": [
-            "ALL_SCOPES"
-          ]
-        }
-      }
-    }
   }
 }

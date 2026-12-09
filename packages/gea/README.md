@@ -132,3 +132,42 @@ Gea se versiona a mano, no con semantic-release:
 3. MR a `dev` (el job `test-gea` corre tests y build) y después a `main`.
    En `main`, `publish-gea` publica si esa versión todavía no está en el
    registry, y `pages` actualiza el Storybook.
+
+## Sincronización automática con el DS original
+
+Gea parte del design system de Marco, que sigue avanzando en MUI 9 en su
+repo de GitHub. Ese repo se espeja solo en GitLab: `aa-dev/aa-design-system`
+(rama `main`).
+
+Una tarea programada de Claude en la nube trae los cambios **todos los martes
+a las 14:00 (hora de Argentina)**:
+[Gea: sincronización semanal con el DS original](https://claude.ai/code/routines/trig_01SMp4yJAbhhNZzMRYdyUV6q).
+
+1. Lee `.upstream-sync` en `dev`: es el último commit del espejo ya
+   incorporado a Gea. Si el espejo no avanzó, o si ya hay un MR de
+   sincronización abierto, termina sin hacer nada.
+2. Aplica **solo el diff** del espejo desde ese commit dentro de
+   `packages/gea`, sin regenerar Gea. En los archivos que toca vuelve a
+   aplicar las reglas de compatibilidad con MUI 5.18 de `AGENTS.md`. No toca
+   el tooling propio de Gea (Storybook 8.6, Vite 5, Vitest 2,
+   `gen-entries.mjs`, `vite.lib.config.js`) ni el `package.json`; si el DS
+   cambió dependencias, lo avisa en el MR.
+3. Corre `npm test` en MUI 6.5 y 5.18 y `npm run build:lib`, sube la versión
+   de Gea, suma la entrada al changelog de `AI-USAGE.md` y actualiza
+   `.upstream-sync`.
+4. Abre un MR **borrador** a `dev` desde `lmollar/gea-sync-<versión del DS>`,
+   asignado a `lmollar`, con los commits incluidos, los conflictos y cómo se
+   resolvieron, los resultados de los tests y una sección "Para revisar a
+   mano". **Nunca mergea**: el MR se revisa y se aprueba como cualquier otro.
+
+La regresión visual no corre en la tarea, porque en la nube no hay Chrome:
+revisá a mano las stories de los componentes que cambiaron, en MUI 6.5 y
+5.18, comparándolas con MUI 9.
+
+Requisitos: un token de GitLab (`api`, `read_repository`, `write_repository`
+sobre los dos repos) cargado como `GITLAB_TOKEN` en el entorno "Default" de
+claude.ai/code. Sin token, o sin `.upstream-sync` en `dev`, la tarea termina
+avisando qué falta. Para pausarla o cambiar el horario, usá el link de arriba.
+
+Para sincronizar a mano, los pasos están en `AGENTS.md`, sección
+"Sincronizar con el DS original".

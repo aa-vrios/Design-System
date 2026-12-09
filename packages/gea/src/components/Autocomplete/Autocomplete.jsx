@@ -1,15 +1,16 @@
 import React from "react";
-import { Autocomplete as MuiAutocomplete, Box, Stack, Typography } from "@mui/material";
-import { AAChip } from "../Chip/Chip";
+import { Autocomplete as MuiAutocomplete } from "@mui/material";
+import { Box } from "@mui/material";
+import { Typography } from "@mui/material";
 import {
-  ExpandMore, Close, Check,
-  HomeOutlined, ApartmentOutlined, VillaOutlined, CottageOutlined, StorefrontOutlined,
+  ExpandMore,
+  Close,
+  Check,
 } from "@mui/icons-material";
 import { useState } from "react";
 import { varTokens as tokens } from "../../theme";
 import { AAHelperText } from "../TextField/TextField";
-import { figmaLinkMarkdown } from "../../figma";
-import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable, useFieldHeight } from "../../lib/Density";
 import { slots } from "../../lib/muiCompat";
 
 export const STR = {
@@ -42,7 +43,7 @@ export const STR = {
 // (no un solo look con "outlined/filled" como MUI trae por default):
 //   Primary:   caja completa 4 bordes, radius 4, alto 60, padding 12/16
 //               Default border=brand.border · Hover fill=brand.soft ·
-//               Active fill=brand.light + border 2px · Error border=error.border ·
+//               Active fill=brand.light + border 2px · Error border=button-outline-error-border ·
 //               Disabled border=border.default
 //   Secondary: mismo alto 60 pero "filled" — solo radius arriba, borde inferior
 //               1px, fondo SIEMPRE background.default (cambia con hover/active)
@@ -60,7 +61,7 @@ export const STR = {
 // Padding horizontal 12 en todas; el alto fijo centra el contenido.
 export const AC_SIZES = {
   // radius por tamaño (2026-10-26), igual que Text Field; también el panel de opciones.
-  small:      { h: 32, fs: 10, lh: 18, icon: 12, radius: 4 }, // íconos 12 en Small (ajuste de Marco, 2026-10-26)
+  small:      { h: 32, fs: 12, lh: 18, icon: 12, radius: 4 }, // 2.0.0: texto 10 → 12 // íconos 12 en Small (ajuste de Marco, 2026-10-26)
   medium:     { h: 40, fs: 12, lh: 20, icon: 20, radius: 6 },
   large:      { h: 52, fs: 16, lh: 24, icon: 24, radius: 8 },
   extraLarge: { h: 60, fs: 16, lh: 24, icon: 24, radius: 12 },
@@ -100,6 +101,7 @@ export const VARIANT_BOX = (t, r = t.radius.xs) => ({
 // Indicador de selección por opción — oculto por defecto (lista plana, sin
 // ícono) y opt-in vía `optionIndicator="radio"|"checkbox"` cuando el
 // consumidor necesita selección visible en la lista (single/multi select).
+// Figma: _Option Indicator (1904:4158) y Autocomplete · Lista, Indicator.
 export const OptionIndicator = ({ kind, selected, t }) => {
   if (kind === "radio") {
     return (
@@ -157,6 +159,13 @@ export const AAAutocomplete = ({
   // Opciones en varias líneas (ej. direcciones completas); el master es de
   // una línea de 44px con "…".
   wrapOptions = false,
+  // MUI exige options: [] por defecto para que el campo se monte vacío.
+  options = [],
+  // attachedBottom (1.28.12, pedido de Gandalf): esquinas de abajo rectas,
+  // para pegar debajo un AALocationMap variant="field" attached y que se
+  // lean como una sola caja.
+  attachedBottom = false,
+  groupHeaders = false,
   sx,
   ...autocompleteProps
 }) => {
@@ -178,15 +187,20 @@ export const AAAutocomplete = ({
   const [hasText, setHasText] = useState(() => hasInitial(autocompleteProps.inputValue) || hasInitial(autocompleteProps.value) || hasInitial(autocompleteProps.defaultValue));
   const [hasChoice, setHasChoice] = useState(() => hasInitial(autocompleteProps.value) || hasInitial(autocompleteProps.defaultValue));
   const controlledChoice = autocompleteProps.value !== undefined ? hasInitial(autocompleteProps.value) : hasChoice;
-  const sz = AC_SIZES[size] || AC_SIZES.medium;
-  const base = { ...VARIANT_BOX(t, sz.radius)[variant], height: sz.h };
+  // comfortable (1.28.5): 56 / 48 de alto, valor 16/24, label 14/20.
+  const comfortable = useComfortable();
+  const sz0 = AC_SIZES[size] || AC_SIZES.medium;
+  const fieldH = useFieldHeight(sz0.h);
+  const sz = comfortable ? { ...sz0, h: fieldH, fs: Math.max(sz0.fs, 16), lh: Math.max(sz0.lh, 24), icon: Math.max(sz0.icon, 20) } : sz0;
+  const base0 = { ...VARIANT_BOX(t, sz.radius)[variant], height: sz.h };
+  const base = attachedBottom ? { ...base0, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 } : base0;
   const hasBorderState = true;
   // En error, el hover/focus tiene que seguir leyéndose como error (rojo
   // tenue), no taparlo con el teal genérico de brand — antes el hover
   // pisaba el estado de error por completo.
   const hoverFill = error ? t.error.soft : t.brand.soft;
   const focusFill = error ? t.error.soft : t.brand.light;
-  const activeBorder = error ? t.error.border : t.brand.outline;
+  const activeBorder = error ? t.v["button-outline-error-border"] : t.brand.outline;
   const borderColorsBySate = hasBorderState
     ? {
         // Error + Hover: borde de 2px (master 1452:859), como Active.
@@ -219,10 +233,12 @@ export const AAAutocomplete = ({
       }
     : error
     ? {
-        ...(variant === "primary" && { borderColor: t.error.border }),
-        ...(variant === "secondary" && { borderBottomColor: t.error.border }),
-        ...(variant === "tertiary" && { borderBottomColor: t.error.border }),
-        "& input, & input::placeholder": { color: `${t.error.main} !important` },
+        ...(variant === "primary" && { borderColor: t.v["button-outline-error-border"] }),
+        ...(variant === "secondary" && { borderBottomColor: t.v["button-outline-error-border"] }),
+        ...(variant === "tertiary" && { borderBottomColor: t.v["button-outline-error-border"] }),
+        // El valor y el placeholder no se pintan de error (1.28.5): un
+        // placeholder rojo parecía un valor cargado. Error = borde, ícono y
+        // helper text, como en AATextField.
         "& .MuiAutocomplete-popupIndicator svg": { color: `${t.error.main} !important` },
       }
     : {};
@@ -236,11 +252,16 @@ export const AAAutocomplete = ({
   // sin repetir el asterisco. Solo donde hay label flotante (Primary y
   // Secondary); en Tertiary/Ghost sigue el placeholder de siempre.
   const floating = Boolean(label) && !topLabel && variant !== "tertiary" && variant !== "ghost";
-  const placeholderText = floating && !showLabel
-    ? `${label}${required ? " *" : ""}`
-    : `${placeholder}${required && !topLabel && !floating ? " *" : ""}`;
+  // El asterisco va en un <span> chip-error-text sobre el input, como en
+  // AATextField (1.28.3): dentro del placeholder nativo salía gris.
+  const restText = floating && !showLabel ? label : placeholder;
+  const restAsterisk = required && !topLabel && (floating ? !showLabel : true);
+  const showRest = restAsterisk && !hasText && !valueSummary && !controlledChoice;
+  const placeholderText = showRest ? "" : restText;
   return (
-    <Box sx={{ width: 284, position: "relative", ...sx }}>
+    // data-aa-attached: el AALocationMap variant="field" attached que va
+    // justo debajo lee el foco y el error de acá (1.28.13).
+    <Box data-aa-attached={attachedBottom ? (error ? "error" : "default") : undefined} sx={{ width: 284, position: "relative", ...sx }}>
       {label && topLabel && (
         <Typography component="label" htmlFor={inputId} sx={{ display: "block", mb: "8px", fontSize: 14, lineHeight: "20px", fontWeight: 600, color: disabled ? t.text.disabled : t.text.primary }}>
           {label}
@@ -248,7 +269,7 @@ export const AAAutocomplete = ({
         </Typography>
       )}
       {/* El panel abierto (nodo 192:7274) nestea una instancia real de
-          "Scroll bar" (componentId 193:8080) — mismos tokens que
+          "Scroll Bar" (componentId 193:8080) — mismos tokens que
           ScrollBar.stories.jsx (AAScrollTrack): track=action.disabledBg,
           thumb=action.disabledText. Antes decía "mismo patrón" en el
           comentario pero seguía con background.subtle/#9e9e9e hardcodeado,
@@ -265,7 +286,7 @@ export const AAAutocomplete = ({
         <Box
           sx={{
             position: "absolute",
-            top: -8,
+            top: comfortable ? -11 : -9,
             left: 12,
             px: 0.5,
             background: t.background.surface,
@@ -277,15 +298,16 @@ export const AAAutocomplete = ({
             pointerEvents: "none",
           }}
         >
-          {/* "Input Label" (170:297): 10/14, Bold en Active (con foco) y
+          {/* "Input Label" (170:297): 12/16, Bold en Active (con foco) y
               Regular con valor y sin foco, como el Text Field. */}
-          <Typography sx={{ fontSize: 10, lineHeight: "14px", fontWeight: focused ? 700 : 400, color: error ? t.chips.error.text : t.text.primary }}>
+          <Typography sx={{ fontSize: comfortable ? 14 : 12, lineHeight: comfortable ? "20px" : "16px", fontWeight: focused ? 700 : 400, color: error ? t.chips.error.text : t.text.primary }}>
             {label}
             {required && <Box component="span" sx={{ color: t.chips.error.text }}> *</Box>}
           </Typography>
         </Box>
       )}
       <MuiAutocomplete
+        options={options}
         id={inputId}
         disabled={disabled}
         multiple={multiple}
@@ -298,17 +320,29 @@ export const AAAutocomplete = ({
               borderRadius: `${sz.radius}px`,
               border: `1px solid ${t.border.subtle}`,
               background: t.v["surface-level1"],
-              // "Autocomplete Options" (master 1452:859, Variant=Default):
-              // padding 12 arriba y abajo (borde interior → 11 en CSS).
-              py: "11px",
+              // "Autocomplete Options" (1.29.1): 6px de aire en los cuatro lados
+              // (antes 12 arriba y abajo y 0 / 3 a los costados).
+              py: "6px",
               boxShadow: "0 1px 4px rgba(0,0,0,0.10)", // "Autocomplete Options" del master
             },
           },
           listbox: {
             className: "aa-autocomplete-listbox",
-            sx: { padding: 0, paddingRight: "3px", maxHeight: 308 },
+            // 1.29.1: 6px de aire a cada lado (antes 0 a la izquierda y 3 a
+            // la derecha), así el resaltado de la opción queda parejo.
+            sx: { padding: "0 6px", maxHeight: 308 },
           },
         }, { listbox: "ListboxProps" })}
+        // groupHeaders (1.29.0, opcional para no cambiar listas agrupadas que
+        // ya existen): encabezado de grupo 12/16 SemiBold text-secondary, no
+        // seleccionable, sobre sus opciones (ej. destinos por región).
+        // Figma: Autocomplete · Lista (1904:5000), Has Group Headers.
+        renderGroup={autocompleteProps.renderGroup ?? (groupHeaders ? (params) => (
+          <li key={params.key} role="presentation">
+            <Box component="div" aria-hidden sx={{ px: "10px", pt: "12px", pb: "4px", fontSize: 12, lineHeight: "16px", fontWeight: 600, letterSpacing: "0.3px", color: t.text.secondary }}>{params.group}</Box>
+            <Box component="ul" role="group" aria-label={String(params.group)} sx={{ p: 0, m: 0 }}>{params.children}</Box>
+          </li>
+        ) : undefined)}
         renderOption={(props, option, { selected }) => {
           const { key, ...rest } = props;
           const OptIcon = getOptionIcon?.(option);
@@ -324,7 +358,8 @@ export const AAAutocomplete = ({
                   alignItems: "center",
                   gap: 1.5,
                   ...(wrapOptions ? { minHeight: 44, py: "10px", alignItems: "flex-start" } : { height: 44 }),
-                  padding: wrapOptions ? "10px 16px" : "0 16px",
+                  padding: wrapOptions ? "10px 10px" : "0 10px",
+                  borderRadius: "6px",
                   color: hasIndicator ? t.v["button-outline-text"] : t.text.primary,
                   fontSize: 14,
                   background: "transparent",
@@ -382,6 +417,12 @@ export const AAAutocomplete = ({
               },
               "& .MuiAutocomplete-clearIndicator": { padding: 0, marginRight: 0.5 },
               "& .MuiAutocomplete-popupIndicator": { padding: 0, marginRight: 0 },
+              // WCAG 2.5.8: área de clic mínima de 24 × 24 sin agrandar el ícono
+              // (12 en Small, 20 en Medium): un ::after invisible la extiende.
+              "& .MuiAutocomplete-clearIndicator, & .MuiAutocomplete-popupIndicator": {
+                position: "relative",
+                "&::after": { content: '""', position: "absolute", inset: "min(0px, calc((100% - 24px) / 2))" },
+              },
             }}
           >
             {LeadingIcon && (
@@ -396,6 +437,9 @@ export const AAAutocomplete = ({
                 onBlur={(e) => { (params.slotProps?.htmlInput ?? params.inputProps).onBlur?.(e); setFocused(false); }}
                 // Con el label arriba el asterisco ya está en el label.
                 placeholder={placeholderText}
+                // Sin label "top" no hay <label> asociado: el nombre sale del
+                // label (o del texto de reposo, que ya no va en el placeholder).
+                aria-label={(params.slotProps?.htmlInput ?? params.inputProps)["aria-label"] ?? (topLabel ? undefined : (label || (showRest ? restText : undefined)))}
                 aria-invalid={error || undefined}
                 aria-required={required || undefined}
                 aria-describedby={helperText ? `${inputId}-help` : undefined}
@@ -422,6 +466,17 @@ export const AAAutocomplete = ({
                   "&:disabled": { color: t.text.disabled, "&::placeholder": { color: t.text.disabled } },
                 }}
               />
+              {showRest && (
+                <Box component="span" aria-hidden sx={{
+                  position: "absolute", inset: 0, display: "flex", alignItems: "center", pointerEvents: "none",
+                  fontSize: sz.fs, lineHeight: `${sz.lh}px`, overflow: "hidden", whiteSpace: "nowrap",
+                  color: disabled ? t.text.disabled : focused ? t.text.secondary : t.text.tertiary,
+                  ".MuiAutocomplete-root:hover &": { color: disabled ? t.text.disabled : t.text.secondary },
+                }}>
+                  <Box component="span" sx={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{restText}</Box>
+                  <Box component="span" sx={{ color: disabled ? t.text.disabled : t.chips.error.text, fontSize: 16, lineHeight: "24px", ml: "2px", flexShrink: 0 }}>*</Box>
+                </Box>
+              )}
               {valueSummary && !focused && (
                 <Box
                   component="span"

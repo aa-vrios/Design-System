@@ -1,8 +1,8 @@
 import React from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useTextSize } from "../../lib/Density";
 
 // Logo — 3 component sets reales verificados vía API contra el Figma:
 //   Isotype  (nodo 19:1417) — símbolo solo.
@@ -144,10 +144,11 @@ export const STR = {
 
 export const Variant = ({ title, description, children }) => {
   const { t } = useLocale();
+  const tx = useTextSize();
   return (
     <Stack spacing={1.5}>
       <Typography sx={{ fontSize: 16, fontWeight: 700, color: "text.primary" }}>{title}</Typography>
-      <Typography sx={{ fontSize: 13, color: "text.secondary", maxWidth: 480 }}>{t(description)}</Typography>
+      <Typography sx={{ ...tx(13, 20), color: "text.secondary", maxWidth: 480 }}>{t(description)}</Typography>
       <Stack direction="row" spacing={3}>
         <Box sx={{ p: 3, borderRadius: "8px", border: "1px solid", borderColor: tokens.border.subtle, background: tokens.background.surface, display: "flex", alignItems: "center" }}>
           {children}

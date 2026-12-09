@@ -16,6 +16,19 @@ describe("AAToast · reglas de cierre y placement", () => {
     advance(5500);
     expect(onClose).toHaveBeenCalledOnce();
   });
+  it("con actionLabel respeta autoDismissMs: null queda hasta cerrarlo y 15000 cierra a los 15 s", () => {
+    vi.useFakeTimers(); const onClose = vi.fn();
+    r(<AAToast placement="bottom" title="Foto quitada" actionLabel="Deshacer" onAction={() => {}} autoDismissMs={null} onClose={onClose} />);
+    expect(screen.getByRole("button", { name: "Cerrar notificación" })).toBeTruthy();
+    advance(60000);
+    expect(onClose).not.toHaveBeenCalled();
+    cleanup();
+    r(<AAToast placement="bottom" title="Foto quitada" actionLabel="Deshacer" onAction={() => {}} autoDismissMs={15000} onClose={onClose} />);
+    advance(10000);
+    expect(onClose).not.toHaveBeenCalled();
+    advance(5500);
+    expect(onClose).toHaveBeenCalledOnce();
+  });
   it("tone error nunca se cierra solo", () => {
     vi.useFakeTimers(); const onClose = vi.fn();
     r(<AAToast placement="top" tone="error" title="Error" onClose={onClose} />);
@@ -24,7 +37,7 @@ describe("AAToast · reglas de cierre y placement", () => {
   });
   it("con CTA no se cierra solo salvo autoDismissMs de 30 s o más, y siempre tiene X", () => {
     vi.useFakeTimers(); const onClose = vi.fn();
-    const { rerender } = r(<AAToast placement="top" tone="info" title="Aviso" primaryCtaLabel="Ver" hasCloseButton={false} autoDismissMs={5000} onClose={onClose} />);
+    r(<AAToast placement="top" tone="info" title="Aviso" primaryCtaLabel="Ver" hasCloseButton={false} autoDismissMs={5000} onClose={onClose} />);
     expect(screen.getByRole("button", { name: "Cerrar notificación" })).toBeTruthy();
     advance(20000);
     expect(onClose).not.toHaveBeenCalled();

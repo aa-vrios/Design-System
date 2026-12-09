@@ -3,14 +3,12 @@
 import React from "react";
 import { useState } from "react";
 import { Stack, Typography } from "@mui/material";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   DayCell,
-  RangeMonthGrid,
   AAAvailabilityCalendar,
   AARangeCalendar,
   DEMO_MONTH,

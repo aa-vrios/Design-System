@@ -1,13 +1,12 @@
 import React from "react";
 import { useState } from "react";
-import { Stack, Typography } from "@mui/material";
 import {
   Home, HomeOutlined, Search, SearchOutlined, Favorite, FavoriteBorder,
   Notifications, NotificationsNone, Person, PersonOutlineOutlined,
 } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
-import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable } from "../../lib/Density";
 
 // Button Bar — specs exactas del master (20:1736): barra 328px rounded-999
 // con caps de 12px; ítem px:8 py:12, icono 24px, label 9px/12lh regular
@@ -34,6 +33,7 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
   const Icon = selected ? IconFilled : IconOutline;
   const [hover, setHover] = useState(false);
   const [pressed, setPressed] = useState(false);
+  const comfortable = useComfortable();
   // bg: selected/pressed usan brand.border (#5eadb4, Action/Primary), no
   // brand.main (#5faab0, el fill de un botón sólido) — verificado vía API
   // contra Icon Button with Label (nodo 20:849, State=Active). disabled
@@ -60,6 +60,9 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
   // activación por teclado gratis, sin tener que armar tabIndex/onKeyDown/
   // role="button" a mano — "usá el elemento nativo si existe" es la primera
   // regla de ARIA.
+  // comfortable (1.28.7): etiquetas 14/20 (la barra crece 4 de alto). Para
+  // que "Calendario" entre en 328, cada ítem toma el ancho de su etiqueta
+  // (flex auto) y el padding lateral baja a 4 (8 en las puntas).
   return (
     <button
       type="button"
@@ -71,7 +74,7 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
       onMouseDown={() => setPressed(true)}
       onMouseUp={() => setPressed(false)}
       style={{
-        flex: 1,
+        flex: comfortable ? "1 1 auto" : 1,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -82,8 +85,8 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
         // ícono/label del extremo tienen más aire respecto a esa curva.
         paddingTop: 12,
         paddingBottom: 12,
-        paddingLeft: isFirst ? 12 : 8,
-        paddingRight: isLast ? 12 : 8,
+        paddingLeft: comfortable ? (isFirst ? 8 : 4) : isFirst ? 12 : 8,
+        paddingRight: comfortable ? (isLast ? 8 : 4) : isLast ? 12 : 8,
         border: "none",
         background: bg,
         color,
@@ -96,9 +99,10 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
       <Icon sx={{ fontSize: 24 }} />
       <span
         style={{
-          fontSize: 12, // master Icon Button with Label: 12/16 (antes 8/12)
-          lineHeight: "16px",
-          letterSpacing: 0.1,
+          fontSize: comfortable ? 14 : 12, // master Icon Button with Label: 12/16 (antes 8/12)
+          lineHeight: comfortable ? "20px" : "16px",
+          letterSpacing: comfortable ? 0 : 0.1,
+          whiteSpace: comfortable ? "nowrap" : undefined,
           fontWeight: selected ? 700 : 400,
           fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}
@@ -112,10 +116,10 @@ export const Item = ({ iconOutline: IconOutline, iconFilled: IconFilled, label, 
 /**
  * AAButtonBar — barra de navegación inferior (Button Bar 20:1816). Sin props
  * muestra los 5 ítems del master. En una app real:
- * @param {{key?: string, label: string, icon: Component, iconSelected?: Component, onClick?: Function, disabled?: boolean}[]} items
- * @param {string|number} value · defaultValue  key (o índice) del ítem activo
- * @param {(key, item) => void} onChange
- * @param {number|string} width  328 por defecto; "100%" para ocupar el ancho
+ * @prop {{key?: string, label: string, icon: Component, iconSelected?: Component, onClick?: Function, disabled?: boolean}[]} items
+ * @prop {string|number} value · defaultValue  key (o índice) del ítem activo
+ * @prop {(key, item) => void} onChange
+ * @prop {number|string} width  328 por defecto; "100%" para ocupar el ancho
  */
 export const AAButtonBar = ({ width = 328, defaultSelected = 0, disabledItems = [], items, value, defaultValue, onChange, "aria-label": ariaLabel }) => {
   const { t } = useLocale();

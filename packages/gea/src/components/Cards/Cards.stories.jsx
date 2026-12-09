@@ -2,37 +2,23 @@
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
 import {
-  Paper, Stack, Typography, Button, Box,
-  Menu, MenuItem, ListItemIcon, ListItemText, Divider, Tooltip,
+  Stack,
+  Box,
 } from "@mui/material";
 import {
-  Event, ArrowForward, MoreHoriz, Verified, TimerOutlined,
-  Payments, TrendingUp, TrendingDown, HelpOutlineOutlined, Schedule, ErrorOutlineOutlined,
-  Visibility, EditOutlined, DownloadOutlined, CancelOutlined,
+  Event,
+  TrendingUp,
+  TrendingDown,
+  Schedule,
+  ErrorOutlineOutlined,
 } from "@mui/icons-material";
-import { useState, useEffect } from "react";
-import { useTheme } from "@mui/material/styles";
-import { tokens, tokensDark } from "../../theme";
-import { AAIconButton } from "../IconButton/IconButton";
-import { AAChip, AAStatusChip, STATUS_SPEC } from "../Chip/Chip";
-import { AAAvatar, AAAvatarListItem } from "../Avatar/Avatar";
-import { AABadge } from "../Badge/Badge";
+import { AAStatusChip, STATUS_SPEC } from "../Chip/Chip";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
-  useT,
   STR,
-  AALogo,
-  BookingLogo,
-  AirbnbLogo,
-  DevLogo,
-  BRAND_LOGOS,
-  BrandBadge,
-  ExpiryCountdown,
-  CheckoutBadge,
   ReservationsCard,
-  AMOUNT_STATUS,
   AmountSummaryCard,
   QuestionsCard,
 } from "./Cards";
@@ -97,7 +83,7 @@ export const Reservations = () => (
 );
 Reservations.storyName = "Reservations Card";
 
-// Los 7 estados del Chip de solicitudes (nodo 139:2642) — 4 son "filled" y
+// Los 7 estados del Base Component _ Request Chip (nodo 139:2642) — 4 son "filled" y
 // 3 son "outline" (Reserva Aceptada, Cancelación Pendiente, Fecha
 // Bloqueada). El componente real vive en Chip.stories.jsx; esto es solo una
 // referencia rápida en contexto de Cards, debajo de Reservations Card.
@@ -108,7 +94,7 @@ export const AllStatuses = () => (
     ))}
   </Stack>
 );
-AllStatuses.storyName = "Chip de solicitudes — 7 estados";
+AllStatuses.storyName = "Request Chip — 7 estados";
 
 export const WithoutVerification = () => (
   <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: "wrap", alignItems: "stretch" }}>
@@ -166,6 +152,23 @@ export const AmountSummary = () => (
 );
 AmountSummary.storyName = "Amount Summary Card — Status × Breakpoint";
 
+// Con chart (1.29.1): mini línea o barras debajo del monto, en el color de la card.
+const ING = [2.1, 2.4, 2.2, 2.8, 3.0, 2.7, 3.2, 3.6];
+const PREV = [2.0, 2.1, 2.3, 2.4, 2.6, 2.5, 2.8, 3.2];
+export const AmountSummaryConChart = () => (
+  <Stack spacing={3}>
+    {["mobile", "desktop"].map((bp) => (
+      <Stack key={bp} direction="row" spacing={2} useFlexGap sx={{ flexWrap: "wrap", alignItems: "flex-start" }}>
+        <AmountSummaryCard breakpoint={bp} chart={{ values: ING, compare: PREV }} />
+        <AmountSummaryCard breakpoint={bp} status="warning" chart={{ type: "bars", values: [4, 6, 5, 8, 7, 9, 6, 10] }} />
+        <AmountSummaryCard breakpoint={bp} status="error" chipIcon={TrendingDown} chipLabel="-8,2%" chart={{ values: [3.6, 3.4, 3.5, 3.1, 3.0, 2.8, 2.9, 2.6] }} />
+        <AmountSummaryCard breakpoint={bp} status="info" chart={{ type: "bars", values: [2, 3, 3, 4, 5, 4, 6, 7] }} />
+      </Stack>
+    ))}
+  </Stack>
+);
+AmountSummaryConChart.storyName = "Amount Summary Card — con chart (línea y barras)";
+
 // Casos reales del panel del anfitrión: ingresos con tendencia, pagos
 // pendientes (warning), cobros rechazados (error) y un dato informativo con
 // el ícono de ayuda (Has Help Icon) y sin moneda (Has Currency = No).
@@ -196,7 +199,7 @@ AmountSummaryInContext.storyName = "Amount Summary Card — En contexto";
 export const AmountSummaryTwoPerRow = () => (
   <Stack spacing={3}>
     {[390, 320].map((w) => (
-      <Box key={w} sx={{ width: w, boxSizing: "border-box", px: 2, border: "1px dashed", borderColor: "divider" }}>
+      <Box key={w} sx={{ width: w, boxSizing: "border-box", px: 2 }}>
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
           <AmountSummaryCard breakpoint="mobile" width="100%" />
           <AmountSummaryCard breakpoint="mobile" status="warning" width="100%" />

@@ -1,26 +1,19 @@
 // Historias de Storybook. El componente vive en ./IconButton.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React from "react";
-import { Stack, Typography } from "@mui/material";
+import { Menu, MenuItem, Stack, Typography } from "@mui/material";
 import { useState } from "react";
-import { Edit, FavoriteBorderOutlined, Favorite, NotificationsOutlined, Notifications, HomeOutlined, Home, ShareOutlined, Share } from "@mui/icons-material";
+import { FavoriteBorderOutlined, Favorite, NotificationsOutlined, Notifications, HomeOutlined, Home, ShareOutlined, Share, AccountCircleOutlined, AccountCircle } from "@mui/icons-material";
 import { Button as AAButton } from "@mui/material";
 import { AAStateIcon } from "../../lib/StateIcon";
 import { AATabs } from "../Tab/Tab";
-import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";
 
 import {
   STR,
   SIZES,
-  ICON_SIZES,
   TONE,
-  none,
-  line,
-  brandStyle,
-  styleFor,
-  inverseStyle,
   AAIconButton,
 } from "./IconButton";
 
@@ -105,3 +98,29 @@ export const OutlinedToFilled = () => {
   );
 };
 OutlinedToFilled.storyName = "Ícono Outlined → Filled (Active y seleccionado)";
+
+// Abre un menú (1.28.5): aria-haspopup, aria-expanded y aria-controls llegan
+// al <button>, así el lector de pantalla avisa que abre algo y si está abierto.
+export const OpensMenu = () => {
+  const [anchor, setAnchor] = useState(null);
+  const open = Boolean(anchor);
+  return (
+    <>
+      <AAIconButton
+        variant="ghost"
+        icon={AccountCircleOutlined}
+        activeIcon={AccountCircle}
+        aria-label="Mi cuenta"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? "story-account-menu" : undefined}
+        onClick={(e) => setAnchor(e.currentTarget)}
+      />
+      <Menu id="story-account-menu" anchorEl={anchor} open={open} onClose={() => setAnchor(null)}>
+        <MenuItem onClick={() => setAnchor(null)}>Lorem ipsum</MenuItem>
+        <MenuItem onClick={() => setAnchor(null)}>Dolor sit amet</MenuItem>
+      </Menu>
+    </>
+  );
+};
+OpensMenu.storyName = "Abre un menú (aria-haspopup)";

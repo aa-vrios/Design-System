@@ -6,9 +6,10 @@ la raíz (demiurgo): tiene su propio `package.json`, `package-lock.json`,
 `node_modules`, tests (Vitest) y Storybook 8 + Vite. Los comandos se corren
 desde esta carpeta.
 
-- Origen: el repo `mmejiasv/aa-design-system` (GitHub), traído acá el
-  2026-10-29 (SA-5522) y bajado de MUI 9 para convivir con los fronts.
-  Funciona igual en MUI 5.18, 6.5, 7 y 9 (regresión visual de las 297 stories).
+- Origen: el repo `mmejiasv/aa-design-system` (GitHub, espejo en
+  `aa-dev/aa-design-system`), traído acá el 2026-10-29 (SA-5522, DS 1.26.1)
+  y bajado de MUI 9 para convivir con los fronts. Sincronizado con el DS
+  2.0.0 en Gea 0.2.0. Funciona en MUI 5.18, 6.5, 7 y 9.
 - Se importa de a un componente: `@alquiler-argentina/gea/<Carpeta>`. Las
   entradas las genera `scripts/gen-entries.mjs` desde `src/index.js` en cada
   `build:lib`; no se editan a mano.
@@ -31,7 +32,7 @@ desde esta carpeta.
 ## Flujo de un cambio desde Figma
 
 1. Aplicar el cambio en el componente (manda el master de Figma sobre las
-   variables de tamaño; copy en español neutro).
+   variables de tamaño; copy en voseo).
 2. Verificar en el Storybook (`npm run dev`), correr los tests (`npm test`,
    Vitest + Testing Library, archivos `*.test.jsx`) y que la librería
    compile (`npm run build:lib`).
@@ -73,3 +74,25 @@ desde esta carpeta.
 2. Revisar ese componente capa por capa y variante por variante.
 3. Ignorar las páginas marcadas con 🚀 (en construcción).
 4. Al terminar, actualizar `figma-baseline.json` con las huellas nuevas.
+
+## Sincronizar con el DS original
+
+El DS de Marco sigue avanzando en MUI 9 (espejo: `aa-dev/aa-design-system`).
+Para traer una versión nueva:
+
+1. Merge de tres vías por archivo: base = el commit del DS de la última
+   sincronización (`.upstream-sync`, que se actualiza en cada una), nuestra = `packages/gea`, de ellos = la
+   versión nueva. Lo de `src/` se toma de ellos y se vuelven a aplicar las
+   reglas 6–8 de arriba a todo `src/` (también a los componentes nuevos):
+   imports de MUI por nombre, `slots()` y `import React` en cada JSX.
+2. Íconos: todo lo que se importa de `@mui/icons-material` tiene que existir
+   en la 5.18 (si no, se copia a `src/lib/icons`, como FreeCancellation).
+3. Se queda lo nuestro: tooling (Storybook 8.6, Vite 5, Vitest 2 y jsdom 25,
+   porque el CI corre en Node 18), `scripts/gen-entries.mjs`,
+   `scripts/loosen-types.mjs`, `vite.lib.config.js`, el nombre del paquete
+   y la regla de copy en voseo de `AI-USAGE.md`. Un módulo nuevo exportado
+   fuera de `src/components/` se suma a `NAMED` en `gen-entries.mjs`.
+   Los `*.browser.test.jsx` del original no corren acá (piden Vitest 5).
+4. Verificar: `npm test` y regresión visual de todas las stories con MUI 9
+   (referencia), 6.5 y 5.18.
+

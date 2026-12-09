@@ -1,7 +1,7 @@
 // Historias de Storybook. El componente vive en ./SelectableCard.jsx (es lo que
 // exporta la librería @alquiler-argentina/gea).
 import React, { useState } from "react";
-import { Box, Stack, Typography, Checkbox, Radio } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import { varTokens as tokens } from "../../theme";
 import { figmaLinkMarkdown } from "../../figma";
 import { useLocale } from "../../i18n/LocaleContext";

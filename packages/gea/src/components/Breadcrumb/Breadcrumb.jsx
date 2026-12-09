@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import { ChevronRight } from "@mui/icons-material";
 import { varTokens as tokens } from "../../theme";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useComfortable } from "../../lib/Density";
 
 export const STR = {
   nav: { es: "Ruta de navegación", en: "Breadcrumb" },
@@ -39,7 +40,10 @@ export const AABreadcrumb = ({
   sx,
 }) => {
   const { t } = useLocale();
-  const s = SIZES[size] ?? SIZES.medium;
+  // comfortable (1.28.7): Small pasa a 14/20 (como Medium).
+  const comfortable = useComfortable();
+  const s0 = SIZES[size] ?? SIZES.medium;
+  const s = comfortable ? { ...s0, fs: Math.max(s0.fs, 14), lh: "20px" } : s0;
   const [expanded, setExpanded] = useState(false);
   const shouldCollapse = !expanded && items.length > 3 && (collapsed === true || (collapsed === "auto" && items.length > maxItems));
   const visible = shouldCollapse ? [items[0], { ellipsis: true }, ...items.slice(-2)] : items;

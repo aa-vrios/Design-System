@@ -20,6 +20,9 @@ const NAMED = {
   "./theme": "theme",
   "./i18n/LocaleContext": "Provider",
   "./figma": "figma",
+  "./lib/Density": "Provider",
+  "./lib/format": "format",
+  "./lib/useAAFormat": "format",
 };
 
 const groups = new Map();

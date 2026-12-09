@@ -1,8 +1,9 @@
 import React, { useId, useRef } from "react";
 import { Box } from "@mui/material";
 import { Check } from "@mui/icons-material";
-import { AAChip } from "./Chip";
+import { AAChip, chipColors } from "./Chip";
 import { AAHelperText } from "../TextField/TextField";
+import { useComfortable } from "../../lib/Density";
 
 // Chip Group — página "Chip" del Figma (set 1438:8931, 2026-10-26).
 // Selection Single/Multiple × Size Small/Medium/Large/XL × Has Error.
@@ -30,8 +31,15 @@ export const AAChipGroup = ({
   disabled = false,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  // Opcionales (1.28.0, Amenity Picker): `variant` de las opciones sin
+  // elegir (default outlineSoft) y `selectedStyle`: "check" (default: Filled
+  // con tilde) o "active" (la misma variante en su State Active, sin tilde).
+  variant = "outlineSoft",
+  selectedStyle = "check",
   sx,
 }) => {
+  const comfortable = useComfortable();
+  const activeColors = chipColors(tone, variant, false);
   const errId = useId();
   const refs = useRef(null);
   const selected = multiple ? (Array.isArray(value) ? value : []) : value;
@@ -82,8 +90,13 @@ export const AAChipGroup = ({
               label={o.label}
               size={size}
               tone={tone}
-              variant={on ? "solid" : "outlineSoft"}
-              icon={on ? <Check /> : undefined}
+              variant={on && selectedStyle !== "active" ? "solid" : variant}
+              icon={on && selectedStyle !== "active" ? <Check /> : undefined}
+              sx={{
+                ...(on && selectedStyle === "active" && { background: activeColors.bgActive, borderColor: activeColors.borderActive }),
+                // comfortable (1.28.5): opciones en 16/24 y 48 de alto.
+                ...(comfortable && { fontSize: 16, lineHeight: "24px", height: 48 }),
+              }}
               disabled={off}
               clickable
               onClick={() => toggle(o.value)}
